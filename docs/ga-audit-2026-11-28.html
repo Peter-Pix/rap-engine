@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4rap.cz — audit měření a výkonu · 28. 11. 2026</title>
+<style>
+  :root{
+    --bg:#0b0d10; --bg2:#12151a; --card:#161a21; --card2:#1c212a;
+    --line:#252c37; --txt:#e8ecf2; --muted:#8b96a8; --dim:#5d6879;
+    --acc:#4ade80; --acc2:#22d3ee; --warn:#fbbf24; --bad:#f87171; --purple:#a78bfa;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 600px at 15% -10%,#16202b 0%,transparent 55%),
+               radial-gradient(900px 500px at 90% 0%,#1a1526 0%,transparent 50%),var(--bg);
+    color:var(--txt);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding:0 0 80px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding:56px 0 36px;border-bottom:1px solid var(--line);margin-bottom:44px}
+  .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);margin-bottom:16px}
+  h1{font-size:38px;line-height:1.15;letter-spacing:-.025em;font-weight:700;margin-bottom:14px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--muted);font-size:16px;max-width:760px}
+  .meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;font:12px var(--mono);color:var(--dim)}
+  .meta b{color:var(--muted);font-weight:500}
+
+  h2{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);
+     font-family:var(--mono);font-weight:600;margin:52px 0 20px;display:flex;align-items:center;gap:12px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  h3{font-size:17px;font-weight:650;margin:0 0 10px;letter-spacing:-.01em}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);
+        border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .kpi .label{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .kpi .val{font:700 30px/1.1 var(--mono);letter-spacing:-.03em}
+  .kpi .note{font-size:12px;color:var(--muted);margin-top:6px}
+  .kpi.hl{border-color:#2d4a3a;background:linear-gradient(180deg,#132019 0%,#161a21 100%)}
+  .kpi.hl .val{color:var(--acc)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font:600 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;
+     color:var(--dim);padding:0 12px 10px 0;border-bottom:1px solid var(--line);font-weight:600}
+  td{padding:10px 12px 10px 0;border-bottom:1px solid #1d232c;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;padding-right:0}
+  td:first-child,th:first-child{padding-right:16px}
+  table td:first-child.num{text-align:left;padding-right:18px;color:var(--dim)}
+  tbody tr:hover{background:#1a1f28}
+
+  .bar{height:6px;border-radius:3px;background:#232a34;overflow:hidden;min-width:70px}
+  td > .bar{margin-left:12px}
+  .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+  .bar.warn i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .rowbar{display:flex;align-items:center;gap:12px}
+  .rowbar .bar{flex:1}
+
+  .badge{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);
+         padding:5px 9px;border-radius:6px;letter-spacing:.04em;white-space:nowrap}
+  .b-ok{background:#12251a;color:var(--acc);border:1px solid #1f4a2e}
+  .b-warn{background:#2a2110;color:var(--warn);border:1px solid #4a3a14}
+  .b-bad{background:#2a1414;color:var(--bad);border:1px solid #4a2020}
+  .b-info{background:#0f2027;color:var(--acc2);border:1px solid #1b3d47}
+
+  .flow{display:flex;flex-direction:column;gap:0;margin:6px 0}
+  .node{display:flex;gap:16px;align-items:flex-start;padding:14px 0;position:relative}
+  .node:not(:last-child)::after{content:"";position:absolute;left:15px;top:44px;bottom:-6px;width:1px;background:var(--line)}
+  .dot{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;flex:none;
+       font:700 12px var(--mono);background:#1c212a;border:1px solid var(--line);color:var(--muted)}
+  .node.on .dot{background:#12251a;border-color:#1f4a2e;color:var(--acc)}
+  .node .body{flex:1;padding-top:3px}
+  .node .t{font-weight:640;font-size:15px}
+  .node .d{color:var(--muted);font-size:13.5px;margin-top:2px}
+  code{font:12.5px var(--mono);background:#1b212b;padding:2px 6px;border-radius:5px;color:#c7d2e0;
+       border:1px solid #232b36;word-break:break-all}
+  .mono{font-family:var(--mono);font-size:13px}
+
+  .callout{border-radius:12px;padding:16px 18px;font-size:14px;display:flex;gap:14px;align-items:flex-start}
+  .callout.warn{background:#241d0e;border:1px solid #4a3a14;color:#f0d9a8}
+  .callout.bad{background:#241212;border:1px solid #4a2020;color:#f3c0c0}
+  .callout.ok{background:#0f2018;border:1px solid #1f4a2e;color:#b6e8c9}
+  .callout .ic{font-size:18px;line-height:1.2;flex:none}
+  .callout b{color:#fff}
+
+  ul.clean{list-style:none;display:flex;flex-direction:column;gap:9px}
+  ul.clean li{padding-left:22px;position:relative;color:var(--muted);font-size:14px}
+  ul.clean li::before{content:"→";position:absolute;left:0;color:var(--acc2);font-family:var(--mono)}
+  ul.clean li b{color:var(--txt)}
+
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+  @media(max-width:900px){.split{grid-template-columns:1fr}}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+         color:var(--dim);font:12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .tag{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;
+       border-radius:4px;background:#1c212a;color:var(--dim);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Audit měření · GA4 + Search Console + výkon</div>
+  <h1>4rap.cz — <span>odkud data tečou</span><br>a kde se rozcházejí</h1>
+  <p class="sub">Kontrola správnosti dat, původu a duplicit. Plus naměřené hodnoty za 28 dní,
+     stav měření po provedených změnách a technický výkon webu.</p>
+  <div class="meta">
+    <div><b>Datum:</b> 28. 11. 2026, 00:15 CET</div>
+    <div><b>Property:</b> 4rap_meter · 536851282</div>
+    <div><b>Stream:</b> 4RAP_WEB · G-9SBN9C5869</div>
+    <div><b>Doména:</b> 4rap.cz</div>
+  </div>
+</header>
+
+<!-- ============ 1. SOURCE MAP ============ -->
+<h2>1 · Odkud data čerpáme</h2>
+<div class="split">
+  <div class="card">
+    <div class="flow">
+      <div class="node on">
+        <div class="dot">◉</div>
+        <div class="body">
+          <div class="t">Web 4rap.cz <span class="tag">zdroj</span></div>
+          <div class="d">Next.js na Vercelu (<code>pixxisteam/rap-engine</code>). Klientský <code>gtag.js</code>
+            injektovaný komponentou <code>GoogleAnalytics.tsx</code>.</div>
+        </div>
+      </div>
+      <div class="node on">
+        <div class="dot">1</div>
+        <div class="body">
+          <div class="t">Google tag → destinace A</div>
+          <div class="d"><code>G-9SBN9C5869</code> → property <b>4rap_meter</b> (acc. <span class="mono">370615090</span>,
+            stream <span class="mono">4RAP_WEB</span>). <b>Tohle je hlavní property.</b></div>
+        </div>
+      </div>
+      <div class="node on">
+        <div class="dot">2</div>
+        <div class="body">
+          <div class="t">Google tag → destinace B <span class="badge b-warn">duplikát</span></div>
+          <div class="d"><code>G-LWVSPCLXC9</code> → property <b>4RAP_ANALYTICS</b> (acc. <span class="mono">gifafuck</span>,
+            stream <span class="mono">4RAP_MAG_WEB</span>). <b>Stejná data, druhá property.</b></div>
+        </div>
+      </div>
+      <div class="node on">
+        <div class="dot">3</div>
+        <div class="body">
+          <div class="t">Search Console <span class="tag">zdroj dotazů</span></div>
+          <div class="d"><code>sc-domain:4rap.cz</code>, vlastník <span class="mono">PPix50@gmail.com</span> (ověřeno).
+            Od 27. 11. propojeno s 4rap_meter / 4RAP_WEB.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Identifikátory</h3>
+    <table>
+      <tbody>
+        <tr><td>Účet GA4</td><td class="num mono">370615090</td></tr>
+        <tr><td>Property</td><td class="num mono">536851282</td></tr>
+        <tr><td>Název property</td><td class="num mono">4rap_meter</td></tr>
+        <tr><td>Stream</td><td class="num mono">4RAP_WEB</td></tr>
+        <tr><td>Measurement ID</td><td class="num mono">G-9SBN9C5869</td></tr>
+        <tr><td>Stream entity ID</td><td class="num mono">14843291521</td></tr>
+        <tr><td>Timezone / měna</td><td class="num mono">Europe/Prague · CZK</td></tr>
+        <tr><td>Vytvořeno</td><td class="num mono">8. 5. 2026</td></tr>
+        <tr><td>Duplicitní property</td><td class="num mono" style="color:var(--warn)">537919831</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============ 2. DUPLICITY ============ -->
+<h2>2 · Kontrola duplicit</h2>
+
+<div class="callout warn" style="margin-bottom:20px">
+  <div class="ic">⚠</div>
+  <div>
+    <b>Duplicita potvrzena — ale jinde, než se čekalo.</b> Web neposílá dva tagy.
+    Posílá <b>jeden</b> Google tag, který má v konfiguraci <b>dvě destinace</b>.
+    Každý hit tak zapíše do dvou GA4 properties současně. Není to chyba v kódu —
+    je to nastavení v Google tagu.
+  </div>
+</div>
+
+<div class="grid g3" style="margin-bottom:20px">
+  <div class="card kpi">
+    <div class="label">page_view / načtení / property</div>
+    <div class="val" style="color:var(--acc)">1</div>
+    <div class="note">uvnitř jedné property <b>žádná duplicita</b> ✅</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">destinace v Google tagu</div>
+    <div class="val" style="color:var(--warn)">2</div>
+    <div class="note">G-9SBN9C5869 + G-LWVSPCLXC9</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">hitů na jednu akci</div>
+    <div class="val" style="color:var(--warn)">2×</div>
+    <div class="note">vždy pár, 1:1 do obou properties</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <h3>Důkaz: měřený provoz na jednom načtení + SPA navigace</h3>
+  <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px">
+    Zachyceno přímo z prohlížeče přes CDP (<code>Network.requestWillBeSent</code>) na
+    <code>https://4rap.cz/</code> → klik na <code>/raperi</code>.
+  </p>
+  <table>
+    <thead><tr><th style="width:44px">#</th><th>tid</th><th>event</th><th>document location</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="mono" style="color:var(--warn)">G-LWVSPCLXC9</td><td class="mono">page_view</td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">2</td><td class="mono" style="color:var(--acc)">G-9SBN9C5869</td><td class="mono">page_view</td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">3</td><td class="mono" style="color:var(--acc)">G-9SBN9C5869</td><td class="mono" style="color:var(--dim)">(engagement ping)</td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">4</td><td class="mono" style="color:var(--warn)">G-LWVSPCLXC9</td><td class="mono" style="color:var(--dim)">(engagement ping)</td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">5</td><td class="mono" style="color:var(--acc)">G-9SBN9C5869</td><td class="mono">scroll <span style="color:var(--dim)">(auto)</span></td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">6</td><td class="mono" style="color:var(--warn)">G-LWVSPCLXC9</td><td class="mono">scroll <span style="color:var(--dim)">(auto)</span></td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">7</td><td class="mono" style="color:var(--acc)">G-9SBN9C5869</td><td class="mono">scroll_depth <span style="color:var(--purple)">(custom)</span></td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">8</td><td class="mono" style="color:var(--warn)">G-LWVSPCLXC9</td><td class="mono">scroll_depth <span style="color:var(--purple)">(custom)</span></td><td class="mono" style="color:var(--muted)">https://4rap.cz/</td></tr>
+      <tr><td class="num">9</td><td class="mono" style="color:var(--warn)">G-LWVSPCLXC9</td><td class="mono">page_view</td><td class="mono" style="color:var(--muted)">https://4rap.cz/raperi</td></tr>
+      <tr><td class="num">10</td><td class="mono" style="color:var(--acc)">G-9SBN9C5869</td><td class="mono">page_view</td><td class="mono" style="color:var(--muted)">https://4rap.cz/raperi</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:13px;margin-top:14px">
+    Iniciátor všech hitů: <code>googletagmanager.com/gtag/js?id=G-9SBN9C5869</code>.
+    V kontejneru jsou <code>vtp_instanceDestinationId</code> právě dvě:
+    <code>G-9SBN9C5869</code> a <code>G-LWVSPCLXC9</code>.
+  </p>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h3 style="color:var(--acc)">✅ Co je v pořádku</h3>
+    <ul class="clean">
+      <li><b>Jedna page_view na navigaci.</b> Dvojí <code>gtag('config')</code> (z <code>GoogleAnalytics</code>
+        i <code>PageViewTracker</code>) se deduplikuje — měřením potvrzeno.</li>
+      <li><b>SPA navigace měří správně.</b> Přechod <code>/</code> → <code>/raperi</code> = přesně 1 page_view
+        na property, se správným <code>dl</code>.</li>
+      <li><b>Search Console vlastnictví.</b> <span class="mono">PPix50@gmail.com</span> = Vlastník, doména ověřena.</li>
+      <li><b>Retence 14 měsíců.</b> Data se nepřepisují.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="color:var(--warn)">⚠ Co zkresluje čísla</h3>
+    <ul class="clean">
+      <li><b>Dvojí destinace.</b> Veškerý provoz jde do 2 properties. Součty napříč účty = 2× realita.</li>
+      <li><b><code>scroll</code> vs <code>scroll_depth</code>.</b> GA4 automatický <code>scroll</code> (90 %)
+        a vlastní <code>scroll_depth</code> (25/50/75/90/100) měří totéž dvakrát, jen jinak.</li>
+      <li><b><code>time_on_page</code> každých 30 s.</b> Tiká i na pozadí a bez interakce →
+        nafukuje <span class="mono">Počet událostí</span> (10,8 / relace) a tím i engagement.</li>
+      <li><b>Duplicitní property</b> <span class="mono">4RAP_ANALYTICS</span> plýtvá kvótou a plete reporting.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 3. DATA ============ -->
+<h2>3 · Naměřená data · posledních 28 dní</h2>
+<p style="color:var(--muted);font-size:13.5px;margin:-6px 0 18px">
+  30. 10. – 26. 11. 2026 · property <b>4rap_meter</b>
+</p>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="card kpi hl">
+    <div class="label">Aktivní uživatelé</div>
+    <div class="val">668</div>
+    <div class="note">z toho 657 nových (98 %)</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Návštěvy</div>
+    <div class="val">785</div>
+    <div class="note">1,18 relace / uživatel</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Míra zapojení</div>
+    <div class="val">52,9<span style="font-size:19px;color:var(--muted)">%</span></div>
+    <div class="note">415 relací se zapojením</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Doba zapojení</div>
+    <div class="val">48<span style="font-size:19px;color:var(--muted)">s</span></div>
+    <div class="note">medián na aktivního uživatele</div>
+  </div>
+</div>
+
+<div class="split" style="margin-bottom:20px">
+  <div class="card">
+    <h3>Země</h3>
+    <table>
+      <thead><tr><th>Země</th><th class="num">Uživ.</th><th class="num">Podíl</th><th style="width:110px"></th><th class="num">Zapoj.</th></tr></thead>
+      <tbody>
+        <tr><td>Czechia</td><td class="num">551</td><td class="num">82,5 %</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">55,9 %</td></tr>
+        <tr><td>Slovakia</td><td class="num">63</td><td class="num">9,4 %</td><td><div class="bar"><i style="width:11.4%"></i></div></td><td class="num">49,3 %</td></tr>
+        <tr><td>United States</td><td class="num">21</td><td class="num">3,1 %</td><td><div class="bar"><i style="width:3.8%"></i></div></td><td class="num">9,5 %</td></tr>
+        <tr><td>China</td><td class="num">15</td><td class="num">2,3 %</td><td><div class="bar"><i style="width:2.7%"></i></div></td><td class="num">0 %</td></tr>
+        <tr><td>Germany</td><td class="num">3</td><td class="num">0,5 %</td><td><div class="bar"><i style="width:0.6%"></i></div></td><td class="num">20 %</td></tr>
+        <tr><td>Irsko / UK / AT / RU / CA</td><td class="num">8</td><td class="num">1,2 %</td><td><div class="bar"><i style="width:1.5%"></i></div></td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Akvizice <span style="color:var(--dim);font-weight:400;font-size:13px">· kanály</span></h3>
+    <table>
+      <thead><tr><th>Kanál</th><th class="num">Návštěvy</th><th class="num">Zapojení</th></tr></thead>
+      <tbody>
+        <tr><td>Organic Search</td><td class="num">627</td><td class="num" style="color:var(--acc)">56,0 %</td></tr>
+        <tr><td>Direct</td><td class="num">66</td><td class="num" style="color:var(--bad)">24,2 %</td></tr>
+        <tr><td><b>AI Assistant</b></td><td class="num">59</td><td class="num" style="color:var(--acc)">66,1 %</td></tr>
+        <tr><td>Referral</td><td class="num">23</td><td class="num">34,8 %</td></tr>
+        <tr><td>Unassigned</td><td class="num">9</td><td class="num">0 %</td></tr>
+      </tbody>
+    </table>
+    <div class="callout ok" style="margin-top:14px;padding:12px 14px;font-size:13px">
+      <div class="ic">◈</div>
+      <div><b>AI Assistant = nejkvalitnější kanál.</b> 59 návštěv z ChatGPT s engagementem
+        66 % — víc než organic (56 %). Malý objem, ale nejvěrnější publikum.</div>
+    </div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="card">
+    <h3>Nejčtenější stránky <span style="color:var(--dim);font-weight:400;font-size:13px">· 7 dní</span></h3>
+    <table>
+      <thead><tr><th>Stránka</th><th style="width:100px"></th><th class="num">Zobrazení</th><th class="num">Δ r/r</th></tr></thead>
+      <tbody>
+        <tr><td>Krimi Dawgz</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">196</td><td class="num" style="color:var(--acc)">+221 %</td></tr>
+        <tr><td>PTK</td><td><div class="bar"><i style="width:47%"></i></div></td><td class="num">92</td><td class="num" style="color:var(--acc)">+217 %</td></tr>
+        <tr><td>4rap.cz (homepage)</td><td><div class="bar"><i style="width:29%"></i></div></td><td class="num">57</td><td class="num" style="color:var(--acc)">+119 %</td></tr>
+        <tr><td>Rappeři</td><td><div class="bar"><i style="width:11%"></i></div></td><td class="num">21</td><td class="num" style="color:var(--acc)">+75 %</td></tr>
+        <tr><td>Mapa scény</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="num">20</td><td class="num" style="color:var(--dim)">—</td></tr>
+        <tr><td>Plzeň</td><td><div class="bar"><i style="width:2%"></i></div></td><td class="num">4</td><td class="num" style="color:var(--bad)">−5 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Zdroje <span style="color:var(--dim);font-weight:400;font-size:13px">· 7 dní, první user</span></h3>
+    <table>
+      <thead><tr><th>Zdroj / médium</th><th class="num">Uživ.</th><th class="num">Δ</th></tr></thead>
+      <tbody>
+        <tr><td>google / organic</td><td class="num">223</td><td class="num" style="color:var(--acc)">+121 %</td></tr>
+        <tr><td>seznam / organic</td><td class="num">56</td><td class="num" style="color:var(--acc)">+17 %</td></tr>
+        <tr><td>(direct) / (none)</td><td class="num">19</td><td class="num" style="color:var(--dim)">0 %</td></tr>
+        <tr><td>chatgpt.com / ai-assistant</td><td class="num">14</td><td class="num" style="color:var(--acc)">+8 %</td></tr>
+        <tr><td>duckduckgo / organic</td><td class="num">1</td><td class="num" style="color:var(--dim)">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============ 4. ZMĚNY ============ -->
+<h2>4 · Co bylo nastaveno (27.–28. 11.)</h2>
+<div class="grid g3">
+  <div class="card">
+    <div class="badge b-ok" style="margin-bottom:12px">HOTOVO</div>
+    <h3>Retence událostí 2 → 14 měsíců</h3>
+    <p style="color:var(--muted);font-size:13.5px">Bez toho by detailní data mizela po dvou měsících.
+       Ověřeno API (<code>eventLevelDataTtlMonthsValue: 14</code>) i potvrzením v UI.</p>
+  </div>
+  <div class="card">
+    <div class="badge b-ok" style="margin-bottom:12px">HOTOVO</div>
+    <h3>Klíčové události — poprvé</h3>
+    <p style="color:var(--muted);font-size:13.5px">Předtím <b>0</b>. Nastaveno:
+      <code>search</code>, <code>search_result_click</code>, <code>view_search_results</code>.
+      Ověřeno <code>aria-pressed=true</code>.</p>
+  </div>
+  <div class="card">
+    <div class="badge b-ok" style="margin-bottom:12px">HOTOVO</div>
+    <h3>Search Console propojeno</h3>
+    <p style="color:var(--muted);font-size:13.5px">Blokovala to stará asociace na
+      <span class="mono">4RAP_ANALYTICS</span>. Po odebrání prošlo.
+      Reporty dotazů naskočí za 24–48 h.</p>
+  </div>
+</div>
+
+<!-- ============ 5. VÝKON ============ -->
+<h2>5 · Výkon webu</h2>
+<p style="color:var(--muted);font-size:13.5px;margin:-6px 0 18px">
+  Lighthouse 12.8.2 · mobile · lab · 27. 11. 2026
+</p>
+
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="card kpi" style="border-color:#4a2020;background:linear-gradient(180deg,#1f1315 0%,#161a21 100%)">
+    <div class="label">Performance</div>
+    <div class="val" style="color:var(--bad)">48</div>
+    <div class="note">cíl 90+ · /100</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">LCP</div>
+    <div class="val" style="color:var(--bad)">8,5 s</div>
+    <div class="note">cíl &lt; 2,5 s</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">TBT</div>
+    <div class="val" style="color:var(--bad)">1 570 ms</div>
+    <div class="note">cíl &lt; 200 ms</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">CLS</div>
+    <div class="val" style="color:var(--acc)">0</div>
+    <div class="note">cíl &lt; 0,1 · perfektní</div>
+  </div>
+</div>
+
+<div class="split">
+  <div class="card">
+    <h3>Tři viníci</h3>
+    <table>
+      <thead><tr><th>Problém</th><th class="num">Dopad</th></tr></thead>
+      <tbody>
+        <tr><td><code>/skladby</code> — 920 KB gzip HTML v jednom dokumentu</td><td class="num" style="color:var(--bad)">parsování + hydratace</td></tr>
+        <tr><td>LCP render delay <b>5,2 s = 61 %</b> — blokovaný main thread, ne obrázek</td><td class="num" style="color:var(--bad)">LCP 8,5 s</td></tr>
+        <tr><td>Neresponsivní obrázky — 1000×1000 render 189×189</td><td class="num" style="color:var(--bad)">−1 023 KiB</td></tr>
+        <tr><td>GTag 200 KB, 78 KB nevyužitých, 327 ms CPU</td><td class="num" style="color:var(--warn)">~20 % TBT</td></tr>
+        <tr><td>Chunk <code>1_864o2edv2p4.js</code></td><td class="num" style="color:var(--warn)">582 ms scriptingu</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Server je zdravý</h3>
+    <table>
+      <thead><tr><th>Rota</th><th class="num">TTFB</th><th class="num">Cache</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td class="num">160 ms</td><td class="num" style="color:var(--acc)">HIT</td></tr>
+        <tr><td><code>/raperi</code></td><td class="num">211 ms</td><td class="num" style="color:var(--acc)">HIT</td></tr>
+        <tr><td><code>/alba</code></td><td class="num">435 ms</td><td class="num" style="color:var(--acc)">HIT</td></tr>
+        <tr><td><code>/skladby</code></td><td class="num">953 ms</td><td class="num" style="color:var(--acc)">HIT</td></tr>
+        <tr><td>sitemap.xml</td><td class="num">150 ms</td><td class="num" style="color:var(--dim)">423 URL</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px">
+      Problém není v infrastruktuře. Server odpovídá za 60 ms, zbytek je klientský JS.
+    </p>
+  </div>
+</div>
+
+<!-- ============ 6. DOPORUČENÍ ============ -->
+<h2>6 · Co dál</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3>Měření — rozhodnout</h3>
+    <ul class="clean">
+      <li><b>Zrušit destinaci <code>G-LWVSPCLXC9</code></b> v Google tagu, nebo ji vědomě nechat jako zálohu.
+        Teď posílá každý hit dvakrát a plete reporting.</li>
+      <li><b>Vypnout <code>time_on_page</code></b>, nebo ho vázat na viditelnost karty
+        (<code>document.visibilityState</code>) — teď tiká i na pozadí.</li>
+      <li><b>Sjednotit scroll měření</b> — buď automatický <code>scroll</code>, nebo vlastní
+        <code>scroll_depth</code>. Ne obojí.</li>
+      <li><b>Po 48 h zkontrolovat</b> Search Console reporty v GA (dotazy, CTR, pozice).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Výkon — v tomto pořadí</h3>
+    <table>
+      <thead><tr><th>Krok</th><th class="num">Čas</th><th class="num">Efekt</th></tr></thead>
+      <tbody>
+        <tr><td>Obrázky → <code>next/image</code> + <code>sizes</code></td><td class="num">1–2 h</td><td class="num" style="color:var(--acc)">−1 MB, LCP −2 s</td></tr>
+        <tr><td>GTag → <code>lazyOnload</code></td><td class="num">15 min</td><td class="num" style="color:var(--acc)">TBT −300 ms</td></tr>
+        <tr><td><code>/skladby</code> paginace</td><td class="num">4–6 h</td><td class="num" style="color:var(--acc)">TBT −700 ms</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <div>4rap.cz · GA4 audit · 28. 11. 2026</div>
+  <div>zdroj: GA4 4rap_meter · GSC sc-domain:4rap.cz · Lighthouse 12.8.2 · CDP network capture</div>
+</footer>
+
+</div>
+</body>
+</html>
