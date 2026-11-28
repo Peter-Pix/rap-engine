@@ -344,6 +344,13 @@ export default function HomePage() {
   const entities = readEntities();
   const graph = readGraph();
   const layout = readGraphLayout();
+  const artistCount = entities
+    ? Object.values(entities).filter((e) => e.type === "artist").length
+    : 0;
+  const albumCount = entities
+    ? Object.values(entities).filter((e) => e.type === "album").length
+    : 0;
+  const edgeCount = graph?.length ?? 0;
   if (!entities) return null;
 
   const trendingArtists = buildTrendingArtists(
@@ -405,36 +412,41 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-         SÍŤ SCÉNY — hlavní vstup (interaktivní formát drží pozornost)
+         SÍŤ SCÉNY — hero: celá síť jako hlavní vizuál + silné CTA
          ═══════════════════════════════════════════════════════════════ */}
       {layout && (
         <section className="mb-12 sm:mb-16">
-          <div className="flex items-baseline justify-between mb-5">
-            <div>
-              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white mb-1">
-                Kdo s kým nahrává
-              </h2>
-              <p className="text-sm text-white/55">
-                Proklikej se od interpreta k hostům, producentům a společným trackům.
-              </p>
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a]">
+            <div className="relative h-[360px] sm:h-[460px] md:h-[520px]">
+              <NetworkCanvasMini
+                nodes={layout.nodes}
+                edges={layout.edges}
+                width={layout.width}
+                height={layout.height}
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black via-black/60 to-transparent" />
             </div>
-            <Link
-              href="/sceny"
-              className="group flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.15em] text-[#c8962e] hover:text-white transition-colors"
-            >
-              <span className="hidden sm:inline">Prozkoumej síť</span>
-              <span className="w-6 h-6 rounded-full bg-[#c8962e]/20 group-hover:bg-[#c8962e] flex items-center justify-center transition-colors">
-                →
-              </span>
-            </Link>
-          </div>
-          <div className="bg-white/[0.02] border border-white/[0.06] rounded-lg overflow-hidden">
-            <NetworkCanvasMini
-              nodes={layout.nodes}
-              edges={layout.edges}
-              width={layout.width}
-              height={layout.height}
-            />
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 sm:px-9 pb-7 sm:pb-9">
+              <p className="mb-2 text-[11px] font-mono uppercase tracking-[0.3em] text-[#c8962e]">
+                Síť scény
+              </p>
+              <h2 className="mb-2 max-w-2xl text-2xl sm:text-4xl font-black tracking-tight text-white leading-[1.05]">
+                Celá scéna je propojená
+              </h2>
+              <p className="mb-5 max-w-xl text-sm sm:text-base text-white/65">
+                {artistCount} interpretů · {albumCount} alb ·{" "}
+                {edgeCount.toLocaleString("cs-CZ")} vazeb. Featy, producenti,
+                labely i města — proklikej se kýmkoliv.
+              </p>
+              <Link
+                href="/sceny"
+                className="pointer-events-auto group/cta inline-flex items-center gap-2 rounded-full bg-[#c8962e] px-7 py-3.5 text-sm sm:text-base font-bold text-black transition-colors hover:bg-[#e0a63c]"
+              >
+                Vstoupit do sítě
+                <span className="transition-transform group-hover/cta:translate-x-1">→</span>
+              </Link>
+            </div>
           </div>
         </section>
       )}

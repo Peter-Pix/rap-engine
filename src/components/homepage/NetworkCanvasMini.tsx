@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import { getArtistImage } from "@/lib/content/images";
@@ -64,6 +64,13 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
 
   const [camera, setCamera] = useState<Camera>({ x: width / 2, y: height / 2, zoom: 1 });
   const [hovered, setHovered] = useState<string | null>(null);
+
+  // Jen nejpropojenější interprety popisujeme trvale — zbytek až na hover.
+  // Plné popisky všech uzlů působí na hero rušivě (kýč).
+  const alwaysLabelIds = useMemo(() => {
+    const sorted = [...nodes].sort((a, b) => b.degree - a.degree).slice(0, 6);
+    return new Set(sorted.map((n) => n.id));
+  }, [nodes]);
 
   // Image cache
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
@@ -239,15 +246,17 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
           ctx.stroke();
         }
 
-        // Labels — always show on mini version
-        const labelY = pos.y + screenR + 12;
-        const fontSize = Math.max(8, Math.min(11, 9 * camera.zoom));
+        // Labely — jen pro nejpropojenější + hover (čistší hero)
+        if (isHovered || alwaysLabelIds.has(n.id)) {
+          const labelY = pos.y + screenR + 12;
+          const fontSize = Math.max(8, Math.min(11, 9 * camera.zoom));
 
-        ctx.fillStyle = isHovered ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.7)";
-        ctx.font = `${isHovered ? 700 : 500} ${fontSize}px system-ui, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(n.title, pos.x, labelY);
+          ctx.fillStyle = isHovered ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.7)";
+          ctx.font = `${isHovered ? 700 : 500} ${fontSize}px system-ui, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(n.title, pos.x, labelY);
+        }
 
       });
 
@@ -256,7 +265,7 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
 
     rafId = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(rafId);
-  }, [camera, hovered, nodes, edges, imagesLoaded]);
+  }, [camera, hovered, nodes, edges, imagesLoaded, alwaysLabelIds]);
 
   // Mouse handlers
   const getMousePos = useCallback((clientX: number, clientY: number) => {
@@ -353,6 +362,9 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
       const node = findNodeAt(pos.x, pos.y);
       if (node) {
         router.push(`${TYPE_ROUTE_MAP.artist}/${node.slug}`);
+      } else {
+        // Klik na prázdné místo → celá síť (hero CTA chování)
+        router.push("/sceny");
       }
     },
     [getMousePos, findNodeAt, router],
