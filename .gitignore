@@ -5,6 +5,9 @@ node_modules/
 *.log
 .env.local
 
+# Python venv (whisper/youtube transkripce — 1.1 GB, nelze commitovat)
+.venv/
+
 # Auto-generated Next.js / TypeScript files
 next-env.d.ts
 tsconfig.tsbuildinfo
@@ -21,6 +24,9 @@ tsconfig.tsbuildinfo
 
 # Datové snapshoty (generované fetch skripty)
 /.data/
+
+# Dočasné artefakty (whisper modely, stahované audio/titulky — 971 MB)
+/.tmp/
 
 # Vercel lokální deploy state (repo.json zůstává trackovaný)
 /.vercel/*

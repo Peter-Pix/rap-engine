@@ -9,6 +9,7 @@ const eslintConfig = [
       ".content-cache/**",
       ".next/**",
       "node_modules/**",
+      ".venv/**",
       "public/**",
       ".vercel/**",      // lokální deploy/build state (vercel build output, launcher .cjs)
       ".backups/**",

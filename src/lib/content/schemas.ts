@@ -45,18 +45,29 @@ export const ArtistMetaSchema = BaseMetaSchema.extend({
 export type ArtistMeta = z.infer<typeof ArtistMetaSchema>;
 export const AlbumMetaSchema = BaseMetaSchema;
 export const TrackMetaSchema = BaseMetaSchema.extend({
-  /** Structured YouTube embed metadata (if a canonical video was found). */
+  /**
+   * Structured YouTube embed metadata (if a canonical video was found).
+   *
+   * Only `id` is required — `yt-backfill-tracks.py` writes a bare `{id, status}`
+   * object for deleted/private videos, so the remaining fields must be optional.
+   * `.passthrough()` preserves extra keys (`status`, `channelId`, `duration`)
+   * that the enrichment scripts attach.
+   */
   youtube: z
     .object({
       id: z.string(),
-      title: z.string(),
-      channel: z.string(),
-      views: z.number(),
-      uploadDate: z.string(),
-      isOfficial: z.boolean(),
-      isLyricVideo: z.boolean(),
-      isLive: z.boolean(),
+      title: z.string().optional(),
+      channel: z.string().optional(),
+      channelId: z.string().optional(),
+      views: z.number().optional(),
+      uploadDate: z.string().optional(),
+      duration: z.number().optional(),
+      status: z.string().optional(),
+      isOfficial: z.boolean().optional(),
+      isLyricVideo: z.boolean().optional(),
+      isLive: z.boolean().optional(),
     })
+    .passthrough()
     .nullable()
     .optional(),
 });
