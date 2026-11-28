@@ -405,6 +405,41 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
+         SÍŤ SCÉNY — hlavní vstup (interaktivní formát drží pozornost)
+         ═══════════════════════════════════════════════════════════════ */}
+      {layout && (
+        <section className="mb-12 sm:mb-16">
+          <div className="flex items-baseline justify-between mb-5">
+            <div>
+              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white mb-1">
+                Kdo s kým nahrává
+              </h2>
+              <p className="text-sm text-white/55">
+                Proklikej se od interpreta k hostům, producentům a společným trackům.
+              </p>
+            </div>
+            <Link
+              href="/sceny"
+              className="group flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.15em] text-[#c8962e] hover:text-white transition-colors"
+            >
+              <span className="hidden sm:inline">Prozkoumej síť</span>
+              <span className="w-6 h-6 rounded-full bg-[#c8962e]/20 group-hover:bg-[#c8962e] flex items-center justify-center transition-colors">
+                →
+              </span>
+            </Link>
+          </div>
+          <div className="bg-white/[0.02] border border-white/[0.06] rounded-lg overflow-hidden">
+            <NetworkCanvasMini
+              nodes={layout.nodes}
+              edges={layout.edges}
+              width={layout.width}
+              height={layout.height}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════
          TRENDUJÍCÍ INTERPRETI
          ═══════════════════════════════════════════════════════════════ */}
       <TrendingArtists artists={trendingArtists} />
@@ -480,41 +515,6 @@ export default function HomePage() {
           </div>
         </Link>
       </section>
-
-      {/* ═══════════════════════════════════════════════════════════════
-         NEJPROPOJENĚJŠÍ INTERPRETI — síťový graf (mini canvas)
-         ═══════════════════════════════════════════════════════════════ */}
-      {layout && (
-        <section className="mb-12 sm:mb-16">
-          <div className="flex items-baseline justify-between mb-5">
-            <div>
-              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white mb-1">
-                Kdo s kým nahrává
-              </h2>
-              <p className="text-sm text-white/55">
-                Proklikej se od interpreta k hostům, producentům a společným trackům.
-              </p>
-            </div>
-            <Link
-              href="/sceny"
-              className="group flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.15em] text-[#c8962e] hover:text-white transition-colors"
-            >
-              <span className="hidden sm:inline">Celá síť</span>
-              <span className="w-6 h-6 rounded-full bg-[#c8962e]/20 group-hover:bg-[#c8962e] flex items-center justify-center transition-colors">
-                →
-              </span>
-            </Link>
-          </div>
-          <div className="bg-white/[0.02] border border-white/[0.06] rounded-lg overflow-hidden">
-            <NetworkCanvasMini
-              nodes={layout.nodes}
-              edges={layout.edges}
-              width={layout.width}
-              height={layout.height}
-            />
-          </div>
-        </section>
-      )}
 
       {/* ═══════════════════════════════════════════════════════════════
          OBJEV SCÉNU

@@ -29,6 +29,24 @@ interface PathResult {
   explored: number;
 }
 
+// ─── Denní výzva (deterministická dvojice podle data) ──────────────────────
+function dailySeed(d: Date): string {
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+function hashStr(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+function dailyPair(artists: CestaArtistItem[]): { from: CestaArtistItem; to: CestaArtistItem } | null {
+  if (artists.length < 2) return null;
+  const h = hashStr(dailySeed(new Date()));
+  const i = h % artists.length;
+  let j = Math.floor(h / 31) % artists.length;
+  if (j === i) j = (i + 1) % artists.length;
+  return { from: artists[i], to: artists[j] };
+}
+
 // ─── Picker (autocomplete pro jednoho rappera) ──────────────────────────────
 
 function ArtistPicker({
@@ -173,28 +191,36 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<PathResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const daily = useMemo(() => dailyPair(artists), [artists]);
 
   const canSearch = from && to && from !== to;
 
-  const search = useCallback(async () => {
-    if (!from || !to) return;
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    try {
-      const res = await fetch(`/api/cesta?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Něco se pokazilo");
-      } else {
-        setResult(data);
+  const search = useCallback(
+    async (fromId?: string, toId?: string) => {
+      const f = fromId ?? from;
+      const t = toId ?? to;
+      if (!f || !t) return;
+      setLoading(true);
+      setError(null);
+      setResult(null);
+      try {
+        const res = await fetch(`/api/cesta?from=${encodeURIComponent(f)}&to=${encodeURIComponent(t)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || "Něco se pokazilo");
+        } else {
+          setResult(data);
+        }
+      } catch {
+        setError("Síťová chyba");
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      setError("Síťová chyba");
-    } finally {
-      setLoading(false);
-    }
-  }, [from, to]);
+    },
+    [from, to],
+  );
 
   return (
     <main className="min-h-screen pt-28 sm:pt-36 pb-24 px-6 sm:px-12 max-w-4xl mx-auto">
@@ -207,9 +233,31 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
         </h1>
         <p className="text-white/50 mt-4 text-base sm:text-lg leading-relaxed max-w-2xl">
           Vyber dva rappery a zjisti, jak jsou propojení — přes featy, producenty,
-          labely, skupiny i scény. Nejkratší <em>smysluplná</em> cesta v grafu 47&nbsp;000 vazeb.
+          labely, skupiny i scény. Nejkratší <em>smysluplná</em> cesta v grafu 34&nbsp;794 vazeb.
         </p>
       </header>
+
+      {daily && (
+        <div className="mb-10 rounded-xl border border-[#c8962e]/25 bg-[#c8962e]/[0.05] p-5">
+          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#c8962e] mb-2">
+            Denní výzva
+          </p>
+          <p className="text-sm text-white/70 leading-relaxed">
+            Najdi cestu mezi <strong className="text-white">{daily.from.title}</strong> a{" "}
+            <strong className="text-white">{daily.to.title}</strong>.
+          </p>
+          <button
+            onClick={() => {
+              setFrom(daily.from.id);
+              setTo(daily.to.id);
+              search(daily.from.id, daily.to.id);
+            }}
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#c8962e] px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#d8a53a]"
+          >
+            Přijmout výzvu →
+          </button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
         <ArtistPicker label="Od" artists={artists} value={from} onChange={setFrom} />
@@ -218,7 +266,7 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
 
       <div className="mb-12">
         <button
-          onClick={search}
+          onClick={() => search()}
           disabled={!canSearch || loading}
           className="px-6 py-3 rounded-full bg-[#c8962e] text-black font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#d8a53a] transition-colors"
         >
@@ -281,6 +329,21 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
               );
             })}
           </ol>
+
+          <div className="mt-6">
+            <button
+              onClick={() => {
+                if (!from || !to) return;
+                const url = `${window.location.origin}/cesta?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+                navigator.clipboard?.writeText(url).catch(() => {});
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 1500);
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#c8962e]/50 hover:text-white"
+            >
+              {copied ? "Zkopírováno ✓" : "Sdílet cestu"}
+            </button>
+          </div>
         </section>
       )}
 

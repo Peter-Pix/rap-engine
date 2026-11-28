@@ -81,6 +81,12 @@ function extractFilterOptions(entities: Record<string, any>, type: string) {
   };
 }
 
+function edgeCount(e: { outbound?: Record<string, string[]> }): number {
+  let c = 0;
+  for (const arr of Object.values(e.outbound ?? {})) c += arr.length;
+  return c;
+}
+
 export function createListingPage({ type, title, description }: PageProps) {
   return function ListingPage() {
     const entities = readEntities();
@@ -103,14 +109,38 @@ export function createListingPage({ type, title, description }: PageProps) {
     const filters = extractFilterOptions(entities || {}, type);
     const desc = description || `${items.length} ${getCountLabel(items.length, type)}`;
 
-    // Rozšířit entity o rapperCount (jen pro locations) a hasImage/year/image (pro albums)
-    const itemsWithCount = items.map((e) => ({
-      ...e,
-      rapperCount: type === "location" ? rapperCounts[e.title] ?? 0 : undefined,
-      hasImage: type === "album" ? !!e.image : undefined,
-      year: type === "album" ? (e.extraMeta as Record<string, unknown> | undefined)?.year as number | undefined : undefined,
-      image: type === "album" ? e.image : undefined,
-    }));
+    // Slim shape — vyřaď těžká pole (content/extraMeta/profile), jinak se např.
+    // 7 151 tracků serializuje do HTML (~11 MB). Listing je nepotřebuje.
+    const slimItem = (e: (typeof items)[number]) => {
+      const em = e.extraMeta ?? {};
+      const { content, extraMeta, profile, ...slim } = e;
+      void content;
+      void extraMeta;
+      void profile;
+      return {
+        ...slim,
+        rapperCount: type === "location" ? rapperCounts[e.title] ?? 0 : undefined,
+        hasImage: type === "album" ? !!e.image : undefined,
+        year: type === "album" ? (em.year as number | undefined) : undefined,
+        image: type === "album" ? e.image : undefined,
+      };
+    };
+
+    // Tracky: server pošle jen top 100 (podle hran), zbytek dotáhne klient
+    // přes /api/listing — jinak se 7 151 tracků serializuje do HTML.
+    const serverSide = type === "track";
+    const itemsWithCount = serverSide
+      ? [...items]
+          .sort((a, b) => {
+            const d = edgeCount(b) - edgeCount(a);
+            if (d !== 0) return d;
+            const t = a.title.localeCompare(b.title);
+            if (t !== 0) return t;
+            return a.id.localeCompare(b.id);
+          })
+          .slice(0, 100)
+          .map(slimItem)
+      : items.map(slimItem);
 
     return (
       <EntityListingClient
@@ -118,6 +148,8 @@ export function createListingPage({ type, title, description }: PageProps) {
         description={desc}
         entities={itemsWithCount}
         filters={filters}
+        serverSide={serverSide}
+        totalCount={items.length}
       />
     );
   };

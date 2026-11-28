@@ -180,3 +180,35 @@ code, pre, .font-mono { font-family: var(--font-mono) !important; }
 .scene-map-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(200, 150, 46, 0.7);
 }
+
+/* ── Mapa scény: focus ring pro klávesnici (odkazy měst v SVG) ───────── */
+.scene-map-link {
+  outline: none;
+}
+.scene-map-link .scene-map-focus {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.scene-map-link:focus-visible .scene-map-focus {
+  opacity: 1;
+}
+
+/* ── Ego-síť na profilu (SVG sousedé uzlu) ──────────────────────────── */
+.ego-link {
+  outline: none;
+}
+.ego-link text {
+  transition: fill 0.15s ease;
+}
+.ego-link .ego-node {
+  transition: stroke 0.15s ease;
+}
+.ego-link:hover text,
+.ego-link:focus-visible text {
+  fill: #fff;
+}
+.ego-link:hover .ego-node,
+.ego-link:focus-visible .ego-node {
+  stroke: #fff;
+  stroke-width: 2;
+}

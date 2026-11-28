@@ -195,6 +195,7 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
 
   const [aId, setAId] = useState<string | null>(params.get("a"));
   const [bId, setBId] = useState<string | null>(params.get("b"));
+  const [copied, setCopied] = useState(false);
 
   // URL sync — sdílitelné odkazy
   const syncUrl = useCallback(
@@ -298,6 +299,18 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
 
       {result && (
         <div className="space-y-10">
+          <div className="flex justify-end">
+            <button
+              onClick={() => {
+                navigator.clipboard?.writeText(window.location.href).catch(() => {});
+                setCopied(true);
+                window.setTimeout(() => setCopied(false), 1500);
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#c8962e]/50 hover:text-white"
+            >
+              {copied ? "Zkopírováno ✓" : "Sdílet porovnání"}
+            </button>
+          </div>
           {/* ── VERDIKT ──────────────────────────────────────────────────
               Bez boxu. Velké číslo + věta. Prémiový produkt stojí na
               typografii, ne na rámečcích. */}

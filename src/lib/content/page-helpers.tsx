@@ -17,6 +17,8 @@ import { existsSync, readFileSync } from "fs";
 import { Tracklist } from "@/components/content/tracklist";
 import { UpcomingEventsForArtist } from "@/components/content/upcoming-events";
 import { KeyTrackPlayer } from "@/components/content/key-track-player";
+import { EgoNetwork } from "@/components/entity/EgoNetwork";
+import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import FeedbackForm from "@/components/content/FeedbackForm";
 import { EntityJumpNav } from "@/components/entity/EntityJumpNav";
@@ -310,6 +312,22 @@ export async function EntityPage({
       : [];
   const related = getRelatedEntities(id, 8).filter((r) => r.id !== id);
 
+  // ── Ego-síť: přímé okolí uzlu (panel „Kde je X v síti") ─────────────
+  const egoNeighborIds: string[] = [];
+  const pushEgo = (nid: string | undefined) => {
+    if (nid && nid !== id && !egoNeighborIds.includes(nid)) egoNeighborIds.push(nid);
+  };
+  similar.forEach((s) => pushEgo(s.id));
+  related.forEach((r) => pushEgo(r.id));
+  inboundIds.forEach((b) => pushEgo(b));
+  if (egoNeighborIds.length < 6) {
+    for (const rel of relations) for (const t of rel.targets) pushEgo(t.id);
+  }
+  const egoNeighbors = egoNeighborIds
+    .map((nid) => entityIndex[nid])
+    .filter((t): t is ResolvedTarget => Boolean(t))
+    .slice(0, 8);
+
   const imageUrl =
     entity.type === "artist"
       ? getArtistImage(entity.slug)
@@ -357,12 +375,13 @@ export async function EntityPage({
          ═══════════════════════════════════════════════════════════════ */}
       {imageUrl ? (
         <div className="relative w-full h-[400px] sm:h-[520px] overflow-hidden">
-          <img
+          <Image
             src={imageUrl}
             alt={entity.title}
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover object-top"
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            priority
+            className="object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
@@ -425,6 +444,21 @@ export async function EntityPage({
             </p>
           </div>
         </div>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════
+         EGO-SÍŤ — okolí uzlu hned pod souhrnem (doors do grafu)
+         ═══════════════════════════════════════════════════════════════ */}
+      {egoNeighbors.length >= 3 && (
+        <EgoNetwork
+          centerTitle={entity.title}
+          neighbors={egoNeighbors.map((t) => ({
+            id: t.id,
+            type: t.type,
+            title: t.title,
+            route: t.route,
+          }))}
+        />
       )}
 
       {/* ═══════════════════════════════════════════════════════════════
@@ -522,6 +556,19 @@ export async function EntityPage({
             </section>
           )}
 
+          {/* ── Porovnej s jiným interpretem (CTA) ───────────────────── */}
+          {entity.type === "artist" && (
+            <section>
+              <a
+                href={`/porovnat?a=${encodeURIComponent(id)}`}
+                className="inline-flex items-center gap-2 text-sm text-[#c8962e] hover:text-[#d8a53a] transition-colors"
+              >
+                <span className="text-base leading-none">⇄</span>
+                Porovnej s jiným interpretem →
+              </a>
+            </section>
+          )}
+
           {/* ── Related Entities ──────────────────────────────────────── */}
           {related.length > 0 && (
             <section data-jump-section data-jump-label="Související">
@@ -563,6 +610,26 @@ export async function EntityPage({
               </div>
             </section>
           )}
+
+          {/* ── Další krok: do sítě (mapa/graf drží pozornost) ────────── */}
+          {(() => {
+            const isLocation = entity.type === "location";
+            const href = isLocation ? "/mapa" : "/sceny";
+            const label = isLocation
+              ? "Prozkoumej na mapě"
+              : "Prozkoumej v síti scény";
+            return (
+              <section>
+                <a
+                  href={href}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-[#c8962e]/30 bg-[#c8962e]/[0.06] px-5 py-4 hover:border-[#c8962e]/50 hover:bg-[#c8962e]/[0.12] transition-colors"
+                >
+                  <span className="text-sm font-medium text-white/85">{label}</span>
+                  <span className="text-lg leading-none text-[#c8962e]">→</span>
+                </a>
+              </section>
+            );
+          })()}
         </div>
 
         {/* ── RIGHT COLUMN: Sidebar ──────────────────────────────────── */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   COUNTRY_PATHS,
@@ -32,11 +33,14 @@ function radiusFor(count: number): number {
  *
  * - Obrysy zemí z Natural Earth (viz map-geometry.ts).
  * - Body = města, odkud interpreti pocházejí; velikost dle počtu interpretů.
- * - Hover → tooltip s názvem a počtem; klik → profil lokality.
+ * - Každý bod je odkaz na profil města: klik myší (client-side navigace),
+ *   Enter/Space z klávesnice, tap na dotyku. Ctrl/⌘/Shift/Alt+klik nechá
+ *   prohlížeči otevřít nový panel (běžné chování odkazu).
  * - Bez závislostí, bez externích dlaždic — celé je to ~5 KB SVG.
  */
 export default function SceneMap({ cities }: SceneMapProps) {
-  const [hovered, setHovered] = useState<string | null>(null);
+  const router = useRouter();
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [showLabels, setShowLabels] = useState(true);
   const [zoomed, setZoomed] = useState(false);
 
@@ -52,7 +56,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
   }, [cities]);
 
   const maxCount = Math.max(1, ...cities.map((c) => c.artistCount));
-  const hoveredCity = points.find((p) => p.id === hovered) ?? null;
+  const activeCity = points.find((p) => p.id === activeId) ?? null;
 
   // Labely ukazujeme pro největší města (top 12 podle počtu interpretů) —
   // jinak se v Praze/severu Čech názvy slévají. Menší města se ukážou při hoveru.
@@ -92,7 +96,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start lg:items-stretch">
-      <div className="relative w-full overflow-x-auto rounded-xl border border-white/[0.07] bg-black/20 scene-map-scroll lg:sticky lg:top-4">
+      <div className="relative w-full overflow-x-auto scene-map-scroll lg:sticky lg:top-4">
         <svg
           viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
           preserveAspectRatio="xMidYMid meet"
@@ -101,8 +105,8 @@ export default function SceneMap({ cities }: SceneMapProps) {
               ? "block h-auto w-full min-w-[1400px]"
               : "block h-auto w-full min-w-[640px] sm:min-w-[760px]"
           }
-          role="img"
-          aria-label="Mapa české a slovenské rapové scény"
+          role="group"
+          aria-label="Mapa české a slovenské rapové scény. Jednotlivá města jsou odkazy na profil města."
         >
           <defs>
             <radialGradient id="cityGlow" cx="50%" cy="50%" r="50%">
@@ -124,11 +128,41 @@ export default function SceneMap({ cities }: SceneMapProps) {
             />
           ))}
 
-          {/* Body měst */}
+          {/* Body měst — každý je odkaz na /lokality/<slug> */}
           {points.map((p) => {
-            const isHovered = hovered === p.id;
+            const isActive = activeId === p.id;
+            const href = `/lokality/${p.slug}`;
+            const countLabel = p.artistCount === 1 ? "interpret" : "interpretů";
             return (
-              <g key={p.id}>
+              <a
+                key={p.id}
+                href={href}
+                className="scene-map-link"
+                aria-label={`${p.title} — ${p.artistCount} ${countLabel}`}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") setActiveId(p.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") setActiveId(null);
+                }}
+                onFocus={() => setActiveId(p.id)}
+                onBlur={() => setActiveId(null)}
+                onClick={(e) => {
+                  // Modifikátory / prostřední tlačítko → nech browseru
+                  // (nové okno, nový panel). Jinak client-side navigace.
+                  if (
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  router.push(href);
+                }}
+              >
                 {p.artistCount > 0 && (
                   <circle
                     cx={p.x}
@@ -142,33 +176,39 @@ export default function SceneMap({ cities }: SceneMapProps) {
                   cx={p.x}
                   cy={p.y}
                   r={p.r}
-                  fill={isHovered ? "#e8b455" : "#c8962e"}
-                  fillOpacity={isHovered ? 1 : 0.85}
+                  fill={isActive ? "#e8b455" : "#c8962e"}
+                  fillOpacity={isActive ? 1 : 0.85}
                   stroke="rgba(0,0,0,0.5)"
                   strokeWidth={1.5}
-                  className="cursor-pointer transition-all duration-200"
+                  className="transition-all duration-200"
                   vectorEffect="non-scaling-stroke"
-                  onMouseEnter={() => setHovered(p.id)}
-                  onMouseLeave={() => setHovered(null)}
                 />
-                {/* Neviditelný větší terč pro snadné najetí */}
+                {/* Neviditelný větší terč pro snadné najetí i klik */}
                 <circle
                   cx={p.x}
                   cy={p.y}
                   r={Math.max(p.r, 14)}
                   fill="transparent"
-                  className="cursor-pointer"
-                  onMouseEnter={() => setHovered(p.id)}
-                  onMouseLeave={() => setHovered(null)}
                 />
-                {showLabels && (labeledIds.has(p.id) || isHovered) && (
+                {/* Focus ring — zobrazí se jen při ovládání klávesnicí */}
+                <circle
+                  className="scene-map-focus"
+                  cx={p.x}
+                  cy={p.y}
+                  r={Math.max(p.r + 6, 15)}
+                  fill="none"
+                  stroke="#e8b455"
+                  strokeWidth={2}
+                  pointerEvents="none"
+                />
+                {showLabels && (labeledIds.has(p.id) || isActive) && (
                   <text
                     x={p.x + p.r + 5}
                     y={p.y + (p.id === "location_trnava" ? 26 : 5)}
                     fontSize={22}
                     fontWeight={600}
                     fontFamily="ui-monospace, monospace"
-                    fill={isHovered ? "#fff" : "rgba(255,255,255,0.75)"}
+                    fill={isActive ? "#fff" : "rgba(255,255,255,0.75)"}
                     stroke="rgba(0,0,0,0.85)"
                     strokeWidth={4}
                     paintOrder="stroke"
@@ -177,7 +217,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
                     {p.title}
                   </text>
                 )}
-              </g>
+              </a>
             );
           })}
         </svg>
@@ -190,12 +230,12 @@ export default function SceneMap({ cities }: SceneMapProps) {
         </div>
 
         {/* Tooltip */}
-        {hoveredCity && (
+        {activeCity && (
           <div className="pointer-events-none absolute left-3 top-3 glass rounded-lg px-3 py-2 text-sm">
-            <div className="font-semibold text-white">{hoveredCity.title}</div>
+            <div className="font-semibold text-white">{activeCity.title}</div>
             <div className="text-white/50 text-xs font-mono">
-              {hoveredCity.artistCount}{" "}
-              {hoveredCity.artistCount === 1 ? "interpret" : "interpretů"}
+              {activeCity.artistCount}{" "}
+              {activeCity.artistCount === 1 ? "interpret" : "interpretů"}
             </div>
           </div>
         )}
@@ -219,7 +259,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
             </li>
             <li className="flex items-center gap-2">
               <span className="text-[#c8962e] shrink-0">↗</span>
-              Klikni na bod nebo název → profil města
+              Klikni na bod → profil města (nebo město vpravo)
             </li>
           </ul>
         </div>

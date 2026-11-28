@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import Link from "next/link";
 import NetworkCanvasClient from "@/components/graph/NetworkCanvasClient";
 
 interface GraphNode {
@@ -52,7 +53,13 @@ export default function ScenyContent({ nodes, edges, stats }: ScenyContentProps)
               </p>
             </div>
             <div className="hidden sm:block text-right">
-              <p className="text-[11px] text-white/30 font-mono">
+              <Link
+                href="/mapa"
+                className="text-[11px] font-mono uppercase tracking-[0.15em] text-[#c8962e] transition-colors hover:text-white"
+              >
+                Mapa měst →
+              </Link>
+              <p className="mt-1 text-[11px] text-white/30 font-mono">
                 Klikni → detail · Drag → posun · Scroll → zoom
               </p>
             </div>

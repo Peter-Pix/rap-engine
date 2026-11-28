@@ -14,6 +14,8 @@ import { AskPanel } from "@/components/ai/AskPanel";
  * přeplácaný (16 odkazů bez souvislosti) — teď obojí čte stejnou strukturu.
  */
 const PRIMARY = [
+  { label: "Síť", href: "/sceny" },
+  { label: "Mapa", href: "/mapa" },
   { label: "Rappeři", href: "/raperi" },
   { label: "Alba", href: "/alba" },
   { label: "Skladby", href: "/skladby" },
@@ -43,9 +45,7 @@ const DISCOVER_GROUPS: NavGroup[] = [
         desc: "Nejkratší propojení dvou interpretů",
         featured: true,
       },
-      { label: "Celá síť", href: "/sceny", desc: "Interaktivní graf všech vazeb" },
       { label: "Porovnat rappery", href: "/porovnat", desc: "Dva profily vedle sebe" },
-      { label: "Mapa", href: "/mapa", desc: "Města a regiony scény" },
     ],
   },
   {
@@ -62,6 +62,7 @@ const DISCOVER_GROUPS: NavGroup[] = [
     items: [
       { label: "Žánry", href: "/zanry" },
       { label: "Styly", href: "/styly" },
+      { label: "Časová osa", href: "/casova-osa" },
       { label: "Akce", href: "/akce" },
       { label: "Články", href: "/clanky" },
     ],

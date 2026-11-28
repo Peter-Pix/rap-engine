@@ -69,6 +69,12 @@ export default function MapPage() {
           Odkud česká a slovenská rapová scéna pochází. {cities.length} měst,{" "}
           {totalArtists} vazeb mezi interprety a jejich městy. Klikni na bod.
         </p>
+        <Link
+          href="/sceny"
+          className="mt-3 inline-flex items-center gap-2 text-sm text-[#c8962e] transition-colors hover:text-[#d8a53a]"
+        >
+          Prozkoumej celou síť (graf všech vazeb) →
+        </Link>
       </div>
 
       <SceneMap cities={cities} />

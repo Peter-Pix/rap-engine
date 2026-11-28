@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { FilterSheet } from "@/components/listing/FilterSheet";
@@ -48,6 +48,8 @@ interface EntityListingClientProps {
     styles: FilterOption[];
     moods: FilterOption[];
   };
+  serverSide?: boolean;
+  totalCount?: number;
 }
 
 export default function EntityListingClient({
@@ -55,6 +57,8 @@ export default function EntityListingClient({
   description,
   entities,
   filters,
+  serverSide,
+  totalCount,
 }: EntityListingClientProps) {
   const [search, setSearch] = useState("");
   const [activeFilters, setActiveFilters] = useState<FilterState>({
@@ -177,6 +181,41 @@ export default function EntityListingClient({
       return a.id.localeCompare(b.id);
     });
   }, [entities, search, activeFilters, showAll, supportsTopLimit, edgeCounts, activeCount]);
+
+  // ── Server-side listing (tracky) — dotahuje výsledky přes /api/listing ──
+  const [remote, setRemote] = useState<Entity[] | null>(null);
+
+  const needsFetch =
+    !!serverSide && (search.trim().length > 0 || activeCount > 0 || showAll);
+
+  const fetchRemote = useCallback(async () => {
+    if (!serverSide) return;
+    try {
+      const params = new URLSearchParams();
+      if (type) params.set("type", type);
+      if (search.trim()) params.set("q", search.trim());
+      (["genres", "styles", "moods", "labels", "locations", "scenes"] as const).forEach((k) => {
+        if (activeFilters[k].length) params.set(k, activeFilters[k].join(","));
+      });
+      const res = await fetch(`/api/listing?${params.toString()}`);
+      const data = (await res.json()) as { items?: Entity[]; total?: number };
+      setRemote(data.items ?? []);
+    } catch {
+      setRemote(null);
+    }
+  }, [serverSide, type, search, activeFilters]);
+
+  useEffect(() => {
+    if (!needsFetch) return;
+    const t = setTimeout(fetchRemote, search.trim() ? 250 : 0);
+    return () => clearTimeout(t);
+  }, [needsFetch, search, fetchRemote]);
+
+  const displayItems = !serverSide
+    ? filtered
+    : needsFetch
+      ? (remote ?? entities)
+      : entities;
 
   const toggleFilter = (category: keyof FilterState, id: string) => {
     setActiveFilters((prev) => {
@@ -304,8 +343,8 @@ export default function EntityListingClient({
       {/* Results count */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm text-zinc-500">
-          {filtered.length} {filtered.length === 1 ? "výsledek" : filtered.length < 5 ? "výsledky" : "výsledků"}
-          {supportsTopLimit && !showAll && activeCount === 0 && !search.trim() && filtered.length >= 100 && (
+          {displayItems.length} {displayItems.length === 1 ? "výsledek" : displayItems.length < 5 ? "výsledky" : "výsledků"}
+          {supportsTopLimit && !showAll && activeCount === 0 && !search.trim() && displayItems.length >= 100 && (
             <span className="text-zinc-600"> · top 100</span>
           )}
         </p>
@@ -314,15 +353,15 @@ export default function EntityListingClient({
             onClick={() => setShowAll(!showAll)}
             className="text-xs font-mono uppercase tracking-wider px-3 py-1.5 border border-zinc-800 hover:border-[#c8962e] hover:text-[#c8962e] transition-colors"
           >
-            {showAll ? `Top 100` : `Všechny (${entities.length})`}
+            {showAll ? `Top 100` : `Všechny (${totalCount ?? entities.length})`}
           </button>
         )}
       </div>
 
       {/* Grid */}
-      {filtered.length > 0 ? (
+      {displayItems.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filtered.map((entity) => (
+          {displayItems.map((entity) => (
             <Link
               key={entity.id}
               href={getRoute(entity)}
@@ -409,7 +448,7 @@ export default function EntityListingClient({
       <FilterSheet
         open={isSheetOpen}
         onClose={() => setIsSheetOpen(false)}
-        resultCount={filtered.length}
+        resultCount={displayItems.length}
         activeCount={activeCount}
         onClear={clearFilters}
       >

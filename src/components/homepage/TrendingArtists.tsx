@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { TYPE_ROUTE_MAP } from "@/lib/content/constants";
 import { getArtistImage } from "@/lib/content/images";
 
@@ -54,13 +55,12 @@ export function TrendingArtists({ artists }: TrendingArtistsProps) {
               className="group relative aspect-square overflow-hidden bg-white/[0.04] block"
             >
               {imgUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={imgUrl}
                   alt={artist.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-5xl font-black text-white/15">

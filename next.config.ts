@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     "*.local",
     "localhost",
   ],
+  // Obrázky: lokální /public/images přes next/image; vzdálené jen Deezer CDN.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn-images.dzcdn.net" },
+    ],
+  },
   // Static export-friendly — no server runtime needed
   output: "standalone",
   staticPageGenerationTimeout: 180, // 3 min (default 60s) — heavy entity pages
