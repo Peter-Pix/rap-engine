@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveFromSlug, getRouteParamsForType } from "@/lib/content/route-resolver";
 import { readEntityById, readInboundFor, readEntities } from "@/lib/content/cache-reader";
+import { readIndexationCache } from "@/lib/content/cache-indexation";
 import { renderMdx } from "@/lib/content/mdx";
 import { getRegistryEntry } from "@/lib/content/relation-registry";
 import {
@@ -149,8 +150,34 @@ export function generatePageMetadata(
 
 // ─── Static Params ────────────────────────────────────────────────────────
 
+/**
+ * Prerenderuje jen indexovatelné entity (AUTHORITATIVE + INDEXABLE).
+ *
+ * Noindex stuby (~4 000 tracků) by statickou generaci nafoukly na 8 398
+ * stránek a na Vercelu (omezená RAM) build padal OOM/timeoutem. Nejsou
+ * v sitemap, takže je necháváme na on-demand rendering (`dynamicParams` je
+ * defaultně true — zbylé routy se vyrenderují až při požadavku).
+ *
+ * Fallback: bez indexation cache (cache:build neproběhl) se prerenderuje
+ * vše jako dřív.
+ */
 export function generatePageStaticParams(type: string) {
-  return getRouteParamsForType(type).map(({ slug }) => ({ slug }));
+  const indexation = readIndexationCache();
+  const indexable = indexation
+    ? new Set(
+        indexation.entities
+          .filter(
+            (e) =>
+              e.type === type &&
+              (e.state === "AUTHORITATIVE" || e.state === "INDEXABLE"),
+          )
+          .map((e) => e.slug),
+      )
+    : null;
+
+  return getRouteParamsForType(type)
+    .filter(({ slug }) => (indexable ? indexable.has(slug) : true))
+    .map(({ slug }) => ({ slug }));
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
