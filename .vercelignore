@@ -15,3 +15,12 @@ raw-data
 docs
 memory
 .trash-*
+
+# Python venv (whisper/youtube) + content backup adresáře — desítky tisíc souborů,
+# které build vůbec nepotřebuje (dřív blokovaly deploy limitem 15k souborů)
+.venv
+content/.feat-backup-*/
+content/.dupmerge-backup-*/
+content/.merge-backup-*/
+content/.original-backup/
+content/entities.backup-*/
