@@ -1,21 +1,21 @@
 #!/usr/bin/env -S npx tsx
 
 /**
- * Build-time network graph layout for the homepage "Nejpropojenější interpreti" section.
+ * Build-time network graph layout for the homepage "Celá scéna" hero.
  *
- * Reads .content-cache/graph.json, picks the top N most-connected artists
- * (RELATED_ARTIST and SIGNED_TO edges), runs a deterministic Fruchterman–Reingold
- * force-directed layout, and writes positions to .content-cache/graph-layout.json.
+ * Reads .content-cache/graph.json, picks the FULL scene (all artists + top
+ * albums + top labels + top locations, pruned to connected nodes), runs a
+ * deterministic Fruchterman–Reingold force-directed layout, and writes
+ * positions to .content-cache/graph-layout.json.
  *
  * Usage:
  *   npx tsx scripts/build-graph-layout.ts
  *
  * Output schema (graph-layout.json):
  * {
- *   width: number,
- *   height: number,
- *   nodes: [{ id, slug, title, image, degree, x, y }, ...],
- *   edges: [{ source, target }, ...]
+ *   width, height,
+ *   nodes: [{ id, type, slug, title, image, degree, x, y }, ...],
+ *   edges: [{ source, target }, ...]   // source/target = index into nodes
  * }
  */
 
@@ -24,12 +24,12 @@ import * as path from "node:path";
 
 const CACHE_DIR = path.join(process.cwd(), ".content-cache");
 const OUTPUT_FILE = path.join(CACHE_DIR, "graph-layout.json");
-const TOP_N = 16;          // how many top artists to include
-const WIDTH = 720;
-const HEIGHT = 420;
-const ITERATIONS = 400;
-const AREA = WIDTH * HEIGHT;
-const K = Math.sqrt(AREA / TOP_N) * 1.1; // ideal edge length
+const WIDTH = 1200;
+const HEIGHT = 800;
+const ITERATIONS = 600;
+const TOP_ALBUMS = 50;
+const TOP_LABELS = 20;
+const TOP_LOCATIONS = 20;
 
 // Deterministic PRNG (mulberry32) for reproducible layouts
 function mulberry32(seed: number) {
@@ -46,6 +46,7 @@ interface Entity { id: string; type: string; slug: string; title: string; image?
 
 interface LayoutNode {
   id: string;
+  type: string;
   slug: string;
   title: string;
   image?: string;
@@ -55,7 +56,7 @@ interface LayoutNode {
 }
 
 interface LayoutEdge {
-  source: string; // node index in nodes array
+  source: string;
   target: string;
 }
 
@@ -79,64 +80,92 @@ function main() {
     fs.readFileSync(path.join(CACHE_DIR, "graph.json"), "utf-8"),
   );
 
-  // 1) Compute degree centrality for artists
+  // 1) Degree (edge count) per entity
   const degree: Record<string, number> = {};
   for (const e of graph) {
-    if (entities[e.from]?.type === "artist") degree[e.from] = (degree[e.from] ?? 0) + 1;
-    if (entities[e.to]?.type === "artist") degree[e.to] = (degree[e.to] ?? 0) + 1;
+    degree[e.from] = (degree[e.from] ?? 0) + 1;
+    degree[e.to] = (degree[e.to] ?? 0) + 1;
   }
 
-  // 2) Pick top N artists
-  const top = Object.entries(degree)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, TOP_N)
-    .map(([id]) => id);
-  const topSet = new Set(top);
+  // 2) Select the FULL scene: all artists + top albums + top labels + top locations
+  const selected = new Set<string>();
+  const addTop = (type: string, n: number) => {
+    const ids = Object.values(entities)
+      .filter((e) => e.type === type)
+      .map((e) => e.id)
+      .sort((a, b) => (degree[b] ?? 0) - (degree[a] ?? 0))
+      .slice(0, n);
+    ids.forEach((id) => selected.add(id));
+  };
 
-  // 3) Collect edges between top artists (RELATED_ARTIST, RELATED_TO, SIGNED_TO)
-  //    For SIGNED_TO we project label→artist as artist↔artist edge.
-  const allowedRelations = new Set(["RELATED_ARTIST", "RELATED_TO", "HAS_ALBUM", "MEMBER_OF"]);
-  const edgeMap = new Map<string, { a: string; b: string }>();
-  for (const e of graph) {
-    if (!allowedRelations.has(e.relation)) continue;
-    const fromArtist = entities[e.from]?.type === "artist" ? e.from : null;
-    const toArtist = entities[e.to]?.type === "artist" ? e.to : null;
-    if (!fromArtist || !toArtist) continue;
-    if (!topSet.has(fromArtist) || !topSet.has(toArtist)) continue;
-    if (fromArtist === toArtist) continue;
-    const key = [fromArtist, toArtist].sort().join("::");
-    if (!edgeMap.has(key)) edgeMap.set(key, { a: fromArtist, b: toArtist });
+  for (const e of Object.values(entities)) {
+    if (e.type === "artist") selected.add(e.id);
+  }
+  addTop("album", TOP_ALBUMS);
+  addTop("label", TOP_LABELS);
+  addTop("location", TOP_LOCATIONS);
+
+  // 3) Prune isolated nodes (iteratively — removing a node can orphan its neighbours)
+  let visibleEdges = graph.filter(
+    (e) => selected.has(e.from) && selected.has(e.to),
+  );
+  for (;;) {
+    const connected = new Set<string>();
+    for (const e of visibleEdges) {
+      connected.add(e.from);
+      connected.add(e.to);
+    }
+    const orphans = [...selected].filter((id) => !connected.has(id));
+    if (orphans.length === 0) break;
+    for (const id of orphans) selected.delete(id);
+    visibleEdges = graph.filter(
+      (e) => selected.has(e.from) && selected.has(e.to),
+    );
   }
 
-  // 4) Fruchterman–Reingold layout
-  const rng = mulberry32(42);
-  const nodes: LayoutNode[] = top.map((id) => {
-    const e = entities[id];
-    return {
-      id,
-      slug: e.slug,
-      title: e.title,
-      image: e.image,
-      degree: degree[id],
-      x: WIDTH / 2 + (rng() - 0.5) * WIDTH * 0.6,
-      y: HEIGHT / 2 + (rng() - 0.5) * HEIGHT * 0.6,
-    };
-  });
+  // 4) Build nodes (sorted deterministically by degree desc, then title)
+  const nodes: LayoutNode[] = Array.from(selected)
+    .map((id) => {
+      const e = entities[id];
+      return {
+        id,
+        type: e.type,
+        slug: e.slug,
+        title: e.title,
+        image: e.image,
+        degree: degree[id] ?? 0,
+        x: 0,
+        y: 0,
+      };
+    })
+    .sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title, "cs"));
 
   const nodeById = new Map(nodes.map((n) => [n.id, n] as const));
-  const edges = Array.from(edgeMap.values());
+  const edges = visibleEdges
+    .map((e) => ({ a: e.from, b: e.to }))
+    .filter((e) => nodeById.has(e.a) && nodeById.has(e.b) && e.a !== e.b);
 
-  let temperature = WIDTH * 0.1;
+  const nodeCount = nodes.length;
+  const AREA = WIDTH * HEIGHT;
+  const K = Math.sqrt(AREA / nodeCount) * 1.1; // ideal edge length
+
+  // 5) Fruchterman–Reingold layout
+  const rng = mulberry32(42);
+  for (const n of nodes) {
+    n.x = WIDTH / 2 + (rng() - 0.5) * WIDTH * 0.6;
+    n.y = HEIGHT / 2 + (rng() - 0.5) * HEIGHT * 0.6;
+  }
+
+  const temperature = Math.min(WIDTH, HEIGHT) * 0.1;
   const cooling = temperature / ITERATIONS;
 
   for (let iter = 0; iter < ITERATIONS; iter++) {
-    // Repulsive forces between all pairs
-    for (let i = 0; i < nodes.length; i++) {
+    // Repulsive forces (O(n²) — fine for ~400 nodes at build time)
+    for (let i = 0; i < nodeCount; i++) {
       const v = nodes[i];
-      v.x += 0; v.y += 0;
       let fx = 0;
       let fy = 0;
-      for (let j = 0; j < nodes.length; j++) {
+      for (let j = 0; j < nodeCount; j++) {
         if (i === j) continue;
         const u = nodes[j];
         let dx = v.x - u.x;
@@ -151,8 +180,8 @@ function main() {
         fx += (dx / dist) * force;
         fy += (dy / dist) * force;
       }
-      v.x += (fx / nodes.length) * 0.01;
-      v.y += (fy / nodes.length) * 0.01;
+      v.x += (fx / nodeCount) * 0.01;
+      v.y += (fy / nodeCount) * 0.01;
     }
 
     // Attractive forces along edges
@@ -172,17 +201,13 @@ function main() {
       b.y += fy;
     }
 
-    // Cooling & bounds
+    // Bounds
+    const margin = 40;
     for (const n of nodes) {
-      const margin = 50;
       n.x = Math.max(margin, Math.min(WIDTH - margin, n.x));
       n.y = Math.max(margin, Math.min(HEIGHT - margin, n.y));
     }
-    temperature = Math.max(0.5, temperature - cooling);
   }
-
-  // 5) Sort nodes deterministically (by degree desc, then title)
-  nodes.sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title, "cs"));
 
   // 6) Re-index edges after sort
   const idToIdx = new Map(nodes.map((n, i) => [n.id, String(i)] as const));

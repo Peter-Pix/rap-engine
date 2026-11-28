@@ -14,6 +14,7 @@ import { CACHE_DIR } from "./cache-builder";
 
 interface GraphLayoutNode {
   id: string;
+  type: string;
   slug: string;
   title: string;
   image?: string;

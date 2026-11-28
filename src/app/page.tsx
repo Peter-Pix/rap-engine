@@ -424,7 +424,7 @@ export default function HomePage() {
                 width={layout.width}
                 height={layout.height}
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black via-black/60 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-black/30" />
             </div>
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 sm:px-9 pb-7 sm:pb-9">

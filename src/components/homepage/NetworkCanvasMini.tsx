@@ -7,6 +7,7 @@ import { getArtistImage } from "@/lib/content/images";
 
 interface MiniNode {
   id: string;
+  type: string;
   slug: string;
   title: string;
   x: number;
@@ -208,6 +209,7 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
         const screenR = r * camera.zoom;
 
         const img = imageCacheRef.current.get(n.id);
+        const nodeColor = TYPE_COLORS[n.type as EntityType] ?? TYPE_COLORS.artist;
 
         if (img && screenR > 4) {
           // Draw image clipped to circle
@@ -221,14 +223,14 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
           // Border
           ctx.beginPath();
           ctx.arc(pos.x, pos.y, screenR, 0, Math.PI * 2);
-          ctx.strokeStyle = isHovered ? "#fff" : TYPE_COLORS.artist + "80";
+          ctx.strokeStyle = isHovered ? "#fff" : nodeColor + "80";
           ctx.lineWidth = isHovered ? 2.5 : 1.5;
           ctx.stroke();
         } else {
           // Fallback: colored circle with initial
           ctx.beginPath();
           ctx.arc(pos.x, pos.y, screenR, 0, Math.PI * 2);
-          ctx.fillStyle = TYPE_COLORS.artist;
+          ctx.fillStyle = nodeColor;
           ctx.fill();
 
           if (screenR > 6) {
@@ -241,7 +243,7 @@ export function NetworkCanvasMini({ nodes, edges, width, height }: NetworkCanvas
 
           ctx.beginPath();
           ctx.arc(pos.x, pos.y, screenR, 0, Math.PI * 2);
-          ctx.strokeStyle = isHovered ? "#fff" : TYPE_COLORS.artist + "60";
+          ctx.strokeStyle = isHovered ? "#fff" : nodeColor + "60";
           ctx.lineWidth = isHovered ? 2 : 1;
           ctx.stroke();
         }
