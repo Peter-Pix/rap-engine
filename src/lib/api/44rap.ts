@@ -6,7 +6,9 @@
  */
 
 const BASE44_API = "https://44rap.base44.app/api";
-const BASE44_API_KEY = process.env.BASE44_API_KEY || "b9d03638f3df4fe49ee5e75ab26d0803";
+// 44rap/Base44 API je mrtvé (account_api_key_blocked od 11/2026). Klíč se už
+// nedrží natvrdo v kódu — jen přes env, pokud by se někdy znovu zprovoznil.
+const BASE44_API_KEY = process.env.BASE44_API_KEY || "";
 
 interface Base44Response<T = unknown> {
   data?: T;

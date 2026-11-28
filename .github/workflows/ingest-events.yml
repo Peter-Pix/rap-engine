@@ -1,0 +1,37 @@
+name: Ingest events
+
+on:
+  schedule:
+    # Každé pondělí 07:00 UTC — obnova nadcházejících koncertů.
+    - cron: "0 7 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ingest events
+        env:
+          SONGKICK_API_KEY: ${{ secrets.SONGKICK_API_KEY }}
+        run: python3 scripts/ingest-events.py
+
+      - name: Otevřít PR při změně
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(events): obnovit content/events.json"
+          branch: events/ingest
+          title: "chore(events): obnovit nadcházející akce"
+          body: |
+            Automatická obnova `content/events.json` ze Songkicku.
+            Review + merge → Vercel rebuild → akce se nasadí na 4rap.cz.
+          delete-branch: true

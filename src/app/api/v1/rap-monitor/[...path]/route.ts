@@ -10,7 +10,8 @@
 import { withAuth } from "@/lib/api/auth";
 
 const RAP_MONITOR_API = "https://rap-monitor.base44.app/api";
-const RAP_MONITOR_API_KEY = process.env.RAP_MONITOR_API_KEY || "b9d03638f3df4fe49ee5e75ab26d0803";
+// rap-monitor/Base44 API sdílí mrtvý Base44 klíč (account_api_key_blocked).
+const RAP_MONITOR_API_KEY = process.env.RAP_MONITOR_API_KEY || "";
 
 export const GET = withAuth(async (request: Request, { params }: { params: Promise<{ path: string[] }> }) => {
   const { path } = await params;

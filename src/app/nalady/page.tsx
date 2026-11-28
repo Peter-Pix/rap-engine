@@ -1,8 +1,9 @@
-import { Metadata } from "next";
-import { createListingPage, createListingMetadata } from "@/components/listing/EntityTypeListing";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = createListingMetadata("Nálady", "Emoční nálady rapové hudby — dark, emotional, raw, club a další.");
-
-export const revalidate = 3600;
-
-export default createListingPage({ type: "mood", title: "Nálady" });
+/**
+ * Nálady byly sloučeny do žánrů (taxonomická fúze 12. 10. 2026).
+ * Typ `mood` už neexistuje (0 entit) — přesměruj na /zanry.
+ */
+export default function NaladyPage() {
+  redirect("/zanry");
+}

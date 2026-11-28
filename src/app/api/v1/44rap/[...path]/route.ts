@@ -10,7 +10,8 @@
 import { withAuth } from "@/lib/api/auth";
 
 const BASE44_API = "https://44rap.base44.app/api";
-const BASE44_API_KEY = process.env.BASE44_API_KEY || "b9d03638f3df4fe49ee5e75ab26d0803";
+// 44rap/Base44 API je mrtvé (account_api_key_blocked). Klíč jen přes env.
+const BASE44_API_KEY = process.env.BASE44_API_KEY || "";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",

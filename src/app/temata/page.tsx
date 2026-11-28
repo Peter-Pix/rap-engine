@@ -1,8 +1,9 @@
-import { Metadata } from "next";
-import { createListingPage, createListingMetadata } from "@/components/listing/EntityTypeListing";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = createListingMetadata("Témata", "Témata rapových textů — street-life, relationships, success, society a další.");
-
-export const revalidate = 3600;
-
-export default createListingPage({ type: "theme", title: "Témata" });
+/**
+ * Témata byla sloučena do žánrů (taxonomická fúze 12. 10. 2026).
+ * Typ `theme` už neexistuje (0 entit) — přesměruj na /zanry.
+ */
+export default function TemataPage() {
+  redirect("/zanry");
+}
