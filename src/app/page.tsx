@@ -3,7 +3,6 @@ import Link from "next/link";
 import { readEntities, readGraph, readGraphLayout } from "@/lib/content/cache-reader";
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import { SearchBar } from "@/components/search/SearchBar";
-import { NetworkCanvasMini } from "@/components/homepage/NetworkCanvasMini";
 import { isSceneCity } from "@/lib/content/scene-locations";
 import { TrendingArtists, type ArtistTile } from "@/components/homepage/TrendingArtists";
 import { TrendingAlbums, type AlbumTile } from "@/components/homepage/TrendingAlbums";
@@ -418,11 +417,10 @@ export default function HomePage() {
         <section className="mb-12 sm:mb-16">
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a]">
             <div className="relative h-[360px] sm:h-[460px] md:h-[520px]">
-              <NetworkCanvasMini
-                nodes={layout.nodes}
-                edges={layout.edges}
-                width={layout.width}
-                height={layout.height}
+              <img
+                src="/images/scene-network.png"
+                alt="Mapa české a slovenské rapové scény"
+                className="h-full w-full object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-0 bg-black/30" />
             </div>
