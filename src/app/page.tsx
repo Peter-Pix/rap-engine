@@ -418,7 +418,7 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a]">
             <div className="relative h-[360px] sm:h-[460px] md:h-[520px]">
               <img
-                src="/images/scene-network.png"
+                src="/images/scene-network.jpg"
                 alt="Mapa české a slovenské rapové scény"
                 className="h-full w-full object-cover object-center"
               />
