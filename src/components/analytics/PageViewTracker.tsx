@@ -17,6 +17,9 @@ export function PageViewTracker() {
 
   useEffect(() => {
     if (!GA_ID || !pathname || typeof window === "undefined") return;
+    // gtag se načítá přes afterInteractive Script — může ještě chybět.
+    // Bez guardu by to shodilo globální error boundary (window.gtag is not a function).
+    if (typeof window.gtag !== "function") return;
 
     window.gtag("config", GA_ID, {
       page_path: pathname,
