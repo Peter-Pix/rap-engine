@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { readEntities, readEntityById } from "@/lib/content/cache-reader";
+import { readEntities, readEntityById, readGraph } from "@/lib/content/cache-reader";
 import { isSceneCity } from "@/lib/content/scene-locations";
 import { CITY_COORDS } from "@/lib/content/city-coords";
 import SceneMap from "./SceneMap";
@@ -20,6 +20,7 @@ interface MapCity {
   artistCount: number;
   lon: number;
   lat: number;
+  artists: { title: string; slug: string }[];
 }
 
 function getSceneCities(): MapCity[] {
@@ -27,6 +28,15 @@ function getSceneCities(): MapCity[] {
   if (!entities) return [];
 
   const all = Object.values(entities);
+
+  // Degree (počet vazeb) — pro řazení interpretů v detailu města.
+  const graph = readGraph();
+  const degree: Record<string, number> = {};
+  for (const e of graph ?? []) {
+    degree[e.from] = (degree[e.from] ?? 0) + 1;
+    degree[e.to] = (degree[e.to] ?? 0) + 1;
+  }
+
   const cities: MapCity[] = [];
 
   for (const [id, coords] of Object.entries(CITY_COORDS)) {
@@ -34,21 +44,28 @@ function getSceneCities(): MapCity[] {
     const ent = readEntityById(id);
     if (!ent) continue;
 
-    const artistCount = all.filter(
+    const cityArtists = all.filter(
       (e) =>
         e.type === "artist" &&
         (e.outbound?.["ORIGINATES_FROM"]?.includes(id) ||
           e.outbound?.["RELATED_TO"]?.includes(id)),
-    ).length;
+    );
+
+    const artists = cityArtists
+      .map((a) => ({ title: a.title, slug: a.slug, d: degree[a.id] ?? 0 }))
+      .sort((x, y) => y.d - x.d)
+      .slice(0, 4)
+      .map(({ title, slug }) => ({ title, slug }));
 
     cities.push({
       id,
       slug: ent.slug,
       title: ent.title,
       description: ent.description ?? "",
-      artistCount,
+      artistCount: cityArtists.length,
       lon: coords[0],
       lat: coords[1],
+      artists,
     });
   }
 

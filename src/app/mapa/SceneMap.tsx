@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   COUNTRY_PATHS,
@@ -13,9 +12,11 @@ export interface MapCity {
   id: string;
   slug: string;
   title: string;
+  description?: string;
   artistCount: number;
   lon: number;
   lat: number;
+  artists?: { title: string; slug: string }[];
 }
 
 interface SceneMapProps {
@@ -39,10 +40,20 @@ function radiusFor(count: number): number {
  * - Bez závislostí, bez externích dlaždic — celé je to ~5 KB SVG.
  */
 export default function SceneMap({ cities }: SceneMapProps) {
-  const router = useRouter();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [showLabels, setShowLabels] = useState(true);
   const [zoomed, setZoomed] = useState(false);
+  const [selected, setSelected] = useState<MapCity | null>(null);
+
+  // Escape zavře modál.
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   // Projekce měst + seřazení (velké body první, malé navrch → malá města
   // nezmizí pod velkými).
@@ -149,7 +160,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
                 onBlur={() => setActiveId(null)}
                 onClick={(e) => {
                   // Modifikátory / prostřední tlačítko → nech browseru
-                  // (nové okno, nový panel). Jinak client-side navigace.
+                  // (nové okno, nový panel). Jinak modál s detailem města.
                   if (
                     e.metaKey ||
                     e.ctrlKey ||
@@ -160,7 +171,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
                     return;
                   }
                   e.preventDefault();
-                  router.push(href);
+                  setSelected(p);
                 }}
               >
                 {p.artistCount > 0 && (
@@ -259,7 +270,7 @@ export default function SceneMap({ cities }: SceneMapProps) {
             </li>
             <li className="flex items-center gap-2">
               <span className="text-[#c8962e] shrink-0">↗</span>
-              Klikni na bod → profil města (nebo město vpravo)
+              Klikni na bod → detail města (modál, zůstaneš na mapě)
             </li>
           </ul>
         </div>
@@ -286,6 +297,74 @@ export default function SceneMap({ cities }: SceneMapProps) {
         </div>
       </div>
       </div>
+
+      {/* Modál města — detail bez opuštění mapy */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Detail města ${selected.title}`}
+        >
+          <div
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setSelected(null)}
+          />
+          <div className="relative w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#0c0c0c] p-6 sm:p-7 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Zavřít"
+              className="absolute right-4 top-4 w-8 h-8 rounded-full border border-white/10 text-white/60 hover:text-white hover:border-white/30 transition-colors"
+            >
+              ✕
+            </button>
+
+            <p className="mb-1 text-[11px] font-mono uppercase tracking-[0.3em] text-[#c8962e]">
+              Město
+            </p>
+            <h2 className="mb-1 text-2xl sm:text-3xl font-black tracking-tight text-white">
+              {selected.title}
+            </h2>
+            <p className="mb-3 text-xs font-mono text-white/50">
+              {selected.artistCount}{" "}
+              {selected.artistCount === 1 ? "interpret" : "interpretů"} z města
+            </p>
+
+            {selected.description && (
+              <p className="mb-4 text-sm leading-relaxed text-white/65">
+                {selected.description}
+              </p>
+            )}
+
+            {selected.artists && selected.artists.length > 0 && (
+              <div className="mb-5">
+                <p className="mb-2 text-[11px] font-mono uppercase tracking-[0.25em] text-white/45">
+                  Interpreti
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {selected.artists.map((a) => (
+                    <Link
+                      key={a.slug}
+                      href={`/raperi/${a.slug}`}
+                      className="rounded-full border border-white/[0.12] px-3 py-1 text-xs text-white/85 hover:border-[#c8962e]/50 hover:text-[#c8962e] transition-colors"
+                    >
+                      {a.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <Link
+              href={`/lokality/${selected.slug}`}
+              className="inline-flex items-center gap-2 rounded-full bg-[#c8962e] px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[#e0a63c]"
+            >
+              Prokliknout na město →
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
