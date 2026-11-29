@@ -17,6 +17,7 @@ import { join } from "path";
 import { existsSync, readFileSync } from "fs";
 import { Tracklist } from "@/components/content/tracklist";
 import { UpcomingEventsForArtist } from "@/components/content/upcoming-events";
+import ArtistApplication from "@/components/content/ArtistApplication";
 import { KeyTrackPlayer } from "@/components/content/key-track-player";
 import { EgoNetwork } from "@/components/entity/EgoNetwork";
 import Image from "next/image";
@@ -542,9 +543,14 @@ export async function EntityPage({
             </section>
           )}
 
-          {/* Upcoming events for artists (from 44rap) */}
+          {/* Upcoming events for artists (lokální events.json) */}
           {entity.type === "artist" && (
             <UpcomingEventsForArtist artistName={entity.title} />
+          )}
+
+          {/* CTA pro interprety z města — přihláška do databáze */}
+          {entity.type === "location" && (
+            <ArtistApplication cityName={entity.title} />
           )}
 
           {/* AI editorial bloky z profile.json jsou VYPNUTÉ —
