@@ -60,7 +60,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
       if (res.status === 503) {
         // API není nakonfigurované — fallback na přímý e-mail
         setError(
-          `Formulář je dočasně mimo provoz. Napiš přímo na info@4rap.cz (jméno, město, co máš vydanýho).`,
+          `Formulář je dočasně mimo provoz. Napiš přímo na info@petrpiskacek.cz (jméno, město, co máš vydanýho).`,
         );
       } else {
         const data = await res.json().catch(() => null);

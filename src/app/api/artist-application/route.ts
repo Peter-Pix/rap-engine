@@ -5,7 +5,7 @@
  *   { name: string, city: string, email: string, birthYear?: string,
  *     releases: string, links?: string, photoUrl?: string, website?: string }
  *
- * Odesílá e-mail přes Resend na info@4rap.cz (ARTIST_APP_TO_EMAIL).
+ * Odesílá e-mail přes Resend na info@petrpiskacek.cz (ARTIST_APP_TO_EMAIL).
  * Bez RESEND_API_KEY vrací 503 (formulář pak ukáže fallback s přímým e-mailem).
  *
  * Ověřovací laťka (uvedená i ve formuláři): minimálně 2 vydaná alba
@@ -86,7 +86,7 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ ok: true });
   }
 
-  const to = process.env.ARTIST_APP_TO_EMAIL || "info@4rap.cz";
+  const to = process.env.ARTIST_APP_TO_EMAIL || "info@petrpiskacek.cz";
 
   const subject = `Přihláška: ${name} (${city})`;
   const text = [
