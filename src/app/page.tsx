@@ -11,8 +11,6 @@ import { DiscoverScene, type CityTile, type LabelTile } from "@/components/homep
 import { RecentFeed, type FeedItem } from "@/components/homepage/RecentFeed";
 import { JsonLd } from "@/components/seo/JsonLd";
 
-const RAP44_API = "https://44rap.base44.app/api";
-const RAP44_KEY = process.env.RAP_MONITOR_API_KEY || "";
 const BASE_URL = "https://4rap.cz";
 
 // ISR — homepage se revaliduje, aby se rotace trendingu obměnila každé 3 dny.
@@ -548,10 +546,8 @@ export default function HomePage() {
          ═══════════════════════════════════════════════════════════════ */}
       <RecentFeed items={recentFeed} />
 
-      {/* ═══════════════════════════════════════════════════════════════
-         NADCHÁZEJÍCÍ AKCE (44rap)
-         ═══════════════════════════════════════════════════════════════ */}
-      <UpcomingEventsSection />
+      {/* Nadcházející akce — dočasně skryté. 44rap je mrtvý; vlastní event
+         řešení (content/events.json + Songkick) napojíme později. */}
 
       {/* ═══════════════════════════════════════════════════════════════
          FOOTER
@@ -562,112 +558,5 @@ export default function HomePage() {
       </footer>
     </main>
     </>
-  );
-}
-
-// ─── Upcoming Events (server component, 44rap) ─────────────────────────────
-
-interface RapEvent {
-  id: string;
-  title: string;
-  venue: string;
-  city: string;
-  country: string;
-  event_date: string;
-  event_type: string;
-  headliners: string[];
-  lineup: string[];
-  ticket_url: string;
-  rap_relevance_score: number;
-  active?: boolean;
-}
-
-async function fetchUpcomingEvents(): Promise<RapEvent[]> {
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(`${RAP44_API}/entities/RapEvent?limit=20`, {
-      headers: { api_key: RAP44_KEY },
-      signal: controller.signal,
-      next: { revalidate: 3600 },
-    });
-    clearTimeout(timeout);
-    if (!res.ok) return [];
-    const events: RapEvent[] = await res.json();
-    const now = new Date();
-    return events
-      .filter((e) => e.active !== false && new Date(e.event_date) >= now)
-      .sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime())
-      .slice(0, 8);
-  } catch {
-    return [];
-  }
-}
-
-async function UpcomingEventsSection() {
-  const events = await fetchUpcomingEvents();
-
-  if (events.length === 0) {
-    return (
-      <section className="mb-12 sm:mb-16">
-        <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/35 mb-5">Nadcházející akce</h2>
-        <div className="py-8 border-t border-white/[0.06]">
-          <p className="text-sm text-white/40">Žádné nadcházející akce.</p>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="mb-12 sm:mb-16">
-      <div className="flex items-baseline justify-between mb-5">
-        <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/35">Nadcházející akce</h2>
-        <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-white/40">zdroj: 44rap</span>
-      </div>
-      <div className="space-y-[2px]">
-        {events.map((e) => {
-          const date = new Date(e.event_date);
-          const day = date.getDate();
-          const month = date.toLocaleString("cs", { month: "short" });
-          const eventTypeColor = {
-            concert: "bg-[#c8962e]",
-            festival: "bg-purple-500",
-            battle: "bg-red-500",
-          }[e.event_type] ?? "bg-white/30";
-
-          return (
-            <a
-              key={e.id}
-              href={e.ticket_url || "#"}
-              target={e.ticket_url ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="group grid grid-cols-[60px_1fr_auto] sm:grid-cols-[80px_1fr_auto] gap-3 sm:gap-4 items-center py-3 px-3 -mx-3 border-b border-white/[0.06] last:border-none transition-colors hover:bg-white/[0.04]"
-            >
-              <div className="flex flex-col items-center justify-center w-12 sm:w-16 py-1.5 bg-white/[0.04] group-hover:bg-[#c8962e]/10 transition-colors">
-                <span className="text-lg font-bold text-white leading-none">{day}</span>
-                <span className="text-[11px] font-mono uppercase text-white/50 tracking-wider">{month}</span>
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <span className={`w-1.5 h-1.5 rounded-full ${eventTypeColor}`} />
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-white/40">{e.event_type}</span>
-                  {e.rap_relevance_score && (
-                    <span className="text-[11px] font-mono text-[#c8962e]">★ {e.rap_relevance_score.toFixed(0)}</span>
-                  )}
-                </div>
-                <h3 className="text-sm font-semibold text-white truncate">{e.title}</h3>
-                <p className="text-xs text-white/50 truncate">
-                  {e.venue}, {e.city} {e.country && `(${e.country})`}
-                  {e.headliners?.length ? ` · ${e.headliners.join(", ")}` : ""}
-                </p>
-              </div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-white/40 group-hover:text-[#c8962e] transition-colors">
-                {e.ticket_url ? "Vstupenky →" : ""}
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </section>
   );
 }
