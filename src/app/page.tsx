@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { readEntities, readGraph, readGraphLayout } from "@/lib/content/cache-reader";
+import { rotatePool, currentPeriod } from "@/lib/content/trending-rotation";
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import { SearchBar } from "@/components/search/SearchBar";
 import { isSceneCity } from "@/lib/content/scene-locations";
@@ -13,6 +14,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 const RAP44_API = "https://44rap.base44.app/api";
 const RAP44_KEY = process.env.RAP_MONITOR_API_KEY || "";
 const BASE_URL = "https://4rap.cz";
+
+// ISR — homepage se revaliduje, aby se rotace trendingu obměnila každé 3 dny.
+export const revalidate = 3600;
 
 // ─── Types ────────────────────────────────────────────────────────────────
 
@@ -60,7 +64,7 @@ function buildTrendingArtists(
   const artists = Object.values(entities).filter((e) => e.type === "artist");
   const t = titleById(entities);
 
-  return artists
+  const all = artists
     .map((a) => {
       const out = a.outbound ?? {};
       const originId = out.ORIGINATES_FROM?.[0];
@@ -78,6 +82,10 @@ function buildTrendingArtists(
     })
     .filter((a) => a.connectivity > 0)
     .sort((a, b) => b.connectivity - a.connectivity);
+
+  // Pool = 12 nejznámějších interpretů, rotujeme 6 každé 3 dny (deterministicky).
+  const pool = all.slice(0, 12);
+  return rotatePool(pool, 6, currentPeriod());
 }
 
 function buildTrendingAlbums(
@@ -87,7 +95,7 @@ function buildTrendingAlbums(
   const t = titleById(entities);
   const albums = Object.values(entities).filter((e) => e.type === "album");
 
-  return albums
+  const all = albums
     .filter((a) => Boolean(a.image) && Boolean(a.publishedAt))
     .map((a) => {
       const out = a.outbound ?? {};
@@ -107,6 +115,10 @@ function buildTrendingAlbums(
       };
     })
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+
+  // Pool = 12 nejnovějších alb, rotujeme 6 každé 3 dny (deterministicky).
+  const pool = all.slice(0, 12);
+  return rotatePool(pool, 6, currentPeriod());
 }
 
 function buildCitiesAndLabels(
