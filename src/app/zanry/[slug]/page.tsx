@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export function generateStaticParams() { return generatePageStaticParams(TYPE); }
 
-// Neexistující slug → 404 na routing úrovni (plné SSR).
-export const dynamicParams = false;
+// Neindexovatelné entity se renderují on-demand; neexistující slug → 404 přes notFound.
+export const dynamicParams = true;
 
 export default async function GenrePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

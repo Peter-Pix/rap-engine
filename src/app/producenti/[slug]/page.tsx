@@ -17,8 +17,8 @@ export function generateStaticParams() {
   return generatePageStaticParams(TYPE);
 }
 
-// Neexistující slug → 404 na routing úrovni (plné SSR).
-export const dynamicParams = false;
+// Neindexovatelné entity se renderují on-demand; neexistující slug → 404 přes notFound.
+export const dynamicParams = true;
 
 export default async function Page({
   params,

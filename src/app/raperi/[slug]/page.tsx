@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 // Neexistující slug → 404 na úrovni routingu (spustí global-not-found
 // s plným SSR HTML, místo prázdného NEXT_HTTP_ERROR_FALLBACK shellu).
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export default async function ArtistPage({
   params,
