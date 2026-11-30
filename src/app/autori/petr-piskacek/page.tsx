@@ -38,9 +38,12 @@ export default function PetrPiskacekAuthorPage() {
           {/* Header */}
           <div className="flex items-start gap-6 mb-14">
             <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-full bg-zinc-800 ring-2 ring-white/[0.08]">
-              <div className="absolute inset-0 flex items-center justify-center text-3xl font-black text-zinc-600 italic">
-                PP
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/author-petr-piskacek.jpg"
+                alt="Petr Piskáček (Willy Tea)"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div>
               <p className="text-[11px] font-mono uppercase tracking-widest text-[#c8962e] mb-2">
