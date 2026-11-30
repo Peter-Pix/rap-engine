@@ -314,9 +314,15 @@ function buildTrack(input: BuildJsonLdInput): Record<string, unknown> {
     description: entity.description,
   };
 
-  // image (track cover — typically album cover)
-  const abs = absImage(entity.image, baseUrl);
-  if (abs) out.image = abs;
+  // image (track cover — obvykle cover alba; fallback na album, ať track bez
+  // vlastního obrázku nemá chybějící povinné pole image)
+  let img = absImage(entity.image, baseUrl);
+  if (!img) {
+    const albumId = entity.outbound?.BELONGS_TO_ALBUM?.[0];
+    const album = albumId && allEntities ? allEntities[albumId] : undefined;
+    if (album?.image) img = absImage(album.image, baseUrl);
+  }
+  if (img) out.image = img;
 
   // byArtist — HAS_ARTIST (primary artist)
   const artistIds = entity.outbound?.HAS_ARTIST ?? [];
@@ -391,31 +397,43 @@ function buildTrack(input: BuildJsonLdInput): Record<string, unknown> {
         channel: string;
         views: number;
         uploadDate: string;
+        status?: string;
         isOfficial: boolean;
         isLyricVideo: boolean;
         isLive: boolean;
       }
     | undefined
     | null;
-  if (youtube?.id) {
-    out.video = {
-      "@type": "VideoObject",
-      name: youtube.title,
-      description: entity.description,
-      thumbnailUrl: `https://img.youtube.com/vi/${youtube.id}/maxresdefault.jpg`,
-      uploadDate: youtube.uploadDate,
-      embedUrl: `https://www.youtube.com/embed/${youtube.id}`,
-      contentUrl: `https://www.youtube.com/watch?v=${youtube.id}`,
-      author: {
-        "@type": "Organization",
-        name: youtube.channel,
-      },
-      interactionStatistic: {
-        "@type": "InteractionCounter",
-        interactionType: { "@type": "WatchAction" },
-        userInteractionCount: youtube.views,
-      },
-    };
+  // VideoObject vyžaduje name + uploadDate. „Bare" youtube objekty
+  // ({id, status:"unavailable"} z mrtvých videí) nemají title/uploadDate →
+  // emitovaly nevalidní schema a Google Search Console hlásil chyby.
+  // Proto: unavailable video přeskočíme, u chybějících polí fallback na entitu,
+  // a bez uploadDate VideoObject vůbec nevydáváme.
+  if (youtube?.id && youtube.status !== "unavailable") {
+    const name = youtube.title || entity.title;
+    const uploadDate = youtube.uploadDate || entity.publishedAt;
+    if (uploadDate) {
+      const video: Record<string, unknown> = {
+        "@type": "VideoObject",
+        name,
+        description: entity.description,
+        thumbnailUrl: `https://img.youtube.com/vi/${youtube.id}/maxresdefault.jpg`,
+        uploadDate,
+        embedUrl: `https://www.youtube.com/embed/${youtube.id}`,
+        contentUrl: `https://www.youtube.com/watch?v=${youtube.id}`,
+      };
+      if (youtube.channel) {
+        video.author = { "@type": "Organization", name: youtube.channel };
+      }
+      if (typeof youtube.views === "number") {
+        video.interactionStatistic = {
+          "@type": "InteractionCounter",
+          interactionType: { "@type": "WatchAction" },
+          userInteractionCount: youtube.views,
+        };
+      }
+      out.video = video;
+    }
   }
 
   return out;
