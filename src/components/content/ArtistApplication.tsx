@@ -1,27 +1,37 @@
 "use client";
 
 import { useState } from "react";
+import { genitive } from "@/lib/content/city-cases";
 
 /**
- * CTA pro interprety na městských stránkách:
- * „Jsi rapper z {města}? Přidej se do databáze."
+ * CTA pro interprety a producenty na městských stránkách:
+ * „Chceš pomoct spojit scénu?"
  *
- * Formulář odešle přihlášku na /api/artist-application → e-mail info@4rap.cz.
- * Laťka: minimálně 2 vydaná alba (nebo 15+ tracků) — začátečníky s jedním
- * trackem nepřijímáme.
+ * Formulář odešle přihlášku na /api/artist-application → e-mail správce.
+ * Laťka: 2 alba / 15+ tracků. Alternativa: kdo scénu dobře zná a má co ukázat,
+ * může napsat — posoudíme individuálně.
  */
 
 interface ArtistApplicationProps {
   cityName: string;
 }
 
+type Role = "rapper" | "producent" | "oboji";
 type State = "idle" | "sending" | "sent" | "error";
 
+const ROLES: { id: Role; label: string }[] = [
+  { id: "rapper", label: "Rapper" },
+  { id: "producent", label: "Producent" },
+  { id: "oboji", label: "Obojí" },
+];
+
 export default function ArtistApplication({ cityName }: ArtistApplicationProps) {
+  const city = genitive(cityName);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState<string | null>(null);
 
+  const [role, setRole] = useState<Role>("rapper");
   const [name, setName] = useState("");
   const [birthYear, setBirthYear] = useState("");
   const [email, setEmail] = useState("");
@@ -41,6 +51,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          role,
           name,
           city: cityName,
           email,
@@ -58,7 +69,6 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
       }
 
       if (res.status === 503) {
-        // API není nakonfigurované — fallback na přímý e-mail
         setError(
           `Formulář je dočasně mimo provoz. Napiš přímo na info@petrpiskacek.cz (jméno, město, co máš vydanýho).`,
         );
@@ -83,8 +93,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
           Díky, přihláška dorazila. 🎤
         </p>
         <p className="mt-1 text-sm text-white/55">
-          Zkontrolujeme diskografii a ozveme se na e-mail. (Minimum: 2 alba
-          nebo 15+ tracků.)
+          Zkontrolujeme, co máš venku, a ozveme se na e-mail.
         </p>
       </div>
     );
@@ -100,10 +109,10 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
         >
           <div>
             <p className="text-sm font-bold text-white">
-              Jsi rapper z {cityName}?
+              Chceš pomoct spojit scénu?
             </p>
             <p className="mt-0.5 text-xs text-white/50">
-              Máš venku aspoň 2 alba (nebo 15+ tracků)? Přidej se do databáze.
+              Jsi rapper nebo producent z {city}? Přidej se do databáze.
             </p>
           </div>
           <span className="text-[#c8962e] transition-transform group-hover:translate-x-1">
@@ -120,16 +129,39 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
         Přihláška do databáze — {cityName}
       </h2>
       <p className="mb-4 text-xs text-white/45">
-        Minimum: <strong className="text-white/70">2 vydaná alba (nebo 15+ tracků)</strong> na
-        streamech. Jeden track se nepočítá — bereme jen lidi, co už mají venku
-        práci.
+        Laťka: <strong className="text-white/70">2 alba (nebo 15+ tracků)</strong> na
+        streamech. Kdo scénu dobře zná a má co ukázat, může napsat i tak — posoudíme
+        individuálně.
       </p>
 
       <form onSubmit={submit} className="space-y-3">
+        {/* Role: rapper / producent / obojí */}
+        <div>
+          <span className="mb-1.5 block text-[11px] font-mono uppercase tracking-wider text-white/45">
+            Jsi *
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {ROLES.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => setRole(r.id)}
+                className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                  role === r.id
+                    ? "border-[#c8962e] bg-[#c8962e]/15 text-[#e0a63c]"
+                    : "border-white/[0.12] text-white/65 hover:border-white/30"
+                }`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label className="block">
             <span className="mb-1 block text-[11px] font-mono uppercase tracking-wider text-white/45">
-              Rapové jméno *
+              Jméno *
             </span>
             <input
               className={inputCls}
@@ -156,7 +188,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
 
         <label className="block">
           <span className="mb-1 block text-[11px] font-mono uppercase tracking-wider text-white/45">
-            Co máš vydanýho *
+            Co máš venku (alba / tracky / beaty) *
           </span>
           <textarea
             className={`${inputCls} min-h-[70px]`}
@@ -170,7 +202,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
 
         <label className="block">
           <span className="mb-1 block text-[11px] font-mono uppercase tracking-wider text-white/45">
-            Odkazy (Spotify / YouTube / SoundCloud)
+            Odkazy — odkud tě známe (Spotify / YouTube / SoundCloud)
           </span>
           <input
             className={inputCls}
@@ -221,9 +253,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
           aria-hidden="true"
         />
 
-        {error && (
-          <p className="text-xs text-red-400">{error}</p>
-        )}
+        {error && <p className="text-xs text-red-400">{error}</p>}
 
         <div className="flex items-center gap-3 pt-1">
           <button

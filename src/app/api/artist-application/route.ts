@@ -66,6 +66,7 @@ export async function POST(request: Request): Promise<Response> {
   const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
   const city = typeof body?.city === "string" ? body.city.trim().slice(0, 200) : "";
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
+  const role = typeof body?.role === "string" ? body.role.trim().slice(0, 30) : "rapper";
   const birthYear = typeof body?.birthYear === "string" ? body.birthYear.trim().slice(0, 10) : "";
   const releases = typeof body?.releases === "string" ? body.releases.trim().slice(0, MAX_LEN) : "";
   const links = typeof body?.links === "string" ? body.links.trim().slice(0, 1000) : "";
@@ -89,10 +90,17 @@ export async function POST(request: Request): Promise<Response> {
   const to = process.env.ARTIST_APP_TO_EMAIL || "info@petrpiskacek.cz";
 
   const subject = `Přihláška: ${name} (${city})`;
+  const ROLE_LABELS: Record<string, string> = {
+    rapper: "Rapper",
+    producent: "Producent",
+    oboji: "Rapper + producent",
+  };
+
   const text = [
     "Nová přihláška interpreta do databáze 4rap.cz",
     "",
     `Jméno: ${name}`,
+    `Role: ${ROLE_LABELS[role] ?? role}`,
     `Město: ${city}`,
     birthYear ? `Rok narození: ${birthYear}` : "Rok narození: —",
     `E-mail: ${email}`,
