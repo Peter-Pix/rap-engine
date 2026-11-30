@@ -9,6 +9,10 @@ export interface FeedbackFormProps {
   entityTitle?: string;
   /** Cesta na webu (bez domény), např. /raperi/ektor. */
   entityUrl?: string;
+  /** Vlastní popisek sbaleného stavu. */
+  label?: string;
+  /** Subtle styl (textový odkaz) — hodí se do footeru. */
+  subtle?: boolean;
 }
 
 type Kind = "chyba" | "doplneni" | "jine";
@@ -30,6 +34,8 @@ export default function FeedbackForm({
   entityId,
   entityTitle,
   entityUrl,
+  label,
+  subtle = false,
 }: FeedbackFormProps) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<Kind>("chyba");
@@ -83,9 +89,13 @@ export default function FeedbackForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/45 hover:text-[#c8962e] border border-white/[0.08] hover:border-[#c8962e]/40 rounded px-3 py-2 transition-colors"
+        className={
+          subtle
+            ? "text-xs text-white/45 hover:text-white/80 transition-colors"
+            : "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/45 hover:text-[#c8962e] border border-white/[0.08] hover:border-[#c8962e]/40 rounded px-3 py-2 transition-colors"
+        }
       >
-        <span aria-hidden>⚑</span> Nahlásit chybu nebo doplnit
+        {!subtle && <span aria-hidden>⚑</span>} {label ?? "Nahlásit chybu nebo doplnit"}
       </button>
     );
   }

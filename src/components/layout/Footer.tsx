@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FeedbackForm from "@/components/content/FeedbackForm";
 
 export function Footer() {
   return (
@@ -102,8 +103,9 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="mt-8 pt-6 border-t border-white/[0.05] flex items-center justify-between">
+        <div className="mt-8 pt-6 border-t border-white/[0.05] flex items-center justify-between gap-4 flex-wrap">
           <p className="text-xs text-zinc-600">© 2026 4RAP.</p>
+          <FeedbackForm label="Něco tu nesedí? Upozorni na to." subtle />
           <p className="text-xs font-mono text-zinc-700">RapEngine v1.0</p>
         </div>
       </div>
