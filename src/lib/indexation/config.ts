@@ -30,21 +30,26 @@ export const DEFAULT_THRESHOLDS: IndexationConfig["thresholds"] = {
  * Lower = more permissive (more entities in sitemap).
  * Higher = stricter (only top quality).
  * Uses DEFAULT_THRESHOLDS.authoritative as fallback for unknown types.
+ *
+ * 30. 11. 2026: taxonomie (žánry/styly/labely/města/...) měla thresholdy 65–80,
+ * ale reálně dosahuje max ~60 — takže 0 entit se dostalo do sitemapy. Sníženo
+ * na dosažitelné hodnoty (top čtvrtina až polovina každého typu), ať se long-tail
+ * stránky objeví v sitemapě. Kvalitu pořád hlídá indexable práh (40).
  */
 export const TYPE_THRESHOLDS: Record<string, number> = {
   artist: 60,      // Core content — image + description + relations = OK
   album: 60,       // Core content — cover + tracks = OK
   track: 60,       // Core content
-  label: 65,       // Context — need solid data
-  collective: 65,  // Context
-  scene: 65,       // Context
-  genre: 80,       // Taxonomy — only exceptional (long content, FAQ, etc.)
-  style: 80,       // Taxonomy
-  theme: 80,       // Taxonomy
-  mood: 80,        // Taxonomy
-  location: 75,    // Location — need substantial content
-  producer: 75,    // Producer — need substantial content
-  article: 60,     // Content — should be well-written
+  label: 42,       // Context — sitemap: top ~čtvrtina labelů
+  collective: 45,  // Context
+  scene: 30,       // Context — 5 entit, skoro žádné signály
+  genre: 55,       // Taxonomy — sitemap: top ~polovina žánrů
+  style: 35,       // Taxonomy — tenké, top čtvrtina
+  theme: 80,       // Taxonomy (zaniklé typy — bez entit)
+  mood: 80,        // Taxonomy (zaniklé typy — bez entit)
+  location: 45,    // Location — po obohacení dosahuje ~35–50
+  producer: 45,    // Producer
+  article: 35,     // Content — editořský obsah patří do sitemapy (score ~33–39)
   event: 60,       // Content — should be well-written
 };
 
