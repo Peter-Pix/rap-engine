@@ -26,6 +26,7 @@ export default function PetrPiskacekAuthorPage() {
             url: "https://4rap.cz/autori/petr-piskacek",
             sameAs: [
               "https://www.youtube.com/@WillyTea",
+              "https://open.spotify.com/artist/7Jt7WtDRfbICDGKrzakY2y",
               "https://bandlab.com/willytea",
             ],
             knowsAbout: ["Hip-hop", "Rap", "Hudební produkce", "Česká rapová scéna"],
@@ -93,6 +94,16 @@ export default function PetrPiskacekAuthorPage() {
                   className="text-sm text-zinc-400 hover:text-[#c8962e] transition-colors inline-flex items-center gap-2"
                 >
                   → Willy Tea na YouTube
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://open.spotify.com/artist/7Jt7WtDRfbICDGKrzakY2y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-zinc-400 hover:text-[#c8962e] transition-colors inline-flex items-center gap-2"
+                >
+                  → Willy Tea na Spotify
                 </a>
               </li>
               <li>
