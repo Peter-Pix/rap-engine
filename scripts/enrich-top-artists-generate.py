@@ -138,8 +138,8 @@ def main():
     graph = load_graph()
     artists = top_artists(top_n)
 
-    # existující album title (per artist) — pro porovnání
-    existing = set(norm(a["title"]) for a in entities.values() if a["type"] == "album")
+    # existující album + track title (globálně) — pro porovnání
+    existing = set(norm(a["title"]) for a in entities.values() if a["type"] in ("album", "track"))
 
     created = []
 
@@ -176,7 +176,7 @@ def main():
             # SINGLE (1 track) → track entita, ne album
             if len(tracks) == 1:
                 t = tracks[0]
-                tslug = f"{slug}-{slugify(t['title'])}" or slug
+                tslug = slug
                 tid = f"track_{tslug}"
                 if tid in entities:
                     continue

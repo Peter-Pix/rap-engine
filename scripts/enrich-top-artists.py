@@ -108,14 +108,12 @@ def norm(s):
     return "".join(c.lower() for c in s if c.isalnum())
 
 
-def existing_album_titles(entities, artist_id, graph):
-    albums = set()
-    for e in graph:
-        if e.get("from") == artist_id and e.get("relation") == "HAS_ALBUM":
-            ent = entities.get(e.get("to"))
-            if ent:
-                albums.add(norm(ent["title"]))
-    return albums
+def existing_titles(entities):
+    """Všechny existující tituly alb + tracků (globálně)."""
+    return set(
+        norm(e["title"]) for e in entities.values()
+        if e.get("type") in ("album", "track") and e.get("title")
+    )
 
 
 def main():
@@ -151,7 +149,7 @@ def main():
         if not releases:
             continue
 
-        existing = existing_album_titles(entities, a["id"], graph)
+        existing = existing_titles(entities)
         # missing = releasy s datem ≥ 2024, které nejsou v DB
         missing = [
             r for r in releases
