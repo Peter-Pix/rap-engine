@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".content-cache"
 
-UA = {"User-Agent": "rap-knowledge-graph/1.0 (contact: 4rap.cz)"}
+UA = {"User-Agent": "4rap.cz/1.0 (info@4rap.cz)"}
 
 
 def load_entities():
