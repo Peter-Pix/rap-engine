@@ -1,0 +1,40 @@
+name: Check new releases
+
+on:
+  schedule:
+    # 1. a 15. každého měsíce, 06:00 UTC — sken posledních ~45 dní
+    - cron: "0 6 1 * *"
+    - cron: "0 6 15 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sken nových releasů
+        id: check
+        run: |
+          python3 scripts/check-new-releases.py --days 45 > /tmp/report.md || true
+          MISSING=$(grep -oE 'MISSING_COUNT:[0-9]+' /tmp/report.md | grep -oE '[0-9]+')
+          echo "missing=${MISSING:-0}" >> "$GITHUB_OUTPUT"
+          cat /tmp/report.md
+
+      - name: Otevřít issue, když něco chybí
+        if: steps.check.outputs.missing != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Nové releasy k doplnění ($(date +%Y-%m-%d))" \
+            --body-file /tmp/report.md \
+            --label "data"
