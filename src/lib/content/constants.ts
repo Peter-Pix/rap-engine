@@ -14,6 +14,7 @@ export const ENTITY_TYPES = [
   "collective",
   "producer",
   "event",
+  "interview",
 ] as const;
 
 /** Union of all supported entity types */
@@ -44,4 +45,5 @@ export const TYPE_ROUTE_MAP: Record<EntityType, string> = {
   collective: "/kolektivy",
   producer: "/producenti",
   event: "/akce",
+  interview: "/rozhovory",
 } as const;

@@ -149,6 +149,20 @@ export const RELATION_REGISTRY: readonly RelationRegistryEntry[] = [
     description:
       "Source entity is part of this larger entity (collective, scene, label, album, etc.)",
   },
+
+  // ── Interview-specific relations ─────────────────────────────────────
+  {
+    authoringKey: "interviewee",
+    edgeType: "INTERVIEWS",
+    expectsType: ["artist", "producer", "collective"],
+    description: "Interview features this entity as the interviewee/host",
+  },
+  {
+    authoringKey: "mentions",
+    edgeType: "MENTIONS",
+    expectsType: [],
+    description: "Interview mentions this entity (person, album, track, scene, ...)",
+  },
 ] as const;
 
 // ─── Derived types ────────────────────────────────────────────────────────

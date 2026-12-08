@@ -33,6 +33,7 @@ const TYPE_LABEL: Record<EntityType, string> = {
   article: "Článek",
   track: "Track",
   event: "Akce",
+  interview: "Rozhovor",
 };
 
 function formatDate(iso: string): string {

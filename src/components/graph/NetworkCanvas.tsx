@@ -56,6 +56,7 @@ const TYPE_COLORS: Record<EntityType, string> = {
   collective: "#c8962e",
   producer: "#c8962e",
   event: "#ccc",
+  interview: "#60a5fa",
 };
 
 // ─── Camera / Viewport ──────────────────────────────────────────────────

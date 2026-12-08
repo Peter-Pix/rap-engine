@@ -51,6 +51,7 @@ export const TYPE_THRESHOLDS: Record<string, number> = {
   producer: 45,    // Producer
   article: 35,     // Content — editořský obsah patří do sitemapy (score ~33–39)
   event: 60,       // Content — should be well-written
+  interview: 45,   // Content — rozhovor (embed + interviewee + description)
 };
 
 /** Default full configuration. */

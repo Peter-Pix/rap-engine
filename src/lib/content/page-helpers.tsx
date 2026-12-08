@@ -24,6 +24,7 @@ import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import FeedbackForm from "@/components/content/FeedbackForm";
 import { EntityJumpNav } from "@/components/entity/EntityJumpNav";
+import YoutubeEmbed from "@/components/media/YoutubeEmbed";
 import { buildJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schema-org";
 
 // ─── Constants ────────────────────────────────────────────────────────────
@@ -195,6 +196,7 @@ function getEntityLabel(type: string): string {
     artist: "Umělci",
     album: "Alba",
     track: "Skladby",
+    interview: "Rozhovory",
   };
   return map[type] ?? type;
 }
@@ -270,6 +272,21 @@ export async function EntityPage({
           })
           .filter((x): x is { id: string; title: string; slug: string; year: number | null } => x !== null)
           .sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
+      : [];
+
+  // ── Rozhovory (typ: interview, kde je tento interpret host) ──────
+  const interviews: Array<{ id: string; slug: string; title: string; year: string | null; channel: string | null }> =
+    entity.type === "artist" && allEntities
+      ? Object.values(allEntities)
+          .filter((e: any) => e.type === "interview" && (e.outbound?.INTERVIEWS || []).includes(id))
+          .map((e: any) => ({
+            id: e.id,
+            slug: e.slug,
+            title: e.title,
+            year: typeof e.publishedAt === "string" ? e.publishedAt.slice(0, 4) : null,
+            channel: e.extraMeta?.channel || null,
+          }))
+          .sort((a, b) => (b.year ?? "").localeCompare(a.year ?? ""))
       : [];
 
   // ── Stats ────────────────────────────────────────────────────────────
@@ -475,6 +492,50 @@ export async function EntityPage({
       )}
 
       {/* ═══════════════════════════════════════════════════════════════
+         ROZHOVOR — YouTube embed + host/interviewee (typ: interview)
+         ═══════════════════════════════════════════════════════════════ */}
+      {entity.type === "interview" && (
+        <div className="px-8 sm:px-12 pt-2 pb-8">
+          {em.youtubeId ? (
+            <div className="max-w-3xl">
+              <YoutubeEmbed videoId={String(em.youtubeId)} />
+            </div>
+          ) : null}
+          <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-2">
+            {(entity.outbound?.INTERVIEWS || []).length > 0 && (
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/35">
+                  S kým
+                </span>
+                {entity.outbound.INTERVIEWS.map((tid: string) => {
+                  const t = entityIndex[tid];
+                  if (!t) return null;
+                  return (
+                    <a key={tid} href={t.route} className="text-sm text-[#c8962e] hover:text-white transition-colors">
+                      {t.title}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+            {em.channel ? (
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/35">
+                  Kanál
+                </span>
+                <span className="text-sm text-white/70">{String(em.channel)}</span>
+              </div>
+            ) : null}
+            {typeof em.durationSeconds === "number" && em.durationSeconds > 0 ? (
+              <span className="text-sm text-white/50 font-mono">
+                {Math.floor(em.durationSeconds / 60)} min
+              </span>
+            ) : null}
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════
          EGO-SÍŤ — okolí uzlu hned pod souhrnem (doors do grafu)
          ═══════════════════════════════════════════════════════════════ */}
       {egoNeighbors.length >= 3 && (
@@ -540,6 +601,36 @@ export async function EntityPage({
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+
+          {/* Rozhovory s interpretem (typ: interview) */}
+          {entity.type === "artist" && interviews.length > 0 && (
+            <section data-jump-section data-jump-label="Rozhovory">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                Rozhovory
+              </h2>
+              <div className="space-y-3">
+                {interviews.map((iv) => (
+                  <a
+                    key={iv.id}
+                    href={`/rozhovory/${iv.slug}`}
+                    className="group block rounded-lg border border-white/10 hover:border-[#c8962e]/40 transition-colors px-4 py-3"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-xs font-mono text-white/35 tabular-nums w-12 flex-shrink-0">
+                        {iv.year ?? "—"}
+                      </span>
+                      <span className="text-sm text-white/80 group-hover:text-[#c8962e] transition-colors">
+                        {iv.title}
+                      </span>
+                    </div>
+                    {iv.channel ? (
+                      <p className="text-xs text-white/40 mt-1 ml-15">{iv.channel}</p>
+                    ) : null}
+                  </a>
+                ))}
+              </div>
             </section>
           )}
 

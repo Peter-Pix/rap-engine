@@ -84,6 +84,18 @@ export const ArticleMetaSchema = BaseMetaSchema;
 export const CollectiveMetaSchema = BaseMetaSchema;
 export const ProducerMetaSchema = BaseMetaSchema;
 export const EventMetaSchema = BaseMetaSchema;
+export const InterviewMetaSchema = BaseMetaSchema.extend({
+  /** YouTube video ID (bez prefixu, jen 11znakový identifikátor). */
+  youtubeId: z.string().optional(),
+  /** Kanál, který rozhovor vydal (např. "very nice", "Real Talk"). */
+  channel: z.string().optional(),
+  /** URL kanálu na YouTube. */
+  channelUrl: z.string().optional(),
+  /** Délka videa v sekundách. */
+  durationSeconds: z.number().optional(),
+});
+
+export type InterviewMeta = z.infer<typeof InterviewMetaSchema>;
 
 /**
  * Map from entity `type` string → Zod schema for its `meta.json`.
@@ -110,6 +122,7 @@ export const MetaSchemaMap: Record<string, z.ZodSchema> = {
   collective: CollectiveMetaSchema,
   producer: ProducerMetaSchema,
   event: EventMetaSchema,
+  interview: InterviewMetaSchema,
 };
 
 /**

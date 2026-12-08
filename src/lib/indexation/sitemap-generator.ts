@@ -35,6 +35,7 @@ export const TYPE_PRIORITY: Record<EntityType, number> = {
   producer: 0.7,
   article: 0.6,
   event: 0.6,
+  interview: 0.6,
 };
 
 /** Change frequency per entity type. */
@@ -53,6 +54,7 @@ export const TYPE_CHANGEFREQ: Record<EntityType, "daily" | "weekly" | "monthly">
   producer: "monthly",
   article: "monthly",
   event: "weekly",
+  interview: "weekly",
 };
 
 // ─── Static Routes ────────────────────────────────────────────────────────

@@ -86,6 +86,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/rozhovory"
+                  className="text-sm text-zinc-500 hover:text-zinc-200 transition-colors"
+                >
+                  Rozhovory
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/autori/petr-piskacek"
                   className="text-sm text-zinc-500 hover:text-zinc-200 transition-colors"
                 >
