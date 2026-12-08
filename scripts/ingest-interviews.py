@@ -2,21 +2,19 @@
 """
 Ingest rozhovorů (YouTube interview) jako `interview` entity.
 
-Fetch: YouTube Data API (search + videos) → videoId, title, channel, duration, datum.
+Fetch přes yt-dlp `ytsearch` (žádná YouTube Data API kvóta, žádný 429).
 Write: content/entities/interview_<slug>/ (meta.json + relations.json + entity.mdx).
 
 Použití:
-  python3 scripts/ingest-interviews.py            # dry-run (vypíše, co by zapsal)
-  python3 scripts/ingest-interviews.py --write   # zapíše entity
+  python3 scripts/ingest-interviews.py            # dry-run
+  python3 scripts/ingest-interviews.py --write
 """
 import json
-import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,24 +24,43 @@ WRITE = "--write" in sys.argv
 
 # (artist title, query, channel keyword)
 SPECS = [
-    ("Yzomandias", "MIKÝŘ X YZO - Jeden rozhovor nestačí", "Mikýřova"),
-    ("Yzomandias", "Yzomandias & Decky - První oficiální rozhovor!", "THE MAG"),
-    ("Viktor Sheen", "Viktor Sheen II. - RECAST", "Duklock"),
-    ("Viktor Sheen", "VIKTOR SHEEN very nice podcast 75", "very nice"),
-    ("Calin", "Calin - RECAST", "Duklock"),
-    ("Calin", "CALIN very nice podcast 40", "very nice"),
-    ("Nik Tendo", "NIK TENDO Nespoléhám na to", "Evropa 2"),
-    ("Nik Tendo", "Nik Tendo NobodyListen Rozhovor PATTERNS", "THE MAG"),
-    ("Ektor", "EKTOR Dostal jsem 26 platin za alba", "very nice"),
-    ("Ektor", "Ektor - Chci se změnit", "Real Talk"),
-    ("Ektor", "Ektor Nemyslím si, že beefy zásadně pomáhají scéně", "REFRESHER"),
-    ("Pil C", "PIL C LUCA BRASSI10x RECAST", "Duklock"),
-    ("Pil C", "PIL C Tento rok som sa naučil", "very nice"),
-    ("Robin Zoot", "Robin Zoot Už vím kdy přestanu s hudbou", "Real Talk"),
-    ("Robin Zoot", "ROBIN ZOOT Rap je dneska spíš podnikání", "very nice"),
-    ("Rytmus", "RYTMUS Yzo otvoril O2 arénu odkazom na mňa", "DONFANTASTICKYPESS"),
-    ("Majk Spirit", "MAJK SPIRIT JE FALEŠNÝ POPULISTA", "Filosofie Rapu"),
-    ("Ego", "AUTOMAT 11 EGO", "Ruka Hore"),
+    # ── várka 2 (22 interpretů) ──────────────────────────────────────
+    ("DJ Wich", "DJ Wich Ze slov Resta jsem byl naměkko", "Bbarak"),
+    ("DJ Wich", "Maniak DJ Wich Mladí rappeři nemají respekt", "REFRESHER"),
+    ("Maniak", "MANIAK 10 tracků za 10 dní", "Evropa 2"),
+    ("Maniak", "Maniak Historicky první Real Talk", "Real Talk"),
+    ("Paulie Garand", "Paulie Garand Štěpán Urban Naše životy", "REFRESHER"),
+    ("Paulie Garand", "Paulie Garand ODD Voda z Fontán", "Bbarak"),
+    ("Separ", "SEPAR DMSRCRDS RECAST", "Duklock"),
+    ("James Cole", "JAMES COLE Přestal jsem si lhát", "very nice"),
+    ("James Cole", "JAMES COLE JSEM ZKUŘKA ALKOHOLIK", "THE MAG"),
+    ("Kato", "podcast SK8SHOP 144 Matěj Homola a Kato", "Sk8shop"),
+    ("Idea", "HeroezTalk IDEA Dealuju s tím co mám", "Real Talk"),
+    ("Idea", "Rest Idea Radimo Jsme závislí na beatech", "REFRESHER"),
+    ("PTK", "PTK icedoutPTK RECAST", "Duklock"),
+    ("PTK", "PTK NENÁVIDÍM POPOVÉ", "THE MAG"),
+    ("CA$HANOVA BULHAR", "CA$HANOVA BULHAR ROZHOVOR PO 5 LETECH", "DVOJLITRBOYZZ"),
+    ("CA$HANOVA BULHAR", "CA$HANOVA BULHAR very nice podcast", "very nice"),
+    ("Orion", "Orion Nechci skončit sám a ožralej", "Real Talk"),
+    ("Orion", "ORION very nice podcast", "very nice"),
+    ("Marpo", "MARPO Scéna se mi směje že dělám country", "Evropa 2"),
+    ("Rest", "Rest Čas hulit", "Real Talk"),
+    ("Rest", "Rest Idea Radimo Jsme závislí na beatech", "REFRESHER"),
+    ("MC Gey", "MC GEY Dlouho jsem se cítil nepřijatý", "very nice"),
+    ("MC Gey", "Přestal jsem chlastat a zjistil", "REFRESHER"),
+    ("Hasan", "HASAN rozhovor Rap News", "Evropa 2"),
+    ("Sergei Barracuda", "SERGEI BARRACUDA Jsem slavný samotář", "very nice"),
+    ("Sergei Barracuda", "SERGEI BARRACUDA PŘESTAL JSEM S KOKSEM", "THE MAG"),
+    ("Smack", "SMACK ONE Není mi sympatický ukňouraný pop", "Evropa 2"),
+    ("Smack", "SMACK ONE Rádio Spin je v hajzlu", "THE MAG"),
+    ("Bobby Blaze", "Bobby Blaze V Anglii nekontrolují řidičák", "THE MAG"),
+    ("Řezník", "Vulgární a naprosto nekorektní rozhovor", "V.O.X"),
+    ("Řezník", "FOTBAL JE PRO DEBILY KAZETA", "Herna"),
+    ("Refew", "REFEW LUCAS Kolik prodat lístků", "Kid Ajvn"),
+    ("Lvcas Dope", "LVCAS DOPE Žiju nový život", "very nice"),
+    ("Lvcas Dope", "BUZE VZESTUP A PÁD LVCAS DOPE", "Filosofie Rapu"),
+    ("ADiss", "ADISS Nová škola mi nemá čo povedať", "Ruka Hore"),
+    ("Mike Trafik", "MIKE TRAFIK PSH je můj nejúspěšnější projekt", "very nice"),
 ]
 
 
@@ -60,46 +77,32 @@ def slugify(s):
     return s
 
 
-def api(url):
-    key = os.environ["YTKEY"]
-    sep = "&" if "?" in url else "?"
-    u = f"{url}{sep}key={key}"
-    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.loads(r.read())
-
-
-def search(query):
-    q = urllib.parse.quote(query)
-    d = api(f"https://www.googleapis.com/youtube/v3/search?part=snippet&q={q}&type=video&maxResults=6&relevanceLanguage=cs&videoDuration=long")
-    return d.get("items", [])
-
-
-def video_detail(vid):
-    d = api(f"https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id={vid}")
-    items = d.get("items", [])
-    if not items:
-        return None
-    it = items[0]
-    s = it["snippet"]
-    dur = it["contentDetails"]["duration"]  # ISO 8601
-    secs = iso8601_to_secs(dur)
-    return {
-        "videoId": vid,
-        "title": s["title"],
-        "channel": s["channelTitle"],
-        "channelId": s["channelId"],
-        "publishedAt": s["publishedAt"][:10],
-        "durationSeconds": secs,
-    }
-
-
-def iso8601_to_secs(d):
-    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d)
-    if not m:
-        return 0
-    h, mi, s = (int(x or 0) for x in m.groups())
-    return h * 3600 + mi * 60 + s
+def ytdlp_search(query, limit=4):
+    cmd = [
+        "yt-dlp", f"ytsearch{limit}:{query}",
+        "--print", "%(id)s\t%(title)s\t%(channel)s\t%(duration)s\t%(upload_date)s",
+        "--skip-download", "--no-warnings", "--no-playlist", "--no-progress",
+    ]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    except Exception:
+        return []
+    res = []
+    for ln in out.stdout.strip().split("\n"):
+        parts = ln.split("\t")
+        if len(parts) < 5:
+            continue
+        vid, title, channel, dur, date = parts[0], parts[1], parts[2], parts[3], parts[4]
+        try:
+            dur_s = int(dur) if dur and dur != "NA" else 0
+        except ValueError:
+            dur_s = 0
+        pub = f"{date[:4]}-{date[4:6]}-{date[6:8]}" if len(date) == 8 else ""
+        res.append({
+            "videoId": vid, "title": title, "channel": channel,
+            "durationSeconds": dur_s, "publishedAt": pub,
+        })
+    return res
 
 
 def load_artists():
@@ -121,39 +124,31 @@ def main():
         if key in artists:
             artist_id = artists[key]
 
-        items = search(query)
+        items = ytdlp_search(query)
         best = None
         for it in items:
-            ch = it["snippet"]["channelTitle"].lower()
-            if channel_kw.lower() in ch:
+            if channel_kw.lower() in it["channel"].lower():
                 best = it
                 break
         if best is None and items:
-            best = items[0]
+            # fallback: první DLOUHÉ video (rozhovor ≥ 10 min) — nikdy ne krátký klip
+            best = next((it for it in items if it["durationSeconds"] >= 600), None)
 
         if not best:
             print(f"  ⚠️ {artist_title} — {query}: NENALEZENO")
             continue
 
-        vid = best["id"]["videoId"]
-        d = video_detail(vid)
-        if not d:
-            print(f"  ⚠️ {artist_title} — {query}: video detail fail")
-            continue
-
-        d["artist"] = artist_title
-        d["artistId"] = artist_id
-        created.append(d)
-        print(f"  {'✍️' if WRITE else '👀'} {artist_title} → {d['title'][:55]} | {d['channel'][:22]} | {d['durationSeconds']//60}m | {d['publishedAt']}")
-
-        time.sleep(0.2)
+        best["artist"] = artist_title
+        best["artistId"] = artist_id
+        created.append(best)
+        print(f"  {'✍️' if WRITE else '👀'} {artist_title} → {best['title'][:55]} | {best['channel'][:22]} | {best['durationSeconds']//60}m | {best['publishedAt']}")
 
     # write
     for d in created:
         if not d["artistId"]:
             print(f"  ⚠️ přeskočeno (bez artist ID): {d['title']}")
             continue
-        slug = slugify(d["title"])[:80]
+        slug = slugify(d["title"])[:80].rstrip("-")
         iid = f"interview_{slug}"
         meta = {
             "id": iid,
@@ -164,7 +159,6 @@ def main():
             "publishedAt": d["publishedAt"],
             "youtubeId": d["videoId"],
             "channel": d["channel"],
-            "channelUrl": f"https://www.youtube.com/channel/{d['channelId']}",
             "durationSeconds": d["durationSeconds"],
             "sourceUrls": [f"https://www.youtube.com/watch?v={d['videoId']}"],
             "verification": "verified",

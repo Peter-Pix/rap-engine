@@ -163,6 +163,12 @@ export const RELATION_REGISTRY: readonly RelationRegistryEntry[] = [
     expectsType: [],
     description: "Interview mentions this entity (person, album, track, scene, ...)",
   },
+  {
+    authoringKey: "interviews",
+    edgeType: "HAS_INTERVIEW",
+    expectsType: ["interview"],
+    description: "Artist/producer has this interview (reverse of interviewee)",
+  },
 ] as const;
 
 // ─── Derived types ────────────────────────────────────────────────────────
