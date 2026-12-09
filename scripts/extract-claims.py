@@ -104,9 +104,10 @@ def context_window(segments, ts, before=15.0, after=25.0):
 def extract_claim(entity_title, ctx_segments, speaker):
     seg_lines = "\n".join(f"[{s['start']:.1f}s] {s['text']}" for s in ctx_segments)
     prompt = (
-        f"Řečník ({speaker}) v tomhle úseku mluví o \"{entity_title}\" (může být skloňovaně). "
-        f"Vypiš JEN VĚCNÁ FAKTA o něm: spolupráce, kdo komu dělal beat/produkci, vztahy (brácha, kamarád), "
-        f"kariérní události, původ/odkud je. IGNORUJ názory ('má dobrý text', 'líbí se mi') a pouhé zmínky ('byl tam'). "
+        f"Rozhovor: moderátor klade otázky, řečník ({speaker}) odpovídá. Kontext obsahuje OBĚ. "
+        f"Vytáhni JEN věcná fakta, která řečník SÁM tvrdí o \"{entity_title}\" (může být skloňovaně): "
+        f"spolupráce, kdo komu dělal beat/produkci, vztahy, kariérní události, původ. "
+        f"IGNORUJ otázky a premisy moderátora, názory ('má dobrý text') a pouhé zmínky ('byl tam'). "
         f"quote = doslovný úryvek z textu, what = co tvrdí (krátce).\n"
         f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{seg_lines}"
     )
