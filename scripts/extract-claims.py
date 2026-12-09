@@ -30,11 +30,6 @@ for line in (ROOT / ".env.local").read_text().splitlines():
 CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "openai/gpt-4o"
 
-PREDICATES = [
-    "birthPlace", "birthDate", "origin", "residence", "activeSince",
-    "manager", "producer", "collaborator", "family", "stylePreference",
-    "careerFact", "beef", "opinion", "relationship",
-]
 SUFFIXES = ["", "a", "e", "em", "ovi", "u", "y", "i", "ou", "eho", "ovi", "ů"]
 
 
@@ -267,7 +262,6 @@ def main():
     for d in dirs:
         meta = json.loads((d / "meta.json").read_text())
         title = meta.get("title", d.name)[:50]
-        speaker = (meta.get("interviewee") or [meta.get("title")])[0] if False else None
         data = json.loads((d / "transcript.json").read_text())
         segs = data.get("segments", [])
         # speaker = interviewee (z relations)

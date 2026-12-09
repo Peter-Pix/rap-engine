@@ -817,7 +817,7 @@ export async function EntityPage({
                     const ts = typeof c.extraMeta?.timestamp === "number" ? c.extraMeta.timestamp : null;
                     return (
                       <div key={c.id} className="rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3">
-                        <p className="text-sm text-white/80 leading-relaxed">„{c.extraMeta?.quote}"</p>
+                        <p className="text-sm text-white/80 leading-relaxed">„{c.extraMeta?.quote}“</p>
                         <p className="text-xs text-white/45 mt-1.5">
                           {c.title}
                           {srcTarget ? (
