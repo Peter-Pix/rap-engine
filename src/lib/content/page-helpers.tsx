@@ -397,6 +397,14 @@ export async function EntityPage({
         ? entity.image
         : null;
 
+  // Interview: YouTube thumbnail jako pozadí (regular <img>, img.youtube.com není v remotePatterns)
+  const isInterview = entity.type === "interview";
+  const interviewImage = isInterview ? (entity.image ?? null) : null;
+  // Dlouhé titulky rozhovorů → menší, sentence-case, čitelný řádkový proklad; krátké názvy (umělec/album) → stávající display.
+  const titleClassName = isInterview
+    ? "text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug break-words max-w-3xl"
+    : "text-5xl sm:text-7xl font-black tracking-tighter text-white uppercase leading-[0.85] break-words max-w-3xl";
+
   // Schema.org JSON-LD — generuje se pro všechny indexovatelné entity (draft = null).
   const jsonLd = buildJsonLd({
     entity: {
@@ -435,7 +443,21 @@ export async function EntityPage({
       {/* ═══════════════════════════════════════════════════════════════
          HERO
          ═══════════════════════════════════════════════════════════════ */}
-      {imageUrl ? (
+      {isInterview && interviewImage ? (
+        <div className="relative w-full h-[240px] sm:h-[340px] overflow-hidden bg-[#0a0a0a]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={interviewImage}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-40 blur-[2px] scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-[#0a0a0a]/10" />
+          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
+            <h1 className={titleClassName}>{entity.title}</h1>
+          </div>
+        </div>
+      ) : imageUrl ? (
         <div className="relative w-full h-[400px] sm:h-[520px] overflow-hidden">
           <Image
             src={imageUrl}
@@ -447,16 +469,12 @@ export async function EntityPage({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tighter text-white uppercase leading-[0.85] max-w-3xl">
-              {entity.title}
-            </h1>
+            <h1 className={titleClassName}>{entity.title}</h1>
           </div>
         </div>
       ) : (
         <div className="pt-24 sm:pt-32 pb-6 px-8 sm:px-12">
-          <h1 className="text-5xl sm:text-7xl font-black tracking-tighter text-white uppercase leading-[0.85]">
-            {entity.title}
-          </h1>
+          <h1 className={titleClassName}>{entity.title}</h1>
         </div>
       )}
 
