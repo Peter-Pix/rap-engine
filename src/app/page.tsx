@@ -9,6 +9,7 @@ import { TrendingArtists, type ArtistTile } from "@/components/homepage/Trending
 import { TrendingAlbums, type AlbumTile } from "@/components/homepage/TrendingAlbums";
 import { DiscoverScene, type CityTile, type LabelTile } from "@/components/homepage/DiscoverScene";
 import { RecentFeed, type FeedItem } from "@/components/homepage/RecentFeed";
+import WhatsNew from "@/components/homepage/WhatsNew";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const BASE_URL = "https://4rap.cz";
@@ -419,6 +420,11 @@ export default function HomePage() {
 
 
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════════
+         CO JE TU NOVÝHO — lidská sekce (changelog, na čem děláme)
+         ═══════════════════════════════════════════════════════════════ */}
+      <WhatsNew />
 
       {/* ═══════════════════════════════════════════════════════════════
          SÍŤ SCÉNY — hero: celá síť jako hlavní vizuál + silné CTA
