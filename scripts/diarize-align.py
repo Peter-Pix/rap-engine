@@ -118,25 +118,31 @@ def main():
             print(f"  ✗ {title} — 0 utterances")
             continue
 
-        # identifikace: první mluvčí = moderátor, druhý = řečník; minoritní mluvčí (šum) sloučit
+        # identifikace: první mluvčí = moderátor, ostatní = řečníci (může být víc hostů)
         from collections import Counter
         dur = Counter()
         for u in utterances:
             dur[u["speaker"]] += (u["end"] - u["start"]) / 1000
         total = sum(dur.values())
-        main = [spk for spk, d in dur.most_common(2)]
-        # minoritní mluvčí (<5 % času) → sloučit do nejbližšího hlavního
-        merged = {}
+        # minoritní mluvčí (<3 % času = šum) → sloučit do nejbližšího; hosty NEslučovat
+        main = [spk for spk, d in dur.items() if d / total >= 0.03]
+        if not main:
+            main = [spk for spk, _ in dur.most_common(1)]
+        main_set = set(main)
         for u in utterances:
-            spk = u["speaker"]
-            if spk in main:
-                merged[u["speaker"]] = u["speaker"]
-            else:
-                # najdi nejbližší hlavní mluvčí
+            if u["speaker"] not in main_set:
                 t = (u["start"] + u["end"]) / 2 / 1000
                 nearest = min(main, key=lambda m: min(abs(t - x["start"]/1000) for x in utterances if x["speaker"] == m))
                 u["speaker"] = nearest
-        speakers = {main[0]: "moderator", main[1]: "recnik"}
+        # první mluvčí = moderátor, všichni ostatní = řečníci (z MERGED utterances)
+        dur2 = Counter()
+        for u in utterances:
+            dur2[u["speaker"]] += (u["end"] - u["start"]) / 1000
+        moderator = utterances[0]["speaker"]
+        speakers = {moderator: "moderator"}
+        for spk in dur2:
+            if spk != moderator:
+                speakers[spk] = "recnik"
 
         labeled = align(segs, utterances)
         # report
