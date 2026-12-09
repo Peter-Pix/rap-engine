@@ -18,7 +18,7 @@ const CHANGELOG = [
     date: "prosinec 2026",
     tag: "Hlídáme scénu",
     title: "Nový desky a singly ti neutečou",
-    body: "Automaticky hlídáme, co vychází. Když někdo pustí nový singl nebo album, přidáme ho, ať se na 4rap dostaneš dřív než všude jinde.",
+    body: "Automaticky hlídáme, co vychází. Když někdo pustí nový singl nebo album, hned ho přidáme.",
   },
   {
     date: "průběžně",
