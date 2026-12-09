@@ -52,6 +52,7 @@ export const TYPE_THRESHOLDS: Record<string, number> = {
   article: 35,     // Content — editořský obsah patří do sitemapy (score ~33–39)
   event: 60,       // Content — should be well-written
   interview: 40,   // Content — rozhovor s transkriptem (content signál je max, sitemap pro všechny s přepisem)
+  claim: 80,       // Fragment — tvrzení se zdrojem, NEní samostatná SEO stránka (jen do grafu)
 };
 
 /** Default full configuration. */

@@ -203,6 +203,7 @@ function getEntityLabel(type: string): string {
     album: "Alba",
     track: "Skladby",
     interview: "Rozhovory",
+    claim: "Tvrzení",
   };
   return map[type] ?? type;
 }
@@ -796,6 +797,44 @@ export async function EntityPage({
               </div>
             </section>
           )}
+
+          {/* ── Tvrzení (V3 — claims o/z této entity) ─────────────────── */}
+          {(() => {
+            const claims = inboundIds
+              .filter((bid) => entityIndex[bid]?.type === "claim")
+              .map((cid) => allEntities?.[cid])
+              .filter(Boolean) as any[];
+            if (claims.length === 0) return null;
+            return (
+              <section data-jump-section data-jump-label="Tvrzení">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                  Tvrzení z rozhovorů ({claims.length})
+                </h2>
+                <div className="space-y-3">
+                  {claims.map((c) => {
+                    const src = c.outbound?.SOURCED_FROM?.[0];
+                    const srcTarget = src ? entityIndex[src] : null;
+                    const ts = typeof c.extraMeta?.timestamp === "number" ? c.extraMeta.timestamp : null;
+                    return (
+                      <div key={c.id} className="rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3">
+                        <p className="text-sm text-white/80 leading-relaxed">„{c.extraMeta?.quote}"</p>
+                        <p className="text-xs text-white/45 mt-1.5">
+                          {c.title}
+                          {srcTarget ? (
+                            <>
+                              {" — "}
+                              <a href={srcTarget.route} className="text-[#c8962e] hover:text-white transition-colors">{srcTarget.title}</a>
+                            </>
+                          ) : null}
+                          {ts !== null ? ` · ${Math.floor(ts / 60)}:${String(Math.floor(ts % 60)).padStart(2, "0")}` : null}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
 
           {/* ── Zmíněn v rozhovorech (V2 — reverse mentions) ─────────── */}
           {(() => {

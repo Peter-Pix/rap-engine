@@ -96,6 +96,18 @@ export const InterviewMetaSchema = BaseMetaSchema.extend({
 });
 
 export type InterviewMeta = z.infer<typeof InterviewMetaSchema>;
+export const ClaimMetaSchema = BaseMetaSchema.extend({
+  /** Doslovný úryvek z přepisu (zdroj claimu). */
+  quote: z.string().optional(),
+  /** Co claim tvrdí (volný text — value). */
+  value: z.string().optional(),
+  /** Kategorie claimu (collaborator, producer, family, ...). */
+  predicate: z.string().optional(),
+  /** Čas v sekundách ve videu. */
+  timestamp: z.number().optional(),
+});
+
+export type ClaimMeta = z.infer<typeof ClaimMetaSchema>;
 
 /**
  * Map from entity `type` string → Zod schema for its `meta.json`.
@@ -123,6 +135,7 @@ export const MetaSchemaMap: Record<string, z.ZodSchema> = {
   producer: ProducerMetaSchema,
   event: EventMetaSchema,
   interview: InterviewMetaSchema,
+  claim: ClaimMetaSchema,
 };
 
 /**

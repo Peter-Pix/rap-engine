@@ -44,6 +44,7 @@ const TYPE_COLORS: Record<EntityType, string> = {
   producer: "#c8962e",
   event: "#ccc",
   interview: "#60a5fa",
+  claim: "#34d399",
 };
 
 interface Camera {

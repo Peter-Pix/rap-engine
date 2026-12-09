@@ -37,6 +37,7 @@ export const ENTITY_TYPE_LABELS: Record<EntityType, string> = {
   producer: "Producent",
   event: "Akce",
   interview: "Rozhovor",
+  claim: "Tvrzení",
 };
 
 export const ENTITY_TYPE_COLORS: Record<EntityType, string> = {
@@ -55,4 +56,5 @@ export const ENTITY_TYPE_COLORS: Record<EntityType, string> = {
   producer: "#4ade80",
   event: "#f472b6",
   interview: "#60a5fa",
+  claim: "#34d399",
 };

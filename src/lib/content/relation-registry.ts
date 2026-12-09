@@ -169,6 +169,26 @@ export const RELATION_REGISTRY: readonly RelationRegistryEntry[] = [
     expectsType: ["interview"],
     description: "Artist/producer has this interview (reverse of interviewee)",
   },
+
+  // ── Claim-specific relations ──────────────────────────────────────
+  {
+    authoringKey: "about",
+    edgeType: "ABOUT",
+    expectsType: [],
+    description: "Claim is about this entity (person, album, track, ...)",
+  },
+  {
+    authoringKey: "saidBy",
+    edgeType: "SAID_BY",
+    expectsType: ["artist", "producer", "collective"],
+    description: "Claim was said by this entity (speaker)",
+  },
+  {
+    authoringKey: "sourcedFrom",
+    edgeType: "SOURCED_FROM",
+    expectsType: ["interview"],
+    description: "Claim is sourced from this interview",
+  },
 ] as const;
 
 // ─── Derived types ────────────────────────────────────────────────────────
