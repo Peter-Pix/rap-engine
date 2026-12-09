@@ -27,6 +27,8 @@ export interface CacheEntity {
   sourceFormat?: string;
   /** Raw MDX content (frontmatter + body) — stripped at render time */
   content: string;
+  /** Délka transkriptu (znaky) — interview V1, pro indexation content signál */
+  transcriptLength?: number;
   /** Outbound target IDs, grouped by canonical edge type */
   outbound: Record<string, string[]>;
   /** Optional editorial profile (from profile.json) */
@@ -245,6 +247,19 @@ export function buildCache(entities: Map<string, UnifiedEntity>): void {
       Object.assign(extraMeta, nested as Record<string, unknown>);
     }
 
+    // Transkript (interview V1) — délka pro indexation content signál
+    let transcriptLength: number | undefined;
+    if (entity.meta.type === "interview") {
+      const tp = path.join(process.cwd(), "content", "entities", id, "transcript.json");
+      if (fs.existsSync(tp)) {
+        try {
+          const t = JSON.parse(fs.readFileSync(tp, "utf-8"));
+          const segs = (t.segments ?? []) as Array<{ text?: string }>;
+          transcriptLength = segs.reduce((n, s) => n + (s.text?.length ?? 0), 0);
+        } catch {}
+      }
+    }
+
     // entities.json entry
     cacheEntities[id] = {
       id,
@@ -257,6 +272,7 @@ export function buildCache(entities: Map<string, UnifiedEntity>): void {
       updatedAt: entity.meta.updatedAt,
       sourceFormat: entity.sourceFormat,
       content: entity.content,
+      transcriptLength,
       outbound,
       profile: entity.profile as Record<string, unknown> | undefined,
       extraMeta,

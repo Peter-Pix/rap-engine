@@ -22,6 +22,7 @@ export function extractSignals(
   inbound: string[],
 ): SeoSignals {
   const content = entity.content ?? "";
+  const transcriptLength = entity.transcriptLength ?? 0;
 
   return {
     descriptionLength: entity.description?.length ?? 0,
@@ -30,7 +31,7 @@ export function extractSignals(
     hasSchema: detectSchema(entity),
     relationCount: countRelations(entity),
     backlinkCount: inbound.length,
-    contentLength: content.length,
+    contentLength: content.length + transcriptLength,
     profileCompleteness: computeProfileCompleteness(entity),
   };
 }
