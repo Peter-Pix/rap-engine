@@ -250,7 +250,7 @@ def infer_temporal(what, predicate, year):
 def slugify(s):
     s = norm(s)
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return s[:60]
+    return s[:60].rstrip("-")
 
 
 def main():
