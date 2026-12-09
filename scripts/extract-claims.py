@@ -101,15 +101,48 @@ def context_window(segments, ts, before=15.0, after=25.0):
     return [s for s in segments if ts - before <= s["start"] <= ts + after]
 
 
-def extract_claim(entity_title, ctx_segments, speaker):
-    seg_lines = "\n".join(f"[{s['start']:.1f}s] {s['text']}" for s in ctx_segments)
+def load_diarization(d):
+    """Vrátí dict {start_segmentu: 'moderator'|'recnik'} z diarization.json (pokud existuje)."""
+    p = d / "diarization.json"
+    if not p.exists():
+        return None
+    data = json.loads(p.read_text())
+    role = data.get("speakers", {})
+    m = {}
+    for s in data.get("segments", []):
+        m[s["start"]] = role.get(s.get("speaker"), "?")
+    return m
+
+
+FIRST_PERSON = ["pre mna", "narodil som", "moj album", "moje album", "moj beat", "moja mama", "moj brat", "moja kariera", "ja som", "som z"]
+
+
+def override_first_person(speaker_map, segments):
+    """Hraniční oprava: segment označený 'moderator', ale s první osobou řečníka → 'recnik'."""
+    if not speaker_map:
+        return speaker_map
+    for s in segments:
+        if speaker_map.get(s["start"]) == "moderator":
+            t = norm(s["text"])
+            if any(fp in t for fp in FIRST_PERSON):
+                speaker_map[s["start"]] = "recnik"
+    return speaker_map
+
+
+def extract_claim(entity_title, ctx_segments, speaker, speaker_map):
+    lines = []
+    for s in ctx_segments:
+        role = (speaker_map or {}).get(s["start"], "?")
+        lbl = {"moderator": "MODERÁTOR", "recnik": "ŘEČNÍK"}.get(role, role.upper())
+        lines.append(f"[{lbl}] {s['text']}")
+    seg_lines = "\n".join(lines)
     prompt = (
-        f"Rozhovor: moderátor klade otázky, řečník ({speaker}) odpovídá. Kontext obsahuje OBĚ. "
-        f"Vytáhni JEN věcná fakta, která řečník SÁM tvrdí o \"{entity_title}\" (může být skloňovaně): "
-        f"spolupráce, kdo komu dělal beat/produkci, vztahy, kariérní události, původ. "
-        f"IGNORUJ otázky a premisy moderátora, názory ('má dobrý text') a pouhé zmínky ('byl tam'). "
-        f"quote = doslovný úryvek z textu, what = co tvrdí (krátce).\n"
-        f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{seg_lines}"
+        f"Rozhovor s labely mluvčích [MODERÁTOR] a [ŘEČNÍK]. Řečník = {speaker}. "
+        f"Vytáhni JEN věcná fakta, která ŘEČNÍK sám tvrdí o \"{entity_title}\" (může být skloňovaně): "
+        f"spolupráce, kdo komu dělal beat, vztahy, kariérní události, původ, věk, kdy začal, jak dlouho se věnuje rapu. I potvrzení moderátorovy otázky ('jo, dělal') je fakt řečníka. "
+        f"IGNORUJ otázky/premisy moderátora, názory, pouhé zmínky. "
+        f"quote = doslovný úryvek, what = co řečník tvrdí (krátce).\n"
+        f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\nKONTEXT:\n{seg_lines}"
     )
     body = json.dumps({
         "model": MODEL,
@@ -126,6 +159,38 @@ def extract_claim(entity_title, ctx_segments, speaker):
         return None
 
 
+def extract_self_claims(d, speaker, speaker_map):
+    """Jeden LLM call: fakta, která řečník říká o SOBĚ (věk, původ, kdy začal, jak dlouho dělá)."""
+    data = json.loads((d / "transcript.json").read_text())
+    segs = data["segments"]
+    rec = [s for s in segs if (speaker_map or {}).get(s["start"]) == "recnik"]
+    if not rec:
+        rec = segs
+    used = 0
+    sel = []
+    for s in rec:
+        if used + len(s["text"]) > 20000:
+            break
+        sel.append(s)
+        used += len(s["text"])
+    lines = "\n".join(s["text"] for s in sel)
+    prompt = (
+        f"Tohle jsou pasáže, kde mluví řečník ({speaker}). Vytáhni JEN fakta, která řečník říká o SOBĚ: "
+        f"věk (kolik mu je), odkud je (město/země), kdy začal rapovat, jak dlouho se tomu věnuje, první album/deska. "
+        f"quote = doslovný úryvek, what = co tvrdí (krátce).\n"
+        f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{lines}"
+    )
+    body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1}).encode()
+    req = urllib.request.Request(CHAT_URL, data=body, headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d2 = json.loads(r.read().decode("utf-8", errors="ignore"))
+        return d2["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"    ⚠️ self-claims OpenRouter chyba: {e}")
+        return None
+
+
 def fuzzy_in_text(quote, full_text):
     q = re.sub(r"\s+", " ", norm(quote)).strip()
     t = re.sub(r"\s+", " ", norm(full_text)).strip()
@@ -135,6 +200,10 @@ def fuzzy_in_text(quote, full_text):
 def map_predicate(what):
     """Klíčové mapování 'what' → predikát (deterministické, bez LLM)."""
     w = norm(what)
+    if "je mi" in w or "mi je" in w:
+        return "age"
+    if any(k in w for k in ["zacal", "začal", "venuje", "věnuje", "profesionalne", "profesionálně", "na scene", "na scéně"]):
+        return "activeSince"
     if any(k in w for k in ["spoluprac", "spolupracoval", "feat", "spolu", "nahráli", "nahrali", "udělali", "udelali", "dělal", "delal"]):
         return "collaborator"
     if any(k in w for k in ["beat", "produk", "producent", "vyrobil", "dělal beat"]):
@@ -150,6 +219,21 @@ def map_predicate(what):
     if any(k in w for k in ["album", "deska", "klip", "vydal", "vydali", "tour", "koncert", "arena", "nahrál", "nahral"]):
         return "careerFact"
     return "careerFact"
+
+
+def infer_temporal(what, predicate, year):
+    """Odvozuje rok z temporálního claimu + roku nahrání interview."""
+    if not year:
+        return None
+    nums = re.findall(r"\d{1,2}", what or "")
+    if not nums:
+        return None
+    n = int(nums[0])
+    if predicate == "age" and 10 <= n <= 70:
+        return {"birthYear": year - n, "uncertainty": "±1 rok"}
+    if predicate == "activeSince" and 1 <= n <= 50:
+        return {"activeSince": year - n, "uncertainty": "±1 rok"}
+    return None
 
 
 def slugify(s):
@@ -182,6 +266,7 @@ def main():
         speaker = ent_cache.get(interviewee_ids[0], {}).get("title", "interpret") if interviewee_ids else "interpret"
 
         full_text = "\n".join(s["text"] for s in segs)
+        speaker_map = override_first_person(load_diarization(d), segs)
         mentions = find_mentions(segs, people)
         # vyřaď zmínku samotného řečníka (sebe) — nechceme "mluví o sobě"
         mentions = [m for m in mentions if m[0]["id"] not in interviewee_ids]
@@ -193,7 +278,7 @@ def main():
             p = next(x for x in people if x["id"] == eid)
             ts = ev[0][0]
             ctx = context_window(segs, ts)
-            resp = extract_claim(p["title"], ctx, speaker)
+            resp = extract_claim(p["title"], ctx, speaker, speaker_map)
             if not resp:
                 continue
             m = re.search(r"\[[\s\S]*\]", resp)
@@ -227,9 +312,11 @@ def main():
         if "--write" in sys.argv and out:
             speaker_id = interviewee_ids[0] if interviewee_ids else None
             pub = meta.get("publishedAt", "")
+            year = int(pub[:4]) if pub and len(pub) >= 4 else None
             for i, c in enumerate(out):
                 slug = slugify(f"{c.get('predicate')}-{c.get('subject','')}-{i}")
                 cid = f"claim_{slug}"
+                inferred = infer_temporal(c.get("what", ""), c.get("predicate", ""), year)
                 cm = {
                     "id": cid, "type": "claim", "slug": slug,
                     "title": (c.get("value") or c.get("what") or c.get("quote", ""))[:80],
@@ -237,6 +324,7 @@ def main():
                     "quote": c.get("quote", ""),
                     "value": c.get("what", ""),
                     "predicate": c.get("predicate", ""),
+                    "inferred": inferred,
                     "timestamp": c.get("timestamp"),
                     "publishedAt": pub,
                     "verification": "claim",
@@ -252,6 +340,50 @@ def main():
                     f"## Tvrzení\n\n„{c.get('quote','')}\" — {c.get('what','')}\n\nZdroj: [{meta.get('title','')}](/rozhovory/{meta.get('slug','')}) @ {int(c.get('timestamp',0))}s\n"
                 )
             print(f"  ✍️ zapsáno {len(out)} claim entit")
+
+        # ── Self-claims (věk/původ/kdy začal) — o samotném řečníkovi ──
+        if "--write" in sys.argv:
+            speaker_id = interviewee_ids[0] if interviewee_ids else None
+            pub = meta.get("publishedAt", "")
+            year = int(pub[:4]) if pub and len(pub) >= 4 else None
+            resp = extract_self_claims(d, speaker, speaker_map)
+            if resp:
+                m = re.search(r"\[[\s\S]*\]", resp)
+                if m:
+                    resp = m.group(0)
+                try:
+                    self_claims = json.loads(resp)
+                except Exception:
+                    self_claims = []
+                written = 0
+                for c in self_claims:
+                    if not fuzzy_in_text(c.get("quote", ""), full_text):
+                        continue
+                    pred = map_predicate(c.get("what", ""))
+                    inferred = infer_temporal(c.get("what", ""), pred, year)
+                    slug = slugify(f"self-{pred}-{slugify(c.get('quote',''))[:30]}")
+                    cid = f"claim_{slug}"
+                    cm = {
+                        "id": cid, "type": "claim", "slug": slug,
+                        "title": c.get("what", "")[:80],
+                        "description": c.get("what", ""),
+                        "quote": c.get("quote", ""),
+                        "value": c.get("what", ""),
+                        "predicate": pred,
+                        "inferred": inferred,
+                        "publishedAt": pub,
+                        "verification": "claim",
+                    }
+                    cr = {"about": [speaker_id] if speaker_id else [],
+                          "saidBy": [speaker_id] if speaker_id else [],
+                          "sourcedFrom": [d.name]}
+                    cdir = ENT / cid
+                    cdir.mkdir(parents=True, exist_ok=True)
+                    (cdir / "meta.json").write_text(json.dumps(cm, ensure_ascii=False, indent=2) + "\n")
+                    (cdir / "relations.json").write_text(json.dumps(cr, ensure_ascii=False, indent=2) + "\n")
+                    (cdir / "entity.mdx").write_text(f"## Tvrzení o sobě\n\n„{c.get('quote','')}\" — {c.get('what','')}\n")
+                    written += 1
+                print(f"  ✍️ self-claimů: {written} (věk/původ/kdy začal)")
 
     print("\nHotovo.")
 
