@@ -50,6 +50,14 @@ def decl_forms(name):
     return out
 
 
+# Jména, která jsou zároveň běžná slova/fráze → falešné pozitivy v matcheru.
+# (kolektiv "Naše Věc" = "naše věc", "Vec" = věc, "Rest" = zbytek, ...)
+AMBIGUOUS_NAMES = {
+    "nase vec", "vec", "charakter", "idea", "rest", "pain", "supa",
+    "momo", "indy", "puerto", "smack", "kali", "ego",
+}
+
+
 def load_people():
     ent = json.loads((ROOT / ".content-cache" / "entities.json").read_text())
     people = []
@@ -57,8 +65,11 @@ def load_people():
         if e.get("type") not in ("artist", "producer", "collective"):
             continue
         t = e.get("title", "")
-        if not t or len(norm(t)) < 3:
+        nt = norm(t)
+        if not t or len(nt) < 3:
             continue
+        if nt in AMBIGUOUS_NAMES:
+            continue  # běžná fráze → přeskočit (falešné pozitivy)
         people.append({"id": e["id"], "title": t, "forms": decl_forms(t)})
     return people
 
@@ -314,7 +325,7 @@ def main():
             pub = meta.get("publishedAt", "")
             year = int(pub[:4]) if pub and len(pub) >= 4 else None
             for i, c in enumerate(out):
-                slug = slugify(f"{c.get('predicate')}-{c.get('subject','')}-{i}")
+                slug = slugify(f"{speaker}-{c.get('predicate')}-{c.get('subject','')}-{i}")
                 cid = f"claim_{slug}"
                 inferred = infer_temporal(c.get("what", ""), c.get("predicate", ""), year)
                 cm = {
@@ -361,7 +372,7 @@ def main():
                         continue
                     pred = map_predicate(c.get("what", ""))
                     inferred = infer_temporal(c.get("what", ""), pred, year)
-                    slug = slugify(f"self-{pred}-{slugify(c.get('quote',''))[:30]}")
+                    slug = slugify(f"{speaker}-self-{pred}-{slugify(c.get('quote',''))[:30]}")
                     cid = f"claim_{slug}"
                     cm = {
                         "id": cid, "type": "claim", "slug": slug,
