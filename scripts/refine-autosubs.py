@@ -161,15 +161,26 @@ def main():
                 print(f"  ✗ {title} — audio fail")
                 continue
 
-            for span in spans:
-                wav = Path(tmp) / "clip.wav"
+            # 1) extrahuj všechny wav (sériově, rychlé)
+            span_wavs = []
+            for si, span in enumerate(spans):
+                wav = Path(tmp) / f"clip_{si}.wav"
                 start = max(0, span[0]["start"] - 1)
                 end = span[-1]["end"] + 1
                 run(["ffmpeg", "-y", "-i", str(src), "-ss", str(start), "-to", str(end),
                      "-ar", "16000", "-ac", "1", str(wav)], timeout=60)
-                if not wav.exists():
-                    continue
-                txt = openrouter_transcribe(wav, REFINE_MODEL)
+                if wav.exists():
+                    span_wavs.append((span, wav))
+
+            # 2) přepiš paralelně (gpt-4o je síťová latence — 8 workerů)
+            from concurrent.futures import ThreadPoolExecutor
+            def refine_one(sw):
+                span, wav = sw
+                return span, openrouter_transcribe(wav, REFINE_MODEL)
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                results = list(ex.map(refine_one, span_wavs))
+
+            for span, txt in results:
                 if txt and txt.get("text"):
                     span[0]["text"] = txt["text"].strip()
                     span[0]["refined"] = True

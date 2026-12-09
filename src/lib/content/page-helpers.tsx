@@ -567,6 +567,27 @@ export async function EntityPage({
               </span>
             ) : null}
           </div>
+
+          {/* V rozhovoru mluví o (V2 — mentions) */}
+          {(entity.outbound?.MENTIONS || []).length > 0 && (
+            <div className="mt-6">
+              <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/35">
+                V rozhovoru mluví o
+              </span>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+                {entity.outbound.MENTIONS.map((mid: string) => {
+                  const t = entityIndex[mid];
+                  if (!t) return null;
+                  return (
+                    <a key={mid} href={t.route} className="text-sm text-white/70 hover:text-white transition-colors">
+                      {t.title}
+                      <span className="text-white/25 ml-1.5 text-xs">{getEntityLabel(t.type)}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -775,6 +796,30 @@ export async function EntityPage({
               </div>
             </section>
           )}
+
+          {/* ── Zmíněn v rozhovorech (V2 — reverse mentions) ─────────── */}
+          {(() => {
+            const mentionedIn = inboundIds.filter((bid) => entityIndex[bid]?.type === "interview");
+            if (mentionedIn.length === 0) return null;
+            return (
+              <section data-jump-section data-jump-label="Zmíněn v rozhovoru">
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                  Zmíněn v rozhovoru ({mentionedIn.length})
+                </h2>
+                <div className="flex flex-wrap gap-x-5 gap-y-1">
+                  {mentionedIn.map((mid) => {
+                    const target = entityIndex[mid];
+                    if (!target) return null;
+                    return (
+                      <a key={mid} href={target.route} className="text-sm text-[#c8962e] hover:text-white transition-colors">
+                        {target.title}
+                      </a>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
 
           {/* ── Backlinks ─────────────────────────────────────────────── */}
           {inboundIds.length > 0 && (
