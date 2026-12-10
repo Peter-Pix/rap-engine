@@ -126,6 +126,45 @@ def is_important(text, entity_names, start, total_dur):
     return score >= 4
 
 
+def get_duration(path: Path) -> float:
+    r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(path)], timeout=30)
+    try:
+        return float(r.stdout.strip()) if r and r.stdout else 0.0
+    except Exception:
+        return 0.0
+
+
+def transcribe_turbo_chunked(small: Path, chunk_sec=1400):
+    """Turbo pass s rozsekáním dlouhého audia (whisper 400 na >~25MB / ~2h).
+    Vrátí dict {"segments": [...]} jako openrouter_transcribe(verbose=True)."""
+    dur = get_duration(small)
+    if dur <= chunk_sec:
+        return openrouter_transcribe(small, TURBO_MODEL, verbose=True)
+
+    all_segs = []
+    start = 0.0
+    while start < dur:
+        end = min(start + chunk_sec, dur)
+        chunk = small.with_name(f"chunk_{int(start)}.mp3")
+        run(["ffmpeg", "-y", "-i", str(small), "-ss", str(start), "-to", str(end),
+             "-c", "copy", str(chunk)], timeout=60)
+        if not chunk.exists():
+            break
+        resp = openrouter_transcribe(chunk, TURBO_MODEL, verbose=True)
+        if resp and resp.get("segments"):
+            for s in resp["segments"]:
+                txt = (s.get("text") or "").strip()
+                if txt:
+                    all_segs.append({
+                        "start": round(start + s["start"], 2),
+                        "end": round(start + s["end"], 2),
+                        "text": txt,
+                    })
+        start = end
+    return {"segments": all_segs}
+
+
 def main():
     dirs = sorted(d for d in ENT.iterdir() if d.name.startswith("interview_"))
     if "--force" not in sys.argv:
@@ -161,8 +200,8 @@ def main():
             small = Path(tmp) / "small.mp3"
             run(["ffmpeg", "-y", "-i", str(src), "-ar", "16000", "-ac", "1", "-b:a", "24k", str(small)], timeout=120)
 
-            # 2) turbo pass (verbose_json → segmenty)
-            resp = openrouter_transcribe(small, TURBO_MODEL, verbose=True)
+            # 2) turbo pass (verbose_json → segmenty), s rozsekáním dlouhého audia
+            resp = transcribe_turbo_chunked(small)
             if not resp or not resp.get("segments"):
                 print(f"  ✗ [{i+1}/{len(dirs)}] {title} — turbo fail")
                 continue
