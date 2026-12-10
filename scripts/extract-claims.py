@@ -23,12 +23,13 @@ ENT = ROOT / "content" / "entities"
 
 KEY = None
 for line in (ROOT / ".env.local").read_text().splitlines():
-    if line.startswith("OPENROUTER_API_KEY="):
+    if line.startswith("OLLAMA_API_KEY="):
         KEY = line.split("=", 1)[1].strip().strip('"').strip("'")
         break
 
-CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL = "openai/gpt-4o"
+# Textový LLM jede přes Ollamu (OpenRouter jen na audio transkripty).
+CHAT_URL = "http://localhost:11434/v1/chat/completions"
+MODEL = "deepseek-v4-pro:cloud"
 
 SUFFIXES = ["", "a", "e", "em", "ovi", "u", "y", "i", "ou", "eho", "ovi", "ů"]
 
@@ -155,13 +156,13 @@ def extract_claim(entity_title, ctx_segments, speaker, speaker_map):
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
     }).encode()
-    req = urllib.request.Request(CHAT_URL, data=body, headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
+    req = urllib.request.Request(CHAT_URL, data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             d = json.loads(r.read().decode("utf-8", errors="ignore"))
         return d["choices"][0]["message"]["content"]
     except Exception as e:
-        print(f"    ⚠️ OpenRouter chyba: {e}")
+        print(f"    ⚠️ Ollama chyba: {e}")
         return None
 
 
@@ -187,13 +188,13 @@ def extract_self_claims(d, speaker, speaker_map):
         f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{lines}"
     )
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1}).encode()
-    req = urllib.request.Request(CHAT_URL, data=body, headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
+    req = urllib.request.Request(CHAT_URL, data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             d2 = json.loads(r.read().decode("utf-8", errors="ignore"))
         return d2["choices"][0]["message"]["content"]
     except Exception as e:
-        print(f"    ⚠️ self-claims OpenRouter chyba: {e}")
+        print(f"    ⚠️ self-claims Ollama chyba: {e}")
         return None
 
 
