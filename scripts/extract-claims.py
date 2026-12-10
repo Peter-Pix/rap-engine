@@ -104,7 +104,7 @@ def group_events(mentions, gap=25.0):
     return events
 
 
-def context_window(segments, ts, before=15.0, after=25.0):
+def context_window(segments, ts, before=30.0, after=40.0):
     return [s for s in segments if ts - before <= s["start"] <= ts + after]
 
 
@@ -176,7 +176,7 @@ def extract_self_claims(d, speaker, speaker_map):
     used = 0
     sel = []
     for s in rec:
-        if used + len(s["text"]) > 20000:
+        if used + len(s["text"]) > 40000:
             break
         sel.append(s)
         used += len(s["text"])
