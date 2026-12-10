@@ -38,6 +38,7 @@ interface ArtistEntity {
   id: string;
   type: string;
   title?: string;
+  image?: string;
 }
 
 type Entities = Record<string, TrackEntity | AlbumEntity | ArtistEntity>;
@@ -119,7 +120,7 @@ export function pickFeaturedTracks(entities: Entities, graph: Graph | null): Fea
       slug: t.slug,
       title: t.title,
       deezerId: w.deezerId,
-      image: t.image ?? album?.image ?? undefined,
+      image: t.image ?? album?.image ?? artist?.image ?? undefined,
       artistTitle: artist?.title,
       year: t.publishedAt ? t.publishedAt.slice(0, 4) : undefined,
     };
