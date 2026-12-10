@@ -7,6 +7,8 @@ import { SearchBar } from "@/components/search/SearchBar";
 import { isSceneCity } from "@/lib/content/scene-locations";
 import { TrendingArtists, type ArtistTile } from "@/components/homepage/TrendingArtists";
 import { TrendingAlbums, type AlbumTile } from "@/components/homepage/TrendingAlbums";
+import { FeaturedTracks } from "@/components/homepage/FeaturedTracks";
+import { pickFeaturedTracks } from "@/lib/content/featured-tracks";
 import { DiscoverScene, type CityTile, type LabelTile } from "@/components/homepage/DiscoverScene";
 import { RecentFeed, type FeedItem } from "@/components/homepage/RecentFeed";
 import WhatsNew from "@/components/homepage/WhatsNew";
@@ -377,6 +379,11 @@ export default function HomePage() {
     graph,
   ).slice(0, 6);
 
+  const featuredTracks = pickFeaturedTracks(
+    entities as unknown as Parameters<typeof pickFeaturedTracks>[0],
+    graph as Parameters<typeof pickFeaturedTracks>[1],
+  );
+
   const { cities, labels } = buildCitiesAndLabels(
     entities as unknown as Record<string, FlatEntity>,
     graph,
@@ -473,6 +480,11 @@ export default function HomePage() {
          TRENDUJÍCÍ INTERPRETI
          ═══════════════════════════════════════════════════════════════ */}
       <TrendingArtists artists={trendingArtists} />
+
+      {/* ═══════════════════════════════════════════════════════════════
+         DNES HRAJEM — featured tracks (30s Deezer preview)
+         ═══════════════════════════════════════════════════════════════ */}
+      <FeaturedTracks tracks={featuredTracks} />
 
       {/* ═══════════════════════════════════════════════════════════════
          TRENDUJÍCÍ ALBA
