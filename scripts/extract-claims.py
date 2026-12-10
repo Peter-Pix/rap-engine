@@ -182,8 +182,13 @@ def extract_self_claims(d, speaker, speaker_map):
         used += len(s["text"])
     lines = "\n".join(s["text"] for s in sel)
     prompt = (
-        f"Tohle jsou pasáže, kde mluví řečník ({speaker}). Vytáhni JEN fakta, která řečník říká o SOBĚ: "
-        f"věk (kolik mu je), odkud je (město/země), kdy začal rapovat, jak dlouho se tomu věnuje, první album/deska. "
+        f"Tohle jsou pasáže, kde mluví řečník ({speaker}). Vytáhni MAXIMÁLNĚ 10 faktů, která řečník říká O SOBĚ a která se týkají VÝHRADNĚ:\n"
+        f"- věk (kolik mu je)\n"
+        f"- odkud je (město/země původu)\n"
+        f"- kdy začal rapovat / jak dlouho se věnuje rapu\n"
+        f"- první album/deska\n"
+        f"NEVYTÁHNUJ nic jiného — žádné historky, názory, koníčky (box, TikTok apod.), tým, manažery, běžné věty. "
+        f"Pokud tam taková fakta nejsou, vrať prázdné pole []. "
         f"quote = doslovný úryvek, what = co tvrdí (krátce).\n"
         f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{lines}"
     )
@@ -362,7 +367,7 @@ def main():
                 except Exception:
                     self_claims = []
                 written = 0
-                for c in self_claims:
+                for c in self_claims[:12]:  # tvrdý strop — Ollama je verbózní
                     if not fuzzy_in_text(c.get("quote", ""), full_text):
                         continue
                     pred = map_predicate(c.get("what", ""))
