@@ -46,7 +46,7 @@ function getSceneCities(): MapCity[] {
 
     const cityArtists = all.filter(
       (e) =>
-        e.type === "artist" &&
+        (e.type === "artist" || e.type === "producer") &&
         (e.outbound?.["ORIGINATES_FROM"]?.includes(id) ||
           e.outbound?.["RELATED_TO"]?.includes(id)),
     );

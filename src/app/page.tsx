@@ -131,9 +131,9 @@ function buildCitiesAndLabels(
 
   for (const e of graph) {
     if (e.relation === "ORIGINATES_FROM") {
-      // Jen artisti — ne alba/producenti/labely (jinak se čísla liší od mapy).
+      // Interpreti + producenti (lidé scény) — ne alba/labely/kolektivy.
       const fromEntity = entities[e.from];
-      if (fromEntity && fromEntity.type === "artist") {
+      if (fromEntity && (fromEntity.type === "artist" || fromEntity.type === "producer")) {
         artistByLocation[e.to] = (artistByLocation[e.to] ?? 0) + 1;
       }
     }
