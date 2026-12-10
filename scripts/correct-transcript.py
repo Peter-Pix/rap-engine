@@ -118,10 +118,10 @@ def llm_correct(text, names, examples):
         "Jsi korektor českého/slovenského rapového přepisu (výstup z whisper ASR). "
         "Najdi a oprav chyby přepisu:\n"
         "- zkomolená jména interpretů (viz seznam kanonických jmen)\n"
-        "- spolykané slabiky/prefixy (např. 'dávalo' místo 'vydávalo')\n"
+        "- spolykané slabiky/prefixy (např. 'dával' místo 'vydával') — opravuj do GRAMATICKY SPRÁVNÉHO tvaru s ohledem na rod/pád podstatného jména (např. 'vydával ten Timber Lake Trap', NE 'vydávalo')\n"
         "- nesmyslná slova ve větách, která ruší smysl\n"
         "- chybně rozpoznaná anglická slova (feat, track, beat, EP…)\n"
-        "NEOPRAVUJ slang, hovorovou řeč ani gramatiku řečníka. Měň JEN evidentní chyby ASR.\n"
+        "NEOPRAVUJ slang, hovorovou řeč ani gramatiku řečníka. Měň JEN evidentní chyby ASR, a to do správného českého/slovenského tvaru.\n"
         "Vrať JEN JSON pole oprav: [{\"wrong\":\"<přesné znění v textu>\",\"right\":\"<oprava>\"}]\n"
         "Pokud nic, vrať [].\n\n"
         f"KANONICKÁ JMÉNA: {names}\n"
@@ -152,6 +152,28 @@ def apply_llm(text, corrections):
     for wrong, right in corrections:
         text = re.sub(r"(?<![a-zA-Z0-9])" + re.escape(wrong) + r"(?![a-zA-Z0-9])", right, text)
     return text
+
+
+def now():
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def tag_transcript(data, layers):
+    """Přidá/aktualizuje metadata o zpracování (model/fáze/verze)."""
+    meta = data.setdefault("_meta", {})
+    meta["pipeline"] = "transcribe-smart"
+    meta.setdefault("asrModel", "openai/whisper-large-v3-turbo")
+    meta.setdefault("refineModel", "openai/gpt-4o-transcribe")
+    meta.setdefault("diarization", "assemblyai")
+    corr = meta.setdefault("corrections", [])
+    for l in layers:
+        if l not in corr:
+            corr.append(l)
+    meta["version"] = meta.get("version", 0) + 1
+    meta["updatedAt"] = now()
+    meta.setdefault("createdAt", now())
+    return data
 
 
 def main():
@@ -189,6 +211,8 @@ def main():
         if changed:
             total += changed
             if WRITE:
+                layers = ["artist-aliases", "asr-dictionary"] + (["ollama:" + OLLAMA_MODEL] if LLM else [])
+                tag_transcript(data, layers)
                 t.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
             print(f"  {'✍️ ' if WRITE else '🔎 '}{d.name}: {changed} segmentů")
     print(f"\nCelkem segmentů s opravou: {total}" + (" (zapsáno)" if WRITE else " (dry-run)"))

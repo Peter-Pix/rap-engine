@@ -5006,5 +5006,14 @@
       "text": "C"
     }
   ],
-  "refinedCount": 0
+  "refinedCount": 0,
+  "_meta": {
+    "pipeline": "transcribe-smart",
+    "asrModel": "openai/whisper-large-v3-turbo",
+    "refineModel": "openai/gpt-4o-transcribe",
+    "diarization": "assemblyai",
+    "corrections": [],
+    "version": 0,
+    "createdAt": "2026-12-10T00:56:48.045106+00:00"
+  }
 }

@@ -7330,5 +7330,14 @@
       "text": "FaceTime."
     }
   ],
-  "refinedCount": 94
+  "refinedCount": 94,
+  "_meta": {
+    "pipeline": "transcribe-smart",
+    "asrModel": "openai/whisper-large-v3-turbo",
+    "refineModel": "openai/gpt-4o-transcribe",
+    "diarization": null,
+    "corrections": [],
+    "version": 0,
+    "createdAt": "2026-12-10T00:56:47.992499+00:00"
+  }
 }

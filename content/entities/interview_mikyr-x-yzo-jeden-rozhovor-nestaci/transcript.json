@@ -11386,5 +11386,14 @@
       "text": "vole."
     }
   ],
-  "refinedCount": 230
+  "refinedCount": 230,
+  "_meta": {
+    "pipeline": "transcribe-smart",
+    "asrModel": "openai/whisper-large-v3-turbo",
+    "refineModel": "openai/gpt-4o-transcribe",
+    "diarization": "assemblyai",
+    "corrections": [],
+    "version": 0,
+    "createdAt": "2026-12-10T00:56:47.900115+00:00"
+  }
 }

@@ -4259,5 +4259,14 @@
       "text": "sedět Co třeba si myslíš o Karlovi"
     }
   ],
-  "refinedCount": 88
+  "refinedCount": 88,
+  "_meta": {
+    "pipeline": "transcribe-smart",
+    "asrModel": "openai/whisper-large-v3-turbo",
+    "refineModel": "openai/gpt-4o-transcribe",
+    "diarization": "assemblyai",
+    "corrections": [],
+    "version": 0,
+    "createdAt": "2026-12-10T00:56:47.834829+00:00"
+  }
 }

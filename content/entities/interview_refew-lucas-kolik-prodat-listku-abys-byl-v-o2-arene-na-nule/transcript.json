@@ -15988,5 +15988,14 @@
       "text": "Ciao"
     }
   ],
-  "refinedCount": 282
+  "refinedCount": 282,
+  "_meta": {
+    "pipeline": "transcribe-smart",
+    "asrModel": "openai/whisper-large-v3-turbo",
+    "refineModel": "openai/gpt-4o-transcribe",
+    "diarization": "assemblyai",
+    "corrections": [],
+    "version": 0,
+    "createdAt": "2026-12-10T00:56:47.978444+00:00"
+  }
 }
