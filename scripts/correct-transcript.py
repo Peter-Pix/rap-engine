@@ -194,21 +194,36 @@ def main():
     for d in dirs:
         t = d / "transcript.json"
         data = json.loads(t.read_text())
-        changed = 0
-        for s in data.get("segments", []):
+        segs = data.get("segments", [])
+        before = json.dumps([s.get("text", "") for s in segs], ensure_ascii=False)
+        # 1. Deterministická vrstva (jména + slovník) — per segment, rychlé
+        for s in segs:
             txt = s.get("text", "")
             if not txt:
                 continue
-            new = apply_artist_names(txt, exact)
-            new = apply_dict(new, phrases, words)
-            if LLM:
-                corr = llm_correct(new, names, examples)
-                if corr:
-                    new = apply_llm(new, corr)
-            if new != txt:
-                s["text"] = new
-                changed += 1
-        if changed:
+            s["text"] = apply_dict(apply_artist_names(txt, exact), phrases, words)
+        # 2. LLM pass — na chunky (NE per segment, jinak tisíce callů)
+        if LLM:
+            corrections = []
+            chunk = ""
+            for s in segs:
+                t_ = s.get("text", "")
+                if not t_:
+                    continue
+                if len(chunk) + len(t_) > 8000 and chunk:
+                    corrections += llm_correct(chunk, names, examples)
+                    chunk = t_
+                else:
+                    chunk += "\n" + t_
+            if chunk:
+                corrections += llm_correct(chunk, names, examples)
+            if corrections:
+                for s in segs:
+                    s["text"] = apply_llm(s.get("text", ""), corrections)
+        # 3. Spočítat změny
+        after = json.dumps([s.get("text", "") for s in segs], ensure_ascii=False)
+        if after != before:
+            changed = sum(1 for s in segs if s.get("text", ""))
             total += changed
             if WRITE:
                 layers = ["artist-aliases", "asr-dictionary"] + (["ollama:" + OLLAMA_MODEL] if LLM else [])
