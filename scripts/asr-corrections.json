@@ -1,0 +1,18 @@
+{
+  "_comment": "Obecný korekční slovník ASR chyb (whisper) — 'špatně' → 'správně'. Deterministicky se aplikují jen JEDNOZNAČNÉ fráze (celé sousloví, aby nedocházelo k chybným náhradám). Kontextově závislé opravy (dávalo→vydávalo mimo hudební kontext apod.) řeší LLM pass v correct-transcript.py — tady jen jasné případy.",
+  "phrases": {
+    "se mi dávalo": "se mi vydávalo",
+    "se mu dávalo": "se mu vydávalo",
+    "se jí dávalo": "se jí vydávalo",
+    "dávalo ten": "vydávalo ten"
+  },
+  "words": {
+    "feets": "feats",
+    "feetsy": "featy",
+    "fýty": "featy",
+    "traků": "tracků",
+    "trak": "track",
+    "bítmaker": "beatmaker",
+    "bítmakerem": "beatmakerem"
+  }
+}
