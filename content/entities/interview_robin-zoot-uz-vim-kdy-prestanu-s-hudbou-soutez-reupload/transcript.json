@@ -2236,7 +2236,7 @@
     {
       "start": 1207.12,
       "end": 1212.88,
-      "text": "ťuk ťuk, ťuky ťuk, dobrý den, tedy"
+      "text": "ťuk ťuk, ťuky ťuk, dobrý den, Tedy"
     },
     {
       "start": 1215.96,
@@ -4189,7 +4189,7 @@
     {
       "start": 2198.12,
       "end": 2203.6,
-      "text": "sloku, aby prostě ne prostě já s Yzem"
+      "text": "sloku, aby prostě ne prostě já s Yzomandias"
     },
     {
       "start": 2200.68,
@@ -4722,7 +4722,7 @@
     {
       "start": 2469.76,
       "end": 2475.92,
-      "text": "Viktorem, s Yzem, s Nickem a je natolik"
+      "text": "Viktorem, s Yzomandias, s Nickem a je natolik"
     },
     {
       "start": 2472.92,
@@ -6828,7 +6828,7 @@
     {
       "start": 3560.76,
       "end": 3567.76,
-      "text": "To říkal právě Sergej Barracuda.",
+      "text": "To říkal právě Sergei Barracuda Barracuda.",
       "refined": true
     },
     {
@@ -7057,7 +7057,7 @@
     {
       "start": 3686.4,
       "end": 3690.08,
-      "text": "jsem dostala tedy to jako"
+      "text": "jsem dostala Tedy to jako"
     },
     {
       "start": 3688.2,
@@ -7336,8 +7336,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": null,
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.992499+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.992499+00:00",
+    "updatedAt": "2026-12-10T12:07:49.366294+00:00"
   }
 }

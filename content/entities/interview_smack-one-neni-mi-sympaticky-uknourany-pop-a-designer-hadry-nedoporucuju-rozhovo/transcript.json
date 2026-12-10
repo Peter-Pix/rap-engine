@@ -6056,7 +6056,7 @@
     {
       "start": 2754.16,
       "end": 2760.76,
-      "text": "eh, buď tedy něco jsem nebo něčím se"
+      "text": "eh, buď Tedy něco jsem nebo něčím se"
     },
     {
       "start": 2760.76,
@@ -6917,8 +6917,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:48.016213+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:48.016213+00:00",
+    "updatedAt": "2026-12-10T12:07:49.624704+00:00"
   }
 }

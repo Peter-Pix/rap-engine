@@ -1229,7 +1229,7 @@
     {
       "start": 750.46,
       "end": 752.1,
-      "text": "Teď to promazáváš, tedy on chce po mně."
+      "text": "Teď to promazáváš, Tedy on chce po mně."
     },
     {
       "start": 752.66,
@@ -4613,7 +4613,7 @@
     {
       "start": 3316.59,
       "end": 3320.76,
-      "text": "feedback na moji desku, na Vyčovým kanálu tedy, ale na Facebooku"
+      "text": "feedback na moji desku, na Vyčovým kanálu Tedy, ale na Facebooku"
     },
     {
       "start": 3320.76,
@@ -4727,8 +4727,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.878554+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.878554+00:00",
+    "updatedAt": "2026-12-10T12:07:48.467712+00:00"
   }
 }

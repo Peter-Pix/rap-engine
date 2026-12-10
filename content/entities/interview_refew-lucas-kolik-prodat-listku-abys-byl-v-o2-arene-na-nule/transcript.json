@@ -1304,7 +1304,7 @@
     {
       "start": 549.72,
       "end": 586.48,
-      "text": "A já jsem prostě jako, já tam jako ale nejdu. A ještě maniak, jakože jdeme cvičit a cvičím 8x denně, ty píčo, a odpálím si rameno. A potom, jim maso, ne, nejím maso, jsem vegan. Já mám to jako bohužel taky, je to pain, je to pain. Proto se na to ptám, protože i pro mě to je téma právě. Hrozně lidí vždycky říká, já jsem schizofrenik nebo já mám hrozně moc osobností, ale já mám fakt jakože reálně třeba deset osobností, ale úplně odlišné. Jakože jeden den se budí jako kuchař a druhý den jako kuchař, co dělá Reelska z receptama a druhý den někdo, kdo vypadá. Já třeba když jsem dělal fakt reálně ty Reelska na Instagram, jako o tom vaření, mě to fakt bavilo.",
+      "text": "A já jsem prostě jako, já tam jako ale nejdu. A ještě Maniak, jakože jdeme cvičit a cvičím 8x denně, ty píčo, a odpálím si rameno. A potom, jim maso, ne, nejím maso, jsem vegan. Já mám to jako bohužel taky, je to pain, je to pain. Proto se na to ptám, protože i pro mě to je téma právě. Hrozně lidí vždycky říká, já jsem schizofrenik nebo já mám hrozně moc osobností, ale já mám fakt jakože reálně třeba deset osobností, ale úplně odlišné. Jakože jeden den se budí jako kuchař a druhý den jako kuchař, co dělá Reelska z receptama a druhý den někdo, kdo vypadá. Já třeba když jsem dělal fakt reálně ty Reelska na Instagram, jako o tom vaření, mě to fakt bavilo.",
       "refined": true
     },
     {
@@ -6654,7 +6654,7 @@
     {
       "start": 2839.28,
       "end": 2842.84,
-      "text": "Když prostě byla ká hypnik ten, kdo a Yzak udělali spolu projekt Bim.",
+      "text": "Když prostě byla ká hypnik ten, kdo a Yzomandias udělali spolu projekt Bim.",
       "refined": true
     },
     {
@@ -14546,7 +14546,7 @@
     {
       "start": 5958.24,
       "end": 5991.6,
-      "text": "pár let dozadu jsem byl degeš, já jsem neměl ani občanku několik měsíců, že jsem byl prostě úplně degeš, exekuce na zdravotní, prostě pak jsem byl úplně degeš. A teďka najednou, že máš baráky, několik aut a tedy, tak to přesně něco stojí, protože to nemám odkud brát od někoho jiného, všechno si to dělám sám. A nejsem žádný pamppodnikatel, takže samozřejmě ty love jsou zapotřebí. Takže někdy přemýšlíš nad něčím, co jako vzít, nevzít, ale už nejsem podle mě tak v prdeli v rámci třeba těch spoluprací. A když už udělám sračku, tak o tom ví jenom mý kámoši. To je to nejlepší. Kluci, kdo vytvořil víc konfliktu mezi váma?",
+      "text": "pár let dozadu jsem byl degeš, já jsem neměl ani občanku několik měsíců, že jsem byl prostě úplně degeš, exekuce na zdravotní, prostě pak jsem byl úplně degeš. A teďka najednou, že máš baráky, několik aut a Tedy, tak to přesně něco stojí, protože to nemám odkud brát od někoho jiného, všechno si to dělám sám. A nejsem žádný pamppodnikatel, takže samozřejmě ty love jsou zapotřebí. Takže někdy přemýšlíš nad něčím, co jako vzít, nevzít, ale už nejsem podle mě tak v prdeli v rámci třeba těch spoluprací. A když už udělám sračku, tak o tom ví jenom mý kámoši. To je to nejlepší. Kluci, kdo vytvořil víc konfliktu mezi váma?",
       "refined": true
     },
     {
@@ -15994,8 +15994,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.978444+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.978444+00:00",
+    "updatedAt": "2026-12-10T12:07:49.248290+00:00"
   }
 }

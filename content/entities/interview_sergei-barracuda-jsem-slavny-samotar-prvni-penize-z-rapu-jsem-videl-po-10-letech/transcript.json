@@ -53,7 +53,7 @@
     {
       "start": 36.96,
       "end": 44.48,
-      "text": "dnešním hostem je Sergej"
+      "text": "dnešním hostem je Sergei Barracuda"
     },
     {
       "start": 39.96,
@@ -1716,7 +1716,7 @@
     {
       "start": 1190.48,
       "end": 1202.56,
-      "text": "generovat skvělé výsledky a MPC je strašně basic věc. Tam jsi omezený na rytmus a na arpeggia, které prostě v softwaru si můžeš naklikat cokoliv.",
+      "text": "generovat skvělé výsledky a MPC je strašně basic věc. Tam jsi omezený na Rytmus a na arpeggia, které prostě v softwaru si můžeš naklikat cokoliv.",
       "refined": true
     },
     {
@@ -1757,7 +1757,7 @@
     {
       "start": 1218.92,
       "end": 1260.44,
-      "text": "Aby se to nejvíc podobalo starému memphis rapu a mělo to ty pravidla toho memphis rapu. Ne aby to bylo moc přestřelené. Vy jste minulé v podcastu říkali, že Sergej je lepší raper než producent, ale reálně to, jak jsem dělal svou desku 713 až na věky, jsem dělal schválně. Reálně doma, co dělám a co nikdo neví, já dělám score do filmu. Já dělám score do seriálu, já dělám score pro brandy, co chtějí mít lookbook. Já všechno tohle umím. Já umím afrotrap beaty, já umím EDM beaty. Tohle všechno dělám a jediný, kdo o tom ví, je moje přítelkyně a můj nejbližší kruh. Reálně jsem nic z toho nedával nabídce.",
+      "text": "Aby se to nejvíc podobalo starému memphis rapu a mělo to ty pravidla toho memphis rapu. Ne aby to bylo moc přestřelené. Vy jste minulé v podcastu říkali, že Sergei Barracuda je lepší raper než producent, ale reálně to, jak jsem dělal svou desku 713 až na věky, jsem dělal schválně. Reálně doma, co dělám a co nikdo neví, já dělám score do filmu. Já dělám score do seriálu, já dělám score pro brandy, co chtějí mít lookbook. Já všechno tohle umím. Já umím afrotrap beaty, já umím EDM beaty. Tohle všechno dělám a jediný, kdo o tom ví, je moje přítelkyně a můj nejbližší kruh. Reálně jsem nic z toho nedával nabídce.",
       "refined": true
     },
     {
@@ -2599,7 +2599,7 @@
     {
       "start": 1809.8,
       "end": 1816.04,
-      "text": "Sergej B a tohle jsem já v reálném"
+      "text": "Sergei Barracuda B a tohle jsem já v reálném"
     },
     {
       "start": 1824.8,
@@ -2614,7 +2614,7 @@
     {
       "start": 1832.4,
       "end": 1839.0,
-      "text": "Kdo je Sergej Barakuda Kdo je Erik"
+      "text": "Kdo je Sergei Barracuda Barakuda Kdo je Erik"
     },
     {
       "start": 1836.44,
@@ -4216,8 +4216,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:48.004977+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:48.004977+00:00",
+    "updatedAt": "2026-12-10T12:07:49.534903+00:00"
   }
 }

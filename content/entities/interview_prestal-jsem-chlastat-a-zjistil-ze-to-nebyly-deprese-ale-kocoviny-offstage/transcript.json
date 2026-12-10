@@ -816,7 +816,7 @@
     {
       "start": 384.0,
       "end": 424.56,
-      "text": "A potom na začátku desátejch let, když jsi připojil k ty Někdy, a když jsi začal předpokládám, že v podobnou dobu felit víc i s Katem, tedy s Defem, z Chaos, kterýho si zmínil, to muselo být asi velký, že najednou jsi v té první lize nebo v té přední lize toho českého rapu. To jsem tam asi nebyl, ale už jsem se s nima poznal od 2011, ale Kato mě v roce 2010, když jsem vydal první desku Turbulence negativních dobů, takhle ještě sám, tak mu to nějak radímu dál a Kato za mnou přišel na otvíráku někde, že ho to baví a pro mě to bylo úplně jako, že klepal a člověk, kterýho posloucháš od deseti let, za toho přijde a ocení jako tvoji hudbu. Takže já jsem...",
+      "text": "A potom na začátku desátejch let, když jsi připojil k ty Někdy, a když jsi začal předpokládám, že v podobnou dobu felit víc i s Katem, Tedy s Defem, z Chaos, kterýho si zmínil, to muselo být asi velký, že najednou jsi v té první lize nebo v té přední lize toho českého rapu. To jsem tam asi nebyl, ale už jsem se s nima poznal od 2011, ale Kato mě v roce 2010, když jsem vydal první desku Turbulence negativních dobů, takhle ještě sám, tak mu to nějak radímu dál a Kato za mnou přišel na otvíráku někde, že ho to baví a pro mě to bylo úplně jako, že klepal a člověk, kterýho posloucháš od deseti let, za toho přijde a ocení jako tvoji hudbu. Takže já jsem...",
       "refined": true
     },
     {
@@ -827,7 +827,7 @@
     {
       "start": 391.44,
       "end": 396.28,
-      "text": "tedy s Defem s chaos, který ho zmínil,"
+      "text": "Tedy s Defem s chaos, který ho zmínil,"
     },
     {
       "start": 396.28,
@@ -842,7 +842,7 @@
     {
       "start": 403.0,
       "end": 409.52,
-      "text": "nima jako poznal v 2011, ale kato mě v"
+      "text": "nima jako poznal v 2011, ale Kato mě v"
     },
     {
       "start": 407.6,
@@ -4934,8 +4934,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.952623+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.952623+00:00",
+    "updatedAt": "2026-12-10T12:07:49.019319+00:00"
   }
 }

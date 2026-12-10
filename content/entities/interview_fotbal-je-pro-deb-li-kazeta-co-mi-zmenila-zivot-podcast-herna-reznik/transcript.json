@@ -53,7 +53,7 @@
     {
       "start": 19.12,
       "end": 23.4,
-      "text": "protže já jsem neměl rytmus nic. Prostě"
+      "text": "protže já jsem neměl Rytmus nic. Prostě"
     },
     {
       "start": 20.84,
@@ -213,7 +213,7 @@
     {
       "start": 71.4,
       "end": 75.24,
-      "text": "Marty Paul aka řezník. Vítám tě u nás."
+      "text": "Marty Paul aka Řezník. Vítám tě u nás."
     },
     {
       "start": 74.36,
@@ -7854,8 +7854,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.840876+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.840876+00:00",
+    "updatedAt": "2026-12-10T12:07:48.135980+00:00"
   }
 }

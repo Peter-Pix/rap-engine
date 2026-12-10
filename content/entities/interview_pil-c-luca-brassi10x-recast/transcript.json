@@ -28,7 +28,7 @@
     {
       "start": 26.19,
       "end": 31.55,
-      "text": "Čiže 2020.  2020 a 1021.  No, tak to...  Což si jlu, koľko jsme rokov tedy?"
+      "text": "Čiže 2020.  2020 a 1021.  No, tak to...  Což si jlu, koľko jsme rokov Tedy?"
     },
     {
       "start": 32.91,
@@ -2362,7 +2362,7 @@
     {
       "start": 4538.4,
       "end": 4640.5,
-      "text": "O polnoci by chceme dať limitku tisíc kusov CDček a dvojCDčko, že aj vojna, aj brat. Vieš, vojna nevyšla vôbec na CDčku. My sme išli krstiť vojnu. Na USBčku, telefón. Už počas toho, jak sme to krstili. Aha, my nemáme CDčko, čo máme po krsti. A chytí len nejakú prilbu, čo má na hlave, niekto z publika separ oblial. Ste mali telefón, na speňa Spotify stránku obliať. Vidíš, to teraz si mudrý, tedy si mal byť na stéži. Ja som tam nebol, takže vidíš, to zachránil by som situáciu. No takže spúšťa sa predpredaj CDs tisíc kusov, podpisaná limitka, očislovaná dokonca každé CDčko, každé CDčko, ktorý má pribalány poster, ten cover z brata, čo je veľmi peknúčký, do detských zbičiek na steny. A zároveň sa spúšťa merch, tričko biele, čierne, jedna mikina a spúšťa sa 300 kusov vinylu, vojna a brat naraz. Dvorvinyl, z jednej strany vojna, z druhej strany brat. Nice, to je dobré, to sa mi ľúbi. Ale malo by to dneska o polnoci. Ale kde? Na Rukahore. Tak dúfam, že išli to rešiť, dúfam, že to je spustené. Teraz akorát panicky odišiel s telefonom, takže uvidíme, či to procne. Určite bude to spustené, ale bude to objednávka 2-3 týždne. Mali by ste robiť ešte malý pin. Jak to bol, pan Temnoty? Šaňopin. Malý odznačík, že pan Temnoty. Kedy finále NBA? Kedy? Od druhej. Máte čas ešte. Poďme aj doma. Kurs na tú Indiánu. Škoda toho New Yorku. Škoda toho tých Knicks. Na ním treba, ty už obrať kom. Ale mesto tým žilo New York strašne. Tam veľmi žijú, to je pravda.",
+      "text": "O polnoci by chceme dať limitku tisíc kusov CDček a dvojCDčko, že aj vojna, aj brat. Vieš, vojna nevyšla vôbec na CDčku. My sme išli krstiť vojnu. Na USBčku, telefón. Už počas toho, jak sme to krstili. Aha, my nemáme CDčko, čo máme po krsti. A chytí len nejakú prilbu, čo má na hlave, niekto z publika Separ oblial. Ste mali telefón, na speňa Spotify stránku obliať. Vidíš, to teraz si mudrý, Tedy si mal byť na stéži. Ja som tam nebol, takže vidíš, to zachránil by som situáciu. No takže spúšťa sa predpredaj CDs tisíc kusov, podpisaná limitka, očislovaná dokonca každé CDčko, každé CDčko, ktorý má pribalány poster, ten cover z brata, čo je veľmi peknúčký, do detských zbičiek na steny. A zároveň sa spúšťa merch, tričko biele, čierne, jedna mikina a spúšťa sa 300 kusov vinylu, vojna a brat naraz. Dvorvinyl, z jednej strany vojna, z druhej strany brat. Nice, to je dobré, to sa mi ľúbi. Ale malo by to dneska o polnoci. Ale kde? Na Rukahore. Tak dúfam, že išli to rešiť, dúfam, že to je spustené. Teraz akorát panicky odišiel s telefonom, takže uvidíme, či to procne. Určite bude to spustené, ale bude to objednávka 2-3 týždne. Mali by ste robiť ešte malý pin. Jak to bol, pan Temnoty? Šaňopin. Malý odznačík, že pan Temnoty. Kedy finále NBA? Kedy? Od druhej. Máte čas ešte. Poďme aj doma. Kurs na tú Indiánu. Škoda toho New Yorku. Škoda toho tých Knicks. Na ním treba, ty už obrať kom. Ale mesto tým žilo New York strašne. Tam veľmi žijú, to je pravda.",
       "refined": true
     },
     {
@@ -3068,7 +3068,7 @@
     {
       "start": 5841.57,
       "end": 5845.53,
-      "text": "A normálně tedy se mi dostalo, že něčo tam je.  Nevedel jsem se pohnout."
+      "text": "A normálně Tedy se mi dostalo, že něčo tam je.  Nevedel jsem se pohnout."
     },
     {
       "start": 5845.62,
@@ -3428,8 +3428,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": null,
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.943976+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.943976+00:00",
+    "updatedAt": "2026-12-10T12:07:48.924991+00:00"
   }
 }

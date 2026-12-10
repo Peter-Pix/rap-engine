@@ -594,7 +594,7 @@
     {
       "start": 1238.28,
       "end": 1245.44,
-      "text": "měl jsi teď společný track s Janou Kiršner a tedy."
+      "text": "měl jsi teď společný track s Janou Kiršner a Tedy."
     },
     {
       "start": 1246.14,
@@ -1277,7 +1277,7 @@
     {
       "start": 2352.48,
       "end": 2375.76,
-      "text": "Ale jako tak Monika mi dala ten největší respekt tím, že tam udělala sloku. Ale já si myslím, že nic nechybí, jako spíš všechno to, nebo jako globálně asi ano, jako samozřejmě, že jako umím si představit spoustu věcí, ne jako od někoho z Čech, že by udělal nějakej track, já nevím, doktoras pěto sumge, že by napsal jako cigánský sen, jak udělal rytmus, jako umím si představit, že by...",
+      "text": "Ale jako tak Monika mi dala ten největší respekt tím, že tam udělala sloku. Ale já si myslím, že nic nechybí, jako spíš všechno to, nebo jako globálně asi ano, jako samozřejmě, že jako umím si představit spoustu věcí, ne jako od někoho z Čech, že by udělal nějakej track, já nevím, doktoras pěto sumge, že by napsal jako cigánský sen, jak udělal Rytmus, jako umím si představit, že by...",
       "refined": true
     },
     {
@@ -1490,8 +1490,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.847714+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.847714+00:00",
+    "updatedAt": "2026-12-10T12:07:48.182034+00:00"
   }
 }

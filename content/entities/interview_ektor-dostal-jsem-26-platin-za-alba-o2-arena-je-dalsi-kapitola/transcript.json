@@ -2095,7 +2095,7 @@
     {
       "start": 1211.44,
       "end": 1256.08,
-      "text": "Hrozněkrát chodila furt rest a oni freestylovali, ale on vlastně jako nerepoval. Ale třeba Smechuvtrek, kámo, Smech repuje díl než já, Rest repuje taky díl než já, Sergej repuje díl, Iso repuje díl než já. Vlastně třeba Smechuvtrek jsem si teďka nedávno vzpomněl, že jsem ještě, já jsem bydlel předtím v Dobřichovicích za Prahou, ještě než jsem se přestěhoval v 18 do Prahy, tak mi vlastně přistál na kompu jako Smechuvtrek, což byl diss na ideu, to kroubůranu. To mi přivez jako týpek od WBOje, jako můj soused ze sídláků, jako že ať si to poslechnu, že co si o tom myslím.",
+      "text": "Hrozněkrát chodila furt rest a oni freestylovali, ale on vlastně jako nerepoval. Ale třeba Smechuvtrek, kámo, Smech repuje díl než já, Rest repuje taky díl než já, Sergei Barracuda repuje díl, Iso repuje díl než já. Vlastně třeba Smechuvtrek jsem si teďka nedávno vzpomněl, že jsem ještě, já jsem bydlel předtím v Dobřichovicích za Prahou, ještě než jsem se přestěhoval v 18 do Prahy, tak mi vlastně přistál na kompu jako Smechuvtrek, což byl diss na ideu, to kroubůranu. To mi přivez jako týpek od WBOje, jako můj soused ze sídláků, jako že ať si to poslechnu, že co si o tom myslím.",
       "refined": true
     },
     {
@@ -2131,7 +2131,7 @@
     {
       "start": 1233.16,
       "end": 1236.96,
-      "text": "Sergej rapuje dýl Yzo rapuje dýl než já"
+      "text": "Sergei Barracuda rapuje dýl Yzo rapuje dýl než já"
     },
     {
       "start": 1238.52,
@@ -4265,8 +4265,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.834829+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.834829+00:00",
+    "updatedAt": "2026-12-10T12:07:48.066068+00:00"
   }
 }

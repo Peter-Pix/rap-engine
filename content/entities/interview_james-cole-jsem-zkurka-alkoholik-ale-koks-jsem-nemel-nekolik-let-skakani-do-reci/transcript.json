@@ -12058,7 +12058,7 @@
     {
       "start": 6703.28,
       "end": 6704.36,
-      "text": "Že jsi tedy nějak počoval"
+      "text": "Že jsi Tedy nějak počoval"
     },
     {
       "start": 6704.36,
@@ -13244,8 +13244,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.851520+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.851520+00:00",
+    "updatedAt": "2026-12-10T12:07:48.255802+00:00"
   }
 }

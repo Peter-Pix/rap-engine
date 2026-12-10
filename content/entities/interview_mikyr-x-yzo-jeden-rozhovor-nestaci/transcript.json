@@ -3950,7 +3950,7 @@
     {
       "start": 1970.72,
       "end": 1974.44,
-      "text": "Má izomandias"
+      "text": "Má Yzomandias"
     },
     {
       "start": 1973.04,
@@ -3965,7 +3965,7 @@
     {
       "start": 1977.6,
       "end": 1980.84,
-      "text": "Má izomandias, ne? Yzomandias vězení."
+      "text": "Má Yzomandias, ne? Yzomandias vězení."
     },
     {
       "start": 1980.36,
@@ -4265,7 +4265,7 @@
     {
       "start": 2094.92,
       "end": 2099.64,
-      "text": "Jak izomandias vypadal dřív?"
+      "text": "Jak Yzomandias vypadal dřív?"
     },
     {
       "start": 2096.92,
@@ -11392,8 +11392,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.900115+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.900115+00:00",
+    "updatedAt": "2026-12-10T12:07:48.654701+00:00"
   }
 }

@@ -11996,7 +11996,7 @@
     {
       "start": 7446.32,
       "end": 7453.48,
-      "text": "a má tu cestu prostě prošlapaný Šíma ty"
+      "text": "a má tu cestu prostě prošlapaný SIMA ty"
     },
     {
       "start": 7449.64,
@@ -13634,7 +13634,7 @@
     {
       "start": 8503.12,
       "end": 8508.2,
-      "text": "a došlo mi tam rytmus.",
+      "text": "a došlo mi tam Rytmus.",
       "refined": true
     },
     {
@@ -14142,8 +14142,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": null,
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.810200+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.810200+00:00",
+    "updatedAt": "2026-12-10T12:07:47.880581+00:00"
   }
 }

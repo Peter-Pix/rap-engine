@@ -2905,7 +2905,7 @@
     {
       "start": 2089.6,
       "end": 2096.12,
-      "text": "Slovensku Hele mně přišlo že gleb jako"
+      "text": "Slovensku Hele mně přišlo že Gleb jako"
     },
     {
       "start": 2093.68,
@@ -6210,8 +6210,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:48.011589+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:48.011589+00:00",
+    "updatedAt": "2026-12-10T12:07:49.584215+00:00"
   }
 }

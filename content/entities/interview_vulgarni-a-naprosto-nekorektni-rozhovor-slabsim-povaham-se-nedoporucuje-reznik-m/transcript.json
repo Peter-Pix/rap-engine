@@ -73,7 +73,7 @@
     {
       "start": 50.32,
       "end": 56.48,
-      "text": "řezník Tak ahoj řezníku já tě tady vítám"
+      "text": "Řezník Tak ahoj řezníku já tě tady vítám"
     },
     {
       "start": 54.56,
@@ -268,7 +268,7 @@
     {
       "start": 145.6,
       "end": 150.48,
-      "text": "Paul a nakonec je tu řezník Takže já"
+      "text": "Paul a nakonec je tu Řezník Takže já"
     },
     {
       "start": 147.6,
@@ -318,7 +318,7 @@
     {
       "start": 175.12,
       "end": 180.4,
-      "text": "jako řezník jako tak jestli to Máte"
+      "text": "jako Řezník jako tak jestli to Máte"
     },
     {
       "start": 177.56,
@@ -1438,7 +1438,7 @@
     {
       "start": 710.76,
       "end": 715.64,
-      "text": "někoho třeba jako je řezník Ty vole co"
+      "text": "někoho třeba jako je Řezník Ty vole co"
     },
     {
       "start": 713.6,
@@ -5012,8 +5012,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:48.045106+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:48.045106+00:00",
+    "updatedAt": "2026-12-10T12:07:49.924311+00:00"
   }
 }

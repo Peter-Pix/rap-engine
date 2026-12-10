@@ -6468,7 +6468,7 @@
     {
       "start": 4053.2,
       "end": 4064.04,
-      "text": "Já mám vtipnou odpověď a to je rytmus.",
+      "text": "Já mám vtipnou odpověď a to je Rytmus.",
       "refined": true
     },
     {
@@ -8203,8 +8203,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.863507+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.863507+00:00",
+    "updatedAt": "2026-12-10T12:07:48.324876+00:00"
   }
 }

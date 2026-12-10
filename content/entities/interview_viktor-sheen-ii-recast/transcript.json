@@ -15868,7 +15868,7 @@
     {
       "start": 6199.08,
       "end": 6203.76,
-      "text": "se bavili s Yzem, kámo, že se nám líbí"
+      "text": "se bavili s Yzomandias, kámo, že se nám líbí"
     },
     {
       "start": 6200.6,
@@ -27363,7 +27363,7 @@
     {
       "start": 10868.96,
       "end": 10873.16,
-      "text": "povím. Eh Tína dělá, že dá tatarku,"
+      "text": "povím. Eh Tina dělá, že dá tatarku,"
     },
     {
       "start": 10871.56,
@@ -27992,8 +27992,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:48.034323+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:48.034323+00:00",
+    "updatedAt": "2026-12-10T12:07:49.879197+00:00"
   }
 }

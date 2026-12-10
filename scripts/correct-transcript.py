@@ -31,7 +31,7 @@ WRITE = "--write" in sys.argv
 LLM = "--llm" in sys.argv
 
 OLLAMA_URL = "http://localhost:11434/v1/chat/completions"
-OLLAMA_MODEL = "deepseek-v4-pro:cloud"
+OLLAMA_MODEL = "deepseek-v4.1-flash:cloud"
 
 AMBIGUOUS = {
     "nase vec", "vec", "charakter", "idea", "rest", "pain", "supa",

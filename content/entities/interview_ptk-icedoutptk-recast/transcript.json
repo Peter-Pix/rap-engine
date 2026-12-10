@@ -11531,7 +11531,7 @@
     {
       "start": 4923.96,
       "end": 4926.28,
-      "text": "Kriste. Takže takto, hej. Takže od tedy"
+      "text": "Kriste. Takže takto, hej. Takže od Tedy"
     },
     {
       "start": 4925.52,
@@ -17256,8 +17256,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.958139+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.958139+00:00",
+    "updatedAt": "2026-12-10T12:07:49.113273+00:00"
   }
 }

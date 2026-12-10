@@ -4367,7 +4367,7 @@
     {
       "start": 3086.92,
       "end": 3120.96,
-      "text": "Jo, je to tvůj nejdelší vztah? Ne, měl jsem delší vztahy, tak dostalo i typ. Jak dlouho tedy byl tvůj nejdelší vztah? To třeba sedm let. To bylo kdy? To bylo na začátku, když se se vztáhama začínalo. To znamená osmnáct až? Začíná třeba v patnáct nebo v šestnáct. Když se začíná prostě. Takže první vztah byl nejdelší, sedm let.",
+      "text": "Jo, je to tvůj nejdelší vztah? Ne, měl jsem delší vztahy, tak dostalo i typ. Jak dlouho Tedy byl tvůj nejdelší vztah? To třeba sedm let. To bylo kdy? To bylo na začátku, když se se vztáhama začínalo. To znamená osmnáct až? Začíná třeba v patnáct nebo v šestnáct. Když se začíná prostě. Takže první vztah byl nejdelší, sedm let.",
       "refined": true
     },
     {
@@ -5205,8 +5205,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.921839+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.921839+00:00",
+    "updatedAt": "2026-12-10T12:07:48.746491+00:00"
   }
 }

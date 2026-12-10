@@ -810,7 +810,7 @@
     {
       "start": 1733.73,
       "end": 1790.03,
-      "text": "No, ale mě to budeš tady, pro tu zem, Česku. Já se nějak moc neuvědomuji, že jsem třeba, víš, já to furt beru tak, že mě baví dělat rap, jsou z něj prachy, je to dobrý, ale za deset let... Že to má nějakou kulturní stopu taky. Že za sebou prostě něco fakt necháleš, nebo že třeba fakt děláš nějakej odnož žánru, kterou tady nikdo jiný nedělá, víš co, že fakt třeba za deset let, vole. Ale tak ono je to těžký si to jako sám vidět. Jo, tak já nebudu říkat, že ty pičo jednou budu jak, vole, Juicy J třeba, víš co, to je pičovina samozřejmě, ale že vole, už se cítím tak, že mám nějakou odpovědnost na zádech i za celou tu vlastně hru svým způsobem, protože prostě ji nechci kurvit, vole. Já myslím, že to bylo snad na Twitchi nebo někde, prostě tam nějak, ty vole, jo možná to bylo, když vyšel Sheen a já jsem to tam nějak pouštěl jako o půlnoci.",
+      "text": "No, ale mě to budeš tady, pro tu zem, Česku. Já se nějak moc neuvědomuji, že jsem třeba, víš, já to furt beru tak, že mě baví dělat rap, jsou z něj prachy, je to dobrý, ale za deset let... Že to má nějakou kulturní stopu taky. Že za sebou prostě něco fakt necháleš, nebo že třeba fakt děláš nějakej odnož žánru, kterou tady nikdo jiný nedělá, víš co, že fakt třeba za deset let, vole. Ale tak ono je to těžký si to jako sám vidět. Jo, tak já nebudu říkat, že ty pičo jednou budu jak, vole, Juicy J třeba, víš co, to je pičovina samozřejmě, ale že vole, už se cítím tak, že mám nějakou odpovědnost na zádech i za celou tu vlastně hru svým způsobem, protože prostě ji nechci kurvit, vole. Já myslím, že to bylo snad na Twitchi nebo někde, prostě tam nějak, ty vole, jo možná to bylo, když vyšel Viktor Sheen a já jsem to tam nějak pouštěl jako o půlnoci.",
       "refined": true
     },
     {
@@ -1205,7 +1205,7 @@
     {
       "start": 2504.37,
       "end": 2511.89,
-      "text": "Skokan. Skokan. Kde tam je Abdullah Sima, který teď dával gól v NIS."
+      "text": "Skokan. Skokan. Kde tam je Abdullah SIMA, který teď dával gól v NIS."
     },
     {
       "start": 2511.99,
@@ -1348,7 +1348,7 @@
     {
       "start": 2893.68,
       "end": 2912.02,
-      "text": "\"Vole, to jdi do piči úplně.\" Máte ale spálněná, tam nabíhá tam přesně jaký Abdulho Sima. To bude na YouTube nějaká kompilace, tak jeho prostě... Jo, jo. On tam přál šedesátka. \"To je škoda!\" Jako legendární komentář je ten jeho, když dal liberec se Šachtorem Karaganda."
+      "text": "\"Vole, to jdi do piči úplně.\" Máte ale spálněná, tam nabíhá tam přesně jaký Abdulho SIMA. To bude na YouTube nějaká kompilace, tak jeho prostě... Jo, jo. On tam přál šedesátka. \"To je škoda!\" Jako legendární komentář je ten jeho, když dal liberec se Šachtorem Karaganda."
     },
     {
       "start": 2912.04,
@@ -1704,7 +1704,7 @@
     {
       "start": 3327.42,
       "end": 3329.88,
-      "text": "My to dává směso tedy to celý, jako no..."
+      "text": "My to dává směso Tedy to celý, jako no..."
     },
     {
       "start": 3331.26,
@@ -2899,8 +2899,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.803321+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.803321+00:00",
+    "updatedAt": "2026-12-10T12:07:47.734115+00:00"
   }
 }

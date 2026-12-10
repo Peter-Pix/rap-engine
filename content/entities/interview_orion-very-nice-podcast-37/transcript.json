@@ -256,7 +256,7 @@
     {
       "start": 407.76,
       "end": 492.91,
-      "text": "a já jsem tam měl nějaký štěk, nějaký feed. A dole jel ten film. Takže já jsem šel na film a musel jsem v určitou minutu nasednout do výtahu a vyjet nahoru na ten barák, abych sjel ten feed s Láďou. A nechtělo se mi odcházet z projekce toho filmu, protože se mi to líbilo a chtěl jsem to dokoukat. Takže to myslím, že je ten moment, když člověk tohle cítí, že se mu to líbí na to koukat a chce to dokoukat a nemůže. Takže je to dobrý film a mně se to moc líbilo a rád bych to jednou dokoukal. Ale všem bych doporučil na to jít, protože je to strašně hezký udělaný, citlivě. Těžko na to budou, ale podělat se aspoň. No, tak jasně, tak budou nějaký streamy, to je vlastně pravda. A vyvolalo to v tobě nějaké pocity, že třeba ty vole, chci taky mít film? Ty vole. No, já si myslím, že nejsem tak dobrý herec jako rytmus. A vlastně vždycky, když se někde vidím natočený, ty vole, tak jako akorát se mi z toho chce blejt. Ale možná nějaké dokumentofilmy je fajn asi točit. Něco teďka jako v jednání a ten rytmus",
+      "text": "a já jsem tam měl nějaký štěk, nějaký feed. A dole jel ten film. Takže já jsem šel na film a musel jsem v určitou minutu nasednout do výtahu a vyjet nahoru na ten barák, abych sjel ten feed s Láďou. A nechtělo se mi odcházet z projekce toho filmu, protože se mi to líbilo a chtěl jsem to dokoukat. Takže to myslím, že je ten moment, když člověk tohle cítí, že se mu to líbí na to koukat a chce to dokoukat a nemůže. Takže je to dobrý film a mně se to moc líbilo a rád bych to jednou dokoukal. Ale všem bych doporučil na to jít, protože je to strašně hezký udělaný, citlivě. Těžko na to budou, ale podělat se aspoň. No, tak jasně, tak budou nějaký streamy, to je vlastně pravda. A vyvolalo to v tobě nějaké pocity, že třeba ty vole, chci taky mít film? Ty vole. No, já si myslím, že nejsem tak dobrý herec jako Rytmus. A vlastně vždycky, když se někde vidím natočený, ty vole, tak jako akorát se mi z toho chce blejt. Ale možná nějaké dokumentofilmy je fajn asi točit. Něco teďka jako v jednání a ten Rytmus",
       "refined": true
     },
     {
@@ -3789,8 +3789,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.928831+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.928831+00:00",
+    "updatedAt": "2026-12-10T12:07:48.794815+00:00"
   }
 }

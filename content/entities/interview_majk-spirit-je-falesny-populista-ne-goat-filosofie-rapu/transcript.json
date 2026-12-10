@@ -198,7 +198,7 @@
     {
       "start": 100.76,
       "end": 147.2,
-      "text": "grimaso a DJ Janko Král, přiznávám se, že si nejsem jistý, jestli on tam byl šestej, nakaveruje šest lidí a zároveň je dost možný, že v této době se ještě různě říkali jinak, což vím, že si říkali různě, nedohledal jsem přesně, kdy si říkali konkrétně jak. Za mě, jak název napovídá, opravdu kvalitní materiál doručili. Přinesli unikátní přístup k rapu a hlavně zvuku. Beaty jsou inspirovaný ježanským zvukem. Směřujou teda za mě spíš ke kranku než k Dirty Southu, ale v každém případě z toho, co jsem slyšel, tak tohle je první deska na Slovensku, kde není důraz na samply, který tu teda stále jsou, ale je tady hodně synťáků, nejsou tu boom-bapový bubny a je to celkově víc dělaný jako party hudba. Beaty jsou tu celkově fakt kvalitní. Je tu absolutně pravidlem změna aspoň částečně z refrenu na sloku a vkus na zvuk je tady silnej. Upřímně mi přijde, že krank...",
+      "text": "Grimaso a DJ Janko Král, přiznávám se, že si nejsem jistý, jestli on tam byl šestej, nakaveruje šest lidí a zároveň je dost možný, že v této době se ještě různě říkali jinak, což vím, že si říkali různě, nedohledal jsem přesně, kdy si říkali konkrétně jak. Za mě, jak název napovídá, opravdu kvalitní materiál doručili. Přinesli unikátní přístup k rapu a hlavně zvuku. Beaty jsou inspirovaný ježanským zvukem. Směřujou teda za mě spíš ke kranku než k Dirty Southu, ale v každém případě z toho, co jsem slyšel, tak tohle je první deska na Slovensku, kde není důraz na samply, který tu teda stále jsou, ale je tady hodně synťáků, nejsou tu boom-bapový bubny a je to celkově víc dělaný jako party hudba. Beaty jsou tu celkově fakt kvalitní. Je tu absolutně pravidlem změna aspoň částečně z refrenu na sloku a vkus na zvuk je tady silnej. Upřímně mi přijde, že krank...",
       "refined": true
     },
     {
@@ -4347,7 +4347,7 @@
     {
       "start": 2508.0,
       "end": 2512.12,
-      "text": "maniak versus marat. Zároveň slibuju, že"
+      "text": "Maniak versus marat. Zároveň slibuju, že"
     },
     {
       "start": 2510.2,
@@ -4391,8 +4391,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.869467+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.869467+00:00",
+    "updatedAt": "2026-12-10T12:07:48.388185+00:00"
   }
 }

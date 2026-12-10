@@ -6688,7 +6688,7 @@
     {
       "start": 3328.0,
       "end": 3354.44,
-      "text": "A co se týče slowdown, tak to byl spíš jako rytmusův nápad. Já jsem jako první oslovil Dejva na ten refén, a pak jsem to posílal, já jsem tam chtěl rap, já jsem tam chtěl moje rapované sloky, klasický dvě, ale co jsem to posílal takhle lidem, tak to bylo na ně moc takový jako R&B a už moc, a když jsem tak jako tápal, komu dalšímu to pošlu, tak jsem si říkal, že rytmus by potom mohl sáhnout, ale on vlastně to chtěl pojmout",
+      "text": "A co se týče slowdown, tak to byl spíš jako rytmusův nápad. Já jsem jako první oslovil Dejva na ten refén, a pak jsem to posílal, já jsem tam chtěl rap, já jsem tam chtěl moje rapované sloky, klasický dvě, ale co jsem to posílal takhle lidem, tak to bylo na ně moc takový jako R&B a už moc, a když jsem tak jako tápal, komu dalšímu to pošlu, tak jsem si říkal, že Rytmus by potom mohl sáhnout, ale on vlastně to chtěl pojmout",
       "refined": true
     },
     {
@@ -8103,7 +8103,7 @@
     {
       "start": 4022.68,
       "end": 4040.88,
-      "text": "že rytmus toleruje něco jako... že kritizuje Jakshu, ale zase nechá flexkinga dělat taky něco hroznýho.",
+      "text": "že Rytmus toleruje něco jako... že kritizuje Jakshu, ale zase nechá flexkinga dělat taky něco hroznýho.",
       "refined": true
     },
     {
@@ -8905,8 +8905,13 @@
     "asrModel": "openai/whisper-large-v3-turbo",
     "refineModel": "openai/gpt-4o-transcribe",
     "diarization": "assemblyai",
-    "corrections": [],
-    "version": 0,
-    "createdAt": "2026-12-10T00:56:47.827005+00:00"
+    "corrections": [
+      "artist-aliases",
+      "asr-dictionary",
+      "ollama:deepseek-v4.1-flash:cloud"
+    ],
+    "version": 1,
+    "createdAt": "2026-12-10T00:56:47.827005+00:00",
+    "updatedAt": "2026-12-10T12:07:47.995297+00:00"
   }
 }
