@@ -116,3 +116,10 @@ Výstup hloubkové analýzy (2. kolo). Řazeno od nejzávažnějších. Status s
 - Nová kategorie `funFact` („Možná jsi nevěděl") — extrakce zajímavostí z rozhovorů, taky ručně schválená.
 - Review skript `scripts/review-claims.py` pro rychlé schválení/zahození.
 - Důvod: přesnost dat > kvantita; ruční schválení je jistější.
+
+## Upřesnění (11.12.2026) — claimy v2
+- Kategorie: funFact, producer, collaborator, beef, careerFact, origin/age/activeSince, quote.
+- Wilder prompty (experiment, uživatel schvaluje) → klidně 20-40/rozhovor.
+- Strop **40 claimů na interpreta**.
+- Každý claim s timestampem (proklik + poslech + schválení).
+- Status pending → approved (web zobrazí jen approved).
