@@ -12,6 +12,7 @@ export interface InterviewCard {
   channel: string;
   year: string;
   durationMin: number;
+  hook?: string;
 }
 
 interface InterviewsListingProps {
@@ -134,6 +135,9 @@ export function InterviewsListing({ interviews, interviewees, channels }: Interv
               <div className="text-base font-bold text-white leading-snug line-clamp-2 group-hover:text-[#c8962e] transition-colors">
                 {i.title}
               </div>
+              {i.hook && (
+                <div className="text-xs text-white/45 mt-1 line-clamp-2 italic">„{i.hook}"</div>
+              )}
               <div className="text-xs text-white/50 mt-2 font-mono">
                 {i.channel} · {i.year} · {fmtDur(i.durationMin)}
               </div>

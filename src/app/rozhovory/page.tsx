@@ -32,6 +32,17 @@ export default function RozhovoryPage() {
     const em = e.extraMeta as Record<string, unknown> | undefined;
     const durationMin = Math.round(((em?.durationSeconds as number) ?? 0) / 60);
 
+    // hook — hlavní téma z analýzy (analysis.json)
+    let hook: string | undefined;
+    try {
+      const fs = require("fs");
+      const ap = `content/entities/${e.id}/analysis.json`;
+      if (fs.existsSync(ap)) {
+        const a = JSON.parse(fs.readFileSync(ap, "utf-8"));
+        hook = a.topics?.[0]?.topic;
+      }
+    } catch {}
+
     cards.push({
       id: e.id,
       slug: e.slug,
@@ -41,6 +52,7 @@ export default function RozhovoryPage() {
       channel: (em?.channel as string) ?? "—",
       year: e.publishedAt ? e.publishedAt.slice(0, 4) : "—",
       durationMin,
+      hook,
     });
     names.forEach((n) => intervieweeSet.add(n));
     if (em?.channel) channelSet.add(em.channel as string);
