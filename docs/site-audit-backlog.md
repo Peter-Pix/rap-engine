@@ -107,3 +107,12 @@ Výstup hloubkové analýzy (2. kolo). Řazeno od nejzávažnějších. Status s
 - „Zeptej se" — zda cituje zdroj.
 - Mobilní verze + rychlost profilu s 500 skladbami.
 - Profily bez rozhovorů — zda nepůsobí prázdně.
+
+---
+
+## Nové rozhodnutí (11.12.2026) — ruční schválení claimů
+
+- Claimy: `status: pending` (auto) → `approved` (ručně uživatel). Web zobrazí jen approved.
+- Nová kategorie `funFact` („Možná jsi nevěděl") — extrakce zajímavostí z rozhovorů, taky ručně schválená.
+- Review skript `scripts/review-claims.py` pro rychlé schválení/zahození.
+- Důvod: přesnost dat > kvantita; ruční schválení je jistější.
