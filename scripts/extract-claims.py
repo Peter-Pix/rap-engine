@@ -144,11 +144,17 @@ def extract_claim(entity_title, ctx_segments, speaker, speaker_map):
         lines.append(f"[{lbl}] {s['text']}")
     seg_lines = "\n".join(lines)
     prompt = (
-        f"Rozhovor s labely mluvčích [MODERÁTOR] a [ŘEČNÍK]. Řečník = {speaker}. "
-        f"Vytáhni JEN věcná fakta, která ŘEČNÍK sám tvrdí o \"{entity_title}\" (může být skloňovaně): "
-        f"spolupráce, kdo komu dělal beat, vztahy, kariérní události, původ, věk, kdy začal, jak dlouho se věnuje rapu. I potvrzení moderátorovy otázky ('jo, dělal') je fakt řečníka. "
-        f"IGNORUJ otázky/premisy moderátora, názory, pouhé zmínky. "
-        f"quote = doslovný úryvek, what = co řečník tvrdí (krátce).\n"
+        f"Jsi editor databáze českého rapu. Z kontextu rozhovoru vytáhni JEN cenná, ověřitelná fakta, která ŘEČNÍK (={speaker}) tvrdí o \"{entity_title}\" (může být skloňovaně).\n"
+        f"CENNÉ = JEN tyto kategorie:\n"
+        f"- producent/beat: kdo komu dělal beat\n"
+        f"- feat/spolupráce: kdo s kým a na čem\n"
+        f"- label: kdo v jakém labelu, kdy přišel/odešel\n"
+        f"- beef/konflikt: s kým a proč\n"
+        f"- kariérní milník: konkrétní album/rok/smlouva/zlom\n"
+        f"NEPATŘÍ SEM (vrať prázdné pole [], pokud tam nic cenného není):\n"
+        f"- triviality ('poslouchal jsem X', 'pustil si X o půlnoci', 'znám X', 'líbí se mi X')\n"
+        f"- názory, hodnocení, obecné řeči, koníčky, věci nesouvisející s rapem\n"
+        f"quote = doslovný úryvek (krátký), what = shrnutí jednou větou.\n"
         f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\nKONTEXT:\n{seg_lines}"
     )
     body = json.dumps({
@@ -207,6 +213,18 @@ def fuzzy_in_text(quote, full_text):
     q = re.sub(r"\s+", " ", norm(quote)).strip()
     t = re.sub(r"\s+", " ", norm(full_text)).strip()
     return bool(q) and q in t
+
+
+# Trivia — tvrzení o vkusu/poslechu, NE fakta (zahodit)
+TRIVIA_WORDS = [
+    "poslouchal", "posloucham", "poslechl", "pustil", "pustim",
+    "libi", "mam rad", "obliben", "nejoblibenejsi",
+]
+
+
+def is_trivia(what):
+    w = norm(what or "")
+    return any(k in w for k in TRIVIA_WORDS)
 
 
 def map_predicate(what):
@@ -300,6 +318,8 @@ def main():
             except Exception:
                 continue
             for c in claims:
+                if is_trivia(c.get("what", "")):
+                    continue
                 if fuzzy_in_text(c.get("quote", ""), full_text):
                     c["subject"] = p["title"]
                     c["subjectId"] = p["id"]
