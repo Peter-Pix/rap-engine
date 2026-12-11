@@ -23,6 +23,7 @@ type SortKey = "connections" | "name";
 export function ArtistsListing({ artists }: ArtistsListingProps) {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<SortKey>("connections");
+  const [showAll, setShowAll] = useState(false);
 
   const filtered = useMemo(() => {
     let list = artists;
@@ -41,6 +42,8 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
     });
     return list;
   }, [artists, q, sort]);
+
+  const visible = showAll ? filtered : filtered.slice(0, 100);
 
   return (
     <div>
@@ -62,11 +65,11 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
             </button>
           ))}
         </div>
-        <span className="text-xs text-white/40 ml-auto">{filtered.length} interpretů</span>
+        <span className="text-xs text-white/40 ml-auto">{showAll ? filtered.length : `${visible.length} z ${filtered.length}`} interpretů</span>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {filtered.map((a) => (
+        {visible.map((a) => (
           <Link
             key={a.id}
             href={`/raperi/${a.slug}`}
@@ -98,6 +101,17 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
           </Link>
         ))}
       </div>
+
+      {filtered.length > 100 && (
+        <div className="mt-8 text-center">
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="rounded-lg border border-white/10 hover:border-[#c8962e]/40 px-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors"
+          >
+            {showAll ? "Zobrazit jen top 100" : `Zobrazit všech ${filtered.length} interpretů`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
