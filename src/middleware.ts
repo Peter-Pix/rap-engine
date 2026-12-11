@@ -15,6 +15,20 @@ import { NextRequest, NextResponse } from "next/server";
  * základní vrstva, která nikdy neomezí běžného člověka.
  */
 
+// ── Geo-blok datacentrových bot zemí (žádná legit CZ/SK rap audience) ──
+// Singapur = datacentrový scraper (direct + dávky + nulová engagement, 70 % trafficu).
+// Přidávat jen země s jasně nulovým legitimním publikem, ne „celý svět" —
+// chceme, aby Čech v zahraničí i AI/search agenti (citují nás) prošli.
+// Kandidáti k případnému přidání: CN (Čína), IN (Indie), VN (Vietnam), HK.
+const BLOCKED_COUNTRIES = new Set(["SG"]);
+
+function blocked(message: string, status = 403): NextResponse {
+  return new NextResponse(
+    `<!doctype html><html lang="cs"><meta charset="utf-8"><body style="font-family:system-ui;background:#0b0b0b;color:#eee;display:grid;place-items:center;height:100vh;margin:0"><p style="max-width:42ch;text-align:center;line-height:1.5">${message}</p></body></html>`,
+    { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
+  );
+}
+
 // ── Rate limit (in-memory, sliding okno per IP) ────────────────────────
 const WINDOW_MS = 60_000; // 1 minuta
 
@@ -63,6 +77,13 @@ function limited(req: NextRequest, isApi: boolean): boolean {
 
 export function middleware(request: NextRequest) {
   const isApi = request.nextUrl.pathname.startsWith("/api/");
+
+  // Geo-blok: datacentrový bot země (Singapur) → 403.
+  const country = request.headers.get("x-vercel-ip-country")?.toUpperCase() || "";
+  if (BLOCKED_COUNTRIES.has(country)) {
+    return blocked("Tento web není dostupný z vaší země.", 403);
+  }
+
   if (limited(request, isApi)) {
     if (isApi) {
       return Response.json(
