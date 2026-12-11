@@ -10,8 +10,8 @@ const CHANGELOG = [
   {
     date: "prosinec 2026",
     tag: "Rozhovory",
-    title: "Přes 70 rozhovorů s celým přepisem",
-    body: "Yzomandias, Ektor, Řezník, Bobby Blaze, Rytmus a další mluví o tom, jak to doopravdy mají. Celý přepis, ne útržky — projdi si, co kdo řekl.",
+    title: "Přes 80 rozhovorů",
+    body: "Yzomandias, Ektor, Řezník, Bobby Blaze, Rytmus a další mluví o tom, jak to doopravdy mají. Ověřené závěry — kdo s kým nahrál, kdo komu dělá beaty, kdo odkud je.",
     href: "/rozhovory",
   },
   {
@@ -30,7 +30,7 @@ const CHANGELOG = [
 ] as const;
 
 const WORKING_ON = [
-  "Z rozhovorů vytahujeme, co kdo řekl — kdo se kde narodil, kdo komu dělá manažera, s kým nahrával. Věci, co jinde nenajdeš.",
+  "Doplňujeme fotky, labely a časovou osu k interpretům. Postupně zpevňujeme síť scény.",
 ] as const;
 
 const PLANNED = [
