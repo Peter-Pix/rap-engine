@@ -64,7 +64,7 @@ export default function RozhovoryPage() {
     <main className="max-w-[1100px] mx-auto px-4 sm:px-8 py-10">
       <h1 className="text-3xl font-black text-white mb-2">Rozhovory</h1>
       <p className="text-sm text-white/50 mb-8 max-w-2xl">
-        Celé přepisy rozhovorů s rappery a producenty — projdi si, co kdo řekl, a skoč přesně na téma, které tě zajímá.
+Rozhovory s rappery a producenty — ověřené závěry, spolupráce a milníky, které z nich vyplývají. Bez zkomolených přepisů, jen to podstatné.
       </p>
       <InterviewsListing
         interviews={cards}

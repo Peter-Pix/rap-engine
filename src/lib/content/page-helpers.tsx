@@ -319,16 +319,11 @@ export async function EntityPage({
     }
   }
 
-  // ── Load transcript for interviews (V1) ──────────────────────────────
-  let transcriptData: { segments: Array<{ start: number; end: number; text: string }> } | null = null;
+  // ── Load analysis for interviews (V1) ────────────────────────────────
+  // Pozn.: surové přepisy (transcript.json) se už na stránce nezobrazují —
+  // zkomolené ASR, interní zdroj pro extrakci claimů + kvůli autorským právům.
   let analysisData: any = null;
   if (entity.type === "interview") {
-    const tp = join(process.cwd(), "content/entities", entity.id, "transcript.json");
-    if (existsSync(tp)) {
-      try {
-        transcriptData = JSON.parse(await readFile(tp, "utf-8"));
-      } catch {}
-    }
     const ap = join(process.cwd(), "content/entities", entity.id, "analysis.json");
     if (existsSync(ap)) {
       try {
@@ -706,33 +701,6 @@ export async function EntityPage({
                   )}
                 </div>
               )}
-            </section>
-          )}
-
-          {/* Transkript rozhovoru (V1) — collapsible, s timestampy */}
-          {entity.type === "interview" && transcriptData && (
-            <section data-jump-section data-jump-label="Transkript">
-              <details className="group">
-                <summary className="cursor-pointer list-none flex items-center justify-between rounded-lg border border-white/10 hover:border-[#c8962e]/40 transition-colors px-4 py-3">
-                  <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40">
-                    Transkript
-                  </h2>
-                  <span className="text-xs font-mono text-white/35 group-open:hidden">
-                    {transcriptData.segments.reduce((n, s) => n + s.text.split(/\s+/).length, 0).toLocaleString("cs-CZ")} slov ▾
-                  </span>
-                  <span className="text-xs font-mono text-white/35 hidden group-open:inline">skrýt ▴</span>
-                </summary>
-                <div className="mt-4 space-y-3 max-h-[70vh] overflow-y-auto pr-2">
-                  {transcriptData.segments.filter((s) => s.text && s.text.trim()).map((s, i) => (
-                    <p key={i} className="text-sm text-white/65 leading-relaxed">
-                      <span className="inline-block min-w-[2.5rem] mr-2 text-[11px] font-mono text-[#c8962e]/70 tabular-nums">
-                        {formatTimestamp(s.start)}
-                      </span>
-                      {s.text}
-                    </p>
-                  ))}
-                </div>
-              </details>
             </section>
           )}
 
