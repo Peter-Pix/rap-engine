@@ -18,9 +18,10 @@ import { NextRequest, NextResponse } from "next/server";
 // ── Rate limit (in-memory, sliding okno per IP) ────────────────────────
 const WINDOW_MS = 60_000; // 1 minuta
 
-// Běžný člověk nikdy nedá 120 stránek/min ani 60 API volání/min.
-const PAGE_MAX = 120; // stránky (HTML) / min / IP
-const API_MAX = 60; // /api/* / min / IP
+// Běžný člověk nikdy nedá 60 stránek/min ani 30 API volání/min.
+// (přiškrceno na polovinu — chytí rychlý scrape, normální provoz neomezí)
+const PAGE_MAX = 60; // stránky (HTML) / min / IP
+const API_MAX = 30; // /api/* / min / IP
 
 interface HitRec {
   page: number;
