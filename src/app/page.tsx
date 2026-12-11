@@ -12,6 +12,7 @@ import { pickFeaturedTracks } from "@/lib/content/featured-tracks";
 import { DiscoverScene, type CityTile, type LabelTile } from "@/components/homepage/DiscoverScene";
 import { RecentFeed, type FeedItem } from "@/components/homepage/RecentFeed";
 import WhatsNew from "@/components/homepage/WhatsNew";
+import { SubmitRapper } from "@/components/homepage/SubmitRapper";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const BASE_URL = "https://4rap.cz";
@@ -567,6 +568,13 @@ export default function HomePage() {
          POSLEDNÍ PŘIDANÉ PROFILY
          ═══════════════════════════════════════════════════════════════ */}
       <RecentFeed items={recentFeed} />
+
+      {/* ═══════════════════════════════════════════════════════════════
+         PŘIDEJ RAPPERA — crowdsourcing (schvaluje správce)
+         ═══════════════════════════════════════════════════════════════ */}
+      <section className="mb-16 max-w-2xl">
+        <SubmitRapper />
+      </section>
 
       {/* Nadcházející akce — dočasně skryté. 44rap je mrtvý; vlastní event
          řešení (content/events.json + Songkick) napojíme později. */}

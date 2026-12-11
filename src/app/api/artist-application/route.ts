@@ -67,7 +67,9 @@ export async function POST(request: Request): Promise<Response> {
   const city = typeof body?.city === "string" ? body.city.trim().slice(0, 200) : "";
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
   const role = typeof body?.role === "string" ? body.role.trim().slice(0, 30) : "rapper";
+  const realName = typeof body?.realName === "string" ? body.realName.trim().slice(0, 200) : "";
   const birthYear = typeof body?.birthYear === "string" ? body.birthYear.trim().slice(0, 10) : "";
+  const birthDate = typeof body?.birthDate === "string" ? body.birthDate.trim().slice(0, 20) : "";
   const releases = typeof body?.releases === "string" ? body.releases.trim().slice(0, MAX_LEN) : "";
   const links = typeof body?.links === "string" ? body.links.trim().slice(0, 1000) : "";
   const photoUrl = typeof body?.photoUrl === "string" ? body.photoUrl.trim().slice(0, 500) : "";
@@ -102,7 +104,8 @@ export async function POST(request: Request): Promise<Response> {
     `Jméno: ${name}`,
     `Role: ${ROLE_LABELS[role] ?? role}`,
     `Město: ${city}`,
-    birthYear ? `Rok narození: ${birthYear}` : "Rok narození: —",
+    realName ? `Občanské jméno: ${realName}` : "Občanské jméno: —",
+    birthDate ? `Datum narození: ${birthDate}` : (birthYear ? `Rok narození: ${birthYear}` : "Narození: —"),
     `E-mail: ${email}`,
     "",
     "Co má vydanýho:",
