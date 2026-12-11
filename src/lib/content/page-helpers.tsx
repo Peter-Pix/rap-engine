@@ -321,11 +321,18 @@ export async function EntityPage({
 
   // ── Load transcript for interviews (V1) ──────────────────────────────
   let transcriptData: { segments: Array<{ start: number; end: number; text: string }> } | null = null;
+  let analysisData: any = null;
   if (entity.type === "interview") {
     const tp = join(process.cwd(), "content/entities", entity.id, "transcript.json");
     if (existsSync(tp)) {
       try {
         transcriptData = JSON.parse(await readFile(tp, "utf-8"));
+      } catch {}
+    }
+    const ap = join(process.cwd(), "content/entities", entity.id, "analysis.json");
+    if (existsSync(ap)) {
+      try {
+        analysisData = JSON.parse(await readFile(ap, "utf-8"));
       } catch {}
     }
   }
@@ -627,6 +634,79 @@ export async function EntityPage({
             <div className="prose prose-invert max-w-none text-white/80">
               {renderMdx(entity.content)}
             </div>
+          )}
+
+          {/* Analýza rozhovoru (kapitoly + témata + lingvistika) */}
+          {entity.type === "interview" && analysisData && (
+            <section data-jump-section data-jump-label="V rozhovoru">
+              {(analysisData.chapters || []).length > 0 && (
+                <div className="mb-8">
+                  <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                    Kapitoly
+                  </h2>
+                  <div className="flex flex-col gap-1">
+                    {analysisData.chapters.map((ch: any, i: number) => (
+                      <a
+                        key={i}
+                        href={`https://www.youtube.com/watch?v=${em.youtubeId}&t=${Math.floor(ch.start)}s`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-baseline gap-3 rounded px-2 py-1.5 -mx-2 hover:bg-white/[0.04] transition-colors"
+                      >
+                        <span className="text-[11px] font-mono text-[#c8962e]/70 tabular-nums w-12 flex-shrink-0">
+                          {formatTimestamp(ch.start)}
+                        </span>
+                        <span className="text-sm text-white/75 group-hover:text-white transition-colors">{ch.topic}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {(analysisData.topics || []).length > 0 && (
+                <div className="mb-8">
+                  <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                    Hlavní témata
+                  </h2>
+                  <div className="space-y-2">
+                    {analysisData.topics.map((t: any, i: number) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <div className="text-sm text-white/70 flex-shrink-0 max-w-[70%] truncate">{t.topic}</div>
+                        <div className="flex-1 h-1.5 rounded-full bg-white/[0.06]">
+                          <div
+                            className="h-1.5 rounded-full bg-[#c8962e]/70"
+                            style={{ width: `${Math.min(100, t.weight ?? 0)}%` }}
+                          />
+                        </div>
+                        <div className="text-xs font-mono text-white/40 w-10 text-right tabular-nums">
+                          {t.weight ?? 0}%
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {analysisData.linguistic && (
+                <div>
+                  <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-3">
+                    Jak mluví
+                  </h2>
+                  <p className="text-sm text-white/60 leading-relaxed">
+                    {analysisData.linguistic.style}
+                  </p>
+                  {(analysisData.linguistic.top_phrases || []).length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {analysisData.linguistic.top_phrases.map((p: string, i: number) => (
+                        <span key={i} className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/[0.05] text-white/55 border border-white/10">
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
           )}
 
           {/* Transkript rozhovoru (V1) — collapsible, s timestampy */}
