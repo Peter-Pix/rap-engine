@@ -188,14 +188,13 @@ def extract_self_claims(d, speaker, speaker_map):
         used += len(s["text"])
     lines = "\n".join(s["text"] for s in sel)
     prompt = (
-        f"Tohle jsou pasáže, kde mluví řečník ({speaker}). Vytáhni MAXIMÁLNĚ 10 faktů, která řečník říká O SOBĚ a která se týkají VÝHRADNĚ:\n"
-        f"- věk (kolik mu je)\n"
-        f"- odkud je (město/země původu)\n"
-        f"- kdy začal rapovat / jak dlouho se věnuje rapu\n"
-        f"- první album/deska\n"
-        f"NEVYTÁHNUJ nic jiného — žádné historky, názory, koníčky (box, TikTok apod.), tým, manažery, běžné věty. "
-        f"Pokud tam taková fakta nejsou, vrať prázdné pole []. "
-        f"quote = doslovný úryvek, what = co tvrdí (krátce).\n"
+        f"Tohle jsou pasáže, kde mluví řečník ({speaker}). Vytáhni MAXIMÁLNĚ 15 faktů, která řečník říká O SOBĚ a která jsou CENNÁ pro databázi rapu:\n"
+        f"- věk, odkud je (město/země), kdy začal rapovat\n"
+        f"- kariérní milníky: konkrétní alba/desky, roky, labely, smlouvy\n"
+        f"- beefy/konflikty: s kým a proč\n"
+        f"- producenti/featy: kdo s ním dělal beat nebo feat\n"
+        f"NEVYTÁHNUJ: historky, názory, koníčky (box, TikTok), tým, manažery, triviality ('poslouchal X', 'líbí se mi').\n"
+        f"Pokud nic cenného, vrať []. quote = doslovný úryvek (krátký), what = shrnutí jednou větou.\n"
         f"JSON: [{{\"quote\":\"...\",\"what\":\"...\"}}]\n\n{lines}"
     )
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1}).encode()
@@ -387,7 +386,9 @@ def main():
                 except Exception:
                     self_claims = []
                 written = 0
-                for c in self_claims[:12]:  # tvrdý strop — Ollama je verbózní
+                for c in self_claims[:15]:  # tvrdý strop
+                    if is_trivia(c.get("what", "")):
+                        continue
                     if not fuzzy_in_text(c.get("quote", ""), full_text):
                         continue
                     pred = map_predicate(c.get("what", ""))
