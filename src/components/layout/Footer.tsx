@@ -11,7 +11,7 @@ export function Footer() {
               4RAP<span className="text-[#c8962e]">.</span>
             </Link>
             <p className="mt-2 text-xs text-zinc-500 leading-relaxed">
-              Největší propojená databáze
+              Propojená databáze
               <br />
               české rapové scény.
             </p>

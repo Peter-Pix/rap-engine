@@ -256,7 +256,7 @@ function buildHomeJsonLd(
         "@type": "WebSite",
         "@id": `${BASE_URL}/#website`,
         url: BASE_URL,
-        name: "4rap.cz — Největší databáze českého rapu",
+        name: "4rap.cz — Databáze českého rapu",
         alternateName: "Mapa českého a slovenského rapu",
         description:
           "Databáze a knowledge graph české a slovenské rapové scény. " +

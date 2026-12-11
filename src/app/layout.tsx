@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | 4rap.cz",
   },
   description:
-    "Největší propojená databáze české a slovenské rapové scény. 1200+ entit — rapperi, alba, labely, lokality, producenti. Najdi koho hledáš, objev koho neznáš.",
+    "Propojená databáze české a slovenské rapové scény — rapperi, alba, labely, lokality, producenti. Najdi koho hledáš, objev koho neznáš.",
   keywords: [
     "česká rapová scéna",
     "czech rap",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "4rap.cz",
     title: "4rap.cz — Mapa české rapové scény",
     description:
-      "Největší propojená databáze české a slovenské rapové scény. 1200+ entit — rapperi, alba, labely, lokality, producenti. Najdi koho hledáš, objev koho neznáš.",
+      "Propojená databáze české a slovenské rapové scény — rapperi, alba, labely, lokality, producenti. Najdi koho hledáš, objev koho neznáš.",
     images: [
       {
         url: "/og-image.png",

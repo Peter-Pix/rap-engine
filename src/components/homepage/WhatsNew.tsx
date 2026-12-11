@@ -10,7 +10,7 @@ const CHANGELOG = [
   {
     date: "prosinec 2026",
     tag: "Rozhovory",
-    title: "Přes 50 rozhovorů s celým přepisem",
+    title: "Přes 70 rozhovorů s celým přepisem",
     body: "Yzomandias, Ektor, Řezník, Bobby Blaze, Rytmus a další mluví o tom, jak to doopravdy mají. Celý přepis, ne útržky — projdi si, co kdo řekl.",
     href: "/rozhovory",
   },

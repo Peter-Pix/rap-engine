@@ -44,6 +44,13 @@ interface ArtistEntity {
 type Entities = Record<string, TrackEntity | AlbumEntity | ArtistEntity>;
 type Graph = Array<{ from: string; relation: string; to: string }>;
 
+// Čistě pop/rnb/... žánry — interpret s takovým žánrem (bez rapu) se do „Dnes hrajem" nedostane.
+const POP_GENRE_IDS = new Set([
+  "genre_pop", "genre_rnb", "genre_soul", "genre_dance", "genre_dancehall",
+  "genre_reggaeton", "genre_house", "genre_electro", "genre_electronic",
+]);
+const RAP_RE = /rap|hip-hop|trap|grime|drill|boom-bap|phonk|horrorcore|turntablism|mumble|gangsta|conscious|battle/;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EPOCH = Date.UTC(2026, 0, 1);
 const SEED = 1337;
@@ -105,7 +112,15 @@ export function pickFeaturedTracks(entities: Entities, graph: Graph | null): Fea
     .filter((e): e is TrackEntity => e.type === "track")
     .filter((t) => Boolean(t.publishedAt))
     .map((t) => ({ id: t.id, t, deezerId: extractDeezerId(t) }))
-    .filter((x): x is { id: string; t: TrackEntity; deezerId: string } => x.deezerId !== null);
+    .filter((x): x is { id: string; t: TrackEntity; deezerId: string } => x.deezerId !== null)
+    .filter((x) => {
+      // jen rap — vyřaď interprety, co jsou čistě pop (Dara Rolins apod.)
+      const artistId = (x.t.outbound?.HAS_ARTIST ?? [])[0];
+      const genres = (entities[artistId] as (TrackEntity & { outbound?: Record<string, string[]> }) | undefined)?.outbound?.HAS_GENRE ?? [];
+      const hasPop = genres.some((g) => POP_GENRE_IDS.has(g));
+      const hasRap = genres.some((g) => RAP_RE.test(g));
+      return hasRap && !hasPop;
+    });
 
   if (tracks.length === 0) return [];
 
