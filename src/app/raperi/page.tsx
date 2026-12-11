@@ -1,82 +1,64 @@
 import { Metadata } from "next";
 import { readEntities } from "@/lib/content/cache-reader";
-import EntityListingClient from "@/components/listing/EntityListingClient";
-import { getArtistImage } from "@/lib/content/images";
+import { ArtistsListing, type ArtistCard } from "@/components/artists/ArtistsListing";
 
 export const metadata: Metadata = {
   title: "Rappeři",
   description: "Kompletní seznam českých a slovenských rapperů, producentů a kolektivů.",
 };
 
-export default function RaperiListingPage() {
+export const revalidate = 3600;
+
+export default function RaperiPage() {
   const entities = readEntities();
-  const artists = Object.values(entities || {}).filter((e) => e.type === "artist");
+  if (!entities) return null;
 
-  // Add hasImage flag for sorting
-  const artistsWithImage: (typeof artists[number] & { hasImage: boolean })[] = artists.map((e) => ({
-    ...e,
-    hasImage: getArtistImage(e.slug) !== undefined,
-  }));
+  const all = Object.values(entities);
+  const now = new Date().getFullYear();
 
-  const filters = extractFilterOptions(entities || {}, "artist");
-
-  return (
-    <EntityListingClient
-      title="Rappeři"
-      description={`${artists.length} interpretů napříč českou a slovenskou rapovou scénou`}
-      entities={artistsWithImage}
-      filters={filters}
-    />
-  );
-}
-
-function extractFilterOptions(entities: Record<string, any>, type: string) {
-  const allGenres = new Set<string>();
-  const allLabels = new Set<string>();
-  const allLocations = new Set<string>();
-  const allScenes = new Set<string>();
-  const allStyles = new Set<string>();
-  const allMoods = new Set<string>();
-
-  for (const ent of Object.values(entities)) {
-    if (ent.type !== type) continue;
-    const ob = ent.outbound || {};
-    (ob.HAS_GENRE || []).forEach((id: string) => {
-      const g = entities[id];
-      if (g) allGenres.add(JSON.stringify({ id, title: g.title }));
-    });
-    (ob.SIGNED_TO || []).forEach((id: string) => {
-      const l = entities[id];
-      if (l) allLabels.add(JSON.stringify({ id, title: l.title }));
-    });
-    (ob.ORIGINATES_FROM || []).forEach((id: string) => {
-      const loc = entities[id];
-      if (loc) allLocations.add(JSON.stringify({ id, title: loc.title }));
-    });
-    (ob.BELONGS_TO_SCENE || []).forEach((id: string) => {
-      const s = entities[id];
-      if (s) allScenes.add(JSON.stringify({ id, title: s.title }));
-    });
-    (ob.HAS_STYLE || []).forEach((id: string) => {
-      const st = entities[id];
-      if (st) allStyles.add(JSON.stringify({ id, title: st.title }));
-    });
-    (ob.HAS_MOOD || []).forEach((id: string) => {
-      const m = entities[id];
-      if (m) allMoods.add(JSON.stringify({ id, title: m.title }));
-    });
+  // last release: artistId → { title, year, full } (nejnovější album/track)
+  const lastRelease: Record<string, { title: string; year: string; full: string }> = {};
+  for (const e of all) {
+    if (e.type !== "album" && e.type !== "track") continue;
+    const artists = (e.outbound as Record<string, string[]> | undefined)?.HAS_ARTIST ?? [];
+    if (!e.publishedAt) continue;
+    for (const aid of artists) {
+      const cur = lastRelease[aid];
+      if (!cur || e.publishedAt > cur.full) {
+        lastRelease[aid] = { title: e.title, year: e.publishedAt.slice(0, 4), full: e.publishedAt };
+      }
+    }
   }
 
-  const parse = (s: string) => JSON.parse(s) as { id: string; title: string };
-  const sortByTitle = (a: { title: string }, b: { title: string }) =>
-    a.title.localeCompare(b.title);
+  const cards: ArtistCard[] = all
+    .filter((e) => e.type === "artist")
+    .map((e) => {
+      const em = (e.extraMeta ?? {}) as Record<string, unknown>;
+      const birth = em.birthDate as string | undefined;
+      const age = birth ? now - parseInt(birth.slice(0, 4), 10) : undefined;
+      const lr = lastRelease[e.id];
+      // degree = počet outbound vazeb
+      const degree = Object.values(e.outbound ?? {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+      return {
+        id: e.id,
+        slug: e.slug,
+        title: e.title,
+        image: e.image ?? undefined,
+        realName: (em.realName as string) || undefined,
+        age: age && age > 0 && age < 100 ? age : undefined,
+        city: (em.city as string) || undefined,
+        lastRelease: lr ? `${lr.title} · ${lr.year}` : undefined,
+        degree,
+      };
+    });
 
-  return {
-    genres: Array.from(allGenres).map(parse).sort(sortByTitle),
-    labels: Array.from(allLabels).map(parse).sort(sortByTitle),
-    locations: Array.from(allLocations).map(parse).sort(sortByTitle),
-    scenes: Array.from(allScenes).map(parse).sort(sortByTitle),
-    styles: Array.from(allStyles).map(parse).sort(sortByTitle),
-    moods: Array.from(allMoods).map(parse).sort(sortByTitle),
-  };
+  return (
+    <main className="max-w-[1100px] mx-auto px-4 sm:px-8 py-10">
+      <h1 className="text-3xl font-black text-white mb-2">Rappeři</h1>
+      <p className="text-sm text-white/50 mb-8 max-w-2xl">
+        Interpreti, producenti a kolektivy české a slovenské rapové scény.
+      </p>
+      <ArtistsListing artists={cards} />
+    </main>
+  );
 }
