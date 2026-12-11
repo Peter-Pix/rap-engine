@@ -851,7 +851,8 @@ export async function EntityPage({
             const claims = inboundIds
               .filter((bid) => entityIndex[bid]?.type === "claim")
               .map((cid) => allEntities?.[cid])
-              .filter(Boolean) as any[];
+              .filter(Boolean)
+              .filter((c: any) => c.extraMeta?.status !== "deferred" && c.extraMeta?.status !== "draft") as any[];
             if (claims.length === 0) return null;
             return (
               <section data-jump-section data-jump-label="Tvrzení">
