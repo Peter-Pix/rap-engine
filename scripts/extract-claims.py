@@ -237,7 +237,9 @@ def map_predicate(what):
         return "collaborator"
     if any(k in w for k in ["beat", "produk", "producent", "vyrobil", "dělal beat"]):
         return "producer"
-    if any(k in w for k in ["brácha", "bracha", "bratr", "máma", "mama", "táta", "tata", "matka", "otec", "rodin", "sestra", "brat"]):
+    # Pozn.: "brat" (brácha slang) vynecháno — substring match by chytal
+    # "Bratislava" → false "family" (viz Gleb koncert claims). "bratr"/"brácha" stačí.
+    if any(k in w for k in ["brácha", "bracha", "bratr", "máma", "mama", "táta", "tata", "matka", "otec", "rodin", "sestra"]):
         return "family"
     if any(k in w for k in ["narodil", "pochaz", "puvod", "původ", "odkud", "rodna", "rozen", "narozen"]):
         return "origin"
