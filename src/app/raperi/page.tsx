@@ -16,27 +16,12 @@ export default function RaperiPage() {
   const all = Object.values(entities);
   const now = new Date().getFullYear();
 
-  // last release: artistId → { title, year, full } (nejnovější album/track)
-  const lastRelease: Record<string, { title: string; year: string; full: string }> = {};
-  for (const e of all) {
-    if (e.type !== "album" && e.type !== "track") continue;
-    const artists = (e.outbound as Record<string, string[]> | undefined)?.HAS_ARTIST ?? [];
-    if (!e.publishedAt) continue;
-    for (const aid of artists) {
-      const cur = lastRelease[aid];
-      if (!cur || e.publishedAt > cur.full) {
-        lastRelease[aid] = { title: e.title, year: e.publishedAt.slice(0, 4), full: e.publishedAt };
-      }
-    }
-  }
-
   const cards: ArtistCard[] = all
     .filter((e) => e.type === "artist")
     .map((e) => {
       const em = (e.extraMeta ?? {}) as Record<string, unknown>;
       const birth = em.birthDate as string | undefined;
       const age = birth ? now - parseInt(birth.slice(0, 4), 10) : undefined;
-      const lr = lastRelease[e.id];
       // degree = počet outbound vazeb
       const degree = Object.values(e.outbound ?? {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
       return {
@@ -47,7 +32,6 @@ export default function RaperiPage() {
         realName: (em.realName as string) || undefined,
         age: age && age > 0 && age < 100 ? age : undefined,
         city: (em.city as string) || undefined,
-        lastRelease: lr ? `${lr.title} · ${lr.year}` : undefined,
         degree,
       };
     });

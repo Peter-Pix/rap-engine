@@ -11,7 +11,6 @@ export interface ArtistCard {
   realName?: string;
   age?: number;
   city?: string;
-  lastRelease?: string; // "Název alba/singlu · rok"
   degree: number; // počet vazeb (pro řazení)
 }
 
@@ -19,7 +18,7 @@ interface ArtistsListingProps {
   artists: ArtistCard[];
 }
 
-type SortKey = "connections" | "name" | "newest";
+type SortKey = "connections" | "name";
 
 export function ArtistsListing({ artists }: ArtistsListingProps) {
   const [q, setQ] = useState("");
@@ -38,11 +37,7 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
     }
     list = [...list].sort((a, b) => {
       if (sort === "connections") return b.degree - a.degree;
-      if (sort === "name") return a.title.localeCompare(b.title, "cs");
-      // newest — podle roku v lastRelease
-      const ya = (a.lastRelease ?? "").match(/(\d{4})$/)?.[1] ?? "0";
-      const yb = (b.lastRelease ?? "").match(/(\d{4})$/)?.[1] ?? "0";
-      return yb.localeCompare(ya);
+      return a.title.localeCompare(b.title, "cs");
     });
     return list;
   }, [artists, q, sort]);
@@ -57,13 +52,13 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
           className="bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#c8962e]/50 w-full sm:w-56"
         />
         <div className="flex rounded-lg border border-white/10 overflow-hidden">
-          {(["connections", "name", "newest"] as SortKey[]).map((k) => (
+          {(["connections", "name"] as SortKey[]).map((k) => (
             <button
               key={k}
               onClick={() => setSort(k)}
               className={`px-3 py-2 text-sm ${sort === k ? "bg-[#c8962e] text-black" : "text-white/60 hover:text-white"}`}
             >
-              {k === "connections" ? "Nejvíc vazeb" : k === "name" ? "Abecedně" : "Nejnovější"}
+              {k === "connections" ? "Nejvíc vazeb" : "Abecedně"}
             </button>
           ))}
         </div>
@@ -99,9 +94,6 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
                 {a.age ? `${a.age} let` : ""}
                 {a.city ? ` · ${a.city}` : ""}
               </div>
-              {a.lastRelease && (
-                <div className="text-[11px] font-mono text-[#c8962e] mt-1 truncate">{a.lastRelease}</div>
-              )}
             </div>
           </Link>
         ))}
