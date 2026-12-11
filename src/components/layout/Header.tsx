@@ -64,7 +64,6 @@ const DISCOVER_GROUPS: NavGroup[] = [
       { label: "Styly", href: "/styly" },
       { label: "Časová osa", href: "/casova-osa" },
       { label: "Akce", href: "/akce" },
-      { label: "Články", href: "/clanky" },
       { label: "Rozhovory", href: "/rozhovory" },
     ],
   },
