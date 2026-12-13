@@ -197,6 +197,29 @@ export function buildGrounding(
     }
   }
 
+  // 3) Druhý skok pro alba: tracky alba → producenti/featy.
+  //    „Kdo produkoval album X" — producent je přes track (HAS_TRACK → PRODUCED_BY),
+  //    ne přímo na albu. Bez toho odpoví „nemáme" i když data existují.
+  for (const f of focus) {
+    if (f.type !== "album") continue;
+    const albumTracks = (gi.out.get(f.id) ?? []).filter((e) => e.relation === "HAS_TRACK");
+    for (const te of albumTracks) {
+      const trackId = te.to;
+      const trackEnt = entities[trackId];
+      if (!trackEnt) continue;
+      for (const pe of gi.out.get(trackId) ?? []) {
+        if (pe.relation !== "PRODUCED_BY" && pe.relation !== "FEATURES") continue;
+        const other = pe.to;
+        const otherEnt = entities[other];
+        if (!otherEnt) continue;
+        if (allowedIds.has(other)) continue;
+        allowedIds.add(other);
+        edges.push(`${trackEnt.title} —[${pe.relation}]→ ${otherEnt.title}`);
+        parts.push(`### ${otherEnt.title} (${otherEnt.type}, id: ${other})\nURL: ${entityUrl(otherEnt.type, otherEnt.slug)}\n${(otherEnt.description || "").slice(0, 200)}`);
+      }
+    }
+  }
+
   const allowedUrls = new Set<string>();
   for (const id of allowedIds) {
     const e = entities[id];

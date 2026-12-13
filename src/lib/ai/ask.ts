@@ -14,7 +14,7 @@
 
 import { readEntities, readGraph } from "@/lib/content/cache-reader";
 import {
-  buildResolverIndex, resolveEntities,
+  buildResolverIndex, resolveEntities, normalizeText,
   type ResolverIndex,
 } from "./entity-resolver";
 import { buildGraphIndex, buildGrounding, computeGlobalStats, entityUrl, type GraphIndex } from "./grounding";
@@ -115,7 +115,9 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
 
   // 1) Resolve
   const g = gate(question, resolver);
-  const focus: ResolvedEntity[] = g.entities;
+  // Kopie (NE alias) — focus se níže rozšíří o global-stats entity, ale
+  // g.entities musí zůstat původní dotazované entity (fallback zdrojů).
+  const focus: ResolvedEntity[] = [...g.entities];
 
   // Globální agregace ("kdo má nejvíc tracků", "nejstarší album") — vždy
   // dostupné, ať už dotaz míří na konkrétní entitu nebo ne.
@@ -178,16 +180,31 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
       "Zkus se zeptat jinak — například na konkrétní skladbu, interpreta nebo album.";
   }
 
-  // Deduplikace zdrojů podle URL (stejný název alba/artista se nesmí opakovat).
+  // Zdroje = entity, které odpověď SKUTEČNĚ zmiňuje (ne celý focus/global stats).
+  // Dřív se sem leaklo ~60 global-stats entit i pro jednoduchý dotaz.
+  const answerNorm = normalizeText(finalAnswer);
   const seenUrls = new Set<string>();
   const sources: AskResult["sources"] = [];
-  for (const f of focus) {
-    const e = entities[f.id];
+  for (const id of ctx.allowedIds) {
+    const e = entities[id];
     if (!e) continue;
+    const t = normalizeText(e.title);
+    if (!t || !answerNorm.includes(t)) continue;
     const url = entityUrl(e.type, e.slug);
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
     sources.push({ id: e.id, title: e.title, type: e.type, url });
+  }
+  // Fallback: odpověď žádný titul nezmiňuje (např. „nemáme") → ukaž dotazované entity.
+  if (sources.length === 0) {
+    for (const f of g.entities) {
+      const e = entities[f.id];
+      if (!e) continue;
+      const url = entityUrl(e.type, e.slug);
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      sources.push({ id: e.id, title: e.title, type: e.type, url });
+    }
   }
 
   return {

@@ -56,6 +56,11 @@ export function validateAnswer(
 ): ValidationResult {
   const violations: string[] = [];
 
+  // Normalizovaný kontext — legitimní jména z biografií (občanská jména apod.)
+  // se v něm vyskytují jako prostý text, ne jako samostatná entita. Když LLM
+  // takové jméno zopakuje, je to uzemněné (ne halucinace).
+  const contextNorm = normalizeText(ctx.text);
+
   // Whitelist titulů (normalizovaně) pro porovnání jmen
   const allowedTitles = new Set<string>();
   for (const id of ctx.allowedIds) {
@@ -107,6 +112,10 @@ export function validateAnswer(
     // "vlastních skladeb", "hostování v cizích skladbách" apod.
     const allWordsCommon = words.every((w) => isCommonWord(w) || /^\d/.test(w));
     if (allWordsCommon) continue;
+
+    // Uzemnění: jméno se vyskytuje v kontextu (např. občanské jméno „Ivan Oravec"
+    // v biu Dokkeytina) → legitimní, ne halucinace.
+    if (contextNorm.includes(n)) continue;
 
     violations.push(`pravděpodobně vymyšlená entita: "${raw}"`);
   }
