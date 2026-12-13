@@ -60,11 +60,10 @@ const DISCOVER_GROUPS: NavGroup[] = [
   {
     title: "Kontext",
     items: [
+      { label: "Rozhovory", href: "/rozhovory" },
       { label: "Žánry", href: "/zanry" },
       { label: "Styly", href: "/styly" },
       { label: "Časová osa", href: "/casova-osa" },
-      { label: "Akce", href: "/akce" },
-      { label: "Rozhovory", href: "/rozhovory" },
     ],
   },
 ];
@@ -441,6 +440,35 @@ export function Header() {
             aria-label="Hlavní menu"
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
+              {/* Hlavní strana + Zeptej se — nahoře, ať jsou hned vidět */}
+              <Link
+                href="/"
+                onClick={closeMenu}
+                className="px-3 py-2 mb-1 text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] rounded-md transition-colors"
+              >
+                Hlavní strana
+              </Link>
+
+              <Link
+                href="/zeptej-se"
+                onClick={closeMenu}
+                className="flex items-center gap-2.5 px-3 py-3 mb-4 rounded-lg border transition-colors"
+                style={{
+                  background: "var(--badge-bg)",
+                  borderColor: "var(--badge-border)",
+                }}
+              >
+                <IconSpark className="w-4 h-4 text-[var(--re-accent)] shrink-0" />
+                <span className="flex flex-col">
+                  <span className="text-[15px] font-semibold text-[var(--re-accent)] leading-tight">
+                    Zeptej se databáze
+                  </span>
+                  <span className="text-[11px] text-zinc-500 leading-snug mt-0.5">
+                    AI odpovědi nad celou databází
+                  </span>
+                </span>
+              </Link>
+
               {/* Featured CTA — nová funkce nahoře, ať je vidět */}
               <Link
                 href="/cesta"
@@ -499,22 +527,6 @@ export function Header() {
               ))}
 
               <div className="h-px bg-white/[0.06] my-2" />
-
-              <Link
-                href="/zeptej-se"
-                onClick={closeMenu}
-                className="flex items-center gap-2 px-3 py-3 mb-1 text-sm font-medium text-[var(--re-accent)]/85 hover:text-[var(--re-accent)] transition-colors"
-              >
-                <IconSpark />
-                Zeptej se databáze
-              </Link>
-              <Link
-                href="/"
-                onClick={closeMenu}
-                className="px-3 py-3 text-sm text-zinc-500 hover:text-zinc-200 transition-colors"
-              >
-                Hlavní strana
-              </Link>
             </div>
           </nav>
         </>
