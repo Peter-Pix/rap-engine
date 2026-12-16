@@ -28,18 +28,18 @@ interface Turn {
 }
 
 const SUGGESTIONS: { label: string; icon: string }[] = [
-  { label: "Kdo má nejvíc skladeb v databázi?", icon: "🏆" },
-  { label: "Kdo má nejvíc alb?", icon: "💿" },
-  { label: "Kdo má nejvíc featů (hostování)?", icon: "🤝" },
-  { label: "Který label má nejvíc alb?", icon: "🏷️" },
-  { label: "Která lokalita má nejvíc interpretů?", icon: "📍" },
-  { label: "Jaký je nejzastoupenější žánr?", icon: "🎚️" },
-  { label: "Jaké je nejstarší album v databázi?", icon: "🕰️" },
-  { label: "Jaké je nejnovější album?", icon: "✨" },
-  { label: "Jaká je nejstarší skladba v databázi?", icon: "🎵" },
-  { label: "Jaký byl nejproduktivnější rok?", icon: "📅" },
-  { label: "S kým nejčastěji spolupracoval Yzomandias?", icon: "💬" },
-  { label: "Odkud je Paulie Garand?", icon: "🗺️" },
+  { label: "👑 Kdo má nejvíc featů?", icon: "🤝" },
+  { label: "🎛️ Který producent dělá nejvíc beatů?", icon: "🎛️" },
+  { label: "📍 Ze kterýho města je nejvíc rapperů?", icon: "🗺️" },
+  { label: "🏷️ Kterej label vládne počtem alb?", icon: "🏷️" },
+  { label: "💿 Kdo má nejvíc alb na kontě?", icon: "💿" },
+  { label: "🤝 S kým nejvíc nahrál Yzomandias?", icon: "💬" },
+  { label: "🎤 Kdo je Dokkeytino?", icon: "🎤" },
+  { label: "🗺️ Odkud je Paulie Garand?", icon: "📍" },
+  { label: "🎛️ Kdo produkoval album Rapstar?", icon: "🎚️" },
+  { label: "🕰️ Který rok byl pro rap nejplodnější?", icon: "📅" },
+  { label: "🆕 Jaké je nejnovější album?", icon: "✨" },
+  { label: "🏛️ Jaké je nejstarší album?", icon: "🕰️" },
 ];
 
 function IconSpark({ className = "w-4 h-4" }: { className?: string }) {
@@ -184,36 +184,13 @@ export function AskClient() {
             AI nad databází
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-            Zeptej se databáze
+            Zeptej se scény
           </h1>
           <p className="text-sm text-white/50 max-w-lg mx-auto leading-relaxed">
-            Odpovídám <strong className="text-white/75">jen z ověřených dat</strong> 4rap.cz —
-            rappeři, skladby, alba, spolupráce. Když něco nemáme, řeknu to. Žádné vymyšlené odpovědi.
+            Kdo s kým, kdo komu dělal beaty, kdo se s kým rozhádal a kdo odkud je.
+            Vyhrabu to z databáze a řeknu ti to na rovinu —{" "}
+            <strong className="text-white/75">jen fakta, žádný kecy.</strong>
           </p>
-
-          {/* Experimentální nálepka — jasně viditelná, ale ne křiklavá */}
-          <div
-            className="mt-6 mx-auto max-w-md rounded-xl border px-4 py-3 text-left"
-            style={{
-              background: "var(--badge-bg)",
-              borderColor: "var(--badge-border)",
-            }}
-          >
-            <div className="flex items-center gap-2 mb-1">
-              <span aria-hidden className="text-sm">🧪</span>
-              <span
-                className="text-[11px] font-semibold uppercase tracking-widest"
-                style={{ color: "var(--badge-text)" }}
-              >
-                Experimentální funkce
-              </span>
-            </div>
-            <p className="text-[12px] leading-relaxed text-white/55">
-              Tahle vrstva je <strong className="text-white/75">ve zkušebním provozu</strong>.
-              Odpovědi čerpá výhradně z naší databáze, ale občas může zlobit — když něco
-              nesedí, dej vědět. Na datech v databázi to nic nemění.
-            </p>
-          </div>
         </div>
 
         {/* Guided chips (jen dokud není historie) */}

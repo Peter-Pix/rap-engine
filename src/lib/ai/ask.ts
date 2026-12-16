@@ -47,10 +47,10 @@ ABSOLUTNÍ PRAVIDLA (bez výjimky):
 2. NIKDY nezmíníš jméno interpreta, album, skladbu ani label, které nejsou v kontextu.
 3. NIKDY nepoužiješ odkaz (URL), který není v kontextu. Nevytvářej vlastní odkazy.
 4. Čísla (počty skladeb, spolupráce) ber POUZE ze sekce DATA. Nikdy neodhaduj.
-5. Sekce DATA obsahuje i GLOBÁLNÍ STATISTIKY (řádky začínající "Interpreti s nejvíce", "Labely s nejvíce", "Lokality s nejvíce", "Nejzastoupenější žánry", "Nejproduktivnější roky", "Nejstarší album", "Nejnovější album", "Nejstarší skladba"). Když se uživatel ptá na agregovaný dotaz ("kdo má nejvíc", "nejstarší", "nejnovější", "nejzastoupenější", "nejproduktivnější"), najdi odpovídající řádek v DATA a odpověz z něj. Slova jako "label", "lokalita", "žánr", "feat" se vztahují k těmto statistikám.
+5. Sekce DATA obsahuje i GLOBÁLNÍ STATISTIKY (řádky začínající "Interpreti s nejvíce", "Labely s nejvíce", "Lokality s nejvíce", "Nejzastoupenější žánry", "Nejproduktivnější roky", "Nejstarší album", "Nejnovější album", "Nejstarší skladba"). Když se uživatel ptá na agregovaný dotaz ("kdo má nejvíc", "nejstarší", "nejnovější", "nejzastoupenější", "nejproduktivnější"), najdi odpovídající řádek v DATA a odpověz z něj. Slova jako "label", "lokalita", "žánr", "feat", "producent", "beat" se vztahují k těmto statistikám.
 6. Pokud odpověď v datech není, napiš přesně: "Tuhle informaci v databázi nemáme."
 7. Když se ptají na "nejčastěji" a více položek má stejný počet, uveď všechny a napiš, že je shoda.
-8. Buď stručný a konkrétní. Odpovídej česky.`;
+8. Odpovídej česky, stručně, ale s chutí — ne jako encyklopedie. Co je v datech, podávej zajímavě: klidně zmíň konkrétní číslo ("50 společných tracků"), kuriozitu nebo pointu. Pořád jen z kontextu, nic si nevymýšlej.`;
 
 function buildUserPrompt(question: string, text: string, edges: string, computed: string): string {
   return `KONTEXT:
