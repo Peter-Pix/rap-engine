@@ -440,54 +440,13 @@ export function Header() {
             aria-label="Hlavní menu"
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
-              {/* Hlavní strana + Zeptej se — nahoře, ať jsou hned vidět */}
+              {/* Hlavní strana — nahoře, ať je hned vidět */}
               <Link
                 href="/"
                 onClick={closeMenu}
-                className="px-3 py-2 mb-1 text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] rounded-md transition-colors"
+                className="px-3 py-2 mb-2 text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] rounded-md transition-colors"
               >
                 Hlavní strana
-              </Link>
-
-              <Link
-                href="/zeptej-se"
-                onClick={closeMenu}
-                className="flex items-center gap-2.5 px-3 py-3 mb-4 rounded-lg border transition-colors"
-                style={{
-                  background: "var(--badge-bg)",
-                  borderColor: "var(--badge-border)",
-                }}
-              >
-                <IconSpark className="w-4 h-4 text-[var(--re-accent)] shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-[15px] font-semibold text-[var(--re-accent)] leading-tight">
-                    Zeptej se databáze
-                  </span>
-                  <span className="text-[11px] text-zinc-500 leading-snug mt-0.5">
-                    AI odpovědi nad celou databází
-                  </span>
-                </span>
-              </Link>
-
-              {/* Featured CTA — nová funkce nahoře, ať je vidět */}
-              <Link
-                href="/cesta"
-                onClick={closeMenu}
-                className="flex items-center gap-2.5 px-3 py-3 mb-4 rounded-lg border transition-colors"
-                style={{
-                  background: "var(--badge-bg)",
-                  borderColor: "var(--badge-border)",
-                }}
-              >
-                <IconSpark className="w-4 h-4 text-[var(--re-accent)] shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-[15px] font-semibold text-[var(--re-accent)] leading-tight">
-                    Cesta mezi rappery
-                  </span>
-                  <span className="text-[11px] text-zinc-500 leading-snug mt-0.5">
-                    Nejkratší propojení dvou interpretů
-                  </span>
-                </span>
               </Link>
 
               {/* Hlavní vstupy */}
@@ -527,6 +486,15 @@ export function Header() {
               ))}
 
               <div className="h-px bg-white/[0.06] my-2" />
+
+              <Link
+                href="/zeptej-se"
+                onClick={closeMenu}
+                className="flex items-center gap-2 px-3 py-2.5 text-sm font-medium text-[var(--re-accent)] hover:text-[var(--re-accent)] hover:bg-[var(--badge-bg)] rounded-md transition-colors"
+              >
+                <IconSpark className="w-4 h-4" />
+                Zeptej se databáze
+              </Link>
             </div>
           </nav>
         </>
