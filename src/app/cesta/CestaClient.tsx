@@ -47,6 +47,27 @@ function dailyPair(artists: CestaArtistItem[]): { from: CestaArtistItem; to: Ces
   return { from: artists[i], to: artists[j] };
 }
 
+// ─── Pomocné pro vizuální cestu ──────────────────────────────────────────
+const TYPE_ROUTE: Record<string, string> = {
+  artist: "raperi", producer: "producenti", album: "alba", track: "skladby",
+  label: "labely", genre: "zanry", style: "styly", theme: "temata", mood: "nalady",
+  location: "lokality", collective: "kolektivy", scene: "sceny",
+};
+const TYPE_LABEL: Record<string, string> = {
+  artist: "rapper", producer: "producent", album: "album", track: "skladba",
+  label: "label", genre: "žánr", style: "styl", theme: "téma", mood: "nálada",
+  location: "lokalita", collective: "kolektiv", scene: "scéna",
+};
+
+function distanceVerdict(distance: number): string {
+  switch (distance) {
+    case 1: return "Přímá vazba — jsou na jednom tracku, labelu nebo scéně.";
+    case 2: return "Kamarád kamaráda — dělí je jediný zprostředkovatel.";
+    case 3: return "Tři kroky — propojí je dva lidé nebo projekty.";
+    default: return `${distance} kroků — dlouhá cesta přes půlku scény.`;
+  }
+}
+
 // ─── Picker (autocomplete pro jednoho rappera) ──────────────────────────────
 
 function ArtistPicker({
@@ -281,71 +302,110 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
         <p className="text-red-400 text-sm mb-8">{error}</p>
       )}
 
-      {result && result.found && (
-        <section className="border-t border-white/10 pt-8">
-          <div className="flex items-baseline gap-3 mb-6">
-            <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40">
-              Cesta
-            </h2>
-            <span className="text-xs text-zinc-500">
-              {result.distance} {result.distance === 1 ? "krok" : result.distance < 5 ? "kroky" : "kroků"}
-            </span>
-          </div>
+      {result && result.found && (() => {
+        const fromArt = artists.find((a) => a.id === from);
+        const toArt = artists.find((a) => a.id === to);
+        // Prostřední uzly = "most" (spojují oba rappery)
+        const middle = result.steps.slice(1, -1);
+        return (
+          <section className="border-t border-white/10 pt-8">
+            {/* Hlavička s verdictem */}
+            <div className="mb-8">
+              <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#c8962e] mb-3">
+                {result.distance} {result.distance === 1 ? "krok" : result.distance < 5 ? "kroky" : "kroků"} od sebe
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                <Link href={`/raperi/${fromArt?.slug}`} className="text-[#c8962e] hover:underline">{fromArt?.title}</Link>
+                <span className="text-white/25 mx-2">↔</span>
+                <Link href={`/raperi/${toArt?.slug}`} className="text-[#c8962e] hover:underline">{toArt?.title}</Link>
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-white/50 max-w-xl">
+                {distanceVerdict(result.distance)}
+              </p>
+            </div>
 
-          <ol className="flex flex-col gap-0">
-            {result.steps.map((step, i) => {
-              const isPerson = step.type === "artist";
-              return (
-                <li key={i} className="flex flex-col">
-                  {i > 0 && (
-                    <div className="flex items-center gap-3 my-1 pl-6">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#c8962e]/70">
-                        {step.relationLabel}
-                      </span>
-                      <span className="h-px flex-1 bg-white/10" />
-                    </div>
-                  )}
-                  <Link
-                    href={`/${step.type === "artist" ? "raperi" : step.type === "album" ? "alba" : step.type === "track" ? "skladby" : step.type + "y"}/${step.slug}`}
-                    className="group flex items-center gap-3 py-2 px-4 -mx-4 rounded-lg hover:bg-white/5 transition-colors"
-                  >
-                    <span
-                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isPerson ? "bg-[#c8962e] text-black" : "bg-white/10 text-white/60"
-                      }`}
-                    >
-                      {step.title.charAt(0)}
-                    </span>
-                    <span className={`text-sm ${isPerson ? "text-white font-semibold" : "text-white/70"}`}>
-                      {step.title}
-                    </span>
-                    {!isPerson && (
-                      <span className="text-[10px] font-mono uppercase text-zinc-500 ml-auto">
-                        {step.type}
-                      </span>
+            {/* Vizuální cesta — uzly + vazby */}
+            <ol className="relative">
+              {result.steps.map((step, i) => {
+                const isPerson = step.type === "artist" || step.type === "producer";
+                const isEndpoint = i === 0 || i === result.steps.length - 1;
+                const href = `/${TYPE_ROUTE[step.type] ?? step.type}/${step.slug}`;
+                return (
+                  <li key={i}>
+                    {i > 0 && (
+                      <div className="flex flex-col items-start py-1 ml-7">
+                        <div className="h-4 w-px bg-[#c8962e]/25" />
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#c8962e]/80 bg-[#c8962e]/10 px-2 py-0.5 rounded-full">
+                          {step.relationLabel}
+                        </span>
+                        <div className="h-4 w-px bg-[#c8962e]/25" />
+                      </div>
                     )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+                    <Link
+                      href={href}
+                      className={`group flex items-center gap-3 px-3 py-2.5 -mx-3 rounded-xl transition-colors ${isEndpoint ? "hover:bg-[#c8962e]/5" : "hover:bg-white/5"}`}
+                    >
+                      <span
+                        className={`rounded-full flex items-center justify-center font-black shrink-0 ${
+                          isEndpoint
+                            ? "w-14 h-14 text-lg bg-[#c8962e] text-black ring-2 ring-[#c8962e]/40"
+                            : isPerson
+                              ? "w-11 h-11 text-sm bg-white/15 text-white"
+                              : "w-9 h-9 text-xs bg-white/[0.07] text-white/60"
+                        }`}
+                      >
+                        {step.title.charAt(0)}
+                      </span>
+                      <span className="min-w-0">
+                        <span className={`block truncate ${isEndpoint ? "text-white font-bold text-base" : isPerson ? "text-white font-semibold text-sm" : "text-white/70 text-sm"}`}>
+                          {step.title}
+                        </span>
+                        <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                          {TYPE_LABEL[step.type] ?? step.type}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
 
-          <div className="mt-6">
-            <button
-              onClick={() => {
-                if (!from || !to) return;
-                const url = `${window.location.origin}/cesta?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
-                navigator.clipboard?.writeText(url).catch(() => {});
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 1500);
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#c8962e]/50 hover:text-white"
-            >
-              {copied ? "Zkopírováno ✓" : "Sdílet cestu"}
-            </button>
-          </div>
-        </section>
-      )}
+            {/* Most — kdo/co je spojuje */}
+            {middle.length > 0 && (
+              <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">
+                  Co je spojuje
+                </p>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  {fromArt?.title} a {toArt?.title} propojuje{" "}
+                  {middle.map((s, j) => (
+                    <span key={s.id}>
+                      <Link href={`/${TYPE_ROUTE[s.type] ?? s.type}/${s.slug}`} className="text-[#c8962e] font-semibold hover:underline">{s.title}</Link>
+                      {j < middle.length - 1 ? " a " : ""}
+                    </span>
+                  ))}
+                  .
+                </p>
+              </div>
+            )}
+
+            <div className="mt-6">
+              <button
+                onClick={() => {
+                  if (!from || !to) return;
+                  const url = `${window.location.origin}/cesta?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+                  navigator.clipboard?.writeText(url).catch(() => {});
+                  setCopied(true);
+                  window.setTimeout(() => setCopied(false), 1500);
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#c8962e]/50 hover:text-white"
+              >
+                {copied ? "Zkopírováno ✓" : "Sdílet cestu"}
+              </button>
+            </div>
+          </section>
+        );
+      })()}
 
       {result && !result.found && (
         <section className="border-t border-white/10 pt-8">

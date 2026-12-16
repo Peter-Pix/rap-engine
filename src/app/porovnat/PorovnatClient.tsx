@@ -189,6 +189,29 @@ function ArtistPicker({ label, accent, artists, value, onChange }: PickerProps) 
 
 // ─── Main ───────────────────────────────────────────────────────────────────
 
+// ─── Cirkulární gauge podobnosti ─────────────────────────────────────
+function SimilarityGauge({ score }: { score: number }) {
+  const r = 40;
+  const c = 2 * Math.PI * r;
+  const pct = Math.min(100, Math.max(0, Math.round(score)));
+  return (
+    <div className="relative w-28 h-28">
+      <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+        <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="10" />
+        <circle
+          cx="50" cy="50" r={r} fill="none" stroke="var(--re-accent)" strokeWidth="10"
+          strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-2xl font-black tabular-nums text-white leading-none">{pct}</span>
+        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">% shoda</span>
+      </div>
+    </div>
+  );
+}
+
 export default function PorovnatClient({ artists, outbound, collabOutbound, lookup, tracks }: PorovnatClientProps) {
   const params = useSearchParams();
   const router = useRouter();
@@ -315,42 +338,31 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
               Bez boxu. Velké číslo + věta. Prémiový produkt stojí na
               typografii, ne na rámečcích. */}
           <div className="pt-2 space-y-4">
-            <div className="flex items-baseline gap-4">
-              <span className="text-5xl font-black tabular-nums text-[var(--re-accent)] leading-none">
-                {result.totalShared + sharedTracks.length}
-              </span>
-              <div>
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">
-                  {result.totalShared + sharedTracks.length === 1
-                    ? "společná vazba"
-                    : "společných vazeb"}
-                </div>
-                <p className="text-lg text-zinc-200 leading-snug max-w-2xl">
-                  {commonGroundVerdict(result, similarity?.score ?? 0, sharedTracks.length)}
-                </p>
-              </div>
+            {/* ⚔️ vs header */}
+            <div className="flex items-center gap-3 flex-wrap">
+              <Link href={`/raperi/${aSel?.slug}`} className="text-2xl sm:text-4xl font-black tracking-tight text-[var(--re-accent)] hover:underline">{aSel?.title}</Link>
+              <span className="text-2xl sm:text-4xl font-black text-white/25">⚔️</span>
+              <Link href={`/raperi/${bSel?.slug}`} className="text-2xl sm:text-4xl font-black tracking-tight text-[#c8962e] hover:underline">{bSel?.title}</Link>
             </div>
 
-            {/* Skóre podobnosti — vážené z žánrů/nálad/témat/stylů/labelů/scén */}
-            {similarity && similarity.score > 0 && (
-              <div className="max-w-md">
-                <div className="flex items-baseline justify-between mb-1.5">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">
-                    Skóre podobnosti
-                  </span>
-                  <span className="text-2xl font-black tabular-nums text-white leading-none">
-                    {similarity.score}
-                    <span className="text-sm font-mono font-normal text-zinc-500 ml-1">%</span>
-                  </span>
-                </div>
-                <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[var(--re-accent)] transition-[width] duration-500"
-                    style={{ width: `${similarity.score}%` }}
-                  />
+            <div className="flex items-center gap-6 flex-wrap">
+              <div className="flex items-baseline gap-4">
+                <span className="text-5xl font-black tabular-nums text-[var(--re-accent)] leading-none">
+                  {result.totalShared + sharedTracks.length}
+                </span>
+                <div>
+                  <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">
+                    {result.totalShared + sharedTracks.length === 1
+                      ? "společná vazba"
+                      : "společných vazeb"}
+                  </div>
+                  <p className="text-lg text-zinc-200 leading-snug max-w-2xl">
+                    {commonGroundVerdict(result, similarity?.score ?? 0, sharedTracks.length)}
+                  </p>
                 </div>
               </div>
-            )}
+              {similarity && similarity.score > 0 && <SimilarityGauge score={similarity.score} />}
+            </div>
           </div>
 
           {/* ⭐ SPOLEČNÉ SKLADBY — seznam bez boxů.
