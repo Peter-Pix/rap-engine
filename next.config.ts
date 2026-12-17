@@ -49,6 +49,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Legacy URL vzory (staré odkazy/index) → aktuální routy. Oprava 404 z GA4.
+  async redirects() {
+    return [
+      { source: "/artist/:slug", destination: "/raperi/:slug", permanent: true },
+      { source: "/tag/:slug", destination: "/hledat?q=:slug", permanent: false },
+      { source: "/theme/:slug", destination: "/temata/:slug", permanent: true },
+      { source: "/scena", destination: "/sceny", permanent: true },
+      { source: "/autori", destination: "/autori/petr-piskacek", permanent: false },
+      { source: "/labely/:slug/raperi", destination: "/labely/:slug", permanent: true },
+      { source: "/raperi/:slug/alba", destination: "/raperi/:slug", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
