@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalace závislostí
+        run: npm ci
+
       - name: Build cache s validací (blokuje)
         run: npm run cache:build
 
