@@ -181,6 +181,26 @@ export function renderMdx(content: string): React.ReactNode {
       continue;
     }
 
+    // Image (standalone line): ![alt](src)
+    const img = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (img) {
+      blocks.push(
+        React.createElement(
+          "figure",
+          { key: blocks.length, className: "my-8" },
+          React.createElement("img", {
+            src: img[2],
+            alt: img[1],
+            loading: "lazy",
+            decoding: "async",
+            className: "w-full rounded-xl border border-white/10",
+          }),
+        ),
+      );
+      i++;
+      continue;
+    }
+
     // Blockquote
     if (t.startsWith("> ")) {
       const qLines: string[] = [];
