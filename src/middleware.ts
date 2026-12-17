@@ -84,7 +84,15 @@ export function middleware(request: NextRequest) {
     return blocked("Tento web není dostupný z vaší země.", 403);
   }
 
-  if (limited(request, isApi)) {
+  // RSC / client-prefetch requesty NEpočítáme do rate limitu: stránka s mnoha
+  // odkazy (např. /raperi = 100 karet) spustí desítky prefetchů naráz → falešný
+  // 429, který odrazuje reálné uživatele. Scrapery RSC hlavičku neposílají.
+  const isRsc =
+    request.headers.get("rsc") === "1" ||
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.nextUrl.searchParams.has("_rsc");
+
+  if (!isRsc && limited(request, isApi)) {
     if (isApi) {
       return Response.json(
         { error: "Too many requests. Zpomal." },
