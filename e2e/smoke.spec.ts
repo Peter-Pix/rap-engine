@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 /**
  * Smoke E2E — kritické stránky se načtou, mají H1, žádné console errory
@@ -105,7 +105,7 @@ test.describe("smoke — mobilní drawer", () => {
     const nav = page.getByRole("navigation", { name: "Hlavní menu" });
     await expect(nav).toBeVisible();
 
-    await expect(nav.getByRole("heading", { name: "Hudba" })).toBeVisible();
+    await expect(nav.getByRole("heading", { name: "Propojení" })).toBeVisible();
     await expect(nav.getByRole("heading", { name: "Lidé a scéna" })).toBeVisible();
     await expect(nav.getByRole("heading", { name: "Kontext" })).toBeVisible();
 

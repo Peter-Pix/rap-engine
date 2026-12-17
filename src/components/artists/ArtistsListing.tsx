@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { czechPlural, normalizeSearchText, searchTitleRank } from "@/lib/search";
 
 export interface ArtistCard {
   id: string;
@@ -27,16 +28,18 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
 
   const filtered = useMemo(() => {
     let list = artists;
-    if (q.trim()) {
-      const t = q.trim().toLowerCase();
-      list = list.filter(
-        (a) =>
-          a.title.toLowerCase().includes(t) ||
-          (a.realName ?? "").toLowerCase().includes(t) ||
-          (a.city ?? "").toLowerCase().includes(t),
+    const query = normalizeSearchText(q);
+    if (query) {
+      list = list.filter((a) =>
+        [a.title, a.realName ?? "", a.city ?? ""]
+          .some((value) => normalizeSearchText(value).includes(query)),
       );
     }
     list = [...list].sort((a, b) => {
+      if (query) {
+        const relevance = searchTitleRank(a.title, query) - searchTitleRank(b.title, query);
+        if (relevance !== 0) return relevance;
+      }
       if (sort === "connections") return b.degree - a.degree;
       return a.title.localeCompare(b.title, "cs");
     });
@@ -65,7 +68,7 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
             </button>
           ))}
         </div>
-        <span className="text-xs text-white/40 ml-auto">{showAll ? filtered.length : `${visible.length} z ${filtered.length}`} interpretů</span>
+        <span className="text-xs text-white/40 ml-auto">{showAll ? filtered.length : `${visible.length} z ${filtered.length}`} {czechPlural(filtered.length, "interpret", "interpreti", "interpretů")}</span>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -102,13 +105,17 @@ export function ArtistsListing({ artists }: ArtistsListingProps) {
         ))}
       </div>
 
+      {filtered.length === 0 && (
+        <p className="py-16 text-center text-sm text-white/50">Žádní interpreti neodpovídají hledání.</p>
+      )}
+
       {filtered.length > 100 && (
         <div className="mt-8 text-center">
           <button
             onClick={() => setShowAll((v) => !v)}
             className="rounded-lg border border-white/10 hover:border-[#c8962e]/40 px-6 py-2.5 text-sm text-white/70 hover:text-white transition-colors"
           >
-            {showAll ? "Zobrazit jen top 100" : `Zobrazit všech ${filtered.length} interpretů`}
+            {showAll ? "Zobrazit jen top 100" : `Zobrazit všech ${filtered.length} ${czechPlural(filtered.length, "interpreta", "interprety", "interpretů")}`}
           </button>
         </div>
       )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import { czechPlural } from "@/lib/search";
 
 /**
  * FilterSheet — mobilní bottom-sheet pro filtry (iOS pattern).
@@ -104,7 +105,7 @@ export function FilterSheet({
             onClick={onClose}
             className="w-full py-3 rounded-full bg-[#c8962e] text-zinc-950 font-semibold text-sm transition-transform duration-200 active:scale-[0.98]"
           >
-            Zobrazit {resultCount} {resultCount === 1 ? "výsledek" : resultCount < 5 ? "výsledky" : "výsledků"}
+            Zobrazit {resultCount} {czechPlural(resultCount, "výsledek", "výsledky", "výsledků")}
           </button>
         </div>
       </div>

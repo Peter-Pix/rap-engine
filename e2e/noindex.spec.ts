@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 
 /**
  * SEO gate: generované skladby bez obsahu musí být noindex.
@@ -15,7 +15,18 @@ async function goto(page: Page, url: string) {
   await page.goto(url, { waitUntil: "domcontentloaded" });
 }
 
+async function robotsContent(page: Page): Promise<string | null> {
+  // Indexovatelná stránka může meta robots vynechat úplně. `getAttribute` by
+  // na její absenci čekal až do timeoutu, což není chyba aplikace.
+  return page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? null);
+}
+
 test.describe("noindex gate", () => {
+  test("tenký import bez dostatečných faktů má noindex i bez ručního flagu", async ({ page }) => {
+    await goto(page, "/skladby/1000000x-1000000x");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
   test("C-metadata skladba (holá data) má robots noindex", async ({ page }) => {
     await goto(page, "/skladby/grey256-wow");
     const robots = page.locator('meta[name="robots"]');
@@ -24,16 +35,14 @@ test.describe("noindex gate", () => {
 
   test("bohatá skladba (s MDX) index zůstává", async ({ page }) => {
     await goto(page, "/skladby/hard-rico-narcos");
-    const robots = page.locator('meta[name="robots"]');
-    const content = await robots.getAttribute("content");
+    const content = await robotsContent(page);
     // buď žádný noindex, nebo robots meta chybí (default index)
     expect(content ?? "").not.toContain("noindex");
   });
 
   test("fází 3 obohacená skladba (dame-100ry, Pás B) je indexovatelná", async ({ page }) => {
     await goto(page, "/skladby/dame-100ry");
-    const robots = page.locator('meta[name="robots"]');
-    const content = await robots.getAttribute("content");
+    const content = await robotsContent(page);
     expect(content ?? "").not.toContain("noindex");
   });
 

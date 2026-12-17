@@ -1,41 +1,70 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
-/**
- * E2E pro AI vrstvu — /ask stránka a AskPanel (⌘⇧A).
- *
- * Ověřuje: načtení, guided chips, streaming odpověď, citace entit,
- * a hlavně že AI odpovídá z dat (ne halucinuje).
- */
+/** AI UI bez závislosti na živém modelu: stream je řízený a deterministický. */
+async function mockAskStream(page: import("./fixtures").Page, delay = 0) {
+  let requests = 0;
+  await page.route("**/api/ask", async (route) => {
+    requests++;
+    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    await route.fulfill({
+      status: 200,
+      contentType: "text/event-stream",
+      body: [
+        `data: ${JSON.stringify({ token: "Yzomandias má v databázi několik spolupráci." })}`,
+        `data: ${JSON.stringify({
+          done: true,
+          sources: [{ id: "artist_yzomandias", title: "Yzomandias", type: "artist", url: "/raperi/yzomandias" }],
+          verified: true,
+          refused: false,
+          meta: { latencyMs: 12 },
+        })}`,
+        "",
+      ].join("\n\n"),
+    });
+  });
+  return () => requests;
+}
 
-test.describe("AI — /ask stránka", () => {
-  test("načte se s hero a guided chips", async ({ page }) => {
+test.describe("AI — /zeptej-se stránka", () => {
+  test("načte se s hero a aktuálními guided chips", async ({ page }) => {
     const errors: string[] = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-
-    const res = await page.goto("/ask");
-    expect(res?.status()).toBeLessThan(400);
-    await expect(page.locator("h1")).toContainText(/Zeptej se databáze/i);
-    // Guided chips — aspoň 4
-    const chips = page.locator("button:has-text('spolupracoval'), button:has-text('skladeb'), button:has-text('žánry')");
-    await expect(chips.first()).toBeVisible();
-    expect(errors, errors.join("\n")).toHaveLength(0);
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto("/zeptej-se");
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page.locator("h1")).toContainText(/Zeptej se scény/i);
+    await expect(page.getByRole("button", { name: /Kdo má nejvíc featů/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Kdo produkoval album Rapstar/ })).toBeVisible();
+    expect(errors).toEqual([]);
   });
 
-  test("odpoví na dotaz a zobrazí zdroje", async ({ page }) => {
-    await page.goto("/ask");
-    // Klikni na guided chip o spolupráci
-    await page.locator("button:has-text('spolupracoval')").first().click();
+  test("stream odpovědi vykreslí text i klikatelný zdroj", async ({ page }) => {
+    await mockAskStream(page);
+    await page.goto("/zeptej-se");
+    await page.getByRole("button", { name: /S kým nejvíc nahrál Yzomandias/ }).click();
+    await expect(page.getByText("Yzomandias má v databázi několik spolupráci.")).toBeVisible();
+    await expect(page.getByText("Zdroje", { exact: true })).toBeVisible();
+    const source = page.getByRole("link", { name: /Yzomandias Rapper/ });
+    await expect(source).toBeVisible();
+    await expect(source).toHaveAttribute("href", "/raperi/yzomandias");
+  });
 
-    // Uživatelský bubble se objevil
-    await expect(page.locator("text=/spolupracoval/i").first()).toBeVisible({ timeout: 5000 });
+  test("dvojí submit v téže event smyčce pošle jen jeden AI request", async ({ page }) => {
+    const requestCount = await mockAskStream(page, 100);
+    await page.goto("/zeptej-se");
+    const form = page.locator("form");
+    await form.getByPlaceholder("Zeptej se na cokoliv…").fill("Odkud je Paulie Garand?");
+    await form.evaluate((element) => {
+      const htmlForm = element as HTMLFormElement;
+      htmlForm.requestSubmit();
+      htmlForm.requestSubmit();
+    });
+    await expect(page.getByText("Yzomandias má v databázi několik spolupráci.")).toBeVisible();
+    expect(requestCount()).toBe(1);
+  });
 
-    // Odpověď dorazí (streaming) — čekáme na text s entitou nebo "nemáme"
-    await expect(
-      page.locator("text=/spolupracovní|skladeb|nemáme|shod/i").last(),
-    ).toBeVisible({ timeout: 20000 });
-
-    // Citace zdrojů
-    await expect(page.locator("text=Zdroje").last()).toBeVisible({ timeout: 20000 });
+  test("prázdný dotaz odmítne API bez volání modelu", async ({ request }) => {
+    const response = await request.post("/api/ask", { data: { question: "  " } });
+    expect(response.status()).toBe(400);
   });
 });
 
@@ -50,25 +79,13 @@ test.describe("AI — AskPanel (⌘⇧A)", () => {
     await expect(dialog).toBeHidden({ timeout: 5000 });
   });
 
-  test("header má odkaz 'Zeptej se' s nálepkou Experiment → vede na /zeptej-se", async ({ page, isMobile }) => {
+  test("header odkaz Zeptej se vede na /zeptej-se", async ({ page, isMobile }) => {
     await page.goto("/");
-
-    if (isMobile) {
-      // Na mobilu je odkaz schovaný v draweru — otevři hamburger.
-      await page.getByRole("button", { name: /menu|navigace/i }).first().click();
-    }
-
-    // POZOR: desktop odkaz je na mobilu skrytý (hidden), takže `.first()` by
-    // chytil neviditelný element. Bereme viditelný odkaz.
+    if (isMobile) await page.getByRole("button", { name: /menu|navigace/i }).first().click();
     const link = page.locator('a[href="/zeptej-se"]:visible').first();
-    await expect(link).toBeVisible({ timeout: 5000 });
+    await expect(link).toBeVisible();
     await expect(link).toContainText(/Zeptej se/i);
-
-    // Nálepka Experiment je jen na desktopu (na mobilu je sekce "Experiment").
-    if (!isMobile) {
-      await expect(link).toContainText(/Experiment/i);
-    }
-
+    if (!isMobile) await expect(link).toContainText(/Experiment/i);
     await link.click();
     await expect(page).toHaveURL(/\/zeptej-se$/);
   });
@@ -78,9 +95,10 @@ test.describe("AI — AskPanel (⌘⇧A)", () => {
     await expect(page).toHaveURL(/\/zeptej-se$/);
   });
 
-  test("stránka /zeptej-se nese nálepku 'Experimentální funkce'", async ({ page }) => {
+  test("UI uvádí zdroje a nejistotu, ne absolutní garanci bezchybnosti", async ({ page }) => {
     await page.goto("/zeptej-se");
-    await expect(page.getByText(/Experimentální funkce/i)).toBeVisible({ timeout: 5000 });
-    await expect(page.getByText(/zkušebním provozu/i)).toBeVisible();
+    await expect(page.getByText(/AI nad databází/i)).toBeVisible();
+    await expect(page.getByText(/u nejistoty ověř přiložený zdroj/i)).toBeVisible();
+    await expect(page.getByText(/žádné halucinace/i)).toHaveCount(0);
   });
 });

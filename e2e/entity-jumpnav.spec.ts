@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 /**
  * Regression + behavior: EntityJumpNav na detailu entity.
@@ -56,13 +56,18 @@ test.describe("EntityJumpNav", () => {
     await gotoEntity(page, ENTITY);
     await expect(page.locator("[data-chip]").first()).toBeVisible({ timeout: 10_000 });
 
-    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
+    const chip = page.locator("[data-chip]").first();
+    await expect(chip).toBeVisible({ timeout: 10_000 });
+
+    // Desktop má vyšší sekce než mobil — pevných 1200px nemusí na chip vůbec
+    // najet. Scrolluj až za jeho původní pozici, teprve pak ověř sticky top-14.
+    const targetScroll = await chip.evaluate((el) => window.scrollY + el.getBoundingClientRect().top + 600);
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), targetScroll);
     await page.waitForTimeout(400);
 
-    const chip = page.locator("[data-chip]").first();
     await expect(chip).toBeVisible();
     const box = await chip.boundingBox();
-    // musí být u horní části viewportu (sticky), ne odscrollovaný pryč
+    expect(box!.y, "chip-bar není sticky pod hlavičkou").toBeGreaterThanOrEqual(50);
     expect(box!.y, "chip-bar není sticky").toBeLessThan(140);
   });
 

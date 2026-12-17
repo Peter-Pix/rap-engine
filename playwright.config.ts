@@ -49,7 +49,8 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "npx next dev -p 3114",
+        // Výchozí rychlý dev režim; E2E_PROD=1 testuje poslední production build.
+        command: process.env.E2E_PROD === "1" ? "npx next start -p 3114" : "npx next dev -p 3114",
         url: "http://localhost:3114",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

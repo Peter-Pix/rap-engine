@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -8,6 +8,7 @@ export function SubmitRapper() {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState<string | null>(null);
+  const submitLock = useRef(false);
 
   const [name, setName] = useState("");
   const [realName, setRealName] = useState("");
@@ -20,7 +21,8 @@ export function SubmitRapper() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (state === "sending") return;
+    if (submitLock.current) return;
+    submitLock.current = true;
     setState("sending");
     setError(null);
     try {
@@ -40,9 +42,11 @@ export function SubmitRapper() {
         setError(data?.error ?? "Něco se pokazilo, zkus to znovu.");
       }
       setState("idle");
+      submitLock.current = false;
     } catch {
       setError("Síťová chyba, zkus to znovu.");
       setState("idle");
+      submitLock.current = false;
     }
   }
 
@@ -67,7 +71,7 @@ export function SubmitRapper() {
           Znáš rappera, co tu chybí?
         </div>
         <div className="text-sm text-white/50 mt-1">
-          Přidej ho — stačí jméno, odkud je a co vydal. Projdu to a doplním do databáze.
+          Přidej ho — jméno, odkud je, co vydal a e-mail pro ověření. Orientačně 2 alba nebo 15+ tracků; výjimky posoudím individuálně.
         </div>
         <div className="text-sm text-[#c8962e] mt-3 font-semibold">Přidat →</div>
       </button>

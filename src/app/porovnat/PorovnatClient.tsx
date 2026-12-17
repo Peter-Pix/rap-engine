@@ -6,14 +6,17 @@ import { useSearchParams, useRouter } from "next/navigation";
 import {
   computeCommonGround,
   computeSharedTracks,
+  computeSharedProjects,
   computeIndirectPath,
   computeSimilarityScore,
   commonGroundVerdict,
   trackRoleLabel,
   type CommonGroundEntity,
   type SharedTrack,
+  type SharedProject,
   type IndirectPath,
 } from "@/lib/content/common-ground";
+import { czechPlural } from "@/lib/search";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -37,6 +40,7 @@ interface PorovnatClientProps {
   collabOutbound: Record<string, Record<string, string[]>>;
   lookup: Record<string, LookupEntry>;
   tracks: CommonGroundEntity[];
+  albums: CommonGroundEntity[];
 }
 
 // ─── Picker (autocomplete pro jednoho rappera) ──────────────────────────────
@@ -206,13 +210,13 @@ function SimilarityGauge({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-2xl font-black tabular-nums text-white leading-none">{pct}</span>
-        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">% shoda</span>
+        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mt-0.5">% podobnost metadat</span>
       </div>
     </div>
   );
 }
 
-export default function PorovnatClient({ artists, outbound, collabOutbound, lookup, tracks }: PorovnatClientProps) {
+export default function PorovnatClient({ artists, outbound, collabOutbound, lookup, tracks, albums }: PorovnatClientProps) {
   const params = useSearchParams();
   const router = useRouter();
 
@@ -276,11 +280,16 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
     return computeSharedTracks(aId, bId, tracks, resolve);
   }, [aId, bId, tracks, resolve]);
 
+  const sharedProjects: SharedProject[] = useMemo(() => {
+    if (!aId || !bId || aId === bId) return [];
+    return computeSharedProjects(aId, bId, albums);
+  }, [aId, bId, albums]);
+
   // Nepřímé propojení (Fáze 5): BFS přes graf spolupráce. Počítá se jen
   // když není přímá shoda — je to fallback pro dvojice, které „spojuje X".
   const indirectPath: IndirectPath | null = useMemo(() => {
     if (!aId || !bId || aId === bId) return null;
-    if (sharedTracks.length > 0) return null;
+    if (sharedTracks.length > 0 || sharedProjects.length > 0) return null;
     if (result && !result.isEmpty) return null;
     // Sloučíme artist outbound + track outbound do jedné adjacency.
     const full: Record<string, Record<string, string[]>> = {
@@ -288,7 +297,9 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
       ...outbound,
     };
     return computeIndirectPath(aId, bId, full, resolve);
-  }, [aId, bId, collabOutbound, outbound, sharedTracks, result, resolve]);
+  }, [aId, bId, collabOutbound, outbound, sharedTracks, sharedProjects, result, resolve]);
+
+  const sharedTotal = result ? result.totalShared + sharedTracks.length + sharedProjects.length : 0;
 
   const aSel = aId ? artists.find((x) => x.id === aId) : null;
   const bSel = bId ? artists.find((x) => x.id === bId) : null;
@@ -348,22 +359,46 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
             <div className="flex items-center gap-6 flex-wrap">
               <div className="flex items-baseline gap-4">
                 <span className="text-5xl font-black tabular-nums text-[var(--re-accent)] leading-none">
-                  {result.totalShared + sharedTracks.length}
+                  {sharedTotal}
                 </span>
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">
-                    {result.totalShared + sharedTracks.length === 1
-                      ? "společná vazba"
-                      : "společných vazeb"}
+                    {czechPlural(sharedTotal, "společná vazba", "společné vazby", "společných vazeb")}
                   </div>
                   <p className="text-lg text-zinc-200 leading-snug max-w-2xl">
-                    {commonGroundVerdict(result, similarity?.score ?? 0, sharedTracks.length)}
+                    {commonGroundVerdict(result, similarity?.score ?? 0, sharedTracks.length + sharedProjects.length)}
                   </p>
                 </div>
               </div>
               {similarity && similarity.score > 0 && <SimilarityGauge score={similarity.score} />}
             </div>
           </div>
+
+          {sharedProjects.length > 0 && (
+            <section>
+              <div className="flex items-baseline gap-2.5 mb-1">
+                <h2 className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[var(--re-accent)]">
+                  Společné projekty
+                </h2>
+                <span className="text-[11px] font-mono text-zinc-600">
+                  {String(sharedProjects.length).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="divide-y divide-white/[0.05] border-t border-white/[0.07]">
+                {sharedProjects.map((project) => (
+                  <Link key={project.id} href={project.url} className="group flex items-center justify-between gap-4 py-3 transition-colors hover:bg-white/[0.02]">
+                    <span className="min-w-0 text-[15px] font-medium text-zinc-100 truncate group-hover:text-white">{project.title}</span>
+                    <span className="flex items-center gap-3 shrink-0 text-[11px] font-mono uppercase tracking-wider">
+                      <span className="text-[var(--re-accent)]/75">{aSel?.title} · {project.roleA}</span>
+                      <span className="text-zinc-700">/</span>
+                      <span className="text-[#c8962e]/85">{bSel?.title} · {project.roleB}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-zinc-600">Role na albu; produkce alba sama nedokazuje produkci každé skladby.</p>
+            </section>
+          )}
 
           {/* ⭐ SPOLEČNÉ SKLADBY — seznam bez boxů.
               Jedna hairline mezi řádky místo 4 borderů na kartu. */}
@@ -410,7 +445,7 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
           )}
 
           {/* Skupiny shod */}
-          {result.isEmpty && sharedTracks.length === 0 ? (
+          {result.isEmpty && sharedTracks.length === 0 && sharedProjects.length === 0 ? (
             indirectPath ? (
               <section>
                 <div className="flex items-baseline gap-2.5 mb-3">
@@ -419,7 +454,7 @@ export default function PorovnatClient({ artists, outbound, collabOutbound, look
                   </h2>
                   <span className="text-[11px] font-mono text-zinc-600">
                     {String(indirectPath.length).padStart(2, "0")}{" "}
-                    {indirectPath.length === 1 ? "krok" : indirectPath.length < 5 ? "kroky" : "kroků"}
+                    {czechPlural(indirectPath.length, "krok", "kroky", "kroků")}
                   </span>
                 </div>
                 <p className="text-[15px] text-zinc-400 mb-5 max-w-2xl">

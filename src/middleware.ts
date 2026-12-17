@@ -87,9 +87,13 @@ export function middleware(request: NextRequest) {
   // RSC / client-prefetch requesty NEpočítáme do rate limitu: stránka s mnoha
   // odkazy (např. /raperi = 100 karet) spustí desítky prefetchů naráz → falešný
   // 429, který odrazuje reálné uživatele. Scrapery RSC hlavičku neposílají.
+  // Next 16 spolkne rsc / next-router-prefetch / _rsc ještě před middlewarem.
+  // `next-url` na router requestech zůstává — bez něj se prefetch počítal jako
+  // nové HTML načtení a listing s desítkami odkazů vyvolal falešné 429.
   const isRsc =
     request.headers.get("rsc") === "1" ||
     request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("next-url") !== null ||
     request.nextUrl.searchParams.has("_rsc");
 
   if (!isRsc && limited(request, isApi)) {
@@ -100,8 +104,8 @@ export function middleware(request: NextRequest) {
       );
     }
     return new NextResponse(
-      "<!doctype html><html lang=\"cs\"><meta charset=\"utf-8\"><body style=\"font-family:system-ui;background:#0b0b0b;color:#eee;display:grid;place-items:center;height:100vh;margin:0\"><p style=\"max-width:42ch;text-align:center;line-height:1.5\">Příliš rychlé procházení. Zpomal a zkus to znovu za minutu.</p></body></html>",
-      { status: 429, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
+      "<!doctype html><html lang=\"cs\"><meta charset=\"utf-8\"><body style=\"font-family:system-ui;background:#0b0b0b;color:#eee;display:grid;place-items:center;height:100vh;margin:0\"><main style=\"max-width:46ch;text-align:center;line-height:1.5;padding:24px\"><p>Příliš rychlé procházení. Zkus to znovu za minutu.</p><p><a href=\"/\" style=\"color:#e0a63c;text-decoration:underline\">Zpět na domovskou stránku</a></p></main></body></html>",
+      { status: 429, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" } },
     );
   }
   return NextResponse.next();

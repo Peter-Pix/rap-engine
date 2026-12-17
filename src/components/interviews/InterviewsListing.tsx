@@ -136,7 +136,7 @@ export function InterviewsListing({ interviews, interviewees, channels }: Interv
                 {i.title}
               </div>
               {i.hook && (
-                <div className="text-xs text-white/45 mt-1 line-clamp-2 italic">„{i.hook}"</div>
+                <div className="text-xs text-white/45 mt-1 line-clamp-2 italic">„{i.hook}“</div>
               )}
               <div className="text-xs text-white/50 mt-2 font-mono">
                 {i.channel} · {i.year} · {fmtDur(i.durationMin)}

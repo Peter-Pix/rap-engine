@@ -1,0 +1,6559 @@
+{
+  "albums": 698,
+  "summary": {
+    "errors": 265,
+    "info": 542,
+    "albumsWithErrors": 265
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album-chronicals-of-a-nomad",
+      "url": "/alba/chronicals-of-a-nomad",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album-deti-z-ballerbynu",
+      "url": "/alba/deti-z-ballerbynu",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_0002",
+      "url": "/alba/0002",
+      "declared": [
+        8
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_0002",
+      "url": "/alba/0002",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_1000",
+      "url": "/alba/1000",
+      "declared": [
+        12,
+        20
+      ],
+      "actual": 20
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_1000",
+      "url": "/alba/1000",
+      "known": 19,
+      "tracks": 20
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_100ry",
+      "url": "/alba/100ry",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_111",
+      "url": "/alba/111",
+      "declared": [
+        6,
+        10
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_111",
+      "url": "/alba/111",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_19",
+      "url": "/alba/19",
+      "declared": [
+        19
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_19",
+      "url": "/alba/19",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_2-mouchy-1-ranou",
+      "url": "/alba/2-mouchy-1-ranou",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_20-8-hudba-z-hora",
+      "url": "/alba/20-8-hudba-z-hora",
+      "declared": [
+        20
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_20-8-hudba-z-hora",
+      "url": "/alba/20-8-hudba-z-hora",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_2051",
+      "url": "/alba/2051",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_2051",
+      "url": "/alba/2051",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_2086",
+      "url": "/alba/2086",
+      "declared": [
+        14
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_27",
+      "url": "/alba/27",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_311",
+      "url": "/alba/311",
+      "declared": [
+        9,
+        14
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_311",
+      "url": "/alba/311",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_33",
+      "url": "/alba/33",
+      "declared": [
+        11,
+        16
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_33",
+      "url": "/alba/33",
+      "known": 0,
+      "tracks": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_33",
+      "url": "/alba/33",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_4",
+      "url": "/alba/4",
+      "declared": [
+        8
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_4",
+      "url": "/alba/4",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_58-tape-vol-1",
+      "url": "/alba/58-tape-vol-1",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_58-tape-vol-2",
+      "url": "/alba/58-tape-vol-2",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_7",
+      "url": "/alba/7",
+      "declared": [
+        8
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_7",
+      "url": "/alba/7",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_713",
+      "url": "/alba/713",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_9evet",
+      "url": "/alba/9evet",
+      "declared": [
+        9
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ability-to-damage-plant",
+      "url": "/alba/ability-to-damage-plant",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ableton-junior",
+      "url": "/alba/ableton-junior",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ach-ano-iii-ballerbyn",
+      "url": "/alba/ach-ano-iii-ballerbyn",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ach-ano-mixtape",
+      "url": "/alba/ach-ano-mixtape",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_airon-meidan",
+      "url": "/alba/airon-meidan",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_airon-meidan",
+      "url": "/alba/airon-meidan",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ak-47",
+      "url": "/alba/ak-47",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_al-capones-vault",
+      "url": "/alba/al-capones-vault",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_album-naozaj-nazivo",
+      "url": "/alba/album-naozaj-nazivo",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_album-naozaj-nazivo-2",
+      "url": "/alba/album-naozaj-nazivo-2",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_alfa",
+      "url": "/alba/alfa",
+      "declared": [
+        14
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_alfa",
+      "url": "/alba/alfa",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_alien",
+      "url": "/alba/alien",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_alien-expansion-pack",
+      "url": "/alba/alien-expansion-pack",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_am2021",
+      "url": "/alba/am2021",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_amonit",
+      "url": "/alba/amonit-deluxe",
+      "declared": [
+        23
+      ],
+      "actual": 22
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_antarktida",
+      "url": "/alba/antarktida",
+      "declared": [
+        16
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_antarktida",
+      "url": "/alba/antarktida",
+      "known": 1,
+      "tracks": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_antarktida",
+      "url": "/alba/antarktida",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_antihero",
+      "url": "/alba/antihero",
+      "declared": [
+        1
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_antihero",
+      "url": "/alba/antihero",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_arches-of-scars",
+      "url": "/alba/arches-of-scars",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_archive",
+      "url": "/alba/archive",
+      "declared": [
+        130
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_archive",
+      "url": "/alba/archive",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_atlantida",
+      "url": "/alba/atlantida",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_atlantida",
+      "url": "/alba/atlantida",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_aura",
+      "url": "/alba/aura",
+      "declared": [
+        12,
+        17
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_aura",
+      "url": "/alba/aura",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_autotune-af",
+      "url": "/alba/autotune-af",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_autotune-af-2",
+      "url": "/alba/autotune-af-2",
+      "declared": [
+        9
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_autotune-af-2",
+      "url": "/alba/autotune-af-2",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_babushka-traphouse",
+      "url": "/alba/babushka-traphouse",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_babushka-traphouse-afterparty",
+      "url": "/alba/babushka-traphouse-afterparty",
+      "declared": [
+        19
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_babushka-traphouse-afterparty",
+      "url": "/alba/babushka-traphouse-afterparty",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_backwoods-bred",
+      "url": "/alba/backwoods-bred",
+      "declared": [
+        15
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_backwoods-bred",
+      "url": "/alba/backwoods-bred",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bad-vibe",
+      "url": "/alba/bad-vibe",
+      "declared": [
+        25
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bad-vibe",
+      "url": "/alba/bad-vibe",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_banan",
+      "url": "/alba/banan",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bandana",
+      "url": "/alba/bandana",
+      "declared": [
+        6
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bandana",
+      "url": "/alba/bandana",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_barvy",
+      "url": "/alba/barvy",
+      "declared": [
+        16
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_barvy",
+      "url": "/alba/barvy",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bauch-money-ii",
+      "url": "/alba/bauch-money-ii",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bauch-money-mixtape",
+      "url": "/alba/bauch-money-mixtape",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_beastmode",
+      "url": "/alba/beastmode",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_beat-tape-1",
+      "url": "/alba/beat-tape-1",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_beat-tape-2",
+      "url": "/alba/beat-tape-2",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_before-futurepunk",
+      "url": "/alba/before-futurepunk",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bengoro",
+      "url": "/alba/bengoro",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bengoro-ii",
+      "url": "/alba/bengoro-ii",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_benny-cristo",
+      "url": "/alba/benny-cristo",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_berserk",
+      "url": "/alba/berserk",
+      "declared": [
+        2,
+        12
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_berserk",
+      "url": "/alba/berserk",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_best-of",
+      "url": "/alba/best-of",
+      "declared": [
+        10,
+        19
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_best-of",
+      "url": "/alba/best-of",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_better-ways",
+      "url": "/alba/better-ways",
+      "declared": [
+        1
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_better-ways",
+      "url": "/alba/better-ways",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bieber-fever",
+      "url": "/alba/bieber-fever",
+      "declared": [
+        16
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bieber-fever",
+      "url": "/alba/bieber-fever",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bieber-fever-tour-life",
+      "url": "/alba/bieber-fever-tour-life",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_big-boy-fm",
+      "url": "/alba/big-boy-fm",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_black-chinese-ii",
+      "url": "/alba/black-chinese-ii",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bloom",
+      "url": "/alba/bloom",
+      "declared": [
+        15
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_bloom",
+      "url": "/alba/bloom",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bombim",
+      "url": "/alba/bombim",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_boomerang",
+      "url": "/alba/boomerang",
+      "declared": [
+        1,
+        15
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_boomerang",
+      "url": "/alba/boomerang",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_boss-sounds",
+      "url": "/alba/boss-sounds",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_bozk-na-rozlucku",
+      "url": "/alba/bozk-na-rozlucku",
+      "known": 0,
+      "tracks": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bozk-na-rozlucku",
+      "url": "/alba/bozk-na-rozlucku",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bratan",
+      "url": "/alba/bratan",
+      "declared": [
+        10
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bratan-2-0",
+      "url": "/alba/bratan-2-0",
+      "declared": [
+        12
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bratan-2-0",
+      "url": "/alba/bratan-2-0",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_bratr",
+      "url": "/alba/bratr",
+      "declared": [
+        14
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_bratr",
+      "url": "/alba/bratr",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_broke-club",
+      "url": "/alba/broke-club",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_burnout",
+      "url": "/alba/burnout",
+      "declared": [
+        6
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_burnout",
+      "url": "/alba/burnout",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_c-w-a",
+      "url": "/alba/c-w-a",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ca-hflow",
+      "url": "/alba/ca-hflow",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cas-nejde-vzit-zpatky-feat-david-koller",
+      "url": "/alba/cas-nejde-vzit-zpatky-feat-david-koller",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_celibat",
+      "url": "/alba/celibat",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cerna-vrana",
+      "url": "/alba/cerna-vrana",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cernej-kun",
+      "url": "/alba/cernej-kun",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cernej-kun",
+      "url": "/alba/cernej-kun",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cernej-kun-plus",
+      "url": "/alba/cernej-kun-plus",
+      "declared": [
+        17
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cernej-kun-plus",
+      "url": "/alba/cernej-kun-plus",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cernobilej-svet",
+      "url": "/alba/cernobilej-svet",
+      "declared": [
+        15
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cernobilej-svet",
+      "url": "/alba/cernobilej-svet",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_certo",
+      "url": "/alba/certo",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-03-rome",
+      "url": "/alba/cestovni-horecka-03-rome",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-04-oslo",
+      "url": "/alba/cestovni-horecka-04-oslo",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-05-lisbon",
+      "url": "/alba/cestovni-horecka-05-lisbon",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-06-tokyoto",
+      "url": "/alba/cestovni-horecka-06-tokyoto",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-07-french-polynesia",
+      "url": "/alba/cestovni-horecka-07-french-polynesia",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-08-new-york",
+      "url": "/alba/cestovni-horecka-08-new-york",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-09-rio-de-janeiro",
+      "url": "/alba/cestovni-horecka-09-rio-de-janeiro",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cestovni-horecka-10-australia",
+      "url": "/alba/cestovni-horecka-10-australia",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-10-australia",
+      "url": "/alba/cestovni-horecka-10-australia",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cestovni-horecka-11-havana",
+      "url": "/alba/cestovni-horecka-11-havana",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_chimera-pt-3-snake",
+      "url": "/alba/chimera-pt-3-snake",
+      "known": 8,
+      "tracks": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_chimera-pt-3-snake",
+      "url": "/alba/chimera-pt-3-snake",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cigan",
+      "url": "/alba/cigan",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_city-park",
+      "url": "/alba/city-park",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_citylights",
+      "url": "/alba/citylights",
+      "declared": [
+        1,
+        7
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_citylights",
+      "url": "/alba/citylights",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cocktail-party",
+      "url": "/alba/cocktail-party",
+      "declared": [
+        12
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cocktail-party",
+      "url": "/alba/cocktail-party",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cold-heart-hustla",
+      "url": "/alba/cold-heart-hustla",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_con-lai",
+      "url": "/alba/con-lai",
+      "declared": [
+        19
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_con-lai",
+      "url": "/alba/con-lai",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_corretto-2",
+      "url": "/alba/corretto-2",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_corretto-2",
+      "url": "/alba/corretto-2",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_cowboys-dreamers",
+      "url": "/alba/cowboys-dreamers",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_cowboys-dreamers",
+      "url": "/alba/cowboys-dreamers",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_coz-takhle-dat-si-tesar",
+      "url": "/alba/coz-takhle-dat-si-tesar",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_crimson-stain",
+      "url": "/alba/crimson-stain",
+      "declared": [
+        11,
+        12
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_crimson-stain",
+      "url": "/alba/crimson-stain",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_d1",
+      "url": "/alba/d1",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_d1",
+      "url": "/alba/d1",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_d2",
+      "url": "/alba/d2",
+      "declared": [
+        10,
+        20
+      ],
+      "actual": 20
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_d2",
+      "url": "/alba/d2",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_da-kyko",
+      "url": "/alba/da-kyko",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dakar-sistaz",
+      "url": "/alba/dakar-sistaz",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_daleko-bliz",
+      "url": "/alba/daleko-bliz",
+      "declared": [
+        4,
+        11
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_daleko-bliz",
+      "url": "/alba/daleko-bliz",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dang",
+      "url": "/alba/dang",
+      "declared": [
+        20
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dang",
+      "url": "/alba/dang",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dank",
+      "url": "/alba/dank",
+      "declared": [
+        17
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_darkside-fanatic",
+      "url": "/alba/darkside-fanatic",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_das-leben-feat-arleta",
+      "url": "/alba/das-leben-feat-arleta",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dead-man-walking",
+      "url": "/alba/dead-man-walking",
+      "declared": [
+        13
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dead-man-walking",
+      "url": "/alba/dead-man-walking",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_debut",
+      "url": "/alba/debut",
+      "known": 0,
+      "tracks": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_debut",
+      "url": "/alba/debut",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_def-jam-world-tour-warsaw",
+      "url": "/alba/def-jam-world-tour-warsaw",
+      "declared": [
+        10
+      ],
+      "actual": 3
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_def-jam-world-tour-warsaw",
+      "url": "/alba/def-jam-world-tour-warsaw",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_definitely-different",
+      "url": "/alba/definitely-different",
+      "declared": [
+        10
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_definitely-different",
+      "url": "/alba/definitely-different",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_dej-se-vule-zbozi",
+      "url": "/alba/dej-se-vule-zbozi",
+      "known": 0,
+      "tracks": 34
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dej-se-vule-zbozi",
+      "url": "/alba/dej-se-vule-zbozi",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_demo",
+      "url": "/alba/demo",
+      "declared": [
+        10,
+        15
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_demo",
+      "url": "/alba/demo",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_denpasar",
+      "url": "/alba/denpasar",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_detektor",
+      "url": "/alba/detektor",
+      "declared": [
+        14
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_detektor",
+      "url": "/alba/detektor",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_detektor-ii",
+      "url": "/alba/detektor-ii",
+      "declared": [
+        13
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_detektor-ii",
+      "url": "/alba/detektor-ii",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_detektor-iii",
+      "url": "/alba/detektor-iii",
+      "declared": [
+        13
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_detektor-iii",
+      "url": "/alba/detektor-iii",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_devil-son",
+      "url": "/alba/devil-son",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_diamant",
+      "url": "/alba/diamant",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_diktator",
+      "url": "/alba/diktator",
+      "declared": [
+        7,
+        16
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_diktator",
+      "url": "/alba/diktator",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dirty",
+      "url": "/alba/dirty",
+      "declared": [
+        12
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_disturbia",
+      "url": "/alba/disturbia",
+      "declared": [
+        1,
+        10
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_disturbia",
+      "url": "/alba/disturbia",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dlha-cesta-domov",
+      "url": "/alba/dlha-cesta-domov",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dlouhej-pribeh-kratkej-svet",
+      "url": "/alba/dlouhej-pribeh-kratkej-svet",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dobra-duse-srdce-ze-zlata",
+      "url": "/alba/dobra-duse-srdce-ze-zlata",
+      "declared": [
+        15
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dobra-duse-srdce-ze-zlata",
+      "url": "/alba/dobra-duse-srdce-ze-zlata",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_doggin-em",
+      "url": "/alba/doggin-em",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_domace-prace",
+      "url": "/alba/domace-prace",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dominik-vs-vercetti",
+      "url": "/alba/dominik-vs-vercetti",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_done",
+      "url": "/alba/done",
+      "declared": [
+        15
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_done",
+      "url": "/alba/done",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dovidenia",
+      "url": "/alba/dovidenia",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_down4life",
+      "url": "/alba/down4life",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_down4life",
+      "url": "/alba/down4life",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_drag4hard",
+      "url": "/alba/drag4hard",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dripolar",
+      "url": "/alba/dripolar",
+      "declared": [
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dripolar",
+      "url": "/alba/dripolar",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_dropbox",
+      "url": "/alba/dropbox",
+      "declared": [
+        1,
+        8
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_dropbox",
+      "url": "/alba/dropbox",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_e-r-a",
+      "url": "/alba/e-r-a",
+      "known": 0,
+      "tracks": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_e-r-a",
+      "url": "/alba/e-r-a",
+      "publishedAt": "2004-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_e-t",
+      "url": "/alba/e-t",
+      "declared": [
+        5
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_e-t",
+      "url": "/alba/e-t",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ego-3",
+      "url": "/alba/ego-3",
+      "declared": [
+        16
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ego-3",
+      "url": "/alba/ego-3",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_egotron",
+      "url": "/alba/egotron",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_end-2-end",
+      "url": "/alba/end-2-end",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_entropie",
+      "url": "/alba/entropie",
+      "declared": [
+        11
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ep-co-sa-vola-ep",
+      "url": "/alba/ep-co-sa-vola-ep",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ep01",
+      "url": "/alba/ep01",
+      "declared": [
+        7
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ep01",
+      "url": "/alba/ep01",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_epilog",
+      "url": "/alba/epilog",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_etc",
+      "url": "/alba/etc",
+      "declared": [
+        14,
+        18
+      ],
+      "actual": 18
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_etc",
+      "url": "/alba/etc",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_evangelion",
+      "url": "/alba/evangelion",
+      "declared": [
+        15
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_evangelion",
+      "url": "/alba/evangelion",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_exit-u-palice",
+      "url": "/alba/exit-u-palice",
+      "declared": [
+        17
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fade-in",
+      "url": "/alba/fade-in",
+      "declared": [
+        12,
+        13
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fade-in",
+      "url": "/alba/fade-in",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fade-in-instrumental",
+      "url": "/alba/fade-in-instrumental",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_falsetto-diamant",
+      "url": "/alba/falsetto-diamant",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_falsetto-diamant",
+      "url": "/alba/falsetto-diamant",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fatamorgana",
+      "url": "/alba/fatamorgana",
+      "declared": [
+        14
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fatamorgana",
+      "url": "/alba/fatamorgana",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fatte-no-more",
+      "url": "/alba/fatte-no-more",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_femina",
+      "url": "/alba/femina",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_femina",
+      "url": "/alba/femina",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fenomen",
+      "url": "/alba/fenomen",
+      "declared": [
+        11,
+        13
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fenomen",
+      "url": "/alba/fenomen",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fifa-street",
+      "url": "/alba/fifa-street",
+      "declared": [
+        8
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fifa-street",
+      "url": "/alba/fifa-street",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_figury",
+      "url": "/alba/figury",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_finding-myself",
+      "url": "/alba/finding-myself",
+      "declared": [
+        1
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_finding-myself",
+      "url": "/alba/finding-myself",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_finesa",
+      "url": "/alba/finesa",
+      "declared": [
+        9
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_finesa",
+      "url": "/alba/finesa",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_flex-symbol",
+      "url": "/alba/flex-symbol",
+      "declared": [
+        9
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_flex-symbol",
+      "url": "/alba/flex-symbol",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_focus",
+      "url": "/alba/focus",
+      "declared": [
+        12
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fri-dom",
+      "url": "/alba/fri-dom",
+      "declared": [
+        31
+      ],
+      "actual": 30
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fri-dom",
+      "url": "/alba/fri-dom",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_fts",
+      "url": "/alba/fts",
+      "declared": [
+        4,
+        10
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_fts",
+      "url": "/alba/fts",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_g-a-s-r",
+      "url": "/alba/g-a-s-r",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_g-o-a-t",
+      "url": "/alba/g-o-a-t",
+      "declared": [
+        11,
+        16
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_g-o-a-t",
+      "url": "/alba/g-o-a-t",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_garaz",
+      "url": "/alba/garaz",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_gauc-storytelling",
+      "url": "/alba/gauc-storytelling",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_global",
+      "url": "/alba/global",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_global",
+      "url": "/alba/global",
+      "publishedAt": "1997-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_go-get-it-feat-rasco",
+      "url": "/alba/go-get-it-feat-rasco",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_goldcigo",
+      "url": "/alba/goldcigo",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_golden-hill",
+      "url": "/alba/golden-hill",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_golden-hour",
+      "url": "/alba/golden-hour",
+      "declared": [
+        11,
+        18
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_golden-hour",
+      "url": "/alba/golden-hour",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_goldkid",
+      "url": "/alba/goldkid",
+      "declared": [
+        10
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_goldkid",
+      "url": "/alba/goldkid",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_goldkid-ultimate-section",
+      "url": "/alba/goldkid-ultimate-section",
+      "declared": [
+        25
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_goldkid-ultimate-section",
+      "url": "/alba/goldkid-ultimate-section",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_goldkiid",
+      "url": "/alba/goldkiid",
+      "declared": [
+        16
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_goldkiid",
+      "url": "/alba/goldkiid",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_goodfellas",
+      "url": "/alba/goodfellas",
+      "declared": [
+        9,
+        12
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_goodfellas",
+      "url": "/alba/goodfellas",
+      "publishedAt": "1995-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_gorila-vs-architekt",
+      "url": "/alba/gorila-vs-architekt",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_gremlin",
+      "url": "/alba/gremlin",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_gril-styl",
+      "url": "/alba/gril-styl",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_gudlak",
+      "url": "/alba/gudlak",
+      "declared": [
+        9
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_gyzmo",
+      "url": "/alba/gyzmo",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_gyzmo",
+      "url": "/alba/gyzmo",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_h-p-t-n",
+      "url": "/alba/h-p-t-n",
+      "declared": [
+        18
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_h-p-t-n",
+      "url": "/alba/h-p-t-n",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hadej-kdo",
+      "url": "/alba/hadej-kdo",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_harambe-bars",
+      "url": "/alba/harambe-bars",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_harant",
+      "url": "/alba/harant",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_heartbeat",
+      "url": "/alba/heartbeat",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hello",
+      "url": "/alba/hello",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hello-ibiza",
+      "url": "/alba/hello-ibiza",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_high-life",
+      "url": "/alba/high-life",
+      "declared": [
+        10,
+        11
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_high-life",
+      "url": "/alba/high-life",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_highs-lows",
+      "url": "/alba/highs-lows",
+      "declared": [
+        1,
+        6
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_highs-lows",
+      "url": "/alba/highs-lows",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hlavne-at-se-to-nedovi-mama",
+      "url": "/alba/hlavne-at-se-to-nedovi-mama",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hollymood-mixtape",
+      "url": "/alba/hollymood-mixtape",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_holy-labello",
+      "url": "/alba/holy-labello",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_hood-celebrity-2",
+      "url": "/alba/hood-celebrity-2",
+      "declared": [
+        20
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hood-celebrity-2",
+      "url": "/alba/hood-celebrity-2",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hood-celebrity-3",
+      "url": "/alba/hood-celebrity-3",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hra1",
+      "url": "/alba/hra1",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hrozny-hnevu",
+      "url": "/alba/hrozny-hnevu",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_hudba-pro-zmrdy-2",
+      "url": "/alba/hudba-pro-zmrdy-2",
+      "declared": [
+        38
+      ],
+      "actual": 37
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hudba-pro-zmrdy-2",
+      "url": "/alba/hudba-pro-zmrdy-2",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_husky",
+      "url": "/alba/husky",
+      "declared": [
+        1
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_husky",
+      "url": "/alba/husky",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_hype",
+      "url": "/alba/hype",
+      "declared": [
+        2
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_hype",
+      "url": "/alba/hype",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_i",
+      "url": "/alba/i",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_i-giagia-mou-mageirevei-oneira-tiganita",
+      "url": "/alba/i-giagia-mou-mageirevei-oneira-tiganita",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_idea-x-stryc-nory-ep",
+      "url": "/alba/idea-x-stryc-nory-ep",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_idea-x-trashboysony-ep",
+      "url": "/alba/idea-x-trashboysony-ep",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_idiot",
+      "url": "/alba/idiot",
+      "declared": [
+        15
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_idiot",
+      "url": "/alba/idiot",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_if",
+      "url": "/alba/if",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ii",
+      "url": "/alba/ii",
+      "declared": [
+        16
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_ii",
+      "url": "/alba/ii",
+      "known": 0,
+      "tracks": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ii",
+      "url": "/alba/ii",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ilegal-mixtejp",
+      "url": "/alba/ilegal-mixtejp",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ilegalni-kecy",
+      "url": "/alba/ilegalni-kecy",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_imaginarium-naprosto-beznych-podivnosti",
+      "url": "/alba/imaginarium-naprosto-beznych-podivnosti",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_interregnum-opus-magnum-2",
+      "url": "/alba/interregnum-opus-magnum-2",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_it-s-ak",
+      "url": "/alba/it-s-ak",
+      "declared": [
+        6
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_it-s-ak",
+      "url": "/alba/it-s-ak",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_j-eden",
+      "url": "/alba/j-eden",
+      "declared": [
+        20
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_j-eden",
+      "url": "/alba/j-eden",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_j-eden-dva",
+      "url": "/alba/j-eden-dva",
+      "declared": [
+        32
+      ],
+      "actual": 29
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_j-eden-dva",
+      "url": "/alba/j-eden-dva",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_j-eden-e-g3n",
+      "url": "/alba/j-eden-e-g3n",
+      "declared": [
+        53
+      ],
+      "actual": 47
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_j-eden-e-g3n",
+      "url": "/alba/j-eden-e-g3n",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_j-eden-e-gen-mixed-by-nobodylisten",
+      "url": "/alba/j-eden-e-gen-mixed-by-nobodylisten",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jako-ryba-ve-vode",
+      "url": "/alba/jako-ryba-ve-vode",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_jeden",
+      "url": "/alba/jeden",
+      "declared": [
+        20
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jeden",
+      "url": "/alba/jeden",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jedini-co-hresi",
+      "url": "/alba/jedini-co-hresi",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_jediny-co-hresi",
+      "url": "/alba/jediny-co-hresi",
+      "declared": [
+        15
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jediny-co-hresi",
+      "url": "/alba/jediny-co-hresi",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jentak",
+      "url": "/alba/jentak",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_jsem-v-pohode-sem-v-prdeli",
+      "url": "/alba/jsem-v-pohode-sem-v-prdeli",
+      "declared": [
+        8
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_jsem-v-pohode-sem-v-prdeli",
+      "url": "/alba/jsem-v-pohode-sem-v-prdeli",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_justice44-ledova-cesta",
+      "url": "/alba/justice44-ledova-cesta",
+      "declared": [
+        12
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_justice44-mixtape1",
+      "url": "/alba/justice44-mixtape1",
+      "declared": [
+        8
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kapitan-laska",
+      "url": "/alba/kapitan-laska",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_karakoram",
+      "url": "/alba/karakoram",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_karakoram-dlc",
+      "url": "/alba/karakoram-dlc",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_karantena-party",
+      "url": "/alba/karantena-party",
+      "declared": [
+        9
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_karantena-party",
+      "url": "/alba/karantena-party",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kasa-tape",
+      "url": "/alba/kasa-tape",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kf-ako-rolls",
+      "url": "/alba/kf-ako-rolls",
+      "declared": [
+        13
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kf-ako-rolls",
+      "url": "/alba/kf-ako-rolls",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_khaosan",
+      "url": "/alba/khaosan",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_khaosan",
+      "url": "/alba/khaosan",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_khaosan-denpasar",
+      "url": "/alba/khaosan-denpasar",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kila-zdarma-mixtape",
+      "url": "/alba/kila-zdarma-mixtape",
+      "declared": [
+        17
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kila-zdarma-mixtape",
+      "url": "/alba/kila-zdarma-mixtape",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kingpin",
+      "url": "/alba/kingpin",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_klobuk-dole",
+      "url": "/alba/klobuk-dole",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_knockout",
+      "url": "/alba/knockout",
+      "declared": [
+        1
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_knockout",
+      "url": "/alba/knockout",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_koke-koke",
+      "url": "/alba/koke-koke",
+      "declared": [
+        1
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_koke-koke",
+      "url": "/alba/koke-koke",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_konexia",
+      "url": "/alba/konexia",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kontakt",
+      "url": "/alba/kontakt",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kontaktu",
+      "url": "/alba/kontaktu",
+      "declared": [
+        1
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kontaktu",
+      "url": "/alba/kontaktu",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_koupili-jsme-boha-aby-za-nas-makal",
+      "url": "/alba/koupili-jsme-boha-aby-za-nas-makal",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kral",
+      "url": "/alba/kral",
+      "declared": [
+        17
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kral",
+      "url": "/alba/kral",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kriminal-mood",
+      "url": "/alba/kriminal-mood",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_krstny-otec",
+      "url": "/alba/krstny-otec",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_krtek-forever",
+      "url": "/alba/krtek-forever",
+      "declared": [
+        10
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_krtek-forever",
+      "url": "/alba/krtek-forever",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_krtek-money-life",
+      "url": "/alba/krtek-money-life",
+      "declared": [
+        7,
+        16
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_krtek-money-life",
+      "url": "/alba/krtek-money-life",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kruhy-a-vlny",
+      "url": "/alba/kruhy-a-vlny",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kruhy-vlny",
+      "url": "/alba/kruhy-vlny",
+      "declared": [
+        24
+      ],
+      "actual": 20
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kruhy-vlny",
+      "url": "/alba/kruhy-vlny",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_kvlt-teachings",
+      "url": "/alba/kvlt-teachings",
+      "declared": [
+        10
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_kvlt-teachings",
+      "url": "/alba/kvlt-teachings",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_la-farandula",
+      "url": "/alba/la-farandula",
+      "declared": [
+        1,
+        15
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_la-farandula",
+      "url": "/alba/la-farandula",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_la-haine",
+      "url": "/alba/la-haine",
+      "declared": [
+        10,
+        12
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_la-haine",
+      "url": "/alba/la-haine",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_label-ty-nikdy",
+      "url": "/alba/label-ty-nikdy",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_laska",
+      "url": "/alba/laska",
+      "declared": [
+        1
+      ],
+      "actual": 3
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_laska",
+      "url": "/alba/laska",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_laska-je-cool",
+      "url": "/alba/laska-je-cool",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_lavicka-pimpin",
+      "url": "/alba/lavicka-pimpin",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_legalni-drogy",
+      "url": "/alba/legalni-drogy",
+      "known": 0,
+      "tracks": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_legalni-drogy",
+      "url": "/alba/legalni-drogy",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_leto-v-kufri",
+      "url": "/alba/leto-v-kufri",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_limit",
+      "url": "/alba/limit",
+      "known": 13,
+      "tracks": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_limit",
+      "url": "/alba/limit",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_live-o2-arena-praha",
+      "url": "/alba/live-o2-arena-praha",
+      "declared": [
+        37
+      ],
+      "actual": 18
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_live-o2-arena-praha",
+      "url": "/alba/live-o2-arena-praha",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_lockdown-music",
+      "url": "/alba/lockdown-music",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_lockdown-music",
+      "url": "/alba/lockdown-music",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_lone-survivor",
+      "url": "/alba/lone-survivor",
+      "declared": [
+        12
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_lone-survivor",
+      "url": "/alba/lone-survivor",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_lonely",
+      "url": "/alba/lonely",
+      "declared": [
+        1,
+        8
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_lonely",
+      "url": "/alba/lonely",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_luvv-me",
+      "url": "/alba/luvv-me",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_lyrika",
+      "url": "/alba/lyrika",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_lyrika",
+      "url": "/alba/lyrika",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_m-tva-revolucia",
+      "url": "/alba/m-tva-revolucia",
+      "declared": [
+        10
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_m-tva-revolucia",
+      "url": "/alba/m-tva-revolucia",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_made-in-czechoslovakia",
+      "url": "/alba/made-in-czechoslovakia",
+      "declared": [
+        16
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_made-in-czechoslovakia",
+      "url": "/alba/made-in-czechoslovakia",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_maison-maniak",
+      "url": "/alba/maison-maniak",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_make-sudety-great-again",
+      "url": "/alba/make-sudety-great-again",
+      "declared": [
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_making-country-music-cool-again",
+      "url": "/alba/making-country-music-cool-again",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_man-of-the-century",
+      "url": "/alba/man-of-the-century",
+      "declared": [
+        13
+      ],
+      "actual": 3
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_man-of-the-century",
+      "url": "/alba/man-of-the-century",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_mana",
+      "url": "/alba/mana",
+      "declared": [
+        5
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mana",
+      "url": "/alba/mana",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_maniak-muzik",
+      "url": "/alba/maniak-muzik",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_maniak-vs-gey",
+      "url": "/alba/maniak-vs-gey",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mantime",
+      "url": "/alba/mantime",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_marko",
+      "url": "/alba/marko",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_marko",
+      "url": "/alba/marko",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_marpokalypsa",
+      "url": "/alba/marpokalypsa",
+      "declared": [
+        14
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_marpokalypsa",
+      "url": "/alba/marpokalypsa",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_masterpiece",
+      "url": "/alba/masterpiece",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_mc-ktory-vedel-privela",
+      "url": "/alba/mc-ktory-vedel-privela",
+      "known": 0,
+      "tracks": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mc-ktory-vedel-privela",
+      "url": "/alba/mc-ktory-vedel-privela",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_medusa",
+      "url": "/alba/medusa",
+      "declared": [
+        6,
+        10
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_medusa",
+      "url": "/alba/medusa",
+      "known": 6,
+      "tracks": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_medusa",
+      "url": "/alba/medusa",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_medusa-ii",
+      "url": "/alba/medusa-ii",
+      "declared": [
+        9
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_medusa-ii",
+      "url": "/alba/medusa-ii",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_melanz",
+      "url": "/alba/melanz",
+      "declared": [
+        4
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_melanz",
+      "url": "/alba/melanz",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_melodrama",
+      "url": "/alba/melodrama",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_melodrama",
+      "url": "/alba/melodrama",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_menaces-opportunites",
+      "url": "/alba/menaces-opportunites",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_mezitim",
+      "url": "/alba/mezitim",
+      "declared": [
+        13
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mezitim",
+      "url": "/alba/mezitim",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_milovany",
+      "url": "/alba/milovany",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mimo-sit",
+      "url": "/alba/mimo-sit",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mindset",
+      "url": "/alba/mindset",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_minimal",
+      "url": "/alba/minimal",
+      "declared": [
+        1,
+        11
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_minimal",
+      "url": "/alba/minimal",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_mladej-hladovej-ii",
+      "url": "/alba/mladej-hladovej-ii",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mladej-hladovej-ii",
+      "url": "/alba/mladej-hladovej-ii",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_moby-dick",
+      "url": "/alba/moby-dick",
+      "declared": [
+        1,
+        16
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_moby-dick",
+      "url": "/alba/moby-dick",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_molo",
+      "url": "/alba/molo",
+      "declared": [
+        15
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_molo-ii",
+      "url": "/alba/molo-ii-deluxe",
+      "declared": [
+        19
+      ],
+      "actual": 18
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mozoly",
+      "url": "/alba/mozoly",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_mr-sergei-b",
+      "url": "/alba/mr-sergei-b",
+      "declared": [
+        2
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mr-sergei-b",
+      "url": "/alba/mr-sergei-b",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_multi",
+      "url": "/alba/multi",
+      "declared": [
+        12,
+        14
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_multi",
+      "url": "/alba/multi",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_mumie-deluxe",
+      "url": "/alba/mumie-deluxe",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_music-therapy",
+      "url": "/alba/music-therapy",
+      "declared": [
+        9,
+        14
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_music-therapy",
+      "url": "/alba/music-therapy",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_my-3",
+      "url": "/alba/my-3",
+      "publishedAt": "2002-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_n5",
+      "url": "/alba/n5",
+      "declared": [
+        9
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_n5",
+      "url": "/alba/n5",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nadohled-i",
+      "url": "/alba/nadohled-i",
+      "declared": [
+        12
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nadzemi",
+      "url": "/alba/nadzemi",
+      "declared": [
+        1,
+        8
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nadzemi",
+      "url": "/alba/nadzemi",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_naspat-domov",
+      "url": "/alba/naspat-domov",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_navrat-na-planetu-zemi",
+      "url": "/alba/navrat-na-planetu-zemi",
+      "declared": [
+        6
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_navrat-na-planetu-zemi",
+      "url": "/alba/navrat-na-planetu-zemi",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_navzdory",
+      "url": "/alba/navzdory",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_navzdy",
+      "url": "/alba/navzdy",
+      "declared": [
+        1
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_navzdy",
+      "url": "/alba/navzdy",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_navzdy",
+      "url": "/alba/navzdy",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ne-produkt",
+      "url": "/alba/ne-produkt",
+      "publishedAt": "2004-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nech-rusa-flexit-ep",
+      "url": "/alba/nech-rusa-flexit-ep",
+      "declared": [
+        1,
+        7
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nech-rusa-flexit-ep",
+      "url": "/alba/nech-rusa-flexit-ep",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nelituju-niceho",
+      "url": "/alba/nelituju-niceho",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nibiru",
+      "url": "/alba/nibiru",
+      "declared": [
+        11,
+        18
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nibiru",
+      "url": "/alba/nibiru",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nie-som-tu-nahodou",
+      "url": "/alba/nie-som-tu-nahodou",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nikto",
+      "url": "/alba/nikto",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nirvana",
+      "url": "/alba/nirvana",
+      "declared": [
+        13
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_nirvana",
+      "url": "/alba/nirvana",
+      "known": 0,
+      "tracks": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nirvana",
+      "url": "/alba/nirvana",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_no-album",
+      "url": "/alba/no-album",
+      "declared": [
+        5,
+        7
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_no-album",
+      "url": "/alba/no-album",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_no-phone-zive-live",
+      "url": "/alba/no-phone-zive-live",
+      "declared": [
+        11
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_no-phone-zive-live",
+      "url": "/alba/no-phone-zive-live",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_no-title",
+      "url": "/alba/no-title",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_no-words-needed",
+      "url": "/alba/no-words-needed",
+      "declared": [
+        11,
+        17
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_no-words-needed",
+      "url": "/alba/no-words-needed",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nocni-podnik",
+      "url": "/alba/nocni-podnik",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nocni-videni",
+      "url": "/alba/nocni-videni",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_noise-at-a-funeral",
+      "url": "/alba/noise-at-a-funeral",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_nonstop",
+      "url": "/alba/nonstop",
+      "declared": [
+        13,
+        16
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_nonstop",
+      "url": "/alba/nonstop",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_novy-clovek",
+      "url": "/alba/novy-clovek",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-beatech-a-lidech",
+      "url": "/alba/o-beatech-a-lidech",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-beatech-a-remixech",
+      "url": "/alba/o-beatech-a-remixech",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-dusi",
+      "url": "/alba/o-dusi",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-rakvich-a-lidech",
+      "url": "/alba/o-rakvich-a-lidech",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-tatinkovi-ktery-usnul",
+      "url": "/alba/o-tatinkovi-ktery-usnul",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_o-tri-bloky-dal",
+      "url": "/alba/o-tri-bloky-dal",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ocean",
+      "url": "/alba/ocean",
+      "declared": [
+        12
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ocean",
+      "url": "/alba/ocean",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_odsouzeni-na-uspech",
+      "url": "/alba/odsouzeni-na-uspech",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_odsouzeni-na-uspech",
+      "url": "/alba/odsouzeni-na-uspech",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_off-season",
+      "url": "/alba/off-season",
+      "declared": [
+        5,
+        6
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_off-season",
+      "url": "/alba/off-season",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_office",
+      "url": "/alba/office",
+      "declared": [
+        1
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_ofiko-mixtape",
+      "url": "/alba/ofiko-mixtape",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ofiko-mixtape",
+      "url": "/alba/ofiko-mixtape",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ok",
+      "url": "/alba/ok",
+      "declared": [
+        11,
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ok",
+      "url": "/alba/ok",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_oneway",
+      "url": "/alba/oneway",
+      "declared": [
+        6,
+        15
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_oneway",
+      "url": "/alba/oneway",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_opici-kral-vraci-uder",
+      "url": "/alba/opici-kral-vraci-uder",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_opus-magnum",
+      "url": "/alba/opus-magnum",
+      "declared": [
+        1,
+        13
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_opus-magnum",
+      "url": "/alba/opus-magnum",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_original",
+      "url": "/alba/original",
+      "declared": [
+        6,
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_original",
+      "url": "/alba/original",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_original-deluxe",
+      "url": "/alba/original-deluxe",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_origines",
+      "url": "/alba/origines",
+      "declared": [
+        12,
+        14
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_origines",
+      "url": "/alba/origines",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_orikoule",
+      "url": "/alba/orikoule",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_painkillers",
+      "url": "/alba/painkillers",
+      "declared": [
+        14
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_painkillers",
+      "url": "/alba/painkillers",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_panoptikum",
+      "url": "/alba/panoptikum",
+      "declared": [
+        7
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_panoptikum",
+      "url": "/alba/panoptikum",
+      "known": 0,
+      "tracks": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_panoptikum",
+      "url": "/alba/panoptikum",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_panorama",
+      "url": "/alba/panorama",
+      "declared": [
+        10
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_panorama",
+      "url": "/alba/panorama",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_paranoia",
+      "url": "/alba/paranoia",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pattern",
+      "url": "/alba/pattern",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pet-ruzi",
+      "url": "/alba/pet-ruzi",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_phases",
+      "url": "/alba/phases",
+      "declared": [
+        12
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_phases",
+      "url": "/alba/phases",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_piedestal-ep",
+      "url": "/alba/piedestal-ep",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_planeta-opice",
+      "url": "/alba/planeta-opice",
+      "declared": [
+        15
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_planeta-opice",
+      "url": "/alba/planeta-opice",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_playboy-97",
+      "url": "/alba/playboy-97",
+      "declared": [
+        14
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pod-vlivem",
+      "url": "/alba/pod-vlivem",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_podla-seba",
+      "url": "/alba/podla-seba",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_podoknami",
+      "url": "/alba/podoknami",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ponya",
+      "url": "/alba/ponya",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pop",
+      "url": "/alba/pop",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_popstar",
+      "url": "/alba/popstar",
+      "declared": [
+        13
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_popstar",
+      "url": "/alba/popstar",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_portimao",
+      "url": "/alba/portimao",
+      "declared": [
+        8
+      ],
+      "actual": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_portimao",
+      "url": "/alba/portimao",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_posledni",
+      "url": "/alba/posledni",
+      "declared": [
+        11
+      ],
+      "actual": 5
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_posledni",
+      "url": "/alba/posledni",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_posledni-mohykan",
+      "url": "/alba/posledni-mohykan",
+      "declared": [
+        19
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_posledny-doberman",
+      "url": "/alba/posledny-doberman",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_poulicni-ekonomicka-3",
+      "url": "/alba/poulicni-ekonomicka-3",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_poulicni-ekonomicka-3-laska-loyalita",
+      "url": "/alba/poulicni-ekonomicka-3-laska-loyalita",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pouzar",
+      "url": "/alba/pouzar",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pozvi-ma-nepridem",
+      "url": "/alba/pozvi-ma-nepridem",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_precedens",
+      "url": "/alba/precedens",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_president-of-sexico",
+      "url": "/alba/president-of-sexico",
+      "declared": [
+        9
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_president-of-sexico",
+      "url": "/alba/president-of-sexico",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_pribehy-a-sny",
+      "url": "/alba/pribehy-a-sny",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_problemy-v-raji",
+      "url": "/alba/problemy-v-raji",
+      "declared": [
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_produkt",
+      "url": "/alba/produkt",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_progress",
+      "url": "/alba/progress",
+      "declared": [
+        11,
+        19
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_progress",
+      "url": "/alba/progress",
+      "known": 0,
+      "tracks": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_progress",
+      "url": "/alba/progress",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_project-23",
+      "url": "/alba/project-23",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_projekt-ruznejch-stavu",
+      "url": "/alba/projekt-ruznejch-stavu",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_protenkontrast",
+      "url": "/alba/protenkontrast",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_prototyp",
+      "url": "/alba/prototyp",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_prozyum-director-s-cut",
+      "url": "/alba/prozyum-director-s-cut",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ps-a-love",
+      "url": "/alba/ps-a-love",
+      "declared": [
+        15
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ps-a-love",
+      "url": "/alba/ps-a-love",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_puls",
+      "url": "/alba/puls",
+      "declared": [
+        10,
+        12
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_puls",
+      "url": "/alba/puls",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_puvod-umeni",
+      "url": "/alba/puvod-umeni",
+      "known": 12,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_puvod-umeni",
+      "url": "/alba/puvod-umeni",
+      "publishedAt": "2005-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_r-ot",
+      "url": "/alba/r-ot",
+      "declared": [
+        1
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_r-ot",
+      "url": "/alba/r-ot",
+      "known": 0,
+      "tracks": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_r-ot",
+      "url": "/alba/r-ot",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_random",
+      "url": "/alba/random",
+      "declared": [
+        15
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rap",
+      "url": "/alba/rap",
+      "declared": [
+        15
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rap",
+      "url": "/alba/rap",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rap-disco-revoluce",
+      "url": "/alba/rap-disco-revoluce",
+      "declared": [
+        13
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rap-disco-revoluce",
+      "url": "/alba/rap-disco-revoluce",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rap-life",
+      "url": "/alba/rap-life",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rap-n-roll",
+      "url": "/alba/rap-n-roll",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rapstar",
+      "url": "/alba/rapstar",
+      "declared": [
+        22
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rapstar",
+      "url": "/alba/rapstar",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_raputacne-riziko",
+      "url": "/alba/raputacne-riziko",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_rawbir",
+      "url": "/alba/rawbir",
+      "known": 0,
+      "tracks": 7
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rawbir",
+      "url": "/alba/rawbir",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_real-newz",
+      "url": "/alba/real-newz",
+      "known": 0,
+      "tracks": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_real-newz",
+      "url": "/alba/real-newz",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_receio-fantasma",
+      "url": "/alba/receio-fantasma",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_red-card",
+      "url": "/alba/red-card",
+      "declared": [
+        1
+      ],
+      "actual": 20
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_red-card",
+      "url": "/alba/red-card",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_reflex",
+      "url": "/alba/reflex",
+      "declared": [
+        10,
+        12
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_reflex",
+      "url": "/alba/reflex",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rep",
+      "url": "/alba/rep",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rep-vol-1",
+      "url": "/alba/rep-vol-1",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rep-vol-2",
+      "url": "/alba/rep-vol-2",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_restart",
+      "url": "/alba/restart",
+      "declared": [
+        18
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_restart",
+      "url": "/alba/restart",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rev",
+      "url": "/alba/rev",
+      "declared": [
+        11,
+        14
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rev",
+      "url": "/alba/rev",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rnb",
+      "url": "/alba/rnb",
+      "declared": [
+        7
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rnb",
+      "url": "/alba/rnb",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_road-2-redemption",
+      "url": "/alba/road-2-redemption",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_roadtrip",
+      "url": "/alba/roadtrip",
+      "declared": [
+        6,
+        12
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_roadtrip",
+      "url": "/alba/roadtrip",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_roaming",
+      "url": "/alba/roaming",
+      "declared": [
+        13
+      ],
+      "actual": 20
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_robby-trouble",
+      "url": "/alba/robby-trouble",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_robby-trouble",
+      "url": "/alba/robby-trouble",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rodina-love-spev",
+      "url": "/alba/rodina-love-spev",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rodinnej-typ",
+      "url": "/alba/rodinnej-typ",
+      "declared": [
+        1,
+        6
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_rok-psa",
+      "url": "/alba/rok-psa",
+      "known": 0,
+      "tracks": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rok-psa",
+      "url": "/alba/rok-psa",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_romeo",
+      "url": "/alba/romeo",
+      "declared": [
+        1,
+        12
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_romeo",
+      "url": "/alba/romeo",
+      "known": 11,
+      "tracks": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_romeo",
+      "url": "/alba/romeo",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_roots",
+      "url": "/alba/roots",
+      "declared": [
+        16
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_roots",
+      "url": "/alba/roots",
+      "known": 0,
+      "tracks": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_roots",
+      "url": "/alba/roots",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_rymy-hudba-a-boh",
+      "url": "/alba/rymy-hudba-a-boh",
+      "declared": [
+        16
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_rymy-hudba-a-boh",
+      "url": "/alba/rymy-hudba-a-boh",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_s-laskou-lukasi",
+      "url": "/alba/s-laskou-lukasi",
+      "declared": [
+        13
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_s-laskou-lukasi",
+      "url": "/alba/s-laskou-lukasi",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_sativa",
+      "url": "/alba/sativa",
+      "known": 0,
+      "tracks": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_sbohem-roxano",
+      "url": "/alba/sbohem-roxano",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_see-you-in-the-morning",
+      "url": "/alba/see-you-in-the-morning",
+      "declared": [
+        10,
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_see-you-in-the-morning",
+      "url": "/alba/see-you-in-the-morning",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_septum",
+      "url": "/alba/septum",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_sequel-of-momo",
+      "url": "/alba/sequel-of-momo",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_short-stories",
+      "url": "/alba/short-stories",
+      "declared": [
+        8
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_short-stories",
+      "url": "/alba/short-stories",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_short-stories-2",
+      "url": "/alba/short-stories-2",
+      "declared": [
+        8
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_short-stories-2",
+      "url": "/alba/short-stories-2",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_showtime",
+      "url": "/alba/showtime",
+      "declared": [
+        16,
+        19
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_showtime",
+      "url": "/alba/showtime",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_si-zabil",
+      "url": "/alba/si-zabil",
+      "declared": [
+        18
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_si-zabil",
+      "url": "/alba/si-zabil",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_sick",
+      "url": "/alba/sick",
+      "declared": [
+        10
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_sick",
+      "url": "/alba/sick",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_sila",
+      "url": "/alba/sila",
+      "declared": [
+        11,
+        16
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_sila",
+      "url": "/alba/sila",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_silent-kill",
+      "url": "/alba/silent-kill",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_slava-nejhorsi-droga",
+      "url": "/alba/slava-nejhorsi-droga",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_slohy-inym",
+      "url": "/alba/slohy-inym",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_slova-remixed",
+      "url": "/alba/slova-remixed",
+      "known": 0,
+      "tracks": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_slova-remixed",
+      "url": "/alba/slova-remixed",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_smack-one-day-one-edition",
+      "url": "/alba/smack-one-day-one-edition",
+      "declared": [
+        22
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_sos",
+      "url": "/alba/sos",
+      "declared": [
+        23
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_soundtrack",
+      "url": "/alba/soundtrack",
+      "declared": [
+        12,
+        21
+      ],
+      "actual": 21
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_soundtrack",
+      "url": "/alba/soundtrack",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_soundtrack-instrumentals",
+      "url": "/alba/soundtrack-instrumentals",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_space-blues-music",
+      "url": "/alba/space-blues-music",
+      "declared": [
+        14
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_space-lopata",
+      "url": "/alba/space-lopata",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_spektrum",
+      "url": "/alba/spektrum",
+      "publishedAt": "2000-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_splitscreen",
+      "url": "/alba/splitscreen",
+      "declared": [
+        7
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_srat-na-to-kdo-je-kral",
+      "url": "/alba/srat-na-to-kdo-je-kral",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stanica-zoo-2",
+      "url": "/alba/stanica-zoo-2",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_star-stable",
+      "url": "/alba/star-stable",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_starship-oblivion",
+      "url": "/alba/starship-oblivion",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stastne-a-vesele",
+      "url": "/alba/stastne-a-vesele",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stastne-dieta",
+      "url": "/alba/stastne-dieta",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stejny-misto-novy-boty",
+      "url": "/alba/stejny-misto-novy-boty",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_stereo",
+      "url": "/alba/stereo",
+      "declared": [
+        11,
+        16
+      ],
+      "actual": 16
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stereo",
+      "url": "/alba/stereo",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_stereodr-gy",
+      "url": "/alba/stereodr-gy",
+      "declared": [
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_stop-play",
+      "url": "/alba/stop-play",
+      "declared": [
+        11
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_stop-play",
+      "url": "/alba/stop-play",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_straight-outta-sklep",
+      "url": "/alba/straight-outta-sklep",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_strasideln-dom",
+      "url": "/alba/strasideln-dom",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_strasnickej-2en",
+      "url": "/alba/strasnickej-2en",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_strasnickej-sen",
+      "url": "/alba/strasnickej-sen",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_streamtape",
+      "url": "/alba/streamtape",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_streamtape-viteznej-oblouk",
+      "url": "/alba/streamtape-viteznej-oblouk",
+      "declared": [
+        13
+      ],
+      "actual": 3
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_streamtape-viteznej-oblouk",
+      "url": "/alba/streamtape-viteznej-oblouk",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_street-hamlet",
+      "url": "/alba/street-hamlet",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_street-hamlet",
+      "url": "/alba/street-hamlet",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_street-sermons-vol-1",
+      "url": "/alba/street-sermons-vol-1",
+      "declared": [
+        10
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_street-sermons-vol-1",
+      "url": "/alba/street-sermons-vol-1",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_styl",
+      "url": "/alba/styl",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_sunbeam-ep",
+      "url": "/alba/sunbeam-ep",
+      "declared": [
+        6
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_sunbeam-ep",
+      "url": "/alba/sunbeam-ep",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_supernova",
+      "url": "/alba/supernova",
+      "declared": [
+        1,
+        10
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_supernova",
+      "url": "/alba/supernova",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_svedomi",
+      "url": "/alba/svedomi",
+      "declared": [
+        13
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_svedomi",
+      "url": "/alba/svedomi",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_svet-bavi",
+      "url": "/alba/svet-bavi",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_svet-je-nas",
+      "url": "/alba/svet-je-nas",
+      "declared": [
+        20
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_svet-je-nas",
+      "url": "/alba/svet-je-nas",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_svetelny-mec",
+      "url": "/alba/svetelny-mec",
+      "publishedAt": "2013-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_swag",
+      "url": "/alba/swag",
+      "declared": [
+        6,
+        21
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_swag",
+      "url": "/alba/swag",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_swag-side-story",
+      "url": "/alba/swag-side-story",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_switchblades",
+      "url": "/alba/switchblades",
+      "declared": [
+        12
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_switchblades",
+      "url": "/alba/switchblades",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tales-of-a-necromancer",
+      "url": "/alba/tales-of-a-necromancer",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_talkshow",
+      "url": "/alba/talkshow",
+      "declared": [
+        10
+      ],
+      "actual": 2
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_talkshow",
+      "url": "/alba/talkshow",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tango-kour",
+      "url": "/alba/tango-kour",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_tazni-ptaci",
+      "url": "/alba/tazni-ptaci",
+      "declared": [
+        10
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tazni-ptaci",
+      "url": "/alba/tazni-ptaci",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_tempo",
+      "url": "/alba/tempo",
+      "declared": [
+        5,
+        12
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tempo",
+      "url": "/alba/tempo",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tempo-instrumental",
+      "url": "/alba/tempo-instrumental",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_teorie-padu",
+      "url": "/alba/teorie-padu",
+      "declared": [
+        14
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teorie-padu",
+      "url": "/alba/teorie-padu",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_teraz-uz-naozaj",
+      "url": "/alba/teraz-uz-naozaj",
+      "declared": [
+        11
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teraz-uz-naozaj",
+      "url": "/alba/teraz-uz-naozaj",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teritorium-i",
+      "url": "/alba/teritorium-i",
+      "publishedAt": "2003-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_teritorium-ii",
+      "url": "/alba/teritorium-ii",
+      "declared": [
+        12,
+        13
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teritorium-ii",
+      "url": "/alba/teritorium-ii",
+      "publishedAt": "2005-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teritorium-iii",
+      "url": "/alba/teritorium-iii",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_teritorium-remixy",
+      "url": "/alba/teritorium-remixy",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_thai",
+      "url": "/alba/thai",
+      "publishedAt": "2007-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_the-golden-touch",
+      "url": "/alba/the-golden-touch",
+      "publishedAt": "2008-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_the-prodigal-son",
+      "url": "/alba/the-prodigal-son",
+      "declared": [
+        11,
+        14
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_the-prodigal-son",
+      "url": "/alba/the-prodigal-son",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_the-text",
+      "url": "/alba/the-text",
+      "declared": [
+        10,
+        12
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_the-text",
+      "url": "/alba/the-text",
+      "publishedAt": "2006-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_through-these-eyes",
+      "url": "/alba/through-these-eyes",
+      "declared": [
+        12,
+        13
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_through-these-eyes",
+      "url": "/alba/through-these-eyes",
+      "publishedAt": "2004-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_thug-love-sofia",
+      "url": "/alba/thug-love-sofia",
+      "declared": [
+        13
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_thug-love-sofia",
+      "url": "/alba/thug-love-sofia",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_till-i-die",
+      "url": "/alba/till-i-die",
+      "declared": [
+        1,
+        6
+      ],
+      "actual": 6
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_till-i-die",
+      "url": "/alba/till-i-die",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_timberlaketrapped",
+      "url": "/alba/timberlaketrapped",
+      "declared": [
+        6
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_timberlaketrapped",
+      "url": "/alba/timberlaketrapped",
+      "publishedAt": "2019-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_timberlaketrapped-2",
+      "url": "/alba/timberlaketrapped-2",
+      "declared": [
+        6
+      ],
+      "actual": 3
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_timberlaketrapped-2",
+      "url": "/alba/timberlaketrapped-2",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_tmvcjn",
+      "url": "/alba/tmvcjn",
+      "publishedAt": "2018-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_to-je-vrazda-napsal",
+      "url": "/alba/to-je-vrazda-napsal",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_top",
+      "url": "/alba/top",
+      "declared": [
+        11
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_top",
+      "url": "/alba/top",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_top-threat",
+      "url": "/alba/top-threat",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_topprodukt",
+      "url": "/alba/topprodukt",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_topstvi",
+      "url": "/alba/topstvi",
+      "declared": [
+        16
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_topstvi",
+      "url": "/alba/topstvi",
+      "publishedAt": "2011-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_toxic-funk",
+      "url": "/alba/toxic-funk",
+      "declared": [
+        4
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_toxic-funk",
+      "url": "/alba/toxic-funk",
+      "publishedAt": "2004-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_toxic-rodeo",
+      "url": "/alba/toxic-rodeo",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_trapohory",
+      "url": "/alba/trapohory",
+      "declared": [
+        15
+      ],
+      "actual": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_trapohory",
+      "url": "/alba/trapohory",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_trappin-lonely",
+      "url": "/alba/trappin-lonely",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_treti-oko",
+      "url": "/alba/treti-oko",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_trueself",
+      "url": "/alba/trueself",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_trueself",
+      "url": "/alba/trueself",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_turbulence-negativnich-dobrot",
+      "url": "/alba/turbulence-negativnich-dobrot",
+      "declared": [
+        20
+      ],
+      "actual": 19
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_turbulence-negativnich-dobrot",
+      "url": "/alba/turbulence-negativnich-dobrot",
+      "publishedAt": "2010-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ulovit-miliardare",
+      "url": "/alba/ulovit-miliardare",
+      "publishedAt": "2009-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_umeni-zit",
+      "url": "/alba/umeni-zit",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_unplugged-2004-2014",
+      "url": "/alba/unplugged-2004-2014",
+      "declared": [
+        10
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_unplugged-2004-2014",
+      "url": "/alba/unplugged-2004-2014",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_utrzeny-sluchatko-puma",
+      "url": "/alba/utrzeny-sluchatko-puma",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_uzivam-si-to",
+      "url": "/alba/uzivam-si-to",
+      "declared": [
+        16
+      ],
+      "actual": 15
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_uzivam-si-to",
+      "url": "/alba/uzivam-si-to",
+      "publishedAt": "2014-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_v-gastru-nejsou-lidi",
+      "url": "/alba/v-gastru-nejsou-lidi",
+      "declared": [
+        15
+      ],
+      "actual": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_v-gastru-nejsou-lidi",
+      "url": "/alba/v-gastru-nejsou-lidi",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_v-hlavni-roli",
+      "url": "/alba/v-hlavni-roli",
+      "declared": [
+        18
+      ],
+      "actual": 17
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_v-pekle-raj",
+      "url": "/alba/v-pekle-raj",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_v-radiu-hral-elan-kdyz-umrel-tupac",
+      "url": "/alba/v-radiu-hral-elan-kdyz-umrel-tupac",
+      "known": 0,
+      "tracks": 12
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_v-radiu-hral-elan-kdyz-umrel-tupac",
+      "url": "/alba/v-radiu-hral-elan-kdyz-umrel-tupac",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_valka",
+      "url": "/alba/valka",
+      "known": 0,
+      "tracks": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_valka",
+      "url": "/alba/valka",
+      "publishedAt": "1999-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vamp-love-story",
+      "url": "/alba/vamp-love-story",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_velalasky",
+      "url": "/alba/velalasky",
+      "publishedAt": "2021-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_velke-hry",
+      "url": "/alba/velke-hry",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vic-nez-hudba",
+      "url": "/alba/vic-nez-hudba",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vis-major-mixtape",
+      "url": "/alba/vis-major-mixtape",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_vitej-mezi-nama-nobodylisten-remix",
+      "url": "/alba/vitej-mezi-nama-nobodylisten-remix",
+      "declared": [
+        2
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vitej-mezi-nama-nobodylisten-remix",
+      "url": "/alba/vitej-mezi-nama-nobodylisten-remix",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vitr-dest-a-slunce",
+      "url": "/alba/vitr-dest-a-slunce",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vizionar",
+      "url": "/alba/vizionar",
+      "publishedAt": "2024-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_voda-z-fontan",
+      "url": "/alba/voda-z-fontan",
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_voila",
+      "url": "/alba/voila",
+      "declared": [
+        1,
+        10
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_voila",
+      "url": "/alba/voila",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_vysehrad-dvje-soundtrack",
+      "url": "/alba/vysehrad-dvje-soundtrack",
+      "declared": [
+        27
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_vysehrad-dvje-soundtrack",
+      "url": "/alba/vysehrad-dvje-soundtrack",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_wagwan",
+      "url": "/alba/wagwan",
+      "declared": [
+        1,
+        6
+      ],
+      "actual": 1
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_wagwan",
+      "url": "/alba/wagwan",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_weekend-ep",
+      "url": "/alba/weekend-ep",
+      "declared": [
+        4,
+        8
+      ],
+      "actual": 8
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_weekend-ep",
+      "url": "/alba/weekend-ep",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_well-done",
+      "url": "/alba/well-done",
+      "declared": [
+        9,
+        15
+      ],
+      "actual": 9
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_well-done",
+      "url": "/alba/well-done",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_what-s-my-name",
+      "url": "/alba/what-s-my-name",
+      "declared": [
+        6,
+        13
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_what-s-my-name",
+      "url": "/alba/what-s-my-name",
+      "publishedAt": "2002-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_white-boy",
+      "url": "/alba/white-boy",
+      "declared": [
+        11
+      ],
+      "actual": 10
+    },
+    {
+      "severity": "info",
+      "kind": "incomplete-durations",
+      "album": "album_work-affair-mixtape",
+      "url": "/alba/work-affair-mixtape",
+      "known": 0,
+      "tracks": 14
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_work-affair-mixtape",
+      "url": "/alba/work-affair-mixtape",
+      "publishedAt": "2004-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_wrap-slatt-chawo-vs-vladkysyn",
+      "url": "/alba/wrap-slatt-chawo-vs-vladkysyn",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ypsilon-black",
+      "url": "/alba/ypsilon-black",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ypsilon-white",
+      "url": "/alba/ypsilon-white",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_yzomandias",
+      "url": "/alba/yzomandias",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_yzomandias-ii",
+      "url": "/alba/yzomandias-ii",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_za-5-dvanact",
+      "url": "/alba/za-5-dvanact",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zabijem-sa",
+      "url": "/alba/zabijem-sa",
+      "publishedAt": "2020-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_ze-dna",
+      "url": "/alba/ze-dna",
+      "declared": [
+        12
+      ],
+      "actual": 11
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_ze-dna",
+      "url": "/alba/ze-dna",
+      "publishedAt": "2016-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_zhora-vypada-vsechno-lip",
+      "url": "/alba/zhora-vypada-vsechno-lip",
+      "declared": [
+        14
+      ],
+      "actual": 13
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zhora-vypada-vsechno-lip",
+      "url": "/alba/zhora-vypada-vsechno-lip",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zijeme-len-raz",
+      "url": "/alba/zijeme-len-raz",
+      "publishedAt": "2012-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_zivijo",
+      "url": "/alba/zivijo",
+      "declared": [
+        5
+      ],
+      "actual": 4
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zivijo",
+      "url": "/alba/zivijo",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_zivot-a-smrt-alberta-hersche",
+      "url": "/alba/zivot-a-smrt-alberta-hersche",
+      "declared": [
+        19
+      ],
+      "actual": 18
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zivot-a-smrt-alberta-hersche",
+      "url": "/alba/zivot-a-smrt-alberta-hersche",
+      "publishedAt": "2022-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_zkusenosti",
+      "url": "/alba/zkusenosti",
+      "declared": [
+        1
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zkusenosti",
+      "url": "/alba/zkusenosti",
+      "publishedAt": "1997-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zloo",
+      "url": "/alba/zloo",
+      "publishedAt": "2015-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zmiesane-pocity-mixtape",
+      "url": "/alba/zmiesane-pocity-mixtape",
+      "publishedAt": "2017-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_znova-a-zas",
+      "url": "/alba/znova-a-zas",
+      "publishedAt": "2025-01-01"
+    },
+    {
+      "severity": "error",
+      "kind": "declared-track-count-mismatch",
+      "album": "album_zpatky-na-svoji-planetu",
+      "url": "/alba/zpatky-na-svoji-planetu",
+      "declared": [
+        13
+      ],
+      "actual": 0
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zpatky-na-svoji-planetu",
+      "url": "/alba/zpatky-na-svoji-planetu",
+      "publishedAt": "2023-01-01"
+    },
+    {
+      "severity": "info",
+      "kind": "year-only-date",
+      "album": "album_zvire",
+      "url": "/alba/zvire",
+      "publishedAt": "2023-01-01"
+    }
+  ]
+}

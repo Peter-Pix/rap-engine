@@ -1,4 +1,5 @@
 import { readEntities } from "@/lib/content/cache-reader";
+import { normalizeSearchText, searchTitleRank } from "@/lib/search";
 
 /**
  * GET /api/listing — server-side vyhledávání + filtrování + řazení entity.
@@ -25,9 +26,11 @@ function edgeCount(e: { outbound?: Record<string, string[]> }): number {
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const type = url.searchParams.get("type") ?? "track";
-  const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
-  const limit = Math.min(Number(url.searchParams.get("limit") ?? "10000") || 10000, 10000);
-  const offset = Math.max(Number(url.searchParams.get("offset") ?? "0") || 0, 0);
+  const q = normalizeSearchText(url.searchParams.get("q") ?? "");
+  const rawLimit = Number(url.searchParams.get("limit") ?? "10000");
+  const rawOffset = Number(url.searchParams.get("offset") ?? "0");
+  const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.trunc(rawLimit), 1), 10000) : 10000;
+  const offset = Number.isFinite(rawOffset) ? Math.max(Math.trunc(rawOffset), 0) : 0;
   const cat = (n: string) =>
     (url.searchParams.get(n) ?? "")
       .split(",")
@@ -70,14 +73,17 @@ export async function GET(request: Request) {
   }
 
   if (q) {
-    items = items.filter(
-      (e) =>
-        e.title.toLowerCase().includes(q) ||
-        e.description.toLowerCase().includes(q),
+    items = items.filter((e) =>
+      [e.title, e.description]
+        .some((value) => normalizeSearchText(value).includes(q)),
     );
   }
 
   items.sort((a, b) => {
+    if (q) {
+      const relevance = searchTitleRank(a.title, q) - searchTitleRank(b.title, q);
+      if (relevance !== 0) return relevance;
+    }
     const d = edgeCount(b) - edgeCount(a);
     if (d !== 0) return d;
     const t = a.title.localeCompare(b.title);

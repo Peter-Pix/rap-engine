@@ -207,41 +207,80 @@ function ArtistPicker({
 export default function CestaClient({ artists }: { artists: CestaArtistItem[] }) {
   const params = useSearchParams();
   const fromParam = params.get("from");
+  const toParam = params.get("to");
   const [from, setFrom] = useState<string | null>(fromParam);
-  const [to, setTo] = useState<string | null>(null);
+  const [to, setTo] = useState<string | null>(toParam);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<PathResult | null>(null);
+  const [computedPair, setComputedPair] = useState<{ from: string; to: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const reqRef = useRef(0);
 
   const daily = useMemo(() => dailyPair(artists), [artists]);
 
   const canSearch = from && to && from !== to;
+
+  const invalidateResult = useCallback(() => {
+    reqRef.current++;
+    setLoading(false);
+    setResult(null);
+    setComputedPair(null);
+    setError(null);
+    setCopied(false);
+  }, []);
+
+  const changeFrom = useCallback((id: string | null) => {
+    invalidateResult();
+    setFrom(id);
+  }, [invalidateResult]);
+
+  const changeTo = useCallback((id: string | null) => {
+    invalidateResult();
+    setTo(id);
+  }, [invalidateResult]);
 
   const search = useCallback(
     async (fromId?: string, toId?: string) => {
       const f = fromId ?? from;
       const t = toId ?? to;
       if (!f || !t) return;
+      const reqId = ++reqRef.current;
       setLoading(true);
       setError(null);
       setResult(null);
+      setComputedPair(null);
+      setCopied(false);
       try {
         const res = await fetch(`/api/cesta?from=${encodeURIComponent(f)}&to=${encodeURIComponent(t)}`);
         const data = await res.json();
+        if (reqId !== reqRef.current) return; // pozdní doběh staršího požadavku
         if (!res.ok) {
           setError(data.error || "Něco se pokazilo");
         } else {
           setResult(data);
+          setComputedPair({ from: f, to: t });
+          const url = `/cesta?from=${encodeURIComponent(f)}&to=${encodeURIComponent(t)}`;
+          // Synchronní shallow update — async router.replace se pod zátěží
+          // mohl opozdit a nechat starou dvojici v URL i po novém výsledku.
+          window.history.replaceState(null, "", url);
         }
       } catch {
-        setError("Síťová chyba");
+        if (reqId === reqRef.current) setError("Síťová chyba");
       } finally {
-        setLoading(false);
+        if (reqId === reqRef.current) setLoading(false);
       }
     },
     [from, to],
   );
+
+  // Otevření sdíleného odkazu: oba parametry → rovnou spočítej cestu.
+  useEffect(() => {
+    if (!fromParam || !toParam) return;
+    const timer = window.setTimeout(() => search(fromParam, toParam), 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="min-h-screen pt-28 sm:pt-36 pb-24 px-6 sm:px-12 max-w-4xl mx-auto">
@@ -281,8 +320,8 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
-        <ArtistPicker label="Od" artists={artists} value={from} onChange={setFrom} />
-        <ArtistPicker label="K" artists={artists} value={to} onChange={setTo} />
+        <ArtistPicker label="Od" artists={artists} value={from} onChange={changeFrom} />
+        <ArtistPicker label="K" artists={artists} value={to} onChange={changeTo} />
       </div>
 
       <div className="mb-12">
@@ -302,7 +341,7 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
         <p className="text-red-400 text-sm mb-8">{error}</p>
       )}
 
-      {result && result.found && (() => {
+      {result && result.found && computedPair && computedPair.from === from && computedPair.to === to && (() => {
         const fromArt = artists.find((a) => a.id === from);
         const toArt = artists.find((a) => a.id === to);
         // Prostřední uzly = "most" (spojují oba rappery)
@@ -407,7 +446,7 @@ export default function CestaClient({ artists }: { artists: CestaArtistItem[] })
         );
       })()}
 
-      {result && !result.found && (
+      {result && !result.found && computedPair && computedPair.from === from && computedPair.to === to && (
         <section className="border-t border-white/10 pt-8">
           <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-3">
             Žádná cesta

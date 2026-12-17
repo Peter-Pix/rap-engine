@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { genitive } from "@/lib/content/city-cases";
 
 /**
@@ -30,6 +30,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState<string | null>(null);
+  const submitLock = useRef(false);
 
   const [role, setRole] = useState<Role>("rapper");
   const [name, setName] = useState("");
@@ -42,7 +43,8 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (state === "sending") return;
+    if (submitLock.current) return;
+    submitLock.current = true;
     setState("sending");
     setError(null);
 
@@ -77,9 +79,11 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
         setError(data?.error ?? "Něco se pokazilo, zkus to znovu.");
       }
       setState("idle");
+      submitLock.current = false;
     } catch {
       setError("Síťová chyba, zkus to znovu.");
       setState("idle");
+      submitLock.current = false;
     }
   }
 
@@ -216,7 +220,7 @@ export default function ArtistApplication({ cityName }: ArtistApplicationProps) 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label className="block">
             <span className="mb-1 block text-[11px] font-mono uppercase tracking-wider text-white/45">
-              Tvůj e-mail *
+              Tvůj e-mail * (jen ověření a odpověď)
             </span>
             <input
               className={inputCls}

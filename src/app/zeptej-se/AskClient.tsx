@@ -7,7 +7,7 @@ import type { EntityType } from "@/lib/content/constants";
 
 // ═══════════════════════════════════════════════════════════════
 // /ask — plná AI stránka nad knowledge graph.
-// Streaming, citace entit, guided chips. Nula halucinací.
+// Streaming, citace entit, guided chips. Odpovědi mají ověření a zdroje.
 // ═══════════════════════════════════════════════════════════════
 
 interface Source {
@@ -94,6 +94,7 @@ export function AskClient() {
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -107,7 +108,8 @@ export function AskClient() {
   const submit = useCallback(
     async (q: string) => {
       const trimmed = q.trim();
-      if (!trimmed || busy) return;
+      if (!trimmed || busyRef.current) return;
+      busyRef.current = true;
       setQuestion("");
       setBusy(true);
       const idx = turns.length;
@@ -157,6 +159,7 @@ export function AskClient() {
           setTurns((prev) => prev.map((t, i) => (i === idx ? { ...t, answer: "Spojení přerušeno.", streaming: false, verified: false } : t)));
         }
       } finally {
+        busyRef.current = false;
         setBusy(false);
         abortRef.current = null;
       }
@@ -188,8 +191,8 @@ export function AskClient() {
           </h1>
           <p className="text-sm text-white/50 max-w-lg mx-auto leading-relaxed">
             Kdo s kým, kdo komu dělal beaty, kdo se s kým rozhádal a kdo odkud je.
-            Vyhrabu to z databáze a řeknu ti to na rovinu —{" "}
-            <strong className="text-white/75">jen fakta, žádný kecy.</strong>
+            Odpovím z databáze a ukážu zdroje. Když něco nedohledám, řeknu to —{" "}
+            <strong className="text-white/75">bez domýšlení.</strong>
           </p>
         </div>
 
@@ -314,7 +317,7 @@ export function AskClient() {
             </button>
           </div>
           <p className="mt-2 text-[11px] text-white/25 text-center">
-            Odpovědi vychází jen z ověřených dat 4rap.cz · žádné halucinace
+            Odpovědi vychází z dat 4rap.cz · u nejistoty ověř přiložený zdroj
           </p>
         </form>
       </div>

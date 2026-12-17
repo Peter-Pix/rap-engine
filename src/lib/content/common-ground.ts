@@ -21,6 +21,15 @@ export interface SharedTrack {
   roleB: "primary" | "feature" | "both";
 }
 
+/** Společné album/projekty — role se nikdy neslije do obecné „spolupráce“. */
+export interface SharedProject {
+  id: string;
+  title: string;
+  url: string;
+  roleA: "interpret" | "producent" | "interpret i producent";
+  roleB: "interpret" | "producent" | "interpret i producent";
+}
+
 /** Minimální tvar entity, který Common Ground potřebuje. */
 export interface CommonGroundEntity {
   id: string;
@@ -209,6 +218,44 @@ export function computeSharedTracks(
 
   shared.sort((x, y) => x.title.localeCompare(y.title, "cs"));
   return shared;
+}
+
+/**
+ * Společné projekty dvou lidí. Interpreta a produkci odvodíme z alb, ne z
+ * nepřesných artist↔artist štítků. Produkce alba neříká nic o jednotlivých
+ * skladbách — proto se projekty ukazují zvlášť od společných tracků.
+ */
+export function computeSharedProjects(
+  aId: string,
+  bId: string,
+  albums: CommonGroundEntity[],
+): SharedProject[] {
+  type Role = SharedProject["roleA"];
+  const roleOf = (album: CommonGroundEntity, artistId: string): Role | null => {
+    const ob = album.outbound ?? {};
+    const performer = (ob.HAS_ARTIST ?? []).includes(artistId) || (ob.RELATED_ARTIST ?? []).includes(artistId);
+    const producer = (ob.PRODUCED_BY ?? []).includes(artistId);
+    if (performer && producer) return "interpret i producent";
+    if (performer) return "interpret";
+    if (producer) return "producent";
+    return null;
+  };
+
+  const shared: SharedProject[] = [];
+  for (const album of albums) {
+    const roleA = roleOf(album, aId);
+    if (!roleA) continue;
+    const roleB = roleOf(album, bId);
+    if (!roleB) continue;
+    shared.push({
+      id: album.id,
+      title: album.title,
+      url: `/alba/${album.slug}`,
+      roleA,
+      roleB,
+    });
+  }
+  return shared.sort((a, b) => a.title.localeCompare(b.title, "cs"));
 }
 
 /** Český popis role umělce na skladbě. */

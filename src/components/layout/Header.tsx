@@ -174,16 +174,18 @@ function MobileSearchOverlay({ onClose }: { onClose: () => void }) {
 
 // ─── Desktop "Objevuj" mega-menu ────────────────────────────────────────
 
-function DiscoverMenu({ onNavigate }: { onNavigate: () => void }) {
+function DiscoverMenu() {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pinnedRef = useRef(false);
   const pathname = usePathname();
 
   const isActive = DISCOVER_GROUPS.some((g) => g.items.some((i) => pathname === i.href));
 
   // hover intent — chvilka zpoždění, aby menu neblikalo při pohybu myší
   const scheduleClose = useCallback(() => {
+    if (pinnedRef.current) return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpen(false), 140);
   }, []);
@@ -194,7 +196,10 @@ function DiscoverMenu({ onNavigate }: { onNavigate: () => void }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        pinnedRef.current = false;
+        setOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -204,7 +209,10 @@ function DiscoverMenu({ onNavigate }: { onNavigate: () => void }) {
   useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        pinnedRef.current = false;
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
@@ -222,7 +230,11 @@ function DiscoverMenu({ onNavigate }: { onNavigate: () => void }) {
     >
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          // Mouseenter už menu otevřel. První klik ho proto připevní, ne zavře.
+          pinnedRef.current = !pinnedRef.current;
+          setOpen(pinnedRef.current);
+        }}
         aria-expanded={open}
         aria-haspopup="true"
         className={`flex items-center gap-1 px-2.5 py-1.5 text-sm font-medium rounded-md transition-all duration-150 ${
@@ -259,7 +271,10 @@ function DiscoverMenu({ onNavigate }: { onNavigate: () => void }) {
                       <Link
                         key={item.href}
                         href={item.href}
-                        onClick={onNavigate}
+                        onClick={() => {
+                          pinnedRef.current = false;
+                          setOpen(false);
+                        }}
                         className={`group rounded-md px-2.5 py-2 -mx-2.5 transition-colors ${
                           active ? "bg-white/[0.06]" : "hover:bg-white/[0.06]"
                         }`}
@@ -374,7 +389,7 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <DiscoverMenu onNavigate={() => {}} />
+            <DiscoverMenu />
             {/* AI vrstva — odlišená */}
             <Link
               href="/zeptej-se"

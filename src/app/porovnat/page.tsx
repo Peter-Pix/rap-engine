@@ -51,6 +51,22 @@ export default function PorovnatPage() {
       outbound: e.outbound ?? {},
     }));
 
+  // Alba jen s rolovými vazbami. Tracklist sem neposíláme — produkce alba
+  // nedokazuje produkci každé skladby a payload by zbytečně narostl.
+  const albums = Object.values(entities)
+    .filter((e) => e.type === "album")
+    .map((e) => ({
+      id: e.id,
+      type: e.type,
+      slug: e.slug,
+      title: e.title,
+      outbound: Object.fromEntries(
+        ["HAS_ARTIST", "RELATED_ARTIST", "PRODUCED_BY"]
+          .map((relation) => [relation, e.outbound?.[relation] ?? []])
+          .filter(([, ids]) => (ids as string[]).length > 0),
+      ),
+    }));
+
   // Outbound mapy pro rappery (jen potřebné relace).
   const RELEVANT = [
     "HAS_GENRE",
@@ -114,7 +130,7 @@ export default function PorovnatPage() {
           <div className="text-center py-20 text-zinc-500">Načítám…</div>
         }
       >
-        <PorovnatClient artists={artists} outbound={outbound} collabOutbound={collabOutbound} lookup={lookup} tracks={tracks} />
+        <PorovnatClient artists={artists} outbound={outbound} collabOutbound={collabOutbound} lookup={lookup} tracks={tracks} albums={albums} />
       </Suspense>
     </div>
   );

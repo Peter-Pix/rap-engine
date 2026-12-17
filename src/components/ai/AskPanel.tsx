@@ -9,7 +9,7 @@ import type { EntityType } from "@/lib/content/constants";
 // Ask panel — AI vrstva nad knowledge graph.
 //
 // Apple-style ⌘K overlay: glass panel, streaming odpovědi,
-// citace entit, guided chips. Nula halucinací (viz /api/ask).
+// citace entit, guided chips. Ověření odpovědí a zdroje (viz /api/ask).
 // ═══════════════════════════════════════════════════════════════
 
 interface Source {

@@ -7,6 +7,34 @@
 
 import type { EntityType } from "@/lib/content/constants";
 
+/** Jednotná podoba dotazu napříč headerem, listingy a /hledat. */
+export function normalizeSearchText(value: string): string {
+  return value
+    .toLocaleLowerCase("cs")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Přesný název → začátek názvu → začátek slova → výskyt → fuzzy. */
+export function searchTitleRank(title: string, normalizedQuery: string): number {
+  const normalizedTitle = normalizeSearchText(title);
+  if (normalizedTitle === normalizedQuery) return 0;
+  if (normalizedTitle.startsWith(normalizedQuery)) return 1;
+  if (normalizedTitle.split(/\s+/).some((word) => word.startsWith(normalizedQuery))) return 2;
+  if (normalizedTitle.includes(normalizedQuery)) return 3;
+  return 4;
+}
+
+/** České tvary pro 0/1/2–4/5+, včetně 21/22/25 apod. */
+export function czechPlural(count: number, one: string, few: string, many: string): string {
+  const n = Math.abs(count);
+  if (n === 1) return one;
+  if (n >= 2 && n <= 4) return few;
+  return many;
+}
+
 /** Search types map 1:1 to EntityType but keep their own namespace. */
 export type SearchEntityType = EntityType;
 

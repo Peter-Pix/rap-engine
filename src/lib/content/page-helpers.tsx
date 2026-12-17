@@ -612,9 +612,7 @@ export async function EntityPage({
       {/* ═══════════════════════════════════════════════════════════════
          JUMP NAV — rychlá orientace na dlouhé stránce (auto-detekce sekcí)
          ═══════════════════════════════════════════════════════════════ */}
-      <div className="px-4 sm:px-12">
-        <EntityJumpNav />
-      </div>
+      <EntityJumpNav />
 
       {/* ═══════════════════════════════════════════════════════════════
          TWO-COLUMN LAYOUT

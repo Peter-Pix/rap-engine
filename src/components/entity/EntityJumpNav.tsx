@@ -95,7 +95,7 @@ export function EntityJumpNav() {
   return (
     <div
       ref={barRef}
-      className="sticky top-14 z-30 -mx-4 sm:mx-0 border-b border-white/[0.06] bg-zinc-950/85 backdrop-blur-xl"
+      className="sticky top-14 z-30 mx-4 sm:mx-12 border-b border-white/[0.06] bg-zinc-950/85 backdrop-blur-xl"
     >
       <div
         ref={scrollerRef}

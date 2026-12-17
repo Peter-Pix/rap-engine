@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import Fuse from "fuse.js";
+import { czechPlural, normalizeSearchText, searchTitleRank } from "@/lib/search";
 
 interface SearchEntry {
   id: string;
@@ -14,6 +15,12 @@ interface SearchEntry {
   description: string;
   context: string;
 }
+
+type IndexedSearchEntry = SearchEntry & {
+  searchTitle: string;
+  searchDescription: string;
+  searchContext: string;
+};
 
 interface SearchClientProps {
   entries: SearchEntry[];
@@ -71,13 +78,20 @@ export default function SearchClient({ entries }: SearchClientProps) {
     setActiveType(null);
   }
 
+  const indexedEntries = useMemo<IndexedSearchEntry[]>(() => entries.map((entry) => ({
+    ...entry,
+    searchTitle: normalizeSearchText(entry.title),
+    searchDescription: normalizeSearchText(entry.description),
+    searchContext: normalizeSearchText(entry.context),
+  })), [entries]);
+
   const fuse = useMemo(() => {
-    if (entries.length === 0) return null;
-    return new Fuse(entries, {
+    if (indexedEntries.length === 0) return null;
+    return new Fuse(indexedEntries, {
       keys: [
-        { name: "title", weight: 0.5 },
-        { name: "description", weight: 0.3 },
-        { name: "context", weight: 0.15 },
+        { name: "searchTitle", weight: 0.5 },
+        { name: "searchDescription", weight: 0.3 },
+        { name: "searchContext", weight: 0.15 },
         { name: "type", weight: 0.05 },
       ],
       threshold: 0.35,
@@ -85,25 +99,36 @@ export default function SearchClient({ entries }: SearchClientProps) {
       includeMatches: true,
       minMatchCharLength: 2,
     });
-  }, [entries]);
+  }, [indexedEntries]);
 
-  const results = useMemo(() => {
-    if (!fuse || !query.trim() || query.trim().length < 2) return [];
-    const raw = fuse.search(query.trim());
-    let items = raw.map((r) => ({ ...r.item, score: r.score ?? 1 }));
-    if (activeType) {
-      items = items.filter((i) => i.type === activeType);
-    }
-    return items.slice(0, 50);
-  }, [fuse, query, activeType]);
+  // Všechny shody před omezením a kategorií. Z této množiny se počítají i
+  // facetové počty — jinak po kliknutí na Album zmizí ostatní kategorie.
+  const allResults = useMemo(() => {
+    const normalizedQuery = normalizeSearchText(query);
+    if (!fuse || normalizedQuery.length < 2) return [];
+    return fuse.search(normalizedQuery)
+      .map((r) => ({ ...r.item, score: r.score ?? 1 }))
+      .sort((a, b) => {
+        const relevance = searchTitleRank(a.title, normalizedQuery) - searchTitleRank(b.title, normalizedQuery);
+        if (relevance !== 0) return relevance;
+        if (a.score !== b.score) return a.score - b.score;
+        return a.title.localeCompare(b.title, "cs") || a.id.localeCompare(b.id);
+      });
+  }, [fuse, query]);
+
+  const filteredResults = useMemo(
+    () => activeType ? allResults.filter((item) => item.type === activeType) : allResults,
+    [allResults, activeType],
+  );
+  const results = useMemo(() => filteredResults.slice(0, 50), [filteredResults]);
 
   const typeCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    results.forEach((r) => {
+    allResults.forEach((r) => {
       counts[r.type] = (counts[r.type] || 0) + 1;
     });
     return counts;
-  }, [results]);
+  }, [allResults]);
 
   const allTypes = useMemo(() => {
     const set = new Set<string>();
@@ -157,7 +182,7 @@ export default function SearchClient({ entries }: SearchClientProps) {
                 : "bg-zinc-800 text-zinc-400 hover:bg-zinc-700"
             }`}
           >
-            Vše ({results.length})
+            Vše ({allResults.length})
           </button>
           {allTypes.map((t) => {
             const count = typeCounts[t] || 0;
@@ -182,6 +207,11 @@ export default function SearchClient({ entries }: SearchClientProps) {
       {/* Results */}
       {query.trim().length >= 2 && (
         <div className="space-y-4">
+          {filteredResults.length > results.length && (
+            <p className="text-xs text-zinc-500" role="status">
+              Zobrazeno {results.length} z {filteredResults.length} {czechPlural(filteredResults.length, "výsledku", "výsledků", "výsledků")}
+            </p>
+          )}
           {results.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {results.map((entry) => (
@@ -195,6 +225,10 @@ export default function SearchClient({ entries }: SearchClientProps) {
             </div>
           )}
         </div>
+      )}
+
+      {query.trim().length === 1 && (
+        <p className="py-10 text-center text-sm text-zinc-500">Napiš aspoň 2 znaky.</p>
       )}
 
       {/* Empty state */}

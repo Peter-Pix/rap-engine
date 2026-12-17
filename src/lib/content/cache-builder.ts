@@ -260,6 +260,25 @@ export function buildCache(entities: Map<string, UnifiedEntity>): void {
       }
     }
 
+    // Poslední SEO bezpečnostní vrstva pro všechny importy: tenká skladba
+    // nesmí být indexovatelná jen proto, že některý import zapomněl noindex.
+    // Pravidlo je stejné jako v scripts/noindex-gate.test.ts.
+    if (entity.meta.type === "track") {
+      const hasFacts =
+        (outbound.HAS_ARTIST ?? []).length > 0 &&
+        Boolean(extraMeta.duration) &&
+        ((outbound.HAS_GENRE ?? []).length > 0 ||
+          (outbound.RELEASED_BY ?? []).length > 0 ||
+          (outbound.FEATURES ?? []).length > 0 ||
+          (outbound.PRODUCED_BY ?? []).length > 0);
+      const hasEnoughContent = (entity.content ?? "").length >= 400;
+      if (!hasFacts || !hasEnoughContent) {
+        extraMeta.noindex = true;
+        extraMeta.isStub = true;
+        extraMeta.stubReason ??= "missing-facts-or-thin-content";
+      }
+    }
+
     // entities.json entry
     cacheEntities[id] = {
       id,

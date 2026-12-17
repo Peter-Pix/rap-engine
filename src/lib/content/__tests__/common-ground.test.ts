@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert";
 import {
   computeCommonGround,
+  computeSharedProjects,
   commonGroundVerdict,
   type CommonGroundEntity,
 } from "../common-ground";
@@ -118,6 +119,32 @@ describe("computeCommonGround", () => {
       ab.groups.map((g) => g.key),
       ba.groups.map((g) => g.key),
     );
+  });
+});
+
+describe("computeSharedProjects", () => {
+  const albums = [
+    ent("album_tetris", {
+      title: "Tetris",
+      outbound: { RELATED_ARTIST: ["artist_a"], PRODUCED_BY: ["artist_b"] },
+    }),
+    ent("album_solo", {
+      title: "Sólo",
+      outbound: { HAS_ARTIST: ["artist_a"] },
+    }),
+  ];
+
+  it("oddělí roli interpreta a producenta na stejném albu", () => {
+    const result = computeSharedProjects("artist_a", "artist_b", albums);
+    assert.equal(result.length, 1);
+    assert.equal(result[0].title, "Tetris");
+    assert.equal(result[0].roleA, "interpret");
+    assert.equal(result[0].roleB, "producent");
+    assert.equal(result[0].url, "/alba/tetris");
+  });
+
+  it("produkce alba nevytvoří společnou skladbu ani roli u jiného alba", () => {
+    assert.equal(computeSharedProjects("artist_a", "artist_c", albums).length, 0);
   });
 });
 

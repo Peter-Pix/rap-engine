@@ -91,7 +91,24 @@ export function createListingPage({ type, title, description }: PageProps) {
   return function ListingPage() {
     const entities = readEntities();
     const inbound = readInbound() || {};
-    const items = Object.values(entities || {}).filter((e) => e.type === type);
+    const all = Object.values(entities || {});
+    const items = all.filter((e) => e.type === type);
+
+    // Producenti: jeden profil může mít více rolí. Zahrň i osoby s ověřeným
+    // producentským kreditem, i když jejich primární typ je "artist".
+    // Jinak v listingu chybí např. DJ Wich se stovkami kreditů.
+    if (type === "producer") {
+      const have = new Set(items.map((item) => item.id));
+      for (const entity of all) {
+        for (const producerId of entity.outbound?.PRODUCED_BY ?? []) {
+          const producer = entities?.[producerId];
+          if (producer && !have.has(producerId)) {
+            items.push(producer);
+            have.add(producerId);
+          }
+        }
+      }
+    }
 
     // Pro locations: spočti kolik artistů na ne ukazuje (inbound HAS_RAPPER-like)
     // Přesněji — kolik artist_ entit má v extraMeta.origin / city titulek téhle lokality

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { FilterSheet } from "@/components/listing/FilterSheet";
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import { calculateAge, formatAge, calculateAlbumYears, formatAlbumYears } from "@/lib/content/age-utils";
+import { czechPlural, normalizeSearchText, searchTitleRank } from "@/lib/search";
 
 interface Entity {
   id: string;
@@ -112,13 +113,12 @@ export default function EntityListingClient({
         .slice(0, 100);
     }
 
-    // Search
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      results = results.filter(
-        (e) =>
-          e.title.toLowerCase().includes(q) ||
-          e.description.toLowerCase().includes(q)
+    // Search — stejná normalizace jako hlavní hledání (diakritika/case/mezerování).
+    const normalizedQuery = normalizeSearchText(search);
+    if (normalizedQuery) {
+      results = results.filter((e) =>
+        [e.title, e.description]
+          .some((value) => normalizeSearchText(value).includes(normalizedQuery)),
       );
     }
 
@@ -169,6 +169,11 @@ export default function EntityListingClient({
 
     // Sort: artists with images first, then by edge count, then alphabetically
     return results.sort((a, b) => {
+      // Při hledání má přesný název přednost před popularitou i popisky.
+      if (normalizedQuery) {
+        const relevance = searchTitleRank(a.title, normalizedQuery) - searchTitleRank(b.title, normalizedQuery);
+        if (relevance !== 0) return relevance;
+      }
       // Artists with images first
       if (a.hasImage && !b.hasImage) return -1;
       if (!a.hasImage && b.hasImage) return 1;
@@ -184,12 +189,14 @@ export default function EntityListingClient({
 
   // ── Server-side listing (tracky) — dotahuje výsledky přes /api/listing ──
   const [remote, setRemote] = useState<Entity[] | null>(null);
+  const remoteRequestRef = useRef(0);
 
   const needsFetch =
     !!serverSide && (search.trim().length > 0 || activeCount > 0 || showAll);
 
   const fetchRemote = useCallback(async () => {
     if (!serverSide) return;
+    const requestId = ++remoteRequestRef.current;
     try {
       const params = new URLSearchParams();
       if (type) params.set("type", type);
@@ -199,14 +206,20 @@ export default function EntityListingClient({
       });
       const res = await fetch(`/api/listing?${params.toString()}`);
       const data = (await res.json()) as { items?: Entity[]; total?: number };
-      setRemote(data.items ?? []);
+      if (requestId !== remoteRequestRef.current) return;
+      setRemote(res.ok ? (data.items ?? []) : []);
     } catch {
-      setRemote(null);
+      if (requestId === remoteRequestRef.current) setRemote([]);
     }
   }, [serverSide, type, search, activeFilters]);
 
   useEffect(() => {
-    if (!needsFetch) return;
+    if (!needsFetch) {
+      // Zrušený dotaz nesmí později přepsat lokální top-výpis starými daty.
+      remoteRequestRef.current++;
+      const t = setTimeout(() => setRemote(null), 0);
+      return () => clearTimeout(t);
+    }
     const t = setTimeout(fetchRemote, search.trim() ? 250 : 0);
     return () => clearTimeout(t);
   }, [needsFetch, search, fetchRemote]);
@@ -343,7 +356,7 @@ export default function EntityListingClient({
       {/* Results count */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm text-zinc-500">
-          {displayItems.length} {displayItems.length === 1 ? "výsledek" : displayItems.length < 5 ? "výsledky" : "výsledků"}
+          {displayItems.length} {czechPlural(displayItems.length, "výsledek", "výsledky", "výsledků")}
           {supportsTopLimit && !showAll && activeCount === 0 && !search.trim() && displayItems.length >= 100 && (
             <span className="text-zinc-600"> · top 100</span>
           )}

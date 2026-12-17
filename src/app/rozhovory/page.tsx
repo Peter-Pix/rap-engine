@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import fs from "node:fs";
 import { readEntities } from "@/lib/content/cache-reader";
 import { InterviewsListing, type InterviewCard } from "@/components/interviews/InterviewsListing";
 
@@ -35,7 +36,6 @@ export default function RozhovoryPage() {
     // hook — hlavní téma z analýzy (analysis.json)
     let hook: string | undefined;
     try {
-      const fs = require("fs");
       const ap = `content/entities/${e.id}/analysis.json`;
       if (fs.existsSync(ap)) {
         const a = JSON.parse(fs.readFileSync(ap, "utf-8"));

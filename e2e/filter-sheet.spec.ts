@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./fixtures";
 
 /**
  * Behavior: mobilní filtrační bottom-sheet (FilterSheet).
@@ -14,7 +14,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 async function gotoListing(page: Page) {
   await page.route("**/_next/webpack-hmr**", (r) => r.abort());
-  await page.goto("/raperi", { waitUntil: "domcontentloaded" });
+  await page.goto("/skladby", { waitUntil: "domcontentloaded" });
   await page.locator("h1").first().waitFor();
 }
 
@@ -74,7 +74,7 @@ test.describe("FilterSheet (desktop)", () => {
 
   test("desktop má inline panel, ne sheet", async ({ page }) => {
     await page.route("**/_next/webpack-hmr**", (r) => r.abort());
-    await page.goto("/raperi", { waitUntil: "domcontentloaded" });
+    await page.goto("/skladby", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: /^Filtry/ }).first().click();
     await page.waitForTimeout(300);
     // sheet (dialog) se na desktopu nesmí objevit
