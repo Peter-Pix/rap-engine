@@ -126,6 +126,14 @@ export function generatePageMetadata(
                    extraMeta.noindex === true ||
                    (entity as any).status === "draft";
 
+  // Neveřejné claimy nemají ani metadata.
+  if (entity.type === "claim") {
+    const status = extraMeta.status;
+    if (status === "deferred" || status === "draft" || status === "needs_review") {
+      return null;
+    }
+  }
+
   // OG image — dynamický brandovaný obrázek (1200×630) přes /og route:
   // cover/foto entity + typ + název na tmavém pozadí se zlatým akcentem.
   // Pro entity bez obrázku route vykreslí čistý textový layout.
@@ -249,6 +257,15 @@ export async function EntityPage({
 
   const entity = readEntityById(id);
   if (!entity) notFound();
+
+  // Neveřejné claimy (deferred / draft / needs_review) nesmí unikat přímou URL,
+  // metadaty ani odkazem. Zobrazovat smí jen approved.
+  if (entity.type === "claim") {
+    const status = (entity.extraMeta as Record<string, unknown> | undefined)?.status;
+    if (status === "deferred" || status === "draft" || status === "needs_review") {
+      notFound();
+    }
+  }
 
   const allEntities = readEntities();
 
@@ -850,7 +867,8 @@ export async function EntityPage({
               .filter((bid) => entityIndex[bid]?.type === "claim")
               .map((cid) => allEntities?.[cid])
               .filter(Boolean)
-              .filter((c: any) => c.extraMeta?.status !== "deferred" && c.extraMeta?.status !== "draft") as any[];
+              // Kladná podmínka: jen schválené claimy. Chybějící stav = skrytý.
+              .filter((c: any) => c.extraMeta?.status === "approved") as any[];
             if (claims.length === 0) return null;
             return (
               <section data-jump-section data-jump-label="Tvrzení">

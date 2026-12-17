@@ -21,13 +21,29 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Zajistit štítek data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create data --color 0366d6 --description "Importy dat" || true
+
       - name: Sken nových releasů
         id: check
         run: |
-          python3 scripts/check-new-releases.py --days 45 > /tmp/report.md || true
+          set +e
+          python3 scripts/check-new-releases.py --days 45 > /tmp/report.md
+          code=$?
+          set -e
           MISSING=$(grep -oE 'MISSING_COUNT:[0-9]+' /tmp/report.md | grep -oE '[0-9]+')
+          FAILURES=$(grep -oE 'SOURCE_FAILURES:[0-9]+' /tmp/report.md | grep -oE '[0-9]+')
           echo "missing=${MISSING:-0}" >> "$GITHUB_OUTPUT"
+          echo "failures=${FAILURES:-0}" >> "$GITHUB_OUTPUT"
           cat /tmp/report.md
+          # 1 = chybí releasy (business nález) → pokračuj na issue
+          # 2 = výpadek zdroje → selhání jobu, nesmíme tvrdit "vše máme"
+          if [ "$code" = "2" ]; then
+            echo "::error::Výpadek zdroje — sken je neúplný, job selhává"
+            exit 2
+          fi
 
       - name: Otevřít issue, když něco chybí
         if: steps.check.outputs.missing != '0'

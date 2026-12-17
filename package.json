@@ -21,6 +21,9 @@
     "prepare": "sh scripts/install-hooks.sh",
     "content:check": "npx tsx scripts/check-content-regression.ts",
     "audit:albums": "python3 scripts/audit-album-consistency.py --write reports/album-consistency.json",
+    "preflight": "python3 scripts/preflight.py",
+    "reconcile:album-headers": "python3 scripts/reconcile-album-headers.py",
+    "fix:album-backlinks": "python3 scripts/fix-album-backlinks.py",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json"
   },
   "dependencies": {

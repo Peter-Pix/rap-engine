@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
 interface Entity {
@@ -57,5 +58,40 @@ describe("audited albums — trvalá datová smlouva", () => {
     assert.ok(album.outbound?.PRODUCED_BY?.includes("artist_dj-wich"));
     assert.equal(album.outbound?.HAS_TRACK?.length, 16);
     assert.equal(album.publishedAt, "2012-10-29");
+  });
+
+  it("žádné album nezveřejňuje UPC z odmítnutého importu", () => {
+    const failures: string[] = [];
+    for (const album of Object.values(entities)) {
+      if (album.type !== "album") continue;
+      const rejectedPath = join("content/entities", album.id, "tracks.rejected.json");
+      const mdxPath = join("content/entities", album.id, "entity.mdx");
+      let rejectedUpc = "";
+      try {
+        rejectedUpc = String(JSON.parse(readFileSync(rejectedPath, "utf8")).upc ?? "").trim();
+      } catch {}
+      if (rejectedUpc.length < 8) continue;
+      try {
+        if (readFileSync(mdxPath, "utf8").includes(rejectedUpc)) {
+          failures.push(`${album.id}: ${rejectedUpc}`);
+        }
+      } catch {}
+    }
+    assert.deepEqual(failures, []);
+  });
+
+  it("každý track v albu má zpětný belongsToAlbum", () => {
+    const failures: string[] = [];
+    for (const album of Object.values(entities)) {
+      if (album.type !== "album") continue;
+      for (const trackId of album.outbound?.HAS_TRACK ?? []) {
+        const track = entities[trackId];
+        if (!track) continue;
+        if (!track.outbound?.BELONGS_TO_ALBUM?.includes(album.id)) {
+          failures.push(`${album.id} ← ${trackId}`);
+        }
+      }
+    }
+    assert.deepEqual(failures, []);
   });
 });

@@ -136,6 +136,39 @@ def override_first_person(speaker_map, segments):
     return speaker_map
 
 
+def speaker_evidence_at(ts, speaker_map, segs, speaker_title):
+    """Doloží mluvčího výroku. Bez diarizace nebo při roli moderátora → unverified.
+
+    Pravidlo integrity: claim se nesmí připsat hostovi jen proto, že je prvním
+    interviewovaným. Moderátorovu otázku nelze vydat za tvrzení hosta.
+    """
+    if ts is None:
+        return {"method": "unverified", "verified": False, "speaker": speaker_title}
+    seg = None
+    for s in segs:
+        if s.get("start", 0) <= ts:
+            seg = s
+        else:
+            break
+    if not seg or not speaker_map:
+        return {"method": "unverified", "verified": False, "speaker": speaker_title}
+    role = speaker_map.get(seg.get("start"), "?")
+    verified = role == "recnik"
+    return {"method": "diarization", "verified": verified, "speaker": speaker_title, "role": role}
+
+
+def quote_timestamp(quote, segs):
+    """Najde začátek segmentu, který doslova obsahuje citaci. None = nenalezeno."""
+    q = re.sub(r"\s+", " ", norm(quote or "")).strip()
+    if not q:
+        return None
+    for s in segs:
+        t = re.sub(r"\s+", " ", norm(s.get("text", ""))).strip()
+        if q in t:
+            return s.get("start")
+    return None
+
+
 def extract_claim(entity_title, ctx_segments, speaker, speaker_map):
     lines = []
     for s in ctx_segments:
@@ -349,6 +382,9 @@ def main():
                 slug = slugify(f"{speaker}-{c.get('predicate')}-{c.get('subject','')}-{i}")
                 cid = f"claim_{slug}"
                 inferred = infer_temporal(c.get("what", ""), c.get("predicate", ""), year)
+                ts = c.get("timestamp")
+                ev = speaker_evidence_at(ts, speaker_map, segs, speaker)
+                status = "approved" if ev["verified"] else "needs_review"
                 cm = {
                     "id": cid, "type": "claim", "slug": slug,
                     "title": (c.get("value") or c.get("what") or c.get("quote", ""))[:80],
@@ -357,21 +393,23 @@ def main():
                     "value": c.get("what", ""),
                     "predicate": c.get("predicate", ""),
                     "inferred": inferred,
-                    "timestamp": c.get("timestamp"),
+                    "timestamp": ts,
                     "publishedAt": pub,
                     "verification": "claim",
+                    "status": status,
+                    "speakerEvidence": ev,
                 }
                 cr = {"about": [c["subjectId"]] if c.get("subjectId") else [],
-                      "saidBy": [speaker_id] if speaker_id else [],
+                      "saidBy": [speaker_id] if ev["verified"] else [],
                       "sourcedFrom": [d.name]}
                 cdir = ENT / cid
                 cdir.mkdir(parents=True, exist_ok=True)
                 (cdir / "meta.json").write_text(json.dumps(cm, ensure_ascii=False, indent=2) + "\n")
                 (cdir / "relations.json").write_text(json.dumps(cr, ensure_ascii=False, indent=2) + "\n")
                 (cdir / "entity.mdx").write_text(
-                    f"## Tvrzení\n\n„{c.get('quote','')}\" — {c.get('what','')}\n\nZdroj: [{meta.get('title','')}](/rozhovory/{meta.get('slug','')}) @ {int(c.get('timestamp',0))}s\n"
+                    f"## Tvrzení\n\n„{c.get('quote','')}\" — {c.get('what','')}\n\nZdroj: [{meta.get('title','')}](/rozhovory/{meta.get('slug','')}) @ {int(ts) if isinstance(ts,(int,float)) else '?'}s\n"
                 )
-            print(f"  ✍️ zapsáno {len(out)} claim entit")
+            print(f"  ✍️ zapsáno {len(out)} claim entit (approved: {sum(1 for c in out if speaker_evidence_at(c.get('timestamp'), speaker_map, segs, speaker)['verified'])})")
 
         # ── Self-claims (věk/původ/kdy začal) — o samotném řečníkovi ──
         if "--write" in sys.argv:
@@ -395,6 +433,9 @@ def main():
                         continue
                     pred = map_predicate(c.get("what", ""))
                     inferred = infer_temporal(c.get("what", ""), pred, year)
+                    ts = quote_timestamp(c.get("quote", ""), segs)
+                    ev = speaker_evidence_at(ts, speaker_map, segs, speaker)
+                    status = "approved" if ev["verified"] else "needs_review"
                     slug = slugify(f"{speaker}-self-{pred}-{slugify(c.get('quote',''))[:30]}")
                     cid = f"claim_{slug}"
                     cm = {
@@ -405,11 +446,14 @@ def main():
                         "value": c.get("what", ""),
                         "predicate": pred,
                         "inferred": inferred,
+                        "timestamp": ts,
                         "publishedAt": pub,
                         "verification": "claim",
+                        "status": status,
+                        "speakerEvidence": ev,
                     }
                     cr = {"about": [speaker_id] if speaker_id else [],
-                          "saidBy": [speaker_id] if speaker_id else [],
+                          "saidBy": [speaker_id] if ev["verified"] else [],
                           "sourcedFrom": [d.name]}
                     cdir = ENT / cid
                     cdir.mkdir(parents=True, exist_ok=True)

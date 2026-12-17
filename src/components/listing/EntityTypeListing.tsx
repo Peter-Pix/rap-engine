@@ -92,7 +92,7 @@ export function createListingPage({ type, title, description }: PageProps) {
     const entities = readEntities();
     const inbound = readInbound() || {};
     const all = Object.values(entities || {});
-    const items = all.filter((e) => e.type === type);
+    let items = all.filter((e) => e.type === type);
 
     // Producenti: jeden profil může mít více rolí. Zahrň i osoby s ověřeným
     // producentským kreditem, i když jejich primární typ je "artist".
@@ -108,6 +108,13 @@ export function createListingPage({ type, title, description }: PageProps) {
           }
         }
       }
+    }
+
+    // Claimy: publikovat smí jen approved (kladná podmínka).
+    if (type === "claim") {
+      items = items.filter(
+        (entity) => (entity.extraMeta as Record<string, unknown> | undefined)?.status === "approved",
+      );
     }
 
     // Pro locations: spočti kolik artistů na ne ukazuje (inbound HAS_RAPPER-like)

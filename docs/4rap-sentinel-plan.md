@@ -1,0 +1,78 @@
+# 4RAP Sentinel — plán integrity dat
+
+Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u libovolného údaje na webu vědět, odkud přišel, kdo a na základě čeho ho ověřil a kde všude se používá.
+
+## Pravidla, která už platí
+
+- **Jen ověřená data.** LLM nikdy netvoří fakt ani nedoplňuje mezery z paměti modelu. Žádný agent nemá oprávnění sám publikovat na produkční web.
+- Publikaci provádí deterministický program: `public(f) = podporovaný predikát ∧ replay důkazu ∧ potvrzená identita ∧ pravidla prošla ∧ žádný otevřený konflikt ∧ lidské posouzení dle rizika ∧ nebylo odvoláno`.
+- Veřejný repozitář nesmí obsahovat citlivé údaje ani jejich zamítací historii → **ověřovací fronty budou soukromé** (PostgreSQL, ne git).
+- Odvozený údaj (počet skladeb, statistiky) kontrolovat přes vstupní verze faktů, ne vlastním důkazem. V MDX žádná natvrdo vypočítaná čísla.
+
+## Fáze 0 — zadržení (dnes hotovo)
+
+- **Albové hlavičky:** UPC/počet/délka/obal z odmítnutých importů (`tracks.rejected.json`) vymazány nebo nahrazeny schváleným tracklistem. Nově `scripts/reconcile-album-headers.py` — 109+10 alb, opravuje jen prokázanou kontaminaci; sporné hodnoty skrývá, nevymýšlí.
+- **Sativa:** UPC Jaydese pryč, obal pryč, rozporné Discogs URL pryč, datum 11. 11. 2024, 12/34 podle Apple Music.
+- **Zpětné vazby:** `scripts/fix-album-backlinks.py` doplnil 15 chybějících `belongsToAlbum`.
+- **Claimy:** extraktor (`scripts/extract-claims.py`) už nepřipisuje výrok prvnímu hostovi. Bez diarizace nebo u role moderátora → `status: needs_review`, `saidBy` prázdný. Deferred/draft/needs_review claimy mají **404 na přímé URL**, nejsou v listingu ani metadatech (kladná podmínka `approved`).
+- **SKIP_VALIDATION** je v produkčním buildu (Vercel/NODE_ENV=production) zakázané.
+- **Automatizace:** `check-new-releases.py` porovnává tituly per-artist, stránkuje Deezer, výpadek zdroje = exit 2 (job selže, nelže o kompletnosti), výstup má ID/URL. Workflow zajišťuje label `data` a už nepolyká chyby. `ingest-events.yml` dostal `contents: write` pro PR.
+- **Časová osa** zobrazuje všechny doložené interprety alba, ne jen prvního.
+- **Preflight** (`npm run preflight`, `scripts/preflight.py`) je v repu. Stav po hojení: REJECTED_UPC 0, zpětné vazby 0, Discogs rozpor 0. Trvalé testy: `scripts/audited-albums.test.ts`.
+
+## Fáze 1 — kontroly sestavení (krátkodobě, 1–2 dny)
+
+- `.github/workflows/content-integrity.yml` pro každý PR/push: JSON syntaxe, id==adresář, typy hran, cíle vazeb, kladná podmínka publikace claimů, preflight jako report. Chyba = blokované sloučení.
+- Loader/resolver nesmí tiše polykat rozbité entity — selhat build, vrátit seznam.
+- `CHECK_SHARED_EXTERNAL_ID` (82 nálezů) a `CHECK_EDITION_COUNTS` (156) přetřídit do redakčních front: duplicita vs. reedice vs. chyba.
+
+## Fáze 2 — evidence důkazů a verzí faktů (1–2 týdny)
+
+Privátní PostgreSQL `4rap-sentinel`:
+
+- `source_registry` — doména, vlastník, povolené typy faktů, upstream family (Spotify/Apple/Deezer mohou sdílet jednu chybu distributora).
+- `source_snapshot` — přesná URL, externí ID, UTC čas, hash obsahu SHA-256, verze adaptéru.
+- `observation` — JSON Pointer / video ID + čas od–do + mluvčí + doslovná hodnota + hash výřezu + collector + run_id.
+- `identity` — stabilní ID ↔ externí systémy; alias identitu nepotvrzuje.
+- `fact_version` / `fact_evidence` — subjekt, predikát, jedna hodnota, role, edice, platnost, přesnost data, riziko, M:N evidence podporuje/odporuje.
+- `validation` / `decision` / `review_case` / `dependency` / `publication` / `run` / `cursor` / `outbox`.
+
+Stavy: `collected → pending_validation → needs_evidence | conflict | human_review → approved | rejected (+revoked)`. Změna důkazu anuluje souhlas pro novou verzi.
+
+## Fáze 3 — soukromé fronty a Data Integrity Center (1–2 týdny)
+
+- Dashboard: ověřené údaje, čekající, konflikty, citlivé případy, nové releasy, nefunkční sběrače, odvolané údaje.
+- Obrazovka rozhodnutí: původní vs. navrhovaná hodnota, zdroje vedle sebe, u videa přehrání úseku, akce schválit/odmítnout/vyžádat důkaz/stáhnout. Citlivé (občanská jména, data narození, rodina, zdraví, obvinění, beefy) vždy člověk; závažné 2 nezávislí recenzenti.
+- Stažení faktu: najít závislé popisy/hrany/statistiky → zablokovat výstupy → přepočítat → vyčistit CDN/hledání/OG/AI/sitemapu; rollback staršího balíčku projde seznamem stažení.
+
+## Fáze 4 — pravidelné sběry (3–5 dnů)
+
+Release Scout (Pá/Po, překryv 45 dní), Interview Scout (denně), Source Scout (týdně), Graph/Consistency/Duplicate Auditors, Sensitive Data Monitor, System Monitor (každých 5 minut — dohlíží i na samotné agenty). Pravidla odolnosti: idempotentní dávky, Retry-After, kurzor až po trvalém zápisu, notifikace s potvrzením doručení, veřejný report jen souhrny.
+
+## Fáze 5 — migrace a export (1–2 týdny vývoje + ruční revize)
+
+- Historie = `legacy_pending`, stávající `verified` se automaticky nepřebírá.
+- Povinný test před přepnutím: unikátní testovací hodnota nesmí projít nikde (HTML, RSC, cache, URL, index, AI, graf, API, OG, sitemapa) bez schválení; schválení bez důkazu a změna po schválení = zamítnutí; odvolání musí fungovat i po obnově starší verze.
+- AI: model vybírá povolená ID faktů, odpověď se skládá ze schválených dat a šablon, každá věta má důkaz. Do dokončení šablon vypnout volné generování faktických odpovědí.
+- Web čte jen vydaný balíček (i tracklisty), ne soubory z content/.
+- Cíl: raději 5 000 ověřených údajů než 50 000 neověřených. Pokrytí katalogu a důvěryhodnost měřit zvlášť.
+
+## Otevřené fronty (aktuální čísla)
+
+| Fronta | Počet | Poznámka |
+|---|---:|---|
+| `CHECK_EDITION_COUNTS` | 156 | rozpor MDX vs. strukturovaná data — reedice/bonusy/chyba |
+| `CHECK_SPEAKER_AND_TIME` | 638 | legacy claimy bez doloženého mluvčího — prioritní revize po poslechu |
+| `CHECK_SHARED_EXTERNAL_ID` | 82 | sdílená deezerId/upc/isrc — Duplicate Hunter |
+| `OUTSIDE_RELEASE_SCAN` | 117 | interpreti bez deezerId/mbid — pokrytí skeneru |
+| `CLAIM_REVIEW` | 2 | citlivé deferred claimy — už 404, rozhodnout soukromě |
+
+## Nástroje
+
+```bash
+npm run preflight                  # triage bez zápisu (scripts/preflight.py)
+npm run reconcile:album-headers    # dry-run hojení hlaviček; --apply zapisuje
+npm run fix:album-backlinks        # dry-run zpětných vazeb; --apply zapisuje
+npm run audit:albums               # kandidátská fronta rozporů alb
+npm run test:e2e:prod              # build + produkční E2E
+```

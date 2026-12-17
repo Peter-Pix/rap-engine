@@ -42,8 +42,14 @@ function main(): void {
   
   const count = entities.size;
 
-  // 2. Validate before building (skip with SKIP_VALIDATION=1 - style→genre mismatches)
+  // 2. Validate before building. SKIP_VALIDATION je povolené jen pro lokální
+  //    ladění — v produkčním buildu (Vercel / NODE_ENV=production) se zakáže,
+  //    aby se chyby dat nedostaly do vydání.
   if (process.env.SKIP_VALIDATION) {
+    if (process.env.NODE_ENV === "production" || process.env.VERCEL) {
+      console.error("💥 SKIP_VALIDATION is not allowed in production builds.");
+      process.exit(1);
+    }
     console.log("⏭️  Validation skipped (SKIP_VALIDATION=1)\n");
   } else {
     console.log("🔍 Running validation...\n");

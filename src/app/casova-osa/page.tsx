@@ -24,10 +24,12 @@ export default function CasovaOsaPage() {
       if (e.type !== "album") continue;
       const year = (e.extraMeta as { year?: unknown } | undefined)?.year;
       if (typeof year !== "number" || year < 1900 || year > 2100) continue;
-      const artistId = (e.outbound?.RELATED_ARTIST ?? [])[0];
-      const artist = artistId ? entities[artistId] : undefined;
+      const artistIds = e.outbound?.RELATED_ARTIST ?? [];
+      const artists = artistIds
+        .map((artistId) => entities[artistId]?.title)
+        .filter((title): title is string => Boolean(title));
       const list = groups.get(year) ?? [];
-      list.push({ id: e.id, slug: e.slug, title: e.title, artist: artist?.title });
+      list.push({ id: e.id, slug: e.slug, title: e.title, artist: artists.join(" · ") || undefined });
       groups.set(year, list);
     }
   }

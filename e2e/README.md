@@ -25,9 +25,12 @@ E2E_BASE_URL=http://127.0.0.1:3115 npx playwright test --workers=2
 ## Datové audity
 
 ```bash
+npm run preflight                  # triage bez zápisu — UPC z odmítnutých importů, edice, claimy, backlinky
+npm run reconcile:album-headers    # dry-run hojení albových hlaviček; --apply zapisuje
+npm run fix:album-backlinks        # dry-run zpětných vazeb; --apply zapisuje
 npm run audit:albums
 python3 scripts/dedup-exact-album-tracks.py          # dry-run
 python3 scripts/dedup-exact-album-tracks.py --apply  # recoverable merge do .backups
 ```
 
-`reports/album-consistency.json` je **kandidátská fronta**, ne automatický rozsudek. U nesouhlasícího počtu skladeb se musí rozhodnout podle konkrétní edice a zdroje. Deduplikace povolí jen stejný normalizovaný název, stejné primární interprety a žádný konflikt v délce, ISRC nebo plném datu vydání.
+`reports/album-consistency.json` je **kandidátská fronta**, ne automatický rozsudek. U nesouhlasícího počtu skladeb se musí rozhodnout podle konkrétní edice a zdroje. Deduplikace povolí jen stejný normalizovaný název, stejné primární interprety a žádný konflikt v délce, ISRC nebo plném datu vydání. Hojení hlaviček opravuje jen hodnoty, které prokazatelně přišly z `tracks.rejected.json`; bez schváleného zdroje sporné číslo skryje.

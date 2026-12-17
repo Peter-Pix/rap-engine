@@ -15,6 +15,22 @@ test.describe("Ověřené datové regrese z auditu", () => {
     const text = await page.locator("main").first().innerText();
     expect(text).toMatch(/Počet skladeb:\s*12/i);
     expect(text).toMatch(/Délka:\s*34 min/i);
+    // UPC odmítnutého alba Jaydes se nesmí vrátit na stránku
+    expect(text).not.toContain("197272233257");
+  });
+
+  test("deferred citlivé claimy nejsou dostupné přes přímou URL", async ({ page }) => {
+    await page.goto("/tvrzeni/robin-zoot-careerfact-james-cole-0");
+    await expect(page.getByText("James Cole označil Yza za Hitlera")).toHaveCount(0);
+    await page.goto("/tvrzeni/pil-c-self-careerfact-klipp-jsem-tocil-a-bola-tam-ne");
+    await expect(page.getByText(/fyzicky napadl ženu/)).toHaveCount(0);
+  });
+
+  test("časová osa uvádí u Tetrisu oba autory", async ({ page }) => {
+    await page.goto("/casova-osa");
+    const main = page.locator("main").first();
+    await expect(main).toContainText("Tetris");
+    await expect(main).toContainText(/Ektor · DJ Wich/);
   });
 
   test("Tetris uvádí oba autory, 16 skladeb a 52 minut", async ({ page }) => {
