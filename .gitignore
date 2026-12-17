@@ -53,3 +53,6 @@ content/entities.backup-*/
 
 # Agent skills (instalované přes `npx skills add` — nejsou součást projektu)
 /skills/
+
+__pycache__/
+*.pyc
