@@ -114,7 +114,20 @@ export function loadEntityBySlug(
  * - Returns a deduplicated `Map<string, UnifiedEntity>` keyed by entity ID.
  */
 export function listAllEntities(): Map<string, UnifiedEntity> {
+  return listAllEntitiesStrict().entities;
+}
+
+/**
+ * Fáze 1 Sentinela: load chyb se nesmí tiše ztratit.
+ * Vrací i seznam entit, které se nepodařilo načíst — build/CI selže,
+ * místo aby rozbitá entita potichu zmizela z katalogu.
+ */
+export function listAllEntitiesStrict(): {
+  entities: Map<string, UnifiedEntity>;
+  errors: Array<{ id: string; message: string }>;
+} {
   const result = new Map<string, UnifiedEntity>();
+  const errors: Array<{ id: string; message: string }> = [];
 
   // 1. Legacy entities first (loaded but will be overridden by graph-folder)
   const legacyRefs = listLegacyEntities();
@@ -126,7 +139,10 @@ export function listAllEntities(): Map<string, UnifiedEntity> {
   }
 
   // 2. Graph-folder entities override (prefer new format)
-  const { entities } = loadAllEntities();
+  const { entities, errors: loadErrors } = loadAllEntities();
+  for (const error of loadErrors) {
+    errors.push({ id: error.entityId, message: error.reason });
+  }
   for (const [id, entity] of entities) {
     result.set(id, {
       id: entity.id,
@@ -140,7 +156,7 @@ export function listAllEntities(): Map<string, UnifiedEntity> {
     });
   }
 
-  return result;
+  return { entities: result, errors };
 }
 
 // ─── Filtered listing ─────────────────────────────────────────────────────

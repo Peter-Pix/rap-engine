@@ -338,16 +338,38 @@ export function checkRelationsValidity(
     }
 
     // Check for unknown relation keys (not in registry).
-    // Because RelationsSchema now uses .passthrough(), unknown keys survive
-    // into the parsed object and we can detect them here.
+    // Neznámý predikát = chyba blokující vydání: jinak se data při normalizaci
+    // tiše ztratí. (Fáze 1 Sentinela.)
     const rawKeys = Object.keys(entity.relations);
     const knownKeys = new Set(RELATION_REGISTRY.map((e) => e.authoringKey));
     for (const key of rawKeys) {
       if (!knownKeys.has(key)) {
-        warnings.push({
+        errors.push({
           entityId: id,
           rule: "UNKNOWN_RELATION_KEY",
           message: `relations.json contains unknown key "${key}" — not in relation registry. Data will be silently ignored. Known keys: [${[...knownKeys].join(", ")}]`,
+        });
+      }
+    }
+
+    // Kladná publikační podmínka claimů: approved smí být jen s doloženým
+    // mluvčím a zdrojem. Chybějící stav řeší vrstva zobrazení (skryté).
+    if (entity.meta.type === "claim" && entity.meta.status === "approved") {
+      const relations = entity.relations as Record<string, unknown>;
+      const saidBy = Array.isArray(relations.saidBy) ? relations.saidBy : [];
+      const sourcedFrom = Array.isArray(relations.sourcedFrom) ? relations.sourcedFrom : [];
+      if (saidBy.length === 0) {
+        errors.push({
+          entityId: id,
+          rule: "CLAIM_PUBLICATION_RULE",
+          message: `approved claim nemá saidBy — nelze vydat bez doloženého mluvčího`,
+        });
+      }
+      if (sourcedFrom.length === 0) {
+        errors.push({
+          entityId: id,
+          rule: "CLAIM_PUBLICATION_RULE",
+          message: `approved claim nemá sourcedFrom — nelze vydat bez zdroje`,
         });
       }
     }
@@ -428,12 +450,25 @@ export function checkDanglingRelations(
       if (!Array.isArray(targets) || targets.length === 0) continue;
 
       // Skip unknown relation keys — they're already reported as
-      // UNKNOWN_RELATION_KEY warnings by checkRelationsValidity.
+      // UNKNOWN_RELATION_KEY errors by checkRelationsValidity.
       const registryEntry = getRegistryEntry(authoringKey);
       if (!registryEntry) continue;
 
+      const seenTargets = new Set<string>();
+
       for (const targetId of targets) {
         if (typeof targetId !== "string" || !targetId) continue;
+
+        // Duplicitní hrana ve stejném seznamu = chyba (fáze 1).
+        if (seenTargets.has(targetId)) {
+          errors.push({
+            entityId: id,
+            rule: "DUPLICATE_RELATION_TARGET",
+            message: `Relation "${authoringKey}" references "${targetId}" twice`,
+          });
+          continue;
+        }
+        seenTargets.add(targetId);
 
         // Resolve raw slug → canonical ID (legacy compat)
         const resolved = resolveTargetForValidation(
@@ -444,7 +479,7 @@ export function checkDanglingRelations(
         );
 
         if (!resolved) {
-          warnings.push({
+          errors.push({
             entityId: id,
             rule: "DANGLING_RELATION",
             message: `Relation "${authoringKey}" references "${targetId}" which does not exist in the entity map (unresolved slug or missing entity)`,

@@ -14,7 +14,7 @@
  *   2 — fatal error (could not load entities)
  */
 
-import { listAllEntities } from "../src/lib/content/entity-resolver";
+import { listAllEntitiesStrict } from "../src/lib/content/entity-resolver";
 import { validateAllEntities, validateEntityMap } from "../src/lib/content/validator";
 import type { ValidationReport, ValidationError, ValidationWarning } from "../src/lib/content/validator";
 
@@ -27,9 +27,21 @@ const jsonMode = args.includes("--json");
 // ─── Main ─────────────────────────────────────────────────────────────────
 
 function main(): void {
-  // 1. Load entities
-  const entities = listAllEntities();
+  // 1. Load entities — rozbitá entita nesmí tiše zmizet (fáze 1 Sentinela).
+  const { entities, errors: loadErrors } = listAllEntitiesStrict();
   const count = entities.size;
+
+  if (loadErrors.length > 0) {
+    console.error(`❌ ${loadErrors.length} entit se nepodařilo načíst:\n`);
+    for (const e of loadErrors.slice(0, 20)) {
+      console.error(`   [${e.id}] ${e.message}`);
+    }
+    if (loadErrors.length > 20) {
+      console.error(`   ... and ${loadErrors.length - 20} more`);
+    }
+    console.error(`\n💥 Build ABORTED — fix broken entities first.`);
+    process.exit(2);
+  }
 
   if (count === 0 && !jsonMode) {
     console.log("⚠️  No entities found. Nothing to validate.");

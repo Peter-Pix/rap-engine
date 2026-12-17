@@ -18,7 +18,7 @@
  *   2 — fatal error
  */
 
-import { listAllEntities } from "../src/lib/content/entity-resolver";
+import { listAllEntitiesStrict } from "../src/lib/content/entity-resolver";
 import { buildCache } from "../src/lib/content/cache-builder";
 import { buildIndexationCache } from "../src/lib/content/cache-indexation";
 import { validateEntityMap } from "../src/lib/content/validator";
@@ -28,8 +28,20 @@ import * as path from "node:path";
 function main(): void {
   console.log("🔨 Building content cache (graph-folder + legacy)...\n");
 
-  // 1. Load everything via unified resolver
-  const rawEntities = listAllEntities();
+  // 1. Load everything via unified resolver — rozbitá entita nesmí tiše
+  //    zmizet z katalogu (fáze 1 Sentinela).
+  const { entities: rawEntities, errors: loadErrors } = listAllEntitiesStrict();
+  if (loadErrors.length > 0) {
+    console.error(`❌ ${loadErrors.length} entit se nepodařilo načíst:\n`);
+    for (const e of loadErrors.slice(0, 20)) {
+      console.error(`   [${e.id}] ${e.message}`);
+    }
+    if (loadErrors.length > 20) {
+      console.error(`   ... and ${loadErrors.length - 20} more`);
+    }
+    console.error(`\n💥 Build ABORTED — fix broken entities first.`);
+    process.exit(2);
+  }
   
   // Filter out deprecated entities (status === "deprecated" or slug/id starts with "deprecated")
   const entities = new Map(rawEntities);

@@ -1,0 +1,50 @@
+name: Content integrity
+
+# Fáze 1 Sentinela — povinný gate pro každý push a PR:
+#   1. load entit nesmí tiše polykat rozbité záznamy
+#   2. validace (JSON, id, hrany, cíle, publikační pravidlo claimů) blokuje
+#   3. unit/datové testy (noindex gate, duplicity, backlinky, UPC z odmítnutých importů)
+#   4. preflight běží jako neblokující report
+# Stejné kontroly spouští produkční build (npm run build → cache:build → validate).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build cache s validací (blokuje)
+        run: npm run cache:build
+
+      - name: Unit a datové testy (blokují)
+        run: npm test
+
+      - name: Preflight report (neblokuje)
+        run: |
+          python3 scripts/preflight.py . > /tmp/preflight.json || true
+          python3 - <<'PY'
+          import json
+          r = json.load(open("/tmp/preflight.json"))
+          print("preflight records:", r["records"])
+          print("preflight counts:", json.dumps(r["counts"], ensure_ascii=False))
+          PY
+
+      - name: Redakční fronty (neblokuje)
+        run: |
+          python3 scripts/triage-queues.py

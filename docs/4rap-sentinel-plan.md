@@ -20,11 +20,12 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - **Časová osa** zobrazuje všechny doložené interprety alba, ne jen prvního.
 - **Preflight** (`npm run preflight`, `scripts/preflight.py`) je v repu. Stav po hojení: REJECTED_UPC 0, zpětné vazby 0, Discogs rozpor 0. Trvalé testy: `scripts/audited-albums.test.ts`.
 
-## Fáze 1 — kontroly sestavení (krátkodobě, 1–2 dny)
+## Fáze 1 — kontroly sestavení (hotovo, `content-integrity.yml`)
 
-- `.github/workflows/content-integrity.yml` pro každý PR/push: JSON syntaxe, id==adresář, typy hran, cíle vazeb, kladná podmínka publikace claimů, preflight jako report. Chyba = blokované sloučení.
-- Loader/resolver nesmí tiše polykat rozbité entity — selhat build, vrátit seznam.
-- `CHECK_SHARED_EXTERNAL_ID` (82 nálezů) a `CHECK_EDITION_COUNTS` (156) přetřídit do redakčních front: duplicita vs. reedice vs. chyba.
+- `.github/workflows/content-integrity.yml` běží na každý push a PR: `npm run cache:build` (strict validace) + `npm test` blokují; preflight a triage fronty běží jako report.
+- Validátor zpřísněn: `UNKNOWN_RELATION_KEY`, `DANGLING_RELATION` a nové `DUPLICATE_RELATION_TARGET` jsou chyby. Claim `approved` musí mít `saidBy` i `sourcedFrom` (`CLAIM_PUBLICATION_RULE`).
+- Loader/resolver: rozbitá entita už nezmizí tiše — `listAllEntitiesStrict()` vrací chyby a build/validace selže (exit 2).
+- Redakční fronty generuje `scripts/triage-queues.py` → `reports/review-queues.md` (edice, sdílená ID, claimy bez mluvčího).
 
 ## Fáze 2 — evidence důkazů a verzí faktů (1–2 týdny)
 
