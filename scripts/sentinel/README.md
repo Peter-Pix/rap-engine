@@ -30,6 +30,13 @@ neobsahují žádná data z evidence — jen schéma a CLI.
   nedostávají.
 - `fact_evidence` odkazuje výhradně na `observation`; žádná citace „na celý profil“.
 
+## Data Integrity Center (fáze 3)
+
+- Webové rozhraní na **`/sentinel`** (privátní, noindex, bez odkazů z webu).
+- Login operátorským tokenem (`SENTINEL_ADMIN_TOKEN`); dashboard s frontami,
+  detail faktu s důkazy a historií, rozhodnutí approve/reject/revoke/request_evidence.
+- E2E test jen s `E2E_SENTINEL=1` (CI nemá přístup k privátní DB).
+
 ## Pilotní obsah
 
 - **Releasy:** Sativa (12/34/11. 11. 2024), Tetris (16/52/2012-10-29, Ektor + DJ Wich),

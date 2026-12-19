@@ -36,11 +36,12 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - Otevřené case: `case_tetris_production_credit` + 5× `case_speaker_review_*`.
 - Další krok: napojit fronty na dashboard (fáze 3).
 
-## Fáze 3 — soukromé fronty a Data Integrity Center (1–2 týdny)
+## Fáze 3 — Data Integrity Center (MVP hotov)
 
-- Dashboard: ověřené údaje, čekající, konflikty, citlivé případy, nové releasy, nefunkční sběrače, odvolané údaje.
-- Obrazovka rozhodnutí: původní vs. navrhovaná hodnota, zdroje vedle sebe, u videa přehrání úseku, akce schválit/odmítnout/vyžádat důkaz/stáhnout. Citlivé (občanská jména, data narození, rodina, zdraví, obvinění, beefy) vždy člověk; závažné 2 nezávislí recenzenti.
-- Stažení faktu: najít závislé popisy/hrany/statistiky → zablokovat výstupy → přepočítat → vyčistit CDN/hledání/OG/AI/sitemapu; rollback staršího balíčku projde seznamem stažení.
+- Privátní routy `/sentinel` v rap repu (neveřejné, noindex, žádné odkazy z webu): login s operátorským tokenem (`SENTINEL_ADMIN_TOKEN`, httpOnly cookie, constant-time porovnání), dashboard s počty/statusy/frontami, detail faktu s důkazy (zdroj, výňatek, hash, transformace, odkaz na čas videa) a historií rozhodnutí.
+- Rozhodování přes `/api/sentinel/decide`: approve/reject/revoke/request_evidence + důvod; decision je nevratná historie a status se mění jen podle ní. Bez auth → 307 na login.
+- Hromadné schválení neexistuje — jedno rozhodnutí na fakt. Citlivé fronty (`human_review`) se sem seedem nedostávají.
+- Env na Vercelu: `SENTINEL_DATABASE_URL`, `SENTINEL_ADMIN_TOKEN` (Production). E2E gate: `e2e/sentinel.spec.ts` jen s `E2E_SENTINEL=1` (privátní DB není z CI dosažitelná).
 
 ## Fáze 4 — pravidelné sběry (3–5 dnů)
 
