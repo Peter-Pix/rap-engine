@@ -1,0 +1,31 @@
+# 4RAP Sentinel — privátní evidence důkazů (fáze 2)
+
+Soukromá databáze faktů běží na existujícím Supabase projektu v samostatném
+schematu `sentinel` s dedikovanou rolí `sentinel_app`. Veřejný web i git repo
+neobsahují žádná data z evidence — jen schéma a CLI.
+
+## Soubory
+
+- `schema.sql` — DDL (aplikuje se přes Supabase Management API, role nemá CREATE)
+- `cli.py` — `seed` (idempotentní pilot), `status`, `approve <fact_id>`, `revoke <fact_id> --reason ...`
+
+## Spuštění
+
+```bash
+# env: SENTINEL_DATABASE_URL (v .env.local, gitignored),
+#      SENTINEL_EVIDENCE_DIR (default ~/Private/4rap-sentinel/evidence)
+.venv-analytics/bin/python scripts/sentinel/cli.py seed
+.venv-analytics/bin/python scripts/sentinel/cli.py status
+.venv-analytics/bin/python scripts/sentinel/cli.py approve fact_album_sativa.track_count.v1 --reason "Apple Music ověřeno"
+```
+
+## Pravidla
+
+- Každý fakt má snapshot zdroje (hash odpovědi + privátní kopie), observation
+  (výňatek + hash) a evidenci podporuje/odporuje.
+- Nový fakt má `pending_validation`. Publikaci povolí jen `decision` řádek
+  (approve) — `approved` stav bez rozhodnutí nikdy nevznikne.
+- Citlivé údaje (občanská jména, rodina, zdraví, obvinění, beefy) patří do
+  fronty `human_review` a vždy vyžadují rozhodnutí člověka; sem se seedem
+  nedostávají.
+- `fact_evidence` odkazuje výhradně na `observation`; žádná citace „na celý profil“.

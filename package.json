@@ -23,6 +23,8 @@
     "audit:albums": "python3 scripts/audit-album-consistency.py --write reports/album-consistency.json",
     "preflight": "python3 scripts/preflight.py",
     "triage:queues": "python3 scripts/triage-queues.py",
+    "sentinel:seed": ".venv-analytics/bin/python scripts/sentinel/cli.py seed",
+    "sentinel:status": ".venv-analytics/bin/python scripts/sentinel/cli.py status",
     "reconcile:album-headers": "python3 scripts/reconcile-album-headers.py",
     "fix:album-backlinks": "python3 scripts/fix-album-backlinks.py",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json"

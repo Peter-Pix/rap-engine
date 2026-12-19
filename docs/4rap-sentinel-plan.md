@@ -27,18 +27,13 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - Loader/resolver: rozbitá entita už nezmizí tiše — `listAllEntitiesStrict()` vrací chyby a build/validace selže (exit 2).
 - Redakční fronty generuje `scripts/triage-queues.py` → `reports/review-queues.md` (edice, sdílená ID, claimy bez mluvčího).
 
-## Fáze 2 — evidence důkazů a verzí faktů (1–2 týdny)
+## Fáze 2 — evidence důkazů a verzí faktů (pilot hotov)
 
-Privátní PostgreSQL `4rap-sentinel`:
-
-- `source_registry` — doména, vlastník, povolené typy faktů, upstream family (Spotify/Apple/Deezer mohou sdílet jednu chybu distributora).
-- `source_snapshot` — přesná URL, externí ID, UTC čas, hash obsahu SHA-256, verze adaptéru.
-- `observation` — JSON Pointer / video ID + čas od–do + mluvčí + doslovná hodnota + hash výřezu + collector + run_id.
-- `identity` — stabilní ID ↔ externí systémy; alias identitu nepotvrzuje.
-- `fact_version` / `fact_evidence` — subjekt, predikát, jedna hodnota, role, edice, platnost, přesnost data, riziko, M:N evidence podporuje/odporuje.
-- `validation` / `decision` / `review_case` / `dependency` / `publication` / `run` / `cursor` / `outbox`.
-
-Stavy: `collected → pending_validation → needs_evidence | conflict | human_review → approved | rejected (+revoked)`. Změna důkazu anuluje souhlas pro novou verzi.
+- Privátní schéma `sentinel` běží na existujícím Supabase projektu (bez Supabase Pro) s dedikovanou rolí `sentinel_app` (least privilege, vlastní heslo v `.env.local`).
+- `scripts/sentinel/schema.sql` (source_registry, source_snapshot, observation, identity, fact_version, fact_evidence, decision, review_case, run) + `cli.py` (`seed`/`status`/`approve`/`revoke`).
+- Pilot nasazen: 10 faktů o Sativě, Tetrisu a Strapově EP — každý se snapshotem zdroje (hash + privátní kopie), observationem a evidencí; stav `pending_validation`, schvaluje se `sentinel approve <fact_id>`.
+- Otevřený case: `case_tetris_production_credit` (produkční kredit vyžaduje přímý kredit nahrávky).
+- Další krok: rozšířit seed na rozhovory a kredity, napojit fronty na dashboard (fáze 3).
 
 ## Fáze 3 — soukromé fronty a Data Integrity Center (1–2 týdny)
 
