@@ -1,5 +1,24 @@
 import { expect, test } from "./fixtures";
 
+/** Playwright worker nemusí mít cwd v repu — zkoušíme vícero cest k .env.local. */
+function localEnv(key: string): string | undefined {
+  const { readFileSync } = require("node:fs");
+  const path = require("node:path");
+  const candidates = [path.join(__dirname, "..", ".env.local"), path.join(process.cwd(), ".env.local"), ".env.local"];
+  for (const file of candidates) {
+    try {
+      for (const line of readFileSync(file, "utf8").split("\n")) {
+        const [k, ...rest] = line.split("=");
+        if (k === key) {
+          const value = rest.join("=").trim().replace(/^"|"$/g, "");
+          if (value) return value;
+        }
+      }
+    } catch {}
+  }
+  return undefined;
+}
+
 /**
  * Sentinel UI — běží jen lokálně s env (E2E_SENTINEL=1): vyžaduje
  * SENTINEL_DATABASE_URL + SENTINEL_ADMIN_TOKEN v .env.local. V CI je skip —
@@ -22,7 +41,9 @@ test.describe("Sentinel — Data Integrity Center", () => {
   });
 
   test("správný token otevře dashboard s fakty", async ({ page }) => {
-    const token = process.env.SENTINEL_ADMIN_TOKEN;
+    // Pozor: v workeru může být proměnná nastavená na prázdný řetězec,
+    // proto `||` a ne `??`.
+    const token = process.env.SENTINEL_ADMIN_TOKEN || localEnv("SENTINEL_ADMIN_TOKEN");
     expect(token).toBeTruthy();
     await page.goto("/sentinel/login");
     await page.getByPlaceholder("Operátorský token").fill(token!);
