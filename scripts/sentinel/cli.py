@@ -115,7 +115,7 @@ def snapshot_for(cur, source_id, url, external_id, fetched: bytes):
     return cur.fetchone()[0], content_hash
 
 
-def observation_for(cur, snapshot_id, excerpt, collector, json_pointer=None, run_id="pilot-1"):
+def observation_for(cur, snapshot_id, excerpt, collector, json_pointer=None, run_id="pilot-1", media_ref=None):
     cur.execute(
         """SELECT observation_id FROM sentinel.observation
            WHERE snapshot_id=%s AND excerpt_hash=%s LIMIT 1""",
@@ -126,10 +126,10 @@ def observation_for(cur, snapshot_id, excerpt, collector, json_pointer=None, run
         return row[0]
     cur.execute(
         """INSERT INTO sentinel.observation
-           (snapshot_id, json_pointer, selector, value_excerpt, excerpt_hash, collector, run_id)
-           VALUES (%s, %s, %s, %s, %s, %s, %s)
+           (snapshot_id, json_pointer, selector, media_ref, value_excerpt, excerpt_hash, collector, run_id)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
            RETURNING observation_id""",
-        (snapshot_id, json_pointer, "page-text", excerpt, sha256(excerpt.encode()), collector, run_id),
+        (snapshot_id, json_pointer, "page-text" if not media_ref else "video-segment", media_ref, excerpt, sha256(excerpt.encode()), collector, run_id),
     )
     return cur.fetchone()[0]
 
@@ -227,6 +227,113 @@ def cmd_seed(cur) -> None:
            ON CONFLICT (case_id) DO NOTHING"""
     )
     print("✅ seed pilotu hotov (Ektor / DJ Wich / Strapo)")
+    seed_interviews(cur)
+    seed_credit_cases(cur)
+
+
+# ─── Rozhovory pilot (výroky s mluvčím a časem) ────────────────────────────
+
+PILOT_INTERVIEWEES = {"artist_ektor", "artist_dj-wich", "artist_strapo"}
+ENT = ROOT / "content" / "entities"
+
+
+def seed_interviews(cur) -> None:
+    iv_count = 0
+    claim_count = 0
+    for d in sorted(ENT.glob("interview_*")):
+        tp = d / "transcript.json"
+        if not tp.exists():
+            continue
+        rel_path = d / "relations.json"
+        rel = json.loads(rel_path.read_text()) if rel_path.exists() else {}
+        interviewees = rel.get("interviewee") or []
+        if not any(i in PILOT_INTERVIEWEES for i in interviewees):
+            continue
+        meta = json.loads((d / "meta.json").read_text())
+        vid = meta.get("youtubeId")
+        if not vid:
+            continue
+        iv_count += 1
+        source_id = f"youtube:{vid}"
+        ensure_source(cur, source_id, "youtube.com", ["interview_statement"], "video_interview", "transcript_import", "approved")
+        snapshot_id, _ = snapshot_for(
+            cur, source_id, f"https://www.youtube.com/watch?v={vid}", vid, tp.read_bytes()
+        )
+
+        case_facts = []
+        for cd in sorted(ENT.glob("claim_*")):
+            cr = json.loads((cd / "relations.json").read_text())
+            cm = json.loads((cd / "meta.json").read_text())
+            if cm.get("status") != "approved":
+                continue
+            if d.name not in (cr.get("sourcedFrom") or []):
+                continue
+            said = cr.get("saidBy") or []
+            if not any(s in PILOT_INTERVIEWEES for s in said):
+                continue
+            ts = cm.get("timestamp")
+            quote = (cm.get("quote") or cm.get("value") or "").strip()
+            if not quote:
+                continue
+            excerpt = quote[:400]
+            media_ref = f"{vid}#t={int(ts) if isinstance(ts, (int, float)) else 0}"
+            obs = observation_for(cur, snapshot_id, excerpt, "claim-import", media_ref=media_ref)
+            fact_id = f"fact_{cd.name}"
+            about = (cr.get("about") or [])[:1]
+            subject = about[0] if about else said[0]
+            predicate = f"claim:{cm.get('predicate') or 'careerfact'}"
+            content_hash = sha256(
+                json.dumps([subject, predicate, cm.get("value") or "", "claim"], ensure_ascii=False, sort_keys=True).encode()
+            )
+            cur.execute(
+                """INSERT INTO sentinel.fact_version
+                   (fact_id, version, subject, predicate, value, value_type, role, risk,
+                    original_value, content_hash, status)
+                   VALUES (%s, 1, %s, %s, %s, 'claim', %s, 'standard', %s, %s, 'needs_review')
+                   ON CONFLICT (fact_id, version) DO NOTHING""",
+                (fact_id, subject, predicate, (cm.get("value") or cm.get("what") or "")[:200], said[0], quote, content_hash),
+            )
+            # Legacy claimy nemají doloženého mluvčího poslechem → transformace
+            # to přiznává; fakt nikdy nedostane approved bez nového rozhodnutí.
+            link_evidence(cur, fact_id, obs, transformation="speaker_unverified_legacy")
+            case_facts.append(fact_id)
+            claim_count += 1
+
+        cur.execute(
+            """INSERT INTO sentinel.review_case (case_id, queue, priority, dependents, status)
+               VALUES (%s, 'claims_speaker', 2, %s, 'open')
+               ON CONFLICT (case_id) DO NOTHING""",
+            (f"case_speaker_review_{d.name}", case_facts),
+        )
+    print(f"✅ rozhovory: {iv_count} · claimy: {claim_count} (needs_review — mluvčí bez diarizace)")
+
+
+def seed_credit_cases(cur) -> None:
+    """Produkční kredit Tetrisu: Apple uvádí oba interprety, ne produkci po skladbách."""
+    cur.execute(
+        """SELECT snapshot_id FROM sentinel.source_snapshot WHERE source_id='apple_music' AND url LIKE '%1539042686%' LIMIT 1"""
+    )
+    row = cur.fetchone()
+    if not row:
+        return
+    snapshot_id = row[0]
+    excerpt = "Tetris - Album by Ektor & DJ Wich"
+    obs = observation_for(cur, snapshot_id, excerpt, "doofy-pilot", media_ref="https://music.apple.com/us/album/tetris/1539042686")
+    fact_id = "fact_album_tetris.produced_by.dj-wich.v1"
+    content_hash = sha256(json.dumps(["album_tetris", "produced_by", "artist_dj-wich", "target"], sort_keys=True).encode())
+    cur.execute(
+        """INSERT INTO sentinel.fact_version
+           (fact_id, version, subject, predicate, target_id, value_type, role, risk, original_value, content_hash, status)
+           VALUES (%s, 1, 'album_tetris', 'produced_by', 'artist_dj-wich', 'target', 'producer', 'standard', %s, %s, 'needs_review')
+           ON CONFLICT (fact_id, version) DO NOTHING""",
+        (fact_id, excerpt, content_hash),
+    )
+    link_evidence(cur, fact_id, obs, transformation="album-credit-does-not-prove-track-production")
+    cur.execute(
+        """UPDATE sentinel.review_case SET dependents = dependents || %s::text[] WHERE case_id='case_tetris_production_credit'""",
+        ([fact_id],),
+    )
+    print("✅ kreditní case Tetris: needs_review (chybí přímý kredit nahrávky)")
 
 
 # ─── Status ────────────────────────────────────────────────────────────────

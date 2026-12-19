@@ -29,3 +29,13 @@ neobsahují žádná data z evidence — jen schéma a CLI.
   fronty `human_review` a vždy vyžadují rozhodnutí člověka; sem se seedem
   nedostávají.
 - `fact_evidence` odkazuje výhradně na `observation`; žádná citace „na celý profil“.
+
+## Pilotní obsah
+
+- **Releasy:** Sativa (12/34/11. 11. 2024), Tetris (16/52/2012-10-29, Ektor + DJ Wich),
+  Strapovo EP (2007) — 10 faktů `pending_validation`, zdroj Apple Music / strapo.sk.
+- **Rozhovory:** 5 pilotních interview (Ektor, DJ Wich) → 58 claimů jako fakty
+  `needs_review` (mluvčí bez diarizace, transformace `speaker_unverified_legacy`);
+  observation nese video ID + čas výroku (`media_ref: <youtubeId>#t=<sec>`).
+- **Kredity:** `fact_album_tetris.produced_by.dj-wich.v1` — `needs_review`, evidence
+  přiznává, že kredit alba nedokazuje produkci konkrétních nahrávek.

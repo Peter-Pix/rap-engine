@@ -32,8 +32,9 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - Privátní schéma `sentinel` běží na existujícím Supabase projektu (bez Supabase Pro) s dedikovanou rolí `sentinel_app` (least privilege, vlastní heslo v `.env.local`).
 - `scripts/sentinel/schema.sql` (source_registry, source_snapshot, observation, identity, fact_version, fact_evidence, decision, review_case, run) + `cli.py` (`seed`/`status`/`approve`/`revoke`).
 - Pilot nasazen: 10 faktů o Sativě, Tetrisu a Strapově EP — každý se snapshotem zdroje (hash + privátní kopie), observationem a evidencí; stav `pending_validation`, schvaluje se `sentinel approve <fact_id>`.
-- Otevřený case: `case_tetris_production_credit` (produkční kredit vyžaduje přímý kredit nahrávky).
-- Další krok: rozšířit seed na rozhovory a kredity, napojit fronty na dashboard (fáze 3).
+- Rozhovory: 5 pilotních interview → 58 claimů jako `needs_review` s `media_ref` (video ID + čas výroku) a přiznanou transformací `speaker_unverified_legacy`; kreditní fakt Tetrisu taky `needs_review`.
+- Otevřené case: `case_tetris_production_credit` + 5× `case_speaker_review_*`.
+- Další krok: napojit fronty na dashboard (fáze 3).
 
 ## Fáze 3 — soukromé fronty a Data Integrity Center (1–2 týdny)
 
