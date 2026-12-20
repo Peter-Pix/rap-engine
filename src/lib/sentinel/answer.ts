@@ -26,7 +26,8 @@ const normalize = (s: string) =>
     .toLocaleLowerCase("cs")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .trim();
 
 const PREDICATES: Array<{ predicate: string; re: RegExp }> = [
   { predicate: "track_count", re: /(kolik|počet)\s+(má\s+)?skladeb|pocet skladeb/ },
@@ -112,7 +113,7 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
 
   const { rows } = await pool.query(
     `SELECT fact_id, value, target_id, status FROM sentinel.fact_version
-     WHERE subject=$1 AND predicate=$2 AND status='approved' ORDER BY version DESC LIMIT 1`,
+     WHERE subject=$1 AND predicate=$2 AND status='approved' ORDER BY version DESC, fact_id LIMIT 25`,
     [match.entityId, match.predicate],
   );
 
@@ -133,7 +134,32 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
     };
   }
 
-  const fact = rows[0];
+  const facts = rows;
+  const resolveTitle = (targetId: string | null) =>
+    targetId ? entities?.[targetId]?.title ?? targetId : null;
+
+  // Interpreti alb: uveď všechny schválené, ne jen prvního.
+  if (match.predicate === "has_artist") {
+    const artists = facts
+      .map((f) => resolveTitle(f.target_id))
+      .filter((title): title is string => Boolean(title));
+    const evidence = await listEvidence(pool, facts[0].fact_id);
+    const sources = evidence.map((e) => ({
+      id: e.content_hash.slice(0, 12),
+      title: `${e.domain} · ${e.value_excerpt.slice(0, 60)}`,
+      type: "evidence",
+      url: e.media_ref && !e.media_ref.startsWith("http") ? youtubeUrl(e.media_ref) : e.url,
+    }));
+    return {
+      answer: `Na ${match.entityTitle} ${artists.length === 1 ? "je interpret" : "jsou interpreti"} ${artists.join(", ")}.`,
+      sources,
+      refused: false,
+      verified: true,
+      meta: SENTINEL_META,
+    };
+  }
+
+  const fact = facts[0];
   const value = fact.target_id ? entities?.[fact.target_id]?.title ?? fact.target_id : fact.value;
   const evidence = await listEvidence(pool, fact.fact_id);
   const sources = evidence.map((e) => ({

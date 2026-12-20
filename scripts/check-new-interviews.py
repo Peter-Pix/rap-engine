@@ -60,15 +60,17 @@ def yt_get(url):
 
 
 def main():
-    key = ""
-    env_path = ROOT / ".env.local"
-    if env_path.exists():
-        for line in env_path.read_text().splitlines():
-            if line.startswith("YOUTUBE_API_KEY="):
-                key = line.split("=", 1)[1].strip().strip('"').strip("'")
-                break
+    # CI: klíč jde z env (secrets). Lokálně: .env.local.
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not key:
-        print("YOUTUBE_API_KEY chybí v .env.local")
+        env_path = ROOT / ".env.local"
+        if env_path.exists():
+            for line in env_path.read_text().splitlines():
+                if line.startswith("YOUTUBE_API_KEY="):
+                    key = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+    if not key:
+        print("YOUTUBE_API_KEY chybí (env ani .env.local)")
         return 2
 
     known_ids, channels = load_existing()

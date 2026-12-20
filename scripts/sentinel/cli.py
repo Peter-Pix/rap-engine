@@ -199,7 +199,11 @@ def cmd_seed(cur) -> None:
     ]
 
     for entry in seed:
-        body = fetch(entry["url"])
+        try:
+            body = fetch(entry["url"])
+        except Exception as e:
+            print(f"⚠️ fetch selhal ({entry['source']} {entry['url']}): {e} — seed pokračuje")
+            continue
         snapshot_id, _ = snapshot_for(cur, entry["source"], entry["url"], entry["external_id"], body)
         for fact_id, subject, predicate, value, value_type, kw, excerpt in entry["facts"]:
             obs = observation_for(cur, snapshot_id, excerpt, "doofy-pilot")

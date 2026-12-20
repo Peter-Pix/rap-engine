@@ -62,7 +62,8 @@ def main():
             """INSERT INTO sentinel.fact_version
                (fact_id, version, subject, predicate, value, value_type, content_hash, status)
                VALUES (%s, 1, 'gate-test', 'track_count', %s, 'count', %s, 'needs_review')
-               ON CONFLICT (fact_id, version) DO UPDATE SET value=EXCLUDED.value, status='needs_review'""",
+               ON CONFLICT (fact_id, version) DO UPDATE SET value=EXCLUDED.value,
+                 content_hash=EXCLUDED.content_hash, status='needs_review'""",
             (fact_id, unique, content_hash),
         )
         conn.commit()
