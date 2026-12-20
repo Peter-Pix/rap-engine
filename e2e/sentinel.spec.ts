@@ -1,9 +1,9 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { expect, test } from "./fixtures";
 
 /** Playwright worker nemusí mít cwd v repu — zkoušíme vícero cest k .env.local. */
 function localEnv(key: string): string | undefined {
-  const { readFileSync } = require("node:fs");
-  const path = require("node:path");
   const candidates = [path.join(__dirname, "..", ".env.local"), path.join(process.cwd(), ".env.local"), ".env.local"];
   for (const file of candidates) {
     try {

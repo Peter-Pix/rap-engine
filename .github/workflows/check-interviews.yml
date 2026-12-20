@@ -1,0 +1,55 @@
+name: Check new interviews
+
+on:
+  schedule:
+    # Neděle 06:00 UTC — jednou týdně
+    - cron: "0 6 * * 0"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zajistit štítek data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create data --color 0366d6 --description "Importy dat" || true
+
+      - name: Sken nových interview
+        id: check
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          set +e
+          python3 scripts/check-new-interviews.py > /tmp/report.md
+          code=$?
+          set -e
+          MISSING=$(grep -oE 'MISSING_COUNT:[0-9]+' /tmp/report.md | grep -oE '[0-9]+')
+          FAILURES=$(grep -oE 'SOURCE_FAILURES:[0-9]+' /tmp/report.md | grep -oE '[0-9]+')
+          echo "missing=${MISSING:-0}" >> "$GITHUB_OUTPUT"
+          echo "failures=${FAILURES:-0}" >> "$GITHUB_OUTPUT"
+          cat /tmp/report.md
+          if [ "$code" = "2" ]; then
+            echo "::error::Výpadek zdroje — sken je neúplný, job selhává"
+            exit 2
+          fi
+
+      - name: Otevřít issue, když něco chybí
+        if: steps.check.outputs.missing != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Nová interview k doplnění ($(date +%Y-%m-%d))" \
+            --body-file /tmp/report.md \
+            --label "data"

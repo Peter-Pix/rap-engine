@@ -42,6 +42,20 @@ export async function POST(request: Request) {
       await client.query("ROLLBACK");
       return NextResponse.json({ ok: false, error: "Fakt neexistuje" }, { status: 404 });
     }
+    // Publikační pravidlo: approve vyžaduje aspoň jeden doložený důkaz.
+    if (decision === "approve") {
+      const { rows: evidence } = await client.query(
+        `SELECT count(*)::int AS n FROM sentinel.fact_evidence WHERE fact_id=$1 AND version=$2`,
+        [factId, fact.version],
+      );
+      if (Number(evidence[0].n) === 0) {
+        await client.query("ROLLBACK");
+        return NextResponse.json(
+          { ok: false, error: "approve vyžaduje aspoň jeden důkaz (fact_evidence) — nejdřív vyžádej důkaz" },
+          { status: 400 },
+        );
+      }
+    }
     await client.query(
       `INSERT INTO sentinel.decision (fact_id, version, decision, decided_by, reason, policy_version, reviewed_hash)
        VALUES ($1, $2, $3, 'petr', $4, 'pilot-1', $5)`,

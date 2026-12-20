@@ -16,7 +16,9 @@ neobsahují žádná data z evidence — jen schéma a CLI.
 #      SENTINEL_EVIDENCE_DIR (default ~/Private/4rap-sentinel/evidence)
 .venv-analytics/bin/python scripts/sentinel/cli.py seed
 .venv-analytics/bin/python scripts/sentinel/cli.py status
+.venv-analytics/bin/python scripts/sentinel/cli.py export      # reports/sentinel-approved-export.json
 .venv-analytics/bin/python scripts/sentinel/cli.py approve fact_album_sativa.track_count.v1 --reason "Apple Music ověřeno"
+.venv-analytics/bin/python scripts/sentinel/visibility-gate.py  # povinný test před přepnutím
 ```
 
 ## Pravidla
@@ -36,6 +38,8 @@ neobsahují žádná data z evidence — jen schéma a CLI.
 - Login operátorským tokenem (`SENTINEL_ADMIN_TOKEN`); dashboard s frontami,
   detail faktu s důkazy a historií, rozhodnutí approve/reject/revoke/request_evidence.
 - E2E test jen s `E2E_SENTINEL=1` (CI nemá přístup k privátní DB).
+- **AI šablony (fáze 5):** `/api/ask` odpovídá na faktické dotazy jen ze schválených faktů
+  (`src/lib/sentinel/answer.ts`); neschválený fakt = odmítnutí se stavem, ne odhad. `approve` vyžaduje důkaz.
 
 ## Pilotní obsah
 

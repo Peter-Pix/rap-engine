@@ -43,17 +43,19 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - Hromadné schválení neexistuje — jedno rozhodnutí na fakt. Citlivé fronty (`human_review`) se sem seedem nedostávají.
 - Env na Vercelu: `SENTINEL_DATABASE_URL`, `SENTINEL_ADMIN_TOKEN` (Production). E2E gate: `e2e/sentinel.spec.ts` jen s `E2E_SENTINEL=1` (privátní DB není z CI dosažitelná).
 
-## Fáze 4 — pravidelné sběry (3–5 dnů)
+## Fáze 4 — pravidelné sběry (hotovo, frekvence dle zadání)
 
-Release Scout (Pá/Po, překryv 45 dní), Interview Scout (denně), Source Scout (týdně), Graph/Consistency/Duplicate Auditors, Sensitive Data Monitor, System Monitor (každých 5 minut — dohlíží i na samotné agenty). Pravidla odolnosti: idempotentní dávky, Retry-After, kurzor až po trvalém zápisu, notifikace s potvrzením doručení, veřejný report jen souhrny.
+- **Releasy:** 2× týdně (Po + Pá 06:00 UTC) — `check-releases.yml`; per-artist tituly, paginace, výpadek = exit 2, ID/URL ve výstupu, issue s labelem `data`.
+- **Interview:** 1× týdně (Ne 06:00 UTC) — nový `scripts/check-new-interviews.py` (YouTube Data API přes `YOUTUBE_API_KEY` — secret na GitHubu, kanály z existujících interview, kandidáti do issue).
+- Watchdog = selhání jobu: výpadek zdroje skončí červeným runem, ne falešným „žádné novinky“.
 
-## Fáze 5 — migrace a export (1–2 týdny vývoje + ruční revize)
+## Fáze 5 — migrace a export (MVP hotov, plná migrace dál)
 
-- Historie = `legacy_pending`, stávající `verified` se automaticky nepřebírá.
-- Povinný test před přepnutím: unikátní testovací hodnota nesmí projít nikde (HTML, RSC, cache, URL, index, AI, graf, API, OG, sitemapa) bez schválení; schválení bez důkazu a změna po schválení = zamítnutí; odvolání musí fungovat i po obnově starší verze.
-- AI: model vybírá povolená ID faktů, odpověď se skládá ze schválených dat a šablon, každá věta má důkaz. Do dokončení šablon vypnout volné generování faktických odpovědí.
-- Web čte jen vydaný balíček (i tracklisty), ne soubory z content/.
-- Cíl: raději 5 000 ověřených údajů než 50 000 neověřených. Pokrytí katalogu a důvěryhodnost měřit zvlášť.
+- **AI ze šablon:** `/api/ask` nejdřív konzultuje Sentinel (`src/lib/sentinel/answer.ts`) — faktické dotazy (počet skladeb, délka, datum, produkce, interpreti) odpovídají JEN schválené fakty s důkazy; neschválený fakt → odmítnutí se stavem („nebudu odpovídat odhadem“). Obecné dotazy dál LLM. Unit testy `answer.test.ts`.
+- **Publikační pravidlo v API:** `approve` vyžaduje ≥1 `fact_evidence`, jinak 400.
+- **Export:** `sentinel export` → `reports/sentinel-approved-export.json` (schválené fakty + důkazy).
+- **Visibility gate:** `scripts/sentinel/visibility-gate.py` — povinný test před přepnutím: unikátní hodnota neprojde exportem/cache/indexem bez schválení; approve bez důkazu zamítnuto; approve s důkazem zveřejní; revoke stáhne. Prošel lokálně.
+- **Zbývá:** historická data jako `legacy_pending`, web čte jen vydaný balíček, stažení se závislostmi (CDN/hledání/OG/sitemapa), plný přepínací test.
 
 ## Otevřené fronty (aktuální čísla)
 

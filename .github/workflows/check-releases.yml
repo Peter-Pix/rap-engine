@@ -2,9 +2,8 @@ name: Check new releases
 
 on:
   schedule:
-    # 1. a 15. každého měsíce, 06:00 UTC — sken posledních ~45 dní
-    - cron: "0 6 1 * *"
-    - cron: "0 6 15 * *"
+    # Pondělí + pátek 06:00 UTC — sken posledních ~45 dní (dvakrát týdně)
+    - cron: "0 6 * * 1,5"
   workflow_dispatch: {}
 
 permissions:

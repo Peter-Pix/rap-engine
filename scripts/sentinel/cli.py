@@ -364,6 +364,46 @@ def cmd_status(cur) -> None:
         print(f"  {fact_id:42s} {subject:26s} {predicate:14s} {str(value):16s} {role or '':6s} [{status}] ev:{evidence}")
 
 
+def cmd_export(cur) -> None:
+    """Schválené fakty s důkazy → reports/sentinel-approved-export.json."""
+    cur.execute(
+        """SELECT f.fact_id, f.version, f.subject, f.predicate, f.value, f.target_id,
+                  f.value_type, f.role, f.risk, f.valid_from, f.date_precision
+           FROM sentinel.fact_version f
+           WHERE f.status='approved' ORDER BY f.fact_id"""
+    )
+    facts = []
+    for row in cur.fetchall():
+        cur.execute(
+            """SELECT o.value_excerpt, o.media_ref, o.excerpt_hash, s.url, s.content_hash, s.retrieved_at,
+                      sr.domain, e.transformation
+               FROM sentinel.fact_evidence e
+               JOIN sentinel.observation o ON o.observation_id=e.observation_id
+               JOIN sentinel.source_snapshot s ON s.snapshot_id=o.snapshot_id
+               JOIN sentinel.source_registry sr ON sr.source_id=s.source_id
+               WHERE e.fact_id=%s AND e.version=%s ORDER BY s.retrieved_at""",
+            (row[0], row[1]),
+        )
+        evidence = [
+            {
+                "excerpt": e[0], "media_ref": e[1], "excerpt_hash": e[2],
+                "url": e[3], "content_hash": e[4], "retrieved_at": str(e[5]),
+                "domain": e[6], "transformation": e[7],
+            }
+            for e in cur.fetchall()
+        ]
+        facts.append({
+            "fact_id": row[0], "version": row[1], "subject": row[2], "predicate": row[3],
+            "value": row[4], "target_id": row[5], "value_type": row[6], "role": row[7],
+            "risk": row[8], "valid_from": str(row[9]) if row[9] else None,
+            "date_precision": row[10], "evidence": evidence,
+        })
+    out_path = ROOT / "reports" / "sentinel-approved-export.json"
+    out_path.parent.mkdir(exist_ok=True)
+    out_path.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "facts": facts}, ensure_ascii=False, indent=2) + "\n")
+    print(f"✅ export: {len(facts)} schválených faktů → {out_path.relative_to(ROOT)}")
+
+
 # ─── Rozhodnutí ─────────────────────────────────────────────────────────────
 
 def decide(cur, fact_id: str, decision: str, reason: str) -> None:
@@ -389,6 +429,7 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("seed")
     sub.add_parser("status")
+    sub.add_parser("export")
     ap = sub.add_parser("approve")
     ap.add_argument("fact_id")
     ap.add_argument("--reason", default="")
@@ -405,6 +446,8 @@ def main() -> None:
                     cmd_seed(cur)
                 elif args.cmd == "status":
                     cmd_status(cur)
+                elif args.cmd == "export":
+                    cmd_export(cur)
                 elif args.cmd == "approve":
                     decide(cur, args.fact_id, "approve", args.reason)
                 elif args.cmd == "revoke":

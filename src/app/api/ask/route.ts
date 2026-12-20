@@ -13,6 +13,7 @@
 import { ask } from "@/lib/ai/ask";
 import { askCache } from "@/lib/ai/cache";
 import { askLimiter, identityFromRequest } from "@/lib/ai/rate-limit";
+import { answerFromSentinel } from "@/lib/sentinel/answer";
 
 export const runtime = "nodejs";
 // AI odpovědi jsou dynamické — nikdy nestaticky.
@@ -53,6 +54,19 @@ export async function POST(request: Request): Promise<Response> {
   if (cached) {
     if (wantStream) return streamFromResult(cached);
     return json({ ...cached, meta: { ...cached.meta, cached: true } });
+  }
+
+  // ── Sentinel šablony (fáze 5) — faktické dotazy odpovídáme jen ze
+  //    schválených faktů. Když se šablona chytí, LLM se nepoužije. ───────────
+  let sentinelResult: Awaited<ReturnType<typeof ask>> | null = null;
+  try {
+    sentinelResult = await answerFromSentinel(question);
+  } catch (e) {
+    console.warn("[api/ask] sentinel nedostupný, fallback na AI:", e instanceof Error ? e.message : e);
+  }
+  if (sentinelResult) {
+    if (wantStream) return streamFromResult(sentinelResult);
+    return json(sentinelResult, 200, { "X-RateLimit-Remaining": String(rl.remaining) });
   }
 
   // ── AI ────────────────────────────────────────────────────────────────────
