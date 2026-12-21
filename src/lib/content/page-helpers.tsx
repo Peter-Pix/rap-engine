@@ -603,6 +603,26 @@ export async function EntityPage({
         </div>
       )}
 
+      {/* Artist: souhrn discografie z Discogs (data, ne plný import alb) */}
+      {entity.type === "artist" && em.discography && typeof em.discography === "object" && (
+        <div className="px-8 sm:px-12 pt-2 pb-2">
+          <p className="text-xs text-white/40 font-mono tracking-wide">
+            {(() => {
+              const d = em.discography as {
+                total?: number; main?: number; albums?: number; years?: [number, number] | null;
+              };
+              const bits = [
+                d.total ? `Diskografie: ${d.total} releasů` : null,
+                d.main ? `${d.main} hlavních` : null,
+                d.albums ? `${d.albums} alb` : null,
+                d.years ? `${d.years[0]}–${d.years[1]}` : null,
+              ].filter(Boolean);
+              return bits.join("  ·  ");
+            })()}
+          </p>
+        </div>
+      )}
+
       {/* ═══════════════════════════════════════════════════════════════
          PULL QUOTE + DESCRIPTION (redakční souhrn — vizuálně oddělený
          od strukturovaných faktů v Info kartě; není to ověřený fakt)
