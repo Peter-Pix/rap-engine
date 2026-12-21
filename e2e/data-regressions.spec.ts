@@ -45,6 +45,32 @@ test.describe("Ověřené datové regrese z auditu", () => {
     await expect(page.locator('a[href="/alba/done"]').first()).toBeVisible();
   });
 
+  test("PR4: VIBE má doložený kredit po nahrávce, Tetris přiznává mezeru", async ({ page }) => {
+    // VIBE — nové album s kreditem z Supraphonline
+    await page.goto("/alba/vibe");
+    const album = page.locator("main").first();
+    await expect(album.locator('a[href="/producenti/dj-kadr"]').first()).toBeVisible();
+    await expect(album).toContainText("VS 0200-2");
+
+    // Skladba VIBE — rap/produkce/hudba/text/mix
+    await page.goto("/skladby/totally-nothin-vibe");
+    const track = page.locator("main").first();
+    await expect(track.locator('a[href="/producenti/dj-kadr"]').first()).toBeVisible();
+    const trackText = await track.innerText();
+    expect(trackText).toContain("Daniel Motl");
+    expect(trackText).toContain("František Thiel");
+    await expect(track.locator('a[href*="supraphonline.cz"]').first()).toBeVisible();
+
+    // Tetris — produkce alba nedokazuje produkci nahrávek
+    await page.goto("/alba/tetris");
+    await expect(page.locator("main").first()).toContainText(/není doložena přímým kreditem/i);
+
+    // Tréning — chybějící produkce musí být přiznaná + CTA na formulář
+    await page.goto("/skladby/psh-trening");
+    await expect(page.getByText(/Produkci zatím nemáme doloženou/i)).toBeVisible();
+    await expect(page.locator('a[href="#feedback"]').first()).toBeVisible();
+  });
+
   test("PR3: souběžné případy mají doplněné interprety a vazby", async ({ page }) => {
     // fifa-street: Robin Tent jako spoluautor
     await page.goto("/alba/fifa-street");

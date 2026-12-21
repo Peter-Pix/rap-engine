@@ -531,8 +531,8 @@ export function TrackDetail({ entity, allEntities, inboundIds, similarTracks = [
               </section>
             )}
 
-            {/* Producers */}
-            {producers.length > 0 && (
+            {/* Producers — s poctivým přiznáním mezery */}
+            {producers.length > 0 ? (
               <section>
                 <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
                   Produkce
@@ -549,6 +549,19 @@ export function TrackDetail({ entity, allEntities, inboundIds, similarTracks = [
                     </li>
                   ))}
                 </ul>
+              </section>
+            ) : (
+              <section>
+                <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                  Produkce
+                </h2>
+                <p className="text-sm text-white/60">
+                  Produkci zatím nemáme doloženou. Víš, kdo beat dělal?{" "}
+                  <a href="#feedback" className="text-[#c8962e] hover:underline">
+                    Pošli opravu
+                  </a>
+                  .
+                </p>
               </section>
             )}
 

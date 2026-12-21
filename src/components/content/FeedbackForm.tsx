@@ -88,6 +88,7 @@ export default function FeedbackForm({
     return (
       <button
         type="button"
+        id="feedback"
         onClick={() => setOpen(true)}
         className={
           subtle
@@ -101,7 +102,7 @@ export default function FeedbackForm({
   }
 
   return (
-    <div className="glass rounded-xl p-4 border border-white/[0.08]">
+    <div id="feedback" className="scroll-mt-24 glass rounded-xl p-4 border border-white/[0.08]">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/55">
           Nahlášení {entityTitle ? `— ${entityTitle}` : ""}

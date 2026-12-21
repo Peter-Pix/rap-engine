@@ -63,6 +63,8 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - **PR2 důkaz a verze — hotovo v API:** approve vyžaduje `supports`>0 a žádný `contradicts` (409); evidence se váže na verzi faktu (listEvidence/fact detail/answer/export).
 - **PR5 otázky — hotovo:** rozpoznávač zahrnuje skladby (track), odmítnutí neodkazuje do /sentinelu ani netvrdí „ověřeno z 0 entit“; neznámý čas výroku už není `t=0`; homepage už neslibuje plošně „ověřené závěry“.
 - **Data DONE — hotovo:** James Cole + Idea, 25. 4. 2025, 15 vazeb (5 chybělo jen ve směru album→track), zdroje Apple/Ty Nikdy/Anděl; E2E regrese v data-regressions.
+- **PR3 — hotovo (`scripts/pr3-reconcile.py`):** 9 souběžných případů — Main interpreti doplněni (Robin Tent, Decky, Nobodylisten, Nik Tendo, PTK, Viktor Sheen, Kenny Rough), obousměrné vazby + pořadí dle tracklistu, data jen kde sedí rok; 4 cross-year ponechány jako flagy (`reports/pr3-reconciliation.json`). E2E regrese.
+- **PR4 — hotovo:** VIBE založeno z ověřeného Supraphonline kreditu (album + 2 verze skladby, rap/produkce/hudba/text/mix, VS 0200-2); track detail přiznává chybějící produkci s odkazem na formulář; Tetris a Repertoár mají caveaty o nedoložených kreditech nahrávek.
 - **/api/errors:** rate limit per IP, scrub query stringů, retention 90 dní.
 - **Otevřené (viz PR2–PR6):** oddělení legacy a Sentinel exportu do buildu, rozhovory mluvčí/čas k revizi, kredity VIBE/Repertoár/Tetris po nahrávkách, síť/osa UX. Fronty: `reports/4rap-kontrola-alb.csv` (471 alb), `reports/4rap-kandidati-isrc.csv` (148 ISRC).
 
