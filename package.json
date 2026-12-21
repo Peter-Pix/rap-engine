@@ -25,6 +25,8 @@
     "triage:queues": "python3 scripts/triage-queues.py",
     "sentinel:seed": ".venv-analytics/bin/python scripts/sentinel/cli.py seed",
     "sentinel:status": ".venv-analytics/bin/python scripts/sentinel/cli.py status",
+    "ga4:errors": "GA4_KEY=~/Downloads/gen-lang-client-0476720600-67036e0b9ca7.json GA4_PROPERTY=536851282 .venv-analytics/bin/python scripts/ga4-errors.py",
+    "fix:album-image-paths": "python3 scripts/fix-alba-image-paths.py",
     "reconcile:album-headers": "python3 scripts/reconcile-album-headers.py",
     "fix:album-backlinks": "python3 scripts/fix-album-backlinks.py",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json"
