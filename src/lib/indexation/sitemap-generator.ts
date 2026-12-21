@@ -87,6 +87,8 @@ export const STATIC_ROUTES: StaticRouteConfig[] = [
   { url: `${BASE_URL}/lokality`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/producenti`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/clanky`, priority: 0.5, changeFrequency: "weekly" },
+  { url: `${BASE_URL}/rozhovory`, priority: 0.5, changeFrequency: "weekly" },
+  { url: `${BASE_URL}/casova-osa`, priority: 0.6, changeFrequency: "weekly" },
   { url: `${BASE_URL}/akce`, priority: 0.5, changeFrequency: "weekly" },
 ];
 

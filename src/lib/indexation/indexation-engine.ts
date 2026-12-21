@@ -126,6 +126,10 @@ export function runIndexationEngine(
   for (const [id, entity] of Object.entries(entities)) {
     if (!entity || !entity.type || !entity.slug) continue;
 
+    // Vyřazené záznamy nikdy do scorování ani sitemapy.
+    const metaStatus = (entity.extraMeta as Record<string, unknown> | undefined)?.status;
+    if (metaStatus === "deprecated" || id.startsWith("deprecated-")) continue;
+
     const inboundIds = inbound[id] ?? [];
     const signals = extractSignals(entity, inboundIds);
     const seoScore = computeSeoScore(signals, fullConfig.weights);
@@ -148,11 +152,22 @@ export function runIndexationEngine(
     return a.entity.slug.localeCompare(b.entity.slug);
   });
 
+  // Explicitní množiny stavů — dříve se porovnávaly textové hodnoty enumu
+  // pomocí >= a < (lexikograficky), což dávalo špatné součty.
+  const INDEXABLE_STATES = new Set<IndexationState>([
+    IndexationState.INDEXABLE,
+    IndexationState.AUTHORITATIVE,
+  ]);
+  const NOINDEX_STATES = new Set<IndexationState>([
+    IndexationState.NOINDEX,
+    IndexationState.DRAFT,
+  ]);
+
   return {
     scored,
     sitemapEntities: scored.filter((s) => s.state === IndexationState.AUTHORITATIVE),
-    indexableEntities: scored.filter((s) => s.state >= IndexationState.INDEXABLE),
-    noindexEntities: scored.filter((s) => s.state < IndexationState.CANDIDATE),
+    indexableEntities: scored.filter((s) => INDEXABLE_STATES.has(s.state)),
+    noindexEntities: scored.filter((s) => NOINDEX_STATES.has(s.state)),
   };
 }
 

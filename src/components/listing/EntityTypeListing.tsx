@@ -115,6 +115,11 @@ export function createListingPage({ type, title, description }: PageProps) {
       items = items.filter(
         (entity) => (entity.extraMeta as Record<string, unknown> | undefined)?.status === "approved",
       );
+    } else {
+      // Vyřazené záznamy nepatří do žádného veřejného výpisu.
+      items = items.filter(
+        (entity) => (entity.extraMeta as Record<string, unknown> | undefined)?.status !== "deprecated",
+      );
     }
 
     // Pro locations: spočti kolik artistů na ne ukazuje (inbound HAS_RAPPER-like)

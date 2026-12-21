@@ -57,7 +57,16 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 - **Visibility gate:** `scripts/sentinel/visibility-gate.py` — povinný test před přepnutím: unikátní hodnota neprojde exportem/cache/indexem bez schválení; approve bez důkazu zamítnuto; approve s důkazem zveřejní; revoke stáhne. Prošel lokálně.
 - **Zbývá:** historická data jako `legacy_pending`, web čte jen vydaný balíček, stažení se závislostmi (CDN/hledání/OG/sitemapa), plný přepínací test.
 
-## Otevřené fronty (aktuální čísla)
+## Audit 21. 12. — stav oprav (roadmapa PR1–PR6)
+
+- **PR1 zveřejnění a vyhledávání — hotovo:** search index vylučuje deprecated a neapproved claimy (kladná podmínka; test `scripts/search-index-public.test.ts`); indexační engine používá explicitní množiny stavů (dřív lexikografické `>=`/`<` → špatné součty); sitemap vylučuje deprecated + přidává /rozhovory a /casova-osa; EntityPage a listingy vylučují deprecated.
+- **PR2 důkaz a verze — hotovo v API:** approve vyžaduje `supports`>0 a žádný `contradicts` (409); evidence se váže na verzi faktu (listEvidence/fact detail/answer/export).
+- **PR5 otázky — hotovo:** rozpoznávač zahrnuje skladby (track), odmítnutí neodkazuje do /sentinelu ani netvrdí „ověřeno z 0 entit“; neznámý čas výroku už není `t=0`; homepage už neslibuje plošně „ověřené závěry“.
+- **Data DONE — hotovo:** James Cole + Idea, 25. 4. 2025, 15 vazeb (5 chybělo jen ve směru album→track), zdroje Apple/Ty Nikdy/Anděl; E2E regrese v data-regressions.
+- **/api/errors:** rate limit per IP, scrub query stringů, retention 90 dní.
+- **Otevřené (viz PR2–PR6):** oddělení legacy a Sentinel exportu do buildu, rozhovory mluvčí/čas k revizi, kredity VIBE/Repertoár/Tetris po nahrávkách, síť/osa UX. Fronty: `reports/4rap-kontrola-alb.csv` (471 alb), `reports/4rap-kandidati-isrc.csv` (148 ISRC).
+
+## Aktuální redakční fronty (preflight)
 
 | Fronta | Počet | Poznámka |
 |---|---:|---|
@@ -65,7 +74,9 @@ Pracovní plán podle auditu `4rap-integrita-dat.md` (17. 12. 2026). Cíl: u lib
 | `CHECK_SPEAKER_AND_TIME` | 638 | legacy claimy bez doloženého mluvčího — prioritní revize po poslechu |
 | `CHECK_SHARED_EXTERNAL_ID` | 82 | sdílená deezerId/upc/isrc — Duplicate Hunter |
 | `OUTSIDE_RELEASE_SCAN` | 117 | interpreti bez deezerId/mbid — pokrytí skeneru |
-| `CLAIM_REVIEW` | 2 | citlivé deferred claimy — už 404, rozhodnout soukromě |
+| `CLAIM_REVIEW` | 2 | citlivé deferred claimy — 404, rozhodnout soukromě |
+| `4rap-kontrola-alb.csv` | 471 | signály k ověření (vazby/datum/Main) |
+| `4rap-kandidati-isrc.csv` | 148 | kandidáti ISRC z vlastních Deezer dat |
 
 ## Nástroje
 

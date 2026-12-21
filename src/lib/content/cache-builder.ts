@@ -299,7 +299,15 @@ export function buildCache(entities: Map<string, UnifiedEntity>): void {
     const route = buildRoute(entity.meta.type, entity.meta.slug);
     routes[route] = id;
 
-    // search-index.json entry
+    // search-index.json entry — jen veřejné záznamy. Claimy smí do veřejného
+    // vyhledávání jen approved; vyřazené (deprecated) nikdy.
+    const metaStatus = (entity.meta as Record<string, unknown>).status ?? extraMeta.status;
+    if (metaStatus === "deprecated") {
+      continue;
+    }
+    if (entity.meta.type === "claim" && metaStatus !== "approved") {
+      continue;
+    }
     searchIndex.push({
       id,
       type: entity.meta.type as EntityType,

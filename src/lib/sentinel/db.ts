@@ -123,7 +123,7 @@ export async function getFact(pool: Pool, factId: string) {
   return rows[0] ?? null;
 }
 
-export async function listEvidence(pool: Pool, factId: string): Promise<EvidenceRow[]> {
+export async function listEvidence(pool: Pool, factId: string, version?: number): Promise<EvidenceRow[]> {
   const { rows } = await pool.query(
     `SELECT o.observation_id, s.url, o.media_ref, o.value_excerpt, e.transformation, e.relation,
             s.source_id, sr.domain, s.content_hash, s.retrieved_at
@@ -131,8 +131,9 @@ export async function listEvidence(pool: Pool, factId: string): Promise<Evidence
      JOIN sentinel.observation o ON o.observation_id = e.observation_id
      JOIN sentinel.source_snapshot s ON s.snapshot_id = o.snapshot_id
      JOIN sentinel.source_registry sr ON sr.source_id = s.source_id
-     WHERE e.fact_id=$1 ORDER BY s.retrieved_at DESC`,
-    [factId],
+     WHERE e.fact_id=$1 AND ($2::int IS NULL OR e.version=$2)
+     ORDER BY s.retrieved_at DESC`,
+    [factId, version ?? null],
   );
   return rows;
 }

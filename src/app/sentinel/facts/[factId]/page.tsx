@@ -16,12 +16,14 @@ export default async function SentinelFactPage({
   await requireAuth();
   const { factId } = await params;
   const pool = getPool();
-  const [fact, evidence, decisions] = await Promise.all([
-    getFact(pool, factId),
-    listEvidence(pool, factId),
+  const fact = await getFact(pool, factId);
+  if (!fact) notFound();
+  // Evidence jen pro aktuální verzi faktu — důkaz z jiné verze nesmí
+  // podporovat tohle zobrazení.
+  const [evidence, decisions] = await Promise.all([
+    listEvidence(pool, factId, fact.version),
     listDecisions(pool, factId),
   ]);
-  if (!fact) notFound();
 
   return (
     <main className="min-h-screen px-6 py-10" style={{ background: "#0b0b0b", color: "#eee" }}>

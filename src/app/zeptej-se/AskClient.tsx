@@ -282,7 +282,7 @@ export function AskClient() {
                         </div>
                       );
                     })()}
-                    {!t.streaming && t.latencyMs != null && (
+                    {!t.streaming && t.latencyMs != null && !t.refused && (
                       <p className="mt-2 text-[11px] text-white/25">{(t.latencyMs / 1000).toFixed(1)} s · ověřeno z {t.sources.length || "0"} entit</p>
                     )}
                   </div>

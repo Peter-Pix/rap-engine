@@ -36,6 +36,15 @@ describe("matchSentinelQuery — šablony faktů (fáze 5)", () => {
     assert.equal(matchSentinelQuery("Sativa je super, co myslíš?", entities), null);
   });
 
+  it("rozpozná produkci i u skladby, ne jen interpreta", () => {
+    const withTrack = {
+      ...entities,
+      track_psh_trening: { id: "track_psh-trening", type: "track", title: "Tréning", slug: "psh-trening" },
+    };
+    const m = matchSentinelQuery("Kdo produkoval Tréning od PSH?", withTrack);
+    assert.deepEqual(m, { entityId: "track_psh-trening", entityTitle: "Tréning", predicate: "produced_by" });
+  });
+
   it("ignoruje diakritiku a velikost písmen", () => {
     const m = matchSentinelQuery("  KOLIK SKLADEB má SATIVA??", entities);
     assert.equal(m?.predicate, "track_count");

@@ -55,7 +55,7 @@ export function matchSentinelQuery(
 
   let best: SlimEntity | null = null;
   for (const entity of Object.values(entities)) {
-    if (entity.type !== "artist" && entity.type !== "album") continue;
+    if (entity.type !== "artist" && entity.type !== "album" && entity.type !== "track") continue;
     const title = normalize(entity.title);
     if (title.length >= 3 && q.includes(title)) {
       if (!best || title.length > normalize(best.title).length) best = entity;
@@ -124,9 +124,9 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
     );
     const status = any.rows[0]?.status;
     return {
-      answer: `K ${PREDICATE_LABEL[match.predicate] ?? match.predicate} u „${match.entityTitle}" zatím není schválený fakt v Sentinelu${
+      answer: `K ${PREDICATE_LABEL[match.predicate] ?? match.predicate} u „${match.entityTitle}" zatím nemáme doložený a schválený fakt${
         status ? ` (stav: ${status})` : ""
-      }. Bez schváleného důkazu nebudu odpovídat odhadem — schválení je na /sentinel.`,
+      }. Bez schváleného důkazu nebudu odpovídat odhadem — můžeš nám poslat zdroj přes formulář pro doplnění.`,
       sources: [],
       refused: true,
       verified: true,
@@ -135,6 +135,7 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
   }
 
   const facts = rows;
+  const version = facts[0].version;
   const resolveTitle = (targetId: string | null) =>
     targetId ? entities?.[targetId]?.title ?? targetId : null;
 
@@ -143,7 +144,7 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
     const artists = facts
       .map((f) => resolveTitle(f.target_id))
       .filter((title): title is string => Boolean(title));
-    const evidence = await listEvidence(pool, facts[0].fact_id);
+    const evidence = await listEvidence(pool, facts[0].fact_id, version);
     const sources = evidence.map((e) => ({
       id: e.content_hash.slice(0, 12),
       title: `${e.domain} · ${e.value_excerpt.slice(0, 60)}`,
@@ -161,7 +162,7 @@ export async function answerFromSentinel(question: string): Promise<AskResult | 
 
   const fact = facts[0];
   const value = fact.target_id ? entities?.[fact.target_id]?.title ?? fact.target_id : fact.value;
-  const evidence = await listEvidence(pool, fact.fact_id);
+  const evidence = await listEvidence(pool, fact.fact_id, version);
   const sources = evidence.map((e) => ({
     id: e.content_hash.slice(0, 12),
     title: `${e.domain} · ${e.value_excerpt.slice(0, 60)}`,

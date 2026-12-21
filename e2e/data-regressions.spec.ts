@@ -33,6 +33,18 @@ test.describe("Ověřené datové regrese z auditu", () => {
     await expect(main).toContainText(/Ektor · DJ Wich/);
   });
 
+  test("DONE je společné album Colea a Idey se 15 skladbami a přesným datem", async ({ page }) => {
+    await page.goto("/alba/done");
+    const main = page.locator("main").first();
+    await expect(main.locator('a[href="/raperi/idea"]').first()).toBeVisible();
+    const text = await main.innerText();
+    expect(text).toContain("15 skladeb");
+    expect(text).toContain("25. dubna 2025");
+    // zpětná vazba z profilu Idey
+    await page.goto("/raperi/idea");
+    await expect(page.locator('a[href="/alba/done"]').first()).toBeVisible();
+  });
+
   test("Tetris uvádí oba autory, 16 skladeb a 52 minut", async ({ page }) => {
     await page.goto("/alba/tetris");
     const main = page.locator("main").first();

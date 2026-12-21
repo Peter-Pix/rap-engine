@@ -280,7 +280,8 @@ def seed_interviews(cur) -> None:
             if not quote:
                 continue
             excerpt = quote[:400]
-            media_ref = f"{vid}#t={int(ts) if isinstance(ts, (int, float)) else 0}"
+            # Neznámý čas = žádný odkaz na čas; nikdy t=0 (falešná přesnost).
+            media_ref = f"{vid}#t={int(ts)}" if isinstance(ts, (int, float)) else vid
             obs = observation_for(cur, snapshot_id, excerpt, "claim-import", media_ref=media_ref)
             fact_id = f"fact_{cd.name}"
             about = (cr.get("about") or [])[:1]

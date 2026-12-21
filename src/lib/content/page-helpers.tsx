@@ -126,12 +126,15 @@ export function generatePageMetadata(
                    extraMeta.noindex === true ||
                    (entity as any).status === "draft";
 
-  // Neveřejné claimy nemají ani metadata.
+  // Neveřejné claimy nemají ani metadata. Vyřazené taky ne.
   if (entity.type === "claim") {
     const status = extraMeta.status;
     if (status === "deferred" || status === "draft" || status === "needs_review") {
       return null;
     }
+  }
+  if (extraMeta.status === "deprecated") {
+    return null;
   }
 
   // OG image — dynamický brandovaný obrázek (1200×630) přes /og route:
@@ -259,12 +262,15 @@ export async function EntityPage({
   if (!entity) notFound();
 
   // Neveřejné claimy (deferred / draft / needs_review) nesmí unikat přímou URL,
-  // metadaty ani odkazem. Zobrazovat smí jen approved.
+  // metadaty ani odkazem. Zobrazovat smí jen approved. Vyřazené nikdy.
+  const status = (entity.extraMeta as Record<string, unknown> | undefined)?.status;
   if (entity.type === "claim") {
-    const status = (entity.extraMeta as Record<string, unknown> | undefined)?.status;
     if (status === "deferred" || status === "draft" || status === "needs_review") {
       notFound();
     }
+  }
+  if (status === "deprecated") {
+    notFound();
   }
 
   const allEntities = readEntities();

@@ -16,11 +16,13 @@ const TYPE_ROUTE: Record<string, string> = {
   article: "clanky", interview: "rozhovory", claim: "tvrzeni", event: "akce",
 };
 
-type CacheEntity = { id: string; type: string; slug: string; title: string; content?: string };
+type CacheEntity = { id: string; type: string; slug: string; title: string; content?: string; extraMeta?: Record<string, unknown> };
 const cachePath = path.join(process.cwd(), ".content-cache", "entities.json");
 const entities = JSON.parse(readFileSync(cachePath, "utf8")) as Record<string, CacheEntity>;
 const samples = Object.keys(TYPE_ROUTE).map((type) => {
-  const candidates = Object.values(entities).filter((entity) => entity.type === type && entity.slug);
+  const candidates = Object.values(entities).filter(
+    (entity) => entity.type === type && entity.slug && entity.extraMeta?.status !== "deprecated",
+  );
   // Preferuj entitu s obsahem; test má poznat prázdný shell od skutečného detailu.
   return candidates.find((entity) => (entity.content ?? "").trim().length > 0) ?? candidates[0];
 }).filter(Boolean);

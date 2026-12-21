@@ -42,16 +42,29 @@ export async function POST(request: Request) {
       await client.query("ROLLBACK");
       return NextResponse.json({ ok: false, error: "Fakt neexistuje" }, { status: 404 });
     }
-    // Publikační pravidlo: approve vyžaduje aspoň jeden doložený důkaz.
+    // Publikační pravidlo: approve vyžaduje aspoň jeden PODPŮRNÝ důkaz
+    // (relation='supports') a žádný otevřený rozpor (contradicts).
     if (decision === "approve") {
       const { rows: evidence } = await client.query(
-        `SELECT count(*)::int AS n FROM sentinel.fact_evidence WHERE fact_id=$1 AND version=$2`,
+        `SELECT
+           count(*) FILTER (WHERE relation='supports')::int AS supports,
+           count(*) FILTER (WHERE relation='contradicts')::int AS contradicts
+         FROM sentinel.fact_evidence WHERE fact_id=$1 AND version=$2`,
         [factId, fact.version],
       );
-      if (Number(evidence[0].n) === 0) {
+      const supports = Number(evidence[0].supports);
+      const contradicts = Number(evidence[0].contradicts);
+      if (contradicts > 0) {
         await client.query("ROLLBACK");
         return NextResponse.json(
-          { ok: false, error: "approve vyžaduje aspoň jeden důkaz (fact_evidence) — nejdřív vyžádej důkaz" },
+          { ok: false, error: "approve zamítnuto — fakt má otevřený rozpor (contradicts evidence)" },
+          { status: 409 },
+        );
+      }
+      if (supports === 0) {
+        await client.query("ROLLBACK");
+        return NextResponse.json(
+          { ok: false, error: "approve vyžaduje aspoň jeden podpůrný důkaz (supports) — nejdřív vyžádej důkaz" },
           { status: 400 },
         );
       }

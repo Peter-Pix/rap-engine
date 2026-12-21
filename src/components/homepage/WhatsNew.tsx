@@ -11,7 +11,7 @@ const CHANGELOG = [
     date: "prosinec 2026",
     tag: "Rozhovory",
     title: "Přes 80 rozhovorů",
-    body: "Yzomandias, Ektor, Řezník, Bobby Blaze, Rytmus a další mluví o tom, jak to doopravdy mají. Ověřené závěry — kdo s kým nahrál, kdo komu dělá beaty, kdo odkud je.",
+    body: "Yzomandias, Ektor, Řezník, Bobby Blaze, Rytmus a další mluví o tom, jak to doopravdy mají. Tvrzení se zdrojem a časem — u výroků ověřujeme mluvčího.",
     href: "/rozhovory",
   },
   {
