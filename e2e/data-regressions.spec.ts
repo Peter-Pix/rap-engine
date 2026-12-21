@@ -45,6 +45,20 @@ test.describe("Ověřené datové regrese z auditu", () => {
     await expect(page.locator('a[href="/alba/done"]').first()).toBeVisible();
   });
 
+  test("PR3: souběžné případy mají doplněné interprety a vazby", async ({ page }) => {
+    // fifa-street: Robin Tent jako spoluautor
+    await page.goto("/alba/fifa-street");
+    await expect(page.locator('a[href="/raperi/robin-tent"]').first()).toBeVisible();
+    // roadtrip: Viktor Sheen
+    await page.goto("/alba/roadtrip");
+    await expect(page.locator('a[href="/raperi/viktor-sheen"]').first()).toBeVisible();
+    // painkillers: PTK + ROOFTOP ve tracklistu
+    await page.goto("/alba/painkillers");
+    await expect(page.locator('a[href="/raperi/ptk"]').first()).toBeVisible();
+    const text = await page.locator("main").first().innerText();
+    expect(text).toMatch(/ROOFTOP/i);
+  });
+
   test("Tetris uvádí oba autory, 16 skladeb a 52 minut", async ({ page }) => {
     await page.goto("/alba/tetris");
     const main = page.locator("main").first();
