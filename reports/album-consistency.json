@@ -1,9 +1,9 @@
 {
   "albums": 698,
   "summary": {
-    "errors": 265,
+    "errors": 169,
     "info": 542,
-    "albumsWithErrors": 265
+    "albumsWithErrors": 169
   },
   "issues": [
     {
@@ -21,32 +21,11 @@
       "publishedAt": "2016-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_0002",
-      "url": "/alba/0002",
-      "declared": [
-        8
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_0002",
       "url": "/alba/0002",
       "publishedAt": "2017-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_1000",
-      "url": "/alba/1000",
-      "declared": [
-        12,
-        20
-      ],
-      "actual": 20
     },
     {
       "severity": "info",
@@ -64,32 +43,11 @@
       "publishedAt": "2020-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_111",
-      "url": "/alba/111",
-      "declared": [
-        6,
-        10
-      ],
-      "actual": 6
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_111",
       "url": "/alba/111",
       "publishedAt": "2020-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_19",
-      "url": "/alba/19",
-      "declared": [
-        19
-      ],
-      "actual": 11
     },
     {
       "severity": "info",
@@ -157,33 +115,11 @@
       "publishedAt": "2026-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_311",
-      "url": "/alba/311",
-      "declared": [
-        9,
-        14
-      ],
-      "actual": 9
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_311",
       "url": "/alba/311",
       "publishedAt": "2021-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_33",
-      "url": "/alba/33",
-      "declared": [
-        11,
-        16
-      ],
-      "actual": 16
     },
     {
       "severity": "info",
@@ -230,16 +166,6 @@
       "album": "album_58-tape-vol-2",
       "url": "/alba/58-tape-vol-2",
       "publishedAt": "2021-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_7",
-      "url": "/alba/7",
-      "declared": [
-        8
-      ],
-      "actual": 14
     },
     {
       "severity": "info",
@@ -385,16 +311,6 @@
       "actual": 22
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_antarktida",
-      "url": "/alba/antarktida",
-      "declared": [
-        16
-      ],
-      "actual": 2
-    },
-    {
       "severity": "info",
       "kind": "incomplete-durations",
       "album": "album_antarktida",
@@ -408,16 +324,6 @@
       "album": "album_antarktida",
       "url": "/alba/antarktida",
       "publishedAt": "2025-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_antihero",
-      "url": "/alba/antihero",
-      "declared": [
-        1
-      ],
-      "actual": 11
     },
     {
       "severity": "info",
@@ -466,17 +372,6 @@
       "album": "album_atlantida",
       "url": "/alba/atlantida",
       "publishedAt": "2024-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_aura",
-      "url": "/alba/aura",
-      "declared": [
-        12,
-        17
-      ],
-      "actual": 17
     },
     {
       "severity": "info",
@@ -549,16 +444,6 @@
       "album": "album_backwoods-bred",
       "url": "/alba/backwoods-bred",
       "publishedAt": "2021-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_bad-vibe",
-      "url": "/alba/bad-vibe",
-      "declared": [
-        25
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -672,17 +557,6 @@
       "publishedAt": "2011-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_berserk",
-      "url": "/alba/berserk",
-      "declared": [
-        2,
-        12
-      ],
-      "actual": 2
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_berserk",
@@ -690,32 +564,11 @@
       "publishedAt": "2019-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_best-of",
-      "url": "/alba/best-of",
-      "declared": [
-        10,
-        19
-      ],
-      "actual": 10
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_best-of",
       "url": "/alba/best-of",
       "publishedAt": "2023-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_better-ways",
-      "url": "/alba/better-ways",
-      "declared": [
-        1
-      ],
-      "actual": 4
     },
     {
       "severity": "info",
@@ -763,16 +616,6 @@
       "publishedAt": "2011-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_bloom",
-      "url": "/alba/bloom",
-      "declared": [
-        15
-      ],
-      "actual": 13
-    },
-    {
       "severity": "info",
       "kind": "incomplete-durations",
       "album": "album_bloom",
@@ -793,7 +636,6 @@
       "album": "album_boomerang",
       "url": "/alba/boomerang",
       "declared": [
-        1,
         15
       ],
       "actual": 1
@@ -853,16 +695,6 @@
       "album": "album_bratan-2-0",
       "url": "/alba/bratan-2-0",
       "publishedAt": "2021-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_bratr",
-      "url": "/alba/bratr",
-      "declared": [
-        14
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -1091,32 +923,11 @@
       "publishedAt": "2022-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_citylights",
-      "url": "/alba/citylights",
-      "declared": [
-        1,
-        7
-      ],
-      "actual": 7
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_citylights",
       "url": "/alba/citylights",
       "publishedAt": "2024-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_cocktail-party",
-      "url": "/alba/cocktail-party",
-      "declared": [
-        12
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -1191,17 +1002,6 @@
       "publishedAt": "2011-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_crimson-stain",
-      "url": "/alba/crimson-stain",
-      "declared": [
-        11,
-        12
-      ],
-      "actual": 12
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_crimson-stain",
@@ -1224,17 +1024,6 @@
       "album": "album_d1",
       "url": "/alba/d1",
       "publishedAt": "2006-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_d2",
-      "url": "/alba/d2",
-      "declared": [
-        10,
-        20
-      ],
-      "actual": 20
     },
     {
       "severity": "info",
@@ -1403,8 +1192,7 @@
       "album": "album_demo",
       "url": "/alba/demo",
       "declared": [
-        10,
-        15
+        10
       ],
       "actual": 0
     },
@@ -1488,17 +1276,6 @@
       "publishedAt": "2018-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_diktator",
-      "url": "/alba/diktator",
-      "declared": [
-        7,
-        16
-      ],
-      "actual": 16
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_diktator",
@@ -1514,17 +1291,6 @@
         12
       ],
       "actual": 0
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_disturbia",
-      "url": "/alba/disturbia",
-      "declared": [
-        1,
-        10
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -1651,17 +1417,6 @@
       "publishedAt": "2022-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_dropbox",
-      "url": "/alba/dropbox",
-      "declared": [
-        1,
-        8
-      ],
-      "actual": 8
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_dropbox",
@@ -1684,31 +1439,11 @@
       "publishedAt": "2004-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_e-t",
-      "url": "/alba/e-t",
-      "declared": [
-        5
-      ],
-      "actual": 0
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_e-t",
       "url": "/alba/e-t",
       "publishedAt": "2021-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_ego-3",
-      "url": "/alba/ego-3",
-      "declared": [
-        16
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -1773,17 +1508,6 @@
       "publishedAt": "2010-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_etc",
-      "url": "/alba/etc",
-      "declared": [
-        14,
-        18
-      ],
-      "actual": 18
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_etc",
@@ -1816,17 +1540,6 @@
         17
       ],
       "actual": 0
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_fade-in",
-      "url": "/alba/fade-in",
-      "declared": [
-        12,
-        13
-      ],
-      "actual": 13
     },
     {
       "severity": "info",
@@ -1901,17 +1614,6 @@
       "publishedAt": "2017-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_fenomen",
-      "url": "/alba/fenomen",
-      "declared": [
-        11,
-        13
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_fenomen",
@@ -1941,16 +1643,6 @@
       "album": "album_figury",
       "url": "/alba/figury",
       "publishedAt": "2013-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_finding-myself",
-      "url": "/alba/finding-myself",
-      "declared": [
-        1
-      ],
-      "actual": 4
     },
     {
       "severity": "info",
@@ -2021,17 +1713,6 @@
       "publishedAt": "2023-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_fts",
-      "url": "/alba/fts",
-      "declared": [
-        4,
-        10
-      ],
-      "actual": 10
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_fts",
@@ -2044,17 +1725,6 @@
       "album": "album_g-a-s-r",
       "url": "/alba/g-a-s-r",
       "publishedAt": "2022-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_g-o-a-t",
-      "url": "/alba/g-o-a-t",
-      "declared": [
-        11,
-        16
-      ],
-      "actual": 11
     },
     {
       "severity": "info",
@@ -2116,17 +1786,6 @@
       "publishedAt": "2023-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_golden-hour",
-      "url": "/alba/golden-hour",
-      "declared": [
-        11,
-        18
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_golden-hour",
@@ -2183,17 +1842,6 @@
       "album": "album_goldkiid",
       "url": "/alba/goldkiid",
       "publishedAt": "2025-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_goodfellas",
-      "url": "/alba/goodfellas",
-      "declared": [
-        9,
-        12
-      ],
-      "actual": 9
     },
     {
       "severity": "info",
@@ -2311,33 +1959,11 @@
       "publishedAt": "2012-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_high-life",
-      "url": "/alba/high-life",
-      "declared": [
-        10,
-        11
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_high-life",
       "url": "/alba/high-life",
       "publishedAt": "2026-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_highs-lows",
-      "url": "/alba/highs-lows",
-      "declared": [
-        1,
-        6
-      ],
-      "actual": 6
     },
     {
       "severity": "info",
@@ -2423,31 +2049,11 @@
       "publishedAt": "2025-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_husky",
-      "url": "/alba/husky",
-      "declared": [
-        1
-      ],
-      "actual": 17
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_husky",
       "url": "/alba/husky",
       "publishedAt": "2018-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_hype",
-      "url": "/alba/hype",
-      "declared": [
-        2
-      ],
-      "actual": 15
     },
     {
       "severity": "info",
@@ -2846,31 +2452,11 @@
       "publishedAt": "2025-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_knockout",
-      "url": "/alba/knockout",
-      "declared": [
-        1
-      ],
-      "actual": 12
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_knockout",
       "url": "/alba/knockout",
       "publishedAt": "2010-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_koke-koke",
-      "url": "/alba/koke-koke",
-      "declared": [
-        1
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -2892,16 +2478,6 @@
       "album": "album_kontakt",
       "url": "/alba/kontakt",
       "publishedAt": "2019-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_kontaktu",
-      "url": "/alba/kontaktu",
-      "declared": [
-        1
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -3030,7 +2606,6 @@
       "album": "album_la-farandula",
       "url": "/alba/la-farandula",
       "declared": [
-        1,
         15
       ],
       "actual": 0
@@ -3066,16 +2641,6 @@
       "album": "album_label-ty-nikdy",
       "url": "/alba/label-ty-nikdy",
       "publishedAt": "2011-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_laska",
-      "url": "/alba/laska",
-      "declared": [
-        1
-      ],
-      "actual": 3
     },
     {
       "severity": "info",
@@ -3187,17 +2752,6 @@
       "publishedAt": "2016-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_lonely",
-      "url": "/alba/lonely",
-      "declared": [
-        1,
-        8
-      ],
-      "actual": 8
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_lonely",
@@ -3287,31 +2841,11 @@
       "publishedAt": "2025-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_man-of-the-century",
-      "url": "/alba/man-of-the-century",
-      "declared": [
-        13
-      ],
-      "actual": 3
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_man-of-the-century",
       "url": "/alba/man-of-the-century",
       "publishedAt": "2023-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_mana",
-      "url": "/alba/mana",
-      "declared": [
-        5
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -3404,7 +2938,7 @@
       "url": "/alba/medusa",
       "declared": [
         6,
-        10
+        7
       ],
       "actual": 7
     },
@@ -3456,16 +2990,6 @@
       "album": "album_melanz",
       "url": "/alba/melanz",
       "publishedAt": "2020-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_melodrama",
-      "url": "/alba/melodrama",
-      "declared": [
-        11
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -3520,17 +3044,6 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_minimal",
-      "url": "/alba/minimal",
-      "declared": [
-        1,
-        11
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_minimal",
@@ -3553,17 +3066,6 @@
       "album": "album_mladej-hladovej-ii",
       "url": "/alba/mladej-hladovej-ii",
       "publishedAt": "2022-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_moby-dick",
-      "url": "/alba/moby-dick",
-      "declared": [
-        1,
-        16
-      ],
-      "actual": 16
     },
     {
       "severity": "info",
@@ -3617,17 +3119,6 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_multi",
-      "url": "/alba/multi",
-      "declared": [
-        12,
-        14
-      ],
-      "actual": 14
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_multi",
@@ -3640,17 +3131,6 @@
       "album": "album_mumie-deluxe",
       "url": "/alba/mumie-deluxe",
       "publishedAt": "2022-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_music-therapy",
-      "url": "/alba/music-therapy",
-      "declared": [
-        9,
-        14
-      ],
-      "actual": 9
     },
     {
       "severity": "info",
@@ -3692,17 +3172,6 @@
         12
       ],
       "actual": 0
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_nadzemi",
-      "url": "/alba/nadzemi",
-      "declared": [
-        1,
-        8
-      ],
-      "actual": 8
     },
     {
       "severity": "info",
@@ -3805,8 +3274,7 @@
       "album": "album_nibiru",
       "url": "/alba/nibiru",
       "declared": [
-        11,
-        18
+        11
       ],
       "actual": 8
     },
@@ -3857,17 +3325,6 @@
       "publishedAt": "2017-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_no-album",
-      "url": "/alba/no-album",
-      "declared": [
-        5,
-        7
-      ],
-      "actual": 7
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_no-album",
@@ -3899,17 +3356,6 @@
       "publishedAt": "2014-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_no-words-needed",
-      "url": "/alba/no-words-needed",
-      "declared": [
-        11,
-        17
-      ],
-      "actual": 17
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_no-words-needed",
@@ -3936,17 +3382,6 @@
       "album": "album_noise-at-a-funeral",
       "url": "/alba/noise-at-a-funeral",
       "publishedAt": "2022-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_nonstop",
-      "url": "/alba/nonstop",
-      "declared": [
-        13,
-        16
-      ],
-      "actual": 13
     },
     {
       "severity": "info",
@@ -4005,16 +3440,6 @@
       "publishedAt": "2017-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_ocean",
-      "url": "/alba/ocean",
-      "declared": [
-        12
-      ],
-      "actual": 17
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_ocean",
@@ -4037,32 +3462,11 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_off-season",
-      "url": "/alba/off-season",
-      "declared": [
-        5,
-        6
-      ],
-      "actual": 6
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_off-season",
       "url": "/alba/off-season",
       "publishedAt": "2018-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_office",
-      "url": "/alba/office",
-      "declared": [
-        1
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -4080,33 +3484,11 @@
       "publishedAt": "2016-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_ok",
-      "url": "/alba/ok",
-      "declared": [
-        11,
-        12
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_ok",
       "url": "/alba/ok",
       "publishedAt": "2020-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_oneway",
-      "url": "/alba/oneway",
-      "declared": [
-        6,
-        15
-      ],
-      "actual": 15
     },
     {
       "severity": "info",
@@ -4121,17 +3503,6 @@
       "album": "album_opici-kral-vraci-uder",
       "url": "/alba/opici-kral-vraci-uder",
       "publishedAt": "2014-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_opus-magnum",
-      "url": "/alba/opus-magnum",
-      "declared": [
-        1,
-        13
-      ],
-      "actual": 13
     },
     {
       "severity": "info",
@@ -4166,17 +3537,6 @@
       "publishedAt": "2021-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_origines",
-      "url": "/alba/origines",
-      "declared": [
-        12,
-        14
-      ],
-      "actual": 14
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_origines",
@@ -4208,16 +3568,6 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_panoptikum",
-      "url": "/alba/panoptikum",
-      "declared": [
-        7
-      ],
-      "actual": 14
-    },
-    {
       "severity": "info",
       "kind": "incomplete-durations",
       "album": "album_panoptikum",
@@ -4231,16 +3581,6 @@
       "album": "album_panoptikum",
       "url": "/alba/panoptikum",
       "publishedAt": "2010-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_panorama",
-      "url": "/alba/panorama",
-      "declared": [
-        10
-      ],
-      "actual": 14
     },
     {
       "severity": "info",
@@ -4269,16 +3609,6 @@
       "album": "album_pet-ruzi",
       "url": "/alba/pet-ruzi",
       "publishedAt": "2019-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_phases",
-      "url": "/alba/phases",
-      "declared": [
-        12
-      ],
-      "actual": 5
     },
     {
       "severity": "info",
@@ -4501,17 +3831,6 @@
       "publishedAt": "2021-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_progress",
-      "url": "/alba/progress",
-      "declared": [
-        11,
-        19
-      ],
-      "actual": 19
-    },
-    {
       "severity": "info",
       "kind": "incomplete-durations",
       "album": "album_progress",
@@ -4584,7 +3903,6 @@
       "album": "album_puls",
       "url": "/alba/puls",
       "declared": [
-        10,
         12
       ],
       "actual": 0
@@ -4610,16 +3928,6 @@
       "album": "album_puvod-umeni",
       "url": "/alba/puvod-umeni",
       "publishedAt": "2005-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_r-ot",
-      "url": "/alba/r-ot",
-      "declared": [
-        1
-      ],
-      "actual": 11
     },
     {
       "severity": "info",
@@ -4695,16 +4003,6 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_rapstar",
-      "url": "/alba/rapstar",
-      "declared": [
-        22
-      ],
-      "actual": 15
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_rapstar",
@@ -4756,32 +4054,11 @@
       "publishedAt": "2021-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_red-card",
-      "url": "/alba/red-card",
-      "declared": [
-        1
-      ],
-      "actual": 20
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_red-card",
       "url": "/alba/red-card",
       "publishedAt": "2017-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_reflex",
-      "url": "/alba/reflex",
-      "declared": [
-        10,
-        12
-      ],
-      "actual": 12
     },
     {
       "severity": "info",
@@ -4829,32 +4106,11 @@
       "publishedAt": "2020-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_rev",
-      "url": "/alba/rev",
-      "declared": [
-        11,
-        14
-      ],
-      "actual": 11
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_rev",
       "url": "/alba/rev",
       "publishedAt": "2024-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_rnb",
-      "url": "/alba/rnb",
-      "declared": [
-        7
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -4887,16 +4143,6 @@
       "album": "album_roadtrip",
       "url": "/alba/roadtrip",
       "publishedAt": "2023-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_roaming",
-      "url": "/alba/roaming",
-      "declared": [
-        13
-      ],
-      "actual": 20
     },
     {
       "severity": "error",
@@ -4947,17 +4193,6 @@
       "album": "album_rok-psa",
       "url": "/alba/rok-psa",
       "publishedAt": "2008-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_romeo",
-      "url": "/alba/romeo",
-      "declared": [
-        1,
-        12
-      ],
-      "actual": 12
     },
     {
       "severity": "info",
@@ -5049,17 +4284,6 @@
       "publishedAt": "2018-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_see-you-in-the-morning",
-      "url": "/alba/see-you-in-the-morning",
-      "declared": [
-        10,
-        11
-      ],
-      "actual": 10
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_see-you-in-the-morning",
@@ -5081,16 +4305,6 @@
       "publishedAt": "2022-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_short-stories",
-      "url": "/alba/short-stories",
-      "declared": [
-        8
-      ],
-      "actual": 4
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_short-stories",
@@ -5098,32 +4312,11 @@
       "publishedAt": "2016-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_short-stories-2",
-      "url": "/alba/short-stories-2",
-      "declared": [
-        8
-      ],
-      "actual": 4
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_short-stories-2",
       "url": "/alba/short-stories-2",
       "publishedAt": "2017-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_showtime",
-      "url": "/alba/showtime",
-      "declared": [
-        16,
-        19
-      ],
-      "actual": 19
     },
     {
       "severity": "info",
@@ -5150,32 +4343,11 @@
       "publishedAt": "2008-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_sick",
-      "url": "/alba/sick",
-      "declared": [
-        10
-      ],
-      "actual": 0
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_sick",
       "url": "/alba/sick",
       "publishedAt": "2015-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_sila",
-      "url": "/alba/sila",
-      "declared": [
-        11,
-        16
-      ],
-      "actual": 16
     },
     {
       "severity": "info",
@@ -5229,27 +4401,6 @@
         22
       ],
       "actual": 0
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_sos",
-      "url": "/alba/sos",
-      "declared": [
-        23
-      ],
-      "actual": 1
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_soundtrack",
-      "url": "/alba/soundtrack",
-      "declared": [
-        12,
-        21
-      ],
-      "actual": 21
     },
     {
       "severity": "info",
@@ -5347,17 +4498,6 @@
       "album": "album_stejny-misto-novy-boty",
       "url": "/alba/stejny-misto-novy-boty",
       "publishedAt": "2025-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_stereo",
-      "url": "/alba/stereo",
-      "declared": [
-        11,
-        16
-      ],
-      "actual": 16
     },
     {
       "severity": "info",
@@ -5487,32 +4627,11 @@
       "publishedAt": "2024-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_sunbeam-ep",
-      "url": "/alba/sunbeam-ep",
-      "declared": [
-        6
-      ],
-      "actual": 0
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_sunbeam-ep",
       "url": "/alba/sunbeam-ep",
       "publishedAt": "2024-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_supernova",
-      "url": "/alba/supernova",
-      "declared": [
-        1,
-        10
-      ],
-      "actual": 10
     },
     {
       "severity": "info",
@@ -5546,16 +4665,6 @@
       "publishedAt": "2022-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_svet-je-nas",
-      "url": "/alba/svet-je-nas",
-      "declared": [
-        20
-      ],
-      "actual": 0
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_svet-je-nas",
@@ -5575,8 +4684,7 @@
       "album": "album_swag",
       "url": "/alba/swag",
       "declared": [
-        6,
-        21
+        6
       ],
       "actual": 0
     },
@@ -5619,16 +4727,6 @@
       "publishedAt": "2025-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_talkshow",
-      "url": "/alba/talkshow",
-      "declared": [
-        10
-      ],
-      "actual": 2
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_talkshow",
@@ -5658,17 +4756,6 @@
       "album": "album_tazni-ptaci",
       "url": "/alba/tazni-ptaci",
       "publishedAt": "2025-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_tempo",
-      "url": "/alba/tempo",
-      "declared": [
-        5,
-        12
-      ],
-      "actual": 12
     },
     {
       "severity": "info",
@@ -5772,17 +4859,6 @@
       "publishedAt": "2008-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_the-prodigal-son",
-      "url": "/alba/the-prodigal-son",
-      "declared": [
-        11,
-        14
-      ],
-      "actual": 14
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_the-prodigal-son",
@@ -5790,33 +4866,11 @@
       "publishedAt": "2021-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_the-text",
-      "url": "/alba/the-text",
-      "declared": [
-        10,
-        12
-      ],
-      "actual": 12
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_the-text",
       "url": "/alba/the-text",
       "publishedAt": "2006-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_through-these-eyes",
-      "url": "/alba/through-these-eyes",
-      "declared": [
-        12,
-        13
-      ],
-      "actual": 13
     },
     {
       "severity": "info",
@@ -5841,17 +4895,6 @@
       "album": "album_thug-love-sofia",
       "url": "/alba/thug-love-sofia",
       "publishedAt": "2020-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_till-i-die",
-      "url": "/alba/till-i-die",
-      "declared": [
-        1,
-        6
-      ],
-      "actual": 6
     },
     {
       "severity": "info",
@@ -5909,16 +4952,6 @@
       "publishedAt": "2023-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_top",
-      "url": "/alba/top",
-      "declared": [
-        11
-      ],
-      "actual": 0
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_top",
@@ -5955,16 +4988,6 @@
       "album": "album_topstvi",
       "url": "/alba/topstvi",
       "publishedAt": "2011-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_toxic-funk",
-      "url": "/alba/toxic-funk",
-      "declared": [
-        4
-      ],
-      "actual": 0
     },
     {
       "severity": "info",
@@ -6238,17 +5261,6 @@
       "publishedAt": "2026-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_voila",
-      "url": "/alba/voila",
-      "declared": [
-        1,
-        10
-      ],
-      "actual": 10
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_voila",
@@ -6291,17 +5303,6 @@
       "publishedAt": "2020-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_weekend-ep",
-      "url": "/alba/weekend-ep",
-      "declared": [
-        4,
-        8
-      ],
-      "actual": 8
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_weekend-ep",
@@ -6309,33 +5310,11 @@
       "publishedAt": "2012-01-01"
     },
     {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_well-done",
-      "url": "/alba/well-done",
-      "declared": [
-        9,
-        15
-      ],
-      "actual": 9
-    },
-    {
       "severity": "info",
       "kind": "year-only-date",
       "album": "album_well-done",
       "url": "/alba/well-done",
       "publishedAt": "2025-01-01"
-    },
-    {
-      "severity": "error",
-      "kind": "declared-track-count-mismatch",
-      "album": "album_what-s-my-name",
-      "url": "/alba/what-s-my-name",
-      "declared": [
-        6,
-        13
-      ],
-      "actual": 13
     },
     {
       "severity": "info",

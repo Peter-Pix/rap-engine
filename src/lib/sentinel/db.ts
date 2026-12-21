@@ -153,3 +153,10 @@ export async function listCases(pool: Pool): Promise<CaseRow[]> {
   );
   return rows;
 }
+
+export async function listClientErrors(pool: Pool): Promise<Array<{ ts: string; page: string | null; message: string; digest: string | null }>> {
+  const { rows } = await pool.query(
+    `SELECT ts, page, message, digest FROM sentinel.client_error ORDER BY ts DESC LIMIT 10`,
+  );
+  return rows;
+}

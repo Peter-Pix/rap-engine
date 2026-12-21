@@ -18,6 +18,19 @@ export default function Error({
       digest: error.digest ?? "",
       stack: error.stack?.slice(0, 500) ?? "",
     });
+    // Sběr do Sentinelu (client_error) — GA4 parametry nedrží, takže přesnou
+    // zprávu ukládáme sami. Fire-and-forget, nikdy nesmí shodit stránku.
+    fetch("/api/errors", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        page: window.location.pathname,
+        message: error.message,
+        digest: error.digest ?? "",
+        stack: error.stack?.slice(0, 5000) ?? "",
+      }),
+      keepalive: true,
+    }).catch(() => {});
     console.error("[Error boundary]", error);
   }, [error]);
 

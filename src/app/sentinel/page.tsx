@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { requireAuth, SENTINEL_NOINDEX } from "@/lib/sentinel/auth";
-import { getPool, getCounts, listFacts, listCases } from "@/lib/sentinel/db";
+import { getPool, getCounts, listFacts, listCases, listClientErrors } from "@/lib/sentinel/db";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sentinel — Data Integrity Center", ...SENTINEL_NOINDEX };
@@ -9,10 +9,11 @@ export const metadata: Metadata = { title: "Sentinel — Data Integrity Center",
 export default async function SentinelDashboard() {
   await requireAuth();
   const pool = getPool();
-  const [counts, facts, cases] = await Promise.all([
+  const [counts, facts, cases, clientErrors] = await Promise.all([
     getCounts(pool),
     listFacts(pool),
     listCases(pool),
+    listClientErrors(pool),
   ]);
 
   return (
@@ -67,6 +68,23 @@ export default async function SentinelDashboard() {
                 <div className="text-xs text-white/45">{c.dependents.length} závislých faktů</div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="mb-3 text-sm font-semibold">Poslední client-side chyby</h2>
+          <div className="space-y-2">
+            {clientErrors.map((e) => (
+              <div key={e.ts + e.message} className="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-2.5 text-sm">
+                <div className="flex items-center justify-between gap-3 text-xs text-white/45">
+                  <span>{e.page ?? "—"}</span>
+                  <span>{new Date(e.ts).toLocaleString("cs-CZ")}</span>
+                </div>
+                <div className="mt-1 text-white/80">{e.message}</div>
+                {e.digest && <div className="text-xs text-white/40">digest: {e.digest}</div>}
+              </div>
+            ))}
+            {clientErrors.length === 0 && <p className="text-sm text-white/40">Žádné zaznamenané chyby.</p>}
           </div>
         </section>
 

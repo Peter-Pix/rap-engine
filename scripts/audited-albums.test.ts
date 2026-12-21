@@ -94,4 +94,15 @@ describe("audited albums — trvalá datová smlouva", () => {
     }
     assert.deepEqual(failures, []);
   });
+
+  it("žádná entita nemá image na neexistujícím /images/alba/ (správný je /images/albums/)", () => {
+    const failures: string[] = [];
+    for (const [id, entity] of Object.entries(entities)) {
+      const image = (entity as { image?: string }).image;
+      if (typeof image === "string" && image.startsWith("/images/alba/")) {
+        failures.push(`${id}: ${image}`);
+      }
+    }
+    assert.deepEqual(failures, []);
+  });
 });
