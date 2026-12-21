@@ -1,436 +1,381 @@
 {
   "mode": "apply",
   "albums": 21,
-  "applied_credits": 12,
-  "new_producers": [],
+  "applied_credits": 49,
+  "new_producers": [
+    "producer_annson",
+    "producer_bondyfan",
+    "producer_choppin",
+    "producer_cooari",
+    "producer_dap",
+    "producer_day-six",
+    "producer_deryck",
+    "producer_doc-kevy",
+    "producer_dolin",
+    "producer_downtown",
+    "producer_jakub-lenz",
+    "producer_jl",
+    "producer_jozef-engerer",
+    "producer_kill",
+    "producer_miku",
+    "producer_miliard",
+    "producer_mons-berry",
+    "producer_mylk",
+    "producer_paris-mond",
+    "producer_peaty-f",
+    "producer_pilate",
+    "producer_sean-brown",
+    "producer_season",
+    "producer_til-december",
+    "producer_tony-fadd",
+    "producer_vi3e-music",
+    "producer_vibe-chief",
+    "producer_whizzer-dee"
+  ],
   "applied": [
     {
-      "track": "track_maniak-sputnik",
+      "track": "track_maniak-my-meno",
+      "album": "album_ak-47",
+      "producer": "Vibe Chief",
+      "producer_id": "producer_vibe-chief",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-ach-ano-iii",
+      "album": "album_ak-47",
+      "producer": "Dap",
+      "producer_id": "producer_dap",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-lll",
+      "album": "album_ak-47",
+      "producer": "Dap",
+      "producer_id": "producer_dap",
+      "role": "Producer"
+    },
+    {
+      "track": "track_robin-zoot-ja",
+      "album": "album_cocktail-party",
+      "producer": "Vi3e Music",
+      "producer_id": "producer_vi3e-music",
+      "role": "Producer"
+    },
+    {
+      "track": "track_robin-zoot-boulevard",
+      "album": "album_cocktail-party",
+      "producer": "Bondyfan",
+      "producer_id": "producer_bondyfan",
+      "role": "Producer"
+    },
+    {
+      "track": "track_robin-zoot-polo",
+      "album": "album_cocktail-party",
+      "producer": "Bondyfan",
+      "producer_id": "producer_bondyfan",
+      "role": "Producer"
+    },
+    {
+      "track": "track_robin-zoot-vafle",
+      "album": "album_cocktail-party",
+      "producer": "Bondyfan",
+      "producer_id": "producer_bondyfan",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-leep",
       "album": "album_husky",
-      "producer": "Reseted Hoe",
-      "producer_id": "artist_resetedh",
+      "producer": "Annson",
+      "producer_id": "producer_annson",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-hranice",
-      "album": "album_original",
-      "producer": "DJ Wich",
-      "producer_id": "artist_dj-wich",
+      "track": "track_maniak-wow",
+      "album": "album_husky",
+      "producer": "Day Six",
+      "producer_id": "producer_day-six",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-gram-pod-nosem",
+      "track": "track_maniak-luxus-a-spina",
+      "album": "album_husky",
+      "producer": "Day Six",
+      "producer_id": "producer_day-six",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-wow",
+      "album": "album_husky",
+      "producer": "Kill",
+      "producer_id": "producer_kill",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-luxus-a-spina",
+      "album": "album_husky",
+      "producer": "Kill",
+      "producer_id": "producer_kill",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-husky",
+      "album": "album_husky",
+      "producer": "Season",
+      "producer_id": "producer_season",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-porad",
+      "album": "album_husky",
+      "producer": "Season",
+      "producer_id": "producer_season",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-zitramon",
+      "album": "album_husky",
+      "producer": "Season",
+      "producer_id": "producer_season",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-pickle-rick",
+      "album": "album_husky",
+      "producer": "Season",
+      "producer_id": "producer_season",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-dspt",
+      "album": "album_husky",
+      "producer": "Season",
+      "producer_id": "producer_season",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-pro-deti",
+      "album": "album_husky",
+      "producer": "Vibe Chief",
+      "producer_id": "producer_vibe-chief",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-uspech",
+      "album": "album_ocean",
+      "producer": "Paris Mond",
+      "producer_id": "producer_paris-mond",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-space-jam",
+      "album": "album_ocean",
+      "producer": "Whizzer Dee",
+      "producer_id": "producer_whizzer-dee",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-smaragd",
+      "album": "album_ocean",
+      "producer": "Peaty F.",
+      "producer_id": "producer_peaty-f",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-ponorka",
+      "album": "album_ocean",
+      "producer": "Paris Mond",
+      "producer_id": "producer_paris-mond",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-voda-a-vzduch",
+      "album": "album_ocean",
+      "producer": "Mylk",
+      "producer_id": "producer_mylk",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-voda-a-vzduch",
+      "album": "album_ocean",
+      "producer": "Pilate",
+      "producer_id": "producer_pilate",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-story",
+      "album": "album_ocean",
+      "producer": "Dolin",
+      "producer_id": "producer_dolin",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-paegas",
+      "album": "album_ocean",
+      "producer": "Doc Kevy",
+      "producer_id": "producer_doc-kevy",
+      "role": "Producer"
+    },
+    {
+      "track": "track_hasan-kontinent-2",
+      "album": "album_ocean",
+      "producer": "Dolin",
+      "producer_id": "producer_dolin",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-furt-muze-bejt-hur",
+      "album": "album_ofiko-mixtape",
+      "producer": "Choppin",
+      "producer_id": "producer_choppin",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-nacositu",
+      "album": "album_ofiko-mixtape",
+      "producer": "Choppin",
+      "producer_id": "producer_choppin",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-intrikar",
+      "album": "album_ofiko-mixtape",
+      "producer": "Choppin",
+      "producer_id": "producer_choppin",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-nekdy",
+      "album": "album_ofiko-mixtape",
+      "producer": "Jakub Lenz",
+      "producer_id": "producer_jakub-lenz",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-novej-den",
+      "album": "album_ofiko-mixtape",
+      "producer": "Jozef Engerer",
+      "producer_id": "producer_jozef-engerer",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-najednou",
+      "album": "album_ofiko-mixtape",
+      "producer": "Miliard",
+      "producer_id": "producer_miliard",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-tvoje-mama",
+      "album": "album_ofiko-mixtape",
+      "producer": "Miliard",
+      "producer_id": "producer_miliard",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-poviem-ano",
+      "album": "album_ofiko-mixtape",
+      "producer": "Mons Berry",
+      "producer_id": "producer_mons-berry",
+      "role": "Producer"
+    },
+    {
+      "track": "track_ektor-original",
       "album": "album_original",
-      "producer": "Abe",
-      "producer_id": "producer_abe",
+      "producer": "JL",
+      "producer_id": "producer_jl",
       "role": "Producer"
     },
     {
       "track": "track_ektor-deal-shora",
       "album": "album_original",
-      "producer": "Kyle Junior",
-      "producer_id": "artist_kyle-junior",
+      "producer": "Daysix",
+      "producer_id": "producer_day-six",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-do-peti-2",
+      "track": "track_ektor-ulice",
       "album": "album_original",
-      "producer": "Huclberry",
-      "producer_id": "artist_huclberry",
+      "producer": "Sean Brown",
+      "producer_id": "producer_sean-brown",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-do-peti-2",
+      "track": "track_ektor-ulice",
       "album": "album_original",
-      "producer": "Vae Cortez",
-      "producer_id": "artist_vae-cortez",
+      "producer": "Til December",
+      "producer_id": "producer_til-december",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-2-1",
+      "track": "track_ektor-ted-tady-2",
       "album": "album_original",
-      "producer": "Special Beatz",
-      "producer_id": "artist_special-beatz",
+      "producer": "Daysix",
+      "producer_id": "producer_day-six",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-sedm-cifer",
-      "album": "album_original",
-      "producer": "Huclberry",
-      "producer_id": "artist_huclberry",
-      "role": "Producer"
-    },
-    {
-      "track": "track_ektor-stat-hrde",
-      "album": "album_original",
-      "producer": "Special Beatz",
-      "producer_id": "artist_special-beatz",
-      "role": "Producer"
-    },
-    {
-      "track": "track_ektor-ja-ne-deluxe",
+      "track": "track_ektor-to-je-klic-deluxe",
       "album": "album_original-deluxe",
-      "producer": "Abe",
-      "producer_id": "producer_abe",
+      "producer": "Daysix",
+      "producer_id": "producer_day-six",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-dalsi-kamen-deluxe",
+      "track": "track_ektor-dan-deluxe",
       "album": "album_original-deluxe",
-      "producer": "Special Beatz",
-      "producer_id": "artist_special-beatz",
+      "producer": "JL",
+      "producer_id": "producer_jl",
       "role": "Producer"
     },
     {
-      "track": "track_ektor-emoce-na-emoce-deluxe",
+      "track": "track_ektor-dan-deluxe",
       "album": "album_original-deluxe",
-      "producer": "Special Beatz",
-      "producer_id": "artist_special-beatz",
+      "producer": "Miku",
+      "producer_id": "producer_miku",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-ach-ano",
+      "album": "album_rawbir",
+      "producer": "Downtown",
+      "producer_id": "producer_downtown",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-ovecky",
+      "album": "album_rawbir",
+      "producer": "Downtown",
+      "producer_id": "producer_downtown",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-nerdman-4",
+      "album": "album_rawbir",
+      "producer": "Tony Fadd",
+      "producer_id": "producer_tony-fadd",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-nazor",
+      "album": "album_rawbir",
+      "producer": "Tony Fadd",
+      "producer_id": "producer_tony-fadd",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-strom",
+      "album": "album_rawbir",
+      "producer": "Cooari",
+      "producer_id": "producer_cooari",
+      "role": "Producer"
+    },
+    {
+      "track": "track_maniak-ach-ne",
+      "album": "album_rawbir",
+      "producer": "Cooari",
+      "producer_id": "producer_cooari",
       "role": "Producer"
     }
   ],
-  "skipped": [
-    {
-      "album": "album_ak-47",
-      "reason": "producent 'Vibe Chief' není v DB",
-      "name": "Vibe Chief",
-      "discogs_id": 4876476
-    },
-    {
-      "album": "album_ak-47",
-      "reason": "producent 'Dap' není v DB",
-      "name": "Dap",
-      "discogs_id": 4876475
-    },
-    {
-      "album": "album_ak-47",
-      "reason": "producent 'Dap' není v DB",
-      "name": "Dap",
-      "discogs_id": 4876475
-    },
-    {
-      "album": "album_cocktail-party",
-      "reason": "producent 'Vi3e Music' není v DB",
-      "name": "Vi3e Music",
-      "discogs_id": 4803728
-    },
-    {
-      "album": "album_cocktail-party",
-      "reason": "producent 'Bondyfan' není v DB",
-      "name": "Bondyfan",
-      "discogs_id": 4820112
-    },
-    {
-      "album": "album_cocktail-party",
-      "reason": "producent 'Bondyfan' není v DB",
-      "name": "Bondyfan",
-      "discogs_id": 4820112
-    },
-    {
-      "album": "album_cocktail-party",
-      "reason": "producent 'Bondyfan' není v DB",
-      "name": "Bondyfan",
-      "discogs_id": 4820112
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Annson' není v DB",
-      "name": "Annson",
-      "discogs_id": 6534756
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Day Six' není v DB",
-      "name": "Day Six",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Day Six' není v DB",
-      "name": "Day Six",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Kill' není v DB",
-      "name": "Kill",
-      "discogs_id": 6221958
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Kill' není v DB",
-      "name": "Kill",
-      "discogs_id": 6221958
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Season' není v DB",
-      "name": "Season",
-      "discogs_id": 5148011
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Season' není v DB",
-      "name": "Season",
-      "discogs_id": 5148011
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Season' není v DB",
-      "name": "Season",
-      "discogs_id": 5148011
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Season' není v DB",
-      "name": "Season",
-      "discogs_id": 5148011
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Season' není v DB",
-      "name": "Season",
-      "discogs_id": 5148011
-    },
-    {
-      "album": "album_husky",
-      "reason": "producent 'Vibe Chief' není v DB",
-      "name": "Vibe Chief",
-      "discogs_id": 4876476
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Paris Mond' není v DB",
-      "name": "Paris Mond",
-      "discogs_id": 5122144
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Whizzer Dee' není v DB",
-      "name": "Whizzer Dee",
-      "discogs_id": 4849614
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Peaty F.' není v DB",
-      "name": "Peaty F.",
-      "discogs_id": 4849615
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Paris Mond' není v DB",
-      "name": "Paris Mond",
-      "discogs_id": 5122144
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Mylk' není v DB",
-      "name": "Mylk",
-      "discogs_id": 5122142
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Pilate' není v DB",
-      "name": "Pilate",
-      "discogs_id": 5091016
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Dolin' není v DB",
-      "name": "Dolin",
-      "discogs_id": 3904977
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Doc Kevy' není v DB",
-      "name": "Doc Kevy",
-      "discogs_id": 5122143
-    },
-    {
-      "album": "album_ocean",
-      "reason": "producent 'Dolin' není v DB",
-      "name": "Dolin",
-      "discogs_id": 3904977
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Choppin' není v DB",
-      "name": "Choppin",
-      "discogs_id": 5128198
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Choppin' není v DB",
-      "name": "Choppin",
-      "discogs_id": 5128198
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Choppin' není v DB",
-      "name": "Choppin",
-      "discogs_id": 5128198
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Jakub Lenz' není v DB",
-      "name": "Jakub Lenz",
-      "discogs_id": 3566091
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Jozef Engerer' není v DB",
-      "name": "Jozef Engerer",
-      "discogs_id": 733942
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Miliard' není v DB",
-      "name": "Miliard",
-      "discogs_id": 5128199
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Miliard' není v DB",
-      "name": "Miliard",
-      "discogs_id": 5128199
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "reason": "producent 'Mons Berry' není v DB",
-      "name": "Mons Berry",
-      "discogs_id": 5091512
-    },
-    {
-      "album": "album_original",
-      "reason": "producent 'JL' není v DB",
-      "name": "JL",
-      "discogs_id": 4830370
-    },
-    {
-      "album": "album_original",
-      "reason": "producent 'Daysix' není v DB",
-      "name": "Daysix",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_original",
-      "reason": "producent 'Sean Brown' není v DB",
-      "name": "Sean Brown",
-      "discogs_id": 3295612
-    },
-    {
-      "album": "album_original",
-      "reason": "producent 'Til December' není v DB",
-      "name": "Til December",
-      "discogs_id": 8939539
-    },
-    {
-      "album": "album_original",
-      "reason": "producent 'Daysix' není v DB",
-      "name": "Daysix",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'JL' není v DB",
-      "name": "JL",
-      "discogs_id": 4830370
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Daysix' není v DB",
-      "name": "Daysix",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Sean Brown' není v DB",
-      "name": "Sean Brown",
-      "discogs_id": 3295612
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Til December' není v DB",
-      "name": "Til December",
-      "discogs_id": 8939539
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Daysix' není v DB",
-      "name": "Daysix",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Daysix' není v DB",
-      "name": "Daysix",
-      "discogs_id": 5535144
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'JL' není v DB",
-      "name": "JL",
-      "discogs_id": 4830370
-    },
-    {
-      "album": "album_original-deluxe",
-      "reason": "producent 'Miku' není v DB",
-      "name": "Miku",
-      "discogs_id": 8939542
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Downtown' není v DB",
-      "name": "Downtown",
-      "discogs_id": 4023870
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Downtown' není v DB",
-      "name": "Downtown",
-      "discogs_id": 4023870
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Tony Fadd' není v DB",
-      "name": "Tony Fadd",
-      "discogs_id": 3957487
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Tony Fadd' není v DB",
-      "name": "Tony Fadd",
-      "discogs_id": 3957487
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Cooari' není v DB",
-      "name": "Cooari",
-      "discogs_id": 4023871
-    },
-    {
-      "album": "album_rawbir",
-      "reason": "producent 'Cooari' není v DB",
-      "name": "Cooari",
-      "discogs_id": 4023871
-    },
-    {
-      "album": "album_teraz-uz-naozaj",
-      "reason": "producent 'Deryck' není v DB",
-      "name": "Deryck",
-      "discogs_id": 2845222
-    },
-    {
-      "album": "album_teraz-uz-naozaj",
-      "reason": "producent 'Deryck' není v DB",
-      "name": "Deryck",
-      "discogs_id": 2845222
-    },
-    {
-      "album": "album_teraz-uz-naozaj",
-      "reason": "producent 'Deryck' není v DB",
-      "name": "Deryck",
-      "discogs_id": 2845222
-    }
-  ]
+  "skipped": []
 }
