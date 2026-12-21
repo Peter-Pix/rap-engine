@@ -587,6 +587,22 @@ export async function EntityPage({
         </div>
       )}
 
+      {/* Label: katalogová čísla a počet releasů z Discogs (doložená metadata) */}
+      {entity.type === "label" && (Array.isArray(em.catalogNumbers) || em.discogsReleaseCount) && (
+        <div className="px-8 sm:px-12 pt-2 pb-2">
+          <p className="text-xs text-white/40 font-mono tracking-wide">
+            {[
+              Array.isArray(em.catalogNumbers) && em.catalogNumbers.length > 0
+                ? `Katalog: ${(em.catalogNumbers as string[]).slice(0, 8).join(" · ")}${(em.catalogNumbers as string[]).length > 8 ? " …" : ""}`
+                : null,
+              em.discogsReleaseCount ? `Discogs: ${String(em.discogsReleaseCount)} releasů` : null,
+            ]
+              .filter(Boolean)
+              .join("  ·  ")}
+          </p>
+        </div>
+      )}
+
       {/* ═══════════════════════════════════════════════════════════════
          PULL QUOTE + DESCRIPTION (redakční souhrn — vizuálně oddělený
          od strukturovaných faktů v Info kartě; není to ověřený fakt)
