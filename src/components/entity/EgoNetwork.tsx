@@ -18,6 +18,8 @@ export interface EgoNode {
 interface EgoNetworkProps {
   centerTitle: string;
   neighbors: EgoNode[];
+  /** Celkový počet přímých vazeb před oříznutím na 8. */
+  totalNeighbors?: number;
 }
 
 const W = 760;
@@ -45,7 +47,7 @@ function truncate(s: string, n: number): string {
   return s.slice(0, n - 1).trimEnd() + "…";
 }
 
-export function EgoNetwork({ centerTitle, neighbors }: EgoNetworkProps) {
+export function EgoNetwork({ centerTitle, neighbors, totalNeighbors }: EgoNetworkProps) {
   const n = neighbors.length;
   const points = neighbors.map((nb, i) => {
     const angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
@@ -64,7 +66,10 @@ export function EgoNetwork({ centerTitle, neighbors }: EgoNetworkProps) {
             Kde je {truncate(centerTitle, 24)} v síti
           </h2>
           <p className="mt-1 text-sm text-white/55">
-            {n} přímých vazeb — klikni a projdi scénu dál.
+            {totalNeighbors && totalNeighbors > n
+              ? `Ukázka ${n} z ${totalNeighbors} přímých vazeb`
+              : `${n} přímých vazeb`}{" "}
+            — klikni a projdi scénu dál.
           </p>
         </div>
         <Link

@@ -29,8 +29,8 @@ export default function AkcePage() {
       {events.length === 0 ? (
         <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-6">
           <p className="text-white/50">
-            Žádné nadcházející akce. Data se doplňují automaticky — jakmile se
-            objeví nový koncert, objeví se tady.
+            Kalendář je zatím prázdný — zdroj aktuálně nevrací žádné nadcházející
+            akce. Obnovujeme každé pondělí; jakmile se koncert objeví, doplníme ho.
           </p>
         </div>
       ) : (

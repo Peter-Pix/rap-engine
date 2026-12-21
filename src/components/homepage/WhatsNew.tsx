@@ -17,8 +17,9 @@ const CHANGELOG = [
   {
     date: "prosinec 2026",
     tag: "Hlídáme scénu",
-    title: "Nový desky a singly ti neutečou",
-    body: "Automaticky hlídáme, co vychází. Když někdo pustí nový singl nebo album, hned ho přidáme.",
+    title: "Nové desky hlídáme dvakrát týdně",
+    body: "Skenujeme v pondělí a pátek. Kandidáty procházíme a doplňujeme s ověřením — nové album najdeš v přehledu alb.",
+    href: "/alba",
   },
   {
     date: "průběžně",

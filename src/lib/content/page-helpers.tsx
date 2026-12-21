@@ -224,27 +224,41 @@ function getEntityLabel(type: string): string {
 // ─── Track route index (memoizováno) ───────────────────────────────────────
 // Mapa Deezer track ID / ISRC → naše route. Staví se JEDNOU za proces
 // (build worker), ne per stránku. Bez memoizace je to O(n²) a shodí build.
-let _trackRouteIndex: { deezerIdToRoute: Record<string, string>; isrcToRoute: Record<string, string> } | null = null;
+let _trackRouteIndex: {
+  deezerIdToRoute: Record<string, string>;
+  isrcToRoute: Record<string, string>;
+  producedDeezer: Set<string>;
+  producedIsrc: Set<string>;
+} | null = null;
 
 function getTrackRouteIndex() {
   if (_trackRouteIndex) return _trackRouteIndex;
   const deezerIdToRoute: Record<string, string> = {};
   const isrcToRoute: Record<string, string> = {};
+  const producedDeezer = new Set<string>();
+  const producedIsrc = new Set<string>();
   const all = readEntities();
   if (all) {
     for (const e of Object.values(all)) {
       if ((e as any).type !== "track") continue;
       const route = `/skladby/${(e as any).slug}`;
+      const produced = ((e as any).outbound?.PRODUCED_BY ?? []).length > 0;
       const srcs = ((e as any).extraMeta?.sources ?? []) as string[];
       for (const src of srcs) {
         const m = String(src).match(/deezer\.com\/track\/(\d+)/);
-        if (m) deezerIdToRoute[m[1]] = route;
+        if (m) {
+          deezerIdToRoute[m[1]] = route;
+          if (produced) producedDeezer.add(m[1]);
+        }
       }
       const isrc = (e as any).extraMeta?.isrc;
-      if (typeof isrc === "string" && isrc) isrcToRoute[isrc.toUpperCase()] = route;
+      if (typeof isrc === "string" && isrc) {
+        isrcToRoute[isrc.toUpperCase()] = route;
+        if (produced) producedIsrc.add(isrc.toUpperCase());
+      }
     }
   }
-  _trackRouteIndex = { deezerIdToRoute, isrcToRoute };
+  _trackRouteIndex = { deezerIdToRoute, isrcToRoute, producedDeezer, producedIsrc };
   return _trackRouteIndex;
 }
 
@@ -326,6 +340,36 @@ export async function EntityPage({
     : 0;
   const totalConnections = totalEdges + inboundIds.length;
 
+  // ── Kredity interpreta: Produkoval / Nahrál / Hostoval (PR6) ────────
+  let artistStats: {
+    produced: number;
+    recorded: number;
+    featured: number;
+    producedTracks: Array<{ id: string; title: string; slug: string }>;
+  } | null = null;
+  if (entity.type === "artist" && allEntities) {
+    let produced = 0;
+    let recorded = 0;
+    let featured = 0;
+    const producedTracks: Array<{ id: string; title: string; slug: string }> = [];
+    for (const t of Object.values(allEntities) as any[]) {
+      if (t.type !== "track") continue;
+      const ob = t.outbound || {};
+      if ((ob.PRODUCED_BY || []).includes(id)) {
+        produced++;
+        producedTracks.push({ id: t.id, title: t.title, slug: t.slug });
+      }
+      if ((ob.HAS_ARTIST || []).includes(id)) recorded++;
+      if ((ob.FEATURES || []).includes(id)) featured++;
+    }
+    artistStats = {
+      produced,
+      recorded,
+      featured,
+      producedTracks: producedTracks.slice(0, 5),
+    };
+  }
+
   // ── Load tracklist for albums ──────────────────────────────────────
   let tracklistData: any | null = null;
   if (entity.type === "album") {
@@ -360,15 +404,22 @@ export async function EntityPage({
   // POZOR: nestavět per stránku — iterace všech 5 778 entit pro každou ze 360
   // album stránek = O(n²) → build padal na OOM/SIGKILL (12. 10. 2026).
   const trackRoutes: Record<string, string> = {};
+  let productionCoverage: { documented: number; positions: number } | null = null;
   if (entity.type === "album" && tracklistData) {
-    const { deezerIdToRoute, isrcToRoute } = getTrackRouteIndex();
-    for (const t of (tracklistData.tracks ?? [])) {
+    const { deezerIdToRoute, isrcToRoute, producedDeezer, producedIsrc } = getTrackRouteIndex();
+    let documented = 0;
+    const rows = tracklistData.tracks ?? [];
+    for (const t of rows) {
       const dzId = String(t.link ?? "").match(/track\/(\d+)/)?.[1];
       let route: string | undefined;
       if (dzId && deezerIdToRoute[dzId]) route = deezerIdToRoute[dzId];
       else if (t.isrc && isrcToRoute[String(t.isrc).toUpperCase()]) route = isrcToRoute[String(t.isrc).toUpperCase()];
       if (route) trackRoutes[String(t.position)] = route;
+      if ((dzId && producedDeezer.has(dzId)) || (t.isrc && producedIsrc.has(String(t.isrc).toUpperCase()))) {
+        documented++;
+      }
     }
+    productionCoverage = { documented, positions: rows.length };
   }
 
   // ── Profile & extra meta ─────────────────────────────────────────────
@@ -400,17 +451,14 @@ export async function EntityPage({
       : [];
   const related = getRelatedEntities(id, 8).filter((r) => r.id !== id);
 
-  // ── Ego-síť: přímé okolí uzlu (panel „Kde je X v síti") ─────────────
+  // ── Ego-síť: jen PŘÍMÉ vazby uzlu (podobnost patří do doporučení) ──
   const egoNeighborIds: string[] = [];
   const pushEgo = (nid: string | undefined) => {
     if (nid && nid !== id && !egoNeighborIds.includes(nid)) egoNeighborIds.push(nid);
   };
-  similar.forEach((s) => pushEgo(s.id));
-  related.forEach((r) => pushEgo(r.id));
   inboundIds.forEach((b) => pushEgo(b));
-  if (egoNeighborIds.length < 6) {
-    for (const rel of relations) for (const t of rel.targets) pushEgo(t.id);
-  }
+  for (const rel of relations) for (const t of rel.targets) pushEgo(t.id);
+  const totalEgoNeighbors = egoNeighborIds.length;
   const egoNeighbors = egoNeighborIds
     .map((nid) => entityIndex[nid])
     .filter((t): t is ResolvedTarget => Boolean(t))
@@ -618,11 +666,12 @@ export async function EntityPage({
       )}
 
       {/* ═══════════════════════════════════════════════════════════════
-         EGO-SÍŤ — okolí uzlu hned pod souhrnem (doors do grafu)
+         EGO-SÍŤ — u lidí pod souhrnem; u alb až za tracklistem (PR6)
          ═══════════════════════════════════════════════════════════════ */}
-      {egoNeighbors.length >= 3 && (
+      {entity.type !== "album" && egoNeighbors.length >= 3 && (
         <EgoNetwork
           centerTitle={entity.title}
+          totalNeighbors={totalEgoNeighbors}
           neighbors={egoNeighbors.map((t) => ({
             id: t.id,
             type: t.type,
@@ -727,7 +776,48 @@ export async function EntityPage({
 
           {/* Tracklist for albums (from Deezer) — jediný seznam skladeb */}
           {tracklistData && (
-            <Tracklist data={tracklistData} albumSlug={entity.slug} trackRoutes={trackRoutes} />
+            <section>
+              {productionCoverage && (
+                <p className="mb-3 text-xs text-white/45">
+                  Doložená produkce:{" "}
+                  <strong className="text-white/75">
+                    {productionCoverage.documented} z {productionCoverage.positions}
+                  </strong>{" "}
+                  pozic
+                  {productionCoverage.documented === 0 && (
+                    <span className="text-amber-400/70"> — kredity zatím chybí, můžeš je doplnit.</span>
+                  )}
+                </p>
+              )}
+              <Tracklist data={tracklistData} albumSlug={entity.slug} trackRoutes={trackRoutes} />
+            </section>
+          )}
+
+          {/* Kredity — Produkoval / Nahrál / Hostoval (PR6) */}
+          {artistStats && (artistStats.produced > 0 || artistStats.recorded > 0 || artistStats.featured > 0) && (
+            <section data-jump-section data-jump-label="Kredity">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
+                Kredity
+              </h2>
+              <p className="text-sm text-white/50">
+                {artistStats.produced > 0 && <>Produkoval: <strong className="text-white/80">{artistStats.produced}</strong> skladeb</>}
+                {artistStats.produced > 0 && artistStats.recorded > 0 && " · "}
+                {artistStats.recorded > 0 && <>Nahrál: <strong className="text-white/80">{artistStats.recorded}</strong></>}
+                {(artistStats.produced > 0 || artistStats.recorded > 0) && artistStats.featured > 0 && " · "}
+                {artistStats.featured > 0 && <>Hostoval: <strong className="text-white/80">{artistStats.featured}</strong>×</>}
+              </p>
+              {artistStats.producedTracks.length > 0 && (
+                <ul className="mt-3 space-y-1">
+                  {artistStats.producedTracks.map((t) => (
+                    <li key={t.id}>
+                      <a href={`/skladby/${t.slug}`} className="text-sm text-white/65 hover:text-[#c8962e] transition-colors">
+                        {t.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           )}
 
           {/* Diskografie — chronologie alb interpreta (rok sestupně) */}
@@ -1292,6 +1382,13 @@ export async function EntityPage({
       </div>
 
       {/* Nahlášení chyby / doplnění — jediná cesta, jak z webu dostat zpětnou vazbu */}
+      {entity.type === "album" && egoNeighbors.length >= 3 && (
+        <EgoNetwork
+          centerTitle={entity.title}
+          totalNeighbors={totalEgoNeighbors}
+          neighbors={egoNeighbors.map((t) => ({ id: t.id, type: t.type, title: t.title, route: t.route }))}
+        />
+      )}
       <div className="mt-12 pt-8 border-t border-white/[0.06]">
         <FeedbackForm
           entityId={entity.id}

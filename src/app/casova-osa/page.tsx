@@ -55,14 +55,31 @@ export default function CasovaOsaPage() {
           Časová osa alb
         </h1>
         <p className="mt-4 max-w-2xl text-base text-white/50">
-          {total} alb od {firstYear ?? "—"} po {lastYear ?? "—"}. Klikni na album
-          a ocitni se v síti.
+          {total} alb v databázi od {firstYear ?? "—"} po {lastYear ?? "—"}. Klikni
+          na album a ocitni se v síti.
         </p>
       </header>
 
+      {/* Ročníkové kotvy (PR6) */}
+      <nav aria-label="Roky" className="mb-8 flex flex-wrap gap-1.5">
+        {years.map((g) => (
+          <a
+            key={`nav-${g.year}`}
+            href={`#rok-${g.year}`}
+            className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] font-mono text-white/50 transition-colors hover:border-[#c8962e]/50 hover:text-white"
+          >
+            {g.year}
+          </a>
+        ))}
+      </nav>
+
       <div className="space-y-12">
         {years.map((g) => (
-          <section key={g.year} className="relative border-l border-white/10 pl-6">
+          <section
+            key={g.year}
+            id={`rok-${g.year}`}
+            className="relative scroll-mt-24 border-l border-white/10 pl-6"
+          >
             <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-[#c8962e]" />
             <h2 className="text-2xl font-black tracking-tight text-white">
               {g.year}
