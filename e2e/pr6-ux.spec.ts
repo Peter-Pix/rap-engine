@@ -21,6 +21,10 @@ test.describe("PR6 — síť, kredity a osa", () => {
     const text = await main.innerText();
     expect(text).toMatch(/Doložená produkce:/);
     expect(text).toMatch(/z 15\s*pozic/);
+
+    // Discogs-only tracklist (bez Deezer URL) se musí počítat podle názvů
+    await page.goto("/alba/mc-ktory-vedel-privela");
+    await expect(page.locator("main").first()).toContainText(/10 z 10\s*pozic/);
   });
 
   test("časová osa má roční kotvy", async ({ page }) => {

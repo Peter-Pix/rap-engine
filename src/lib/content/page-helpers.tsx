@@ -407,6 +407,25 @@ export async function EntityPage({
   let productionCoverage: { documented: number; positions: number } | null = null;
   if (entity.type === "album" && tracklistData) {
     const { deezerIdToRoute, isrcToRoute, producedDeezer, producedIsrc } = getTrackRouteIndex();
+    // Fallback pro tracklisty bez Deezer URL/ISRC (např. Discogs import):
+    // mapuj podle normalizovaného názvu v rámci TOHOTO alba.
+    const normTitle = (s: string) =>
+      String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const albumTracks = ((entity.outbound?.HAS_TRACK ?? []) as string[])
+      .map((tid) => allEntities?.[tid] as any)
+      .filter(Boolean);
+    const producedByTitle = new Map<string, boolean>();
+    for (const t of albumTracks) {
+      producedByTitle.set(normTitle(t.title), ((t.outbound?.PRODUCED_BY ?? []).length > 0));
+    }
+    const titleProduced = (title: string) => {
+      const nt = normTitle(title);
+      for (const [key, produced] of producedByTitle) {
+        if (key === nt || key.startsWith(nt) || nt.startsWith(key)) return produced;
+      }
+      return false;
+    };
+
     let documented = 0;
     const rows = tracklistData.tracks ?? [];
     for (const t of rows) {
@@ -415,7 +434,10 @@ export async function EntityPage({
       if (dzId && deezerIdToRoute[dzId]) route = deezerIdToRoute[dzId];
       else if (t.isrc && isrcToRoute[String(t.isrc).toUpperCase()]) route = isrcToRoute[String(t.isrc).toUpperCase()];
       if (route) trackRoutes[String(t.position)] = route;
-      if ((dzId && producedDeezer.has(dzId)) || (t.isrc && producedIsrc.has(String(t.isrc).toUpperCase()))) {
+      const viaId =
+        (dzId && producedDeezer.has(dzId)) ||
+        (t.isrc && producedIsrc.has(String(t.isrc).toUpperCase()));
+      if (viaId || titleProduced(t.title_original || t.title)) {
         documented++;
       }
     }
