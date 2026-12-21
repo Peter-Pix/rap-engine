@@ -81,11 +81,21 @@ def main() -> int:
     token = load_token()
     cache = json.loads(CACHE.read_text())
 
-    # index jmen → existující producent/artist entity
+    # index jmen → existující producent/artist entity (včetně aliasů a variací)
     by_name: dict[str, str] = {}
     for eid, e in cache.items():
         if e.get("type") in ("producer", "artist"):
             by_name.setdefault(compact(e.get("title", "")), eid)
+    for eid, e in cache.items():
+        if e.get("type") not in ("producer", "artist"):
+            continue
+        em = e.get("extraMeta") or {}
+        names = list(em.get("aliases") or []) + list(em.get("nameVariations") or []) + [em.get("realName")]
+        for n in names:
+            if n:
+                by_name.setdefault(compact(n), eid)
+    # Ruční mapy tam, kde Discogs vystupuje pod jiným jménem než naše entita
+    by_name.setdefault(compact("Reseted Hoe"), "artist_resetedh")
 
     applied: list[dict] = []
     created_producers: dict[str, dict] = {}
