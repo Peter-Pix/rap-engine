@@ -1,115 +1,74 @@
-# Import alb z Discogs — 2015+ (apply)
+# Import alb z Discogs — 2010+ (apply)
 
-- kandidátů: **101**
-- alb k založení: **99**
-- tracků: **1487**
+- kandidátů: **59**
+- alb k založení: **58**
+- tracků: **940**
 - držených: **1**
-- chyb: **1**
+- chyb: **0**
 
 ## Držené
 
-- JohnyBoss* produced by Dj Fatte — MADEINCZECH BOOMBAP2019 (2019): interpret 'JohnyBoss* produced by Dj Fatte' není v DB
+- Törr — Tempus Fugit (2011): interpret 'Törr' není v DB
 
 ## Alba
 
 | Rok | Interpret | Album | Tracků |
 |---|---|---|---|
-| 2015 | Aless | 17 | 12 |
-| 2015 | Frank Flames | Sleepwalker | 19 |
-| 2015 | Hasan | Love Hasan | 12 |
-| 2015 | Johny Machette | Snílek | 12 |
-| 2015 | Kali | N!kto | 22 |
-| 2015 | Majself | Eden | 13 |
-| 2015 | Mike Trafik | Slaptape! | 30 |
-| 2015 | Moloch Vlavo | Falanga Faltape | 18 |
-| 2015 | Otecko | OTIS (Opisujem Tu Iba Skutočnosť) | 14 |
-| 2015 | Plexo | Kopanec Múzy 2 | 27 |
-| 2015 | Refew | Na Kredit | 12 |
-| 2015 | Regie | Hlas Barev | 13 |
-| 2015 | Robin Zoot | Cockzilla | 13 |
-| 2015 | Samuel Tomeček | Nespím | 13 |
-| 2015 | Majk Spirit | Y (Black) | 13 |
-| 2015 | Majk Spirit | Y (White) | 13 |
-| 2015 | Majk Spirit | Y Best Of | 16 |
-| 2015 | Strapo | Versus | 15 |
-| 2015 | Tafrob | Katakomby | 12 |
-| 2015 | Vr | YET. | 14 |
-| 2015 | Viktor Sheen | Projekt Asia | 16 |
-| 2015 | Yeezuz2020 | Exodus | 22 |
-| 2015 | Zverina | Ženy Víno Rap | 14 |
-| 2015 | eLPe | Kto To Je? | 13 |
-| 2016 | CA$HANOVA BULHAR | Hood Celebrity | 25 |
-| 2016 | Gemstar | The Lost Link | 13 |
-| 2016 | Ironkap | Neony | 11 |
-| 2016 | James Cole | Orfeus | 14 |
-| 2016 | Jickson | Origami | 14 |
-| 2016 | Majself | Neptun | 12 |
-| 2016 | Mamba Dasha | Pani # Emócie | 16 |
-| 2016 | Paulie Garand | Zapadlo Varle | 15 |
-| 2016 | Radikal Chef | Freeride | 15 |
-| 2016 | Roseck | Desperát | 13 |
-| 2016 | Sergei Barracuda | Pouliční Ekonomická 2.5 - Notorický Hustler | 10 |
-| 2016 | Mc Wohnout | #Prachynejsouproblém | 12 |
-| 2016 | Řezník | Říše Za Zrcadlem | 15 |
-| 2017 | Aless | 18 | 15 |
-| 2017 | Yung Barber | Skinny B | 15 |
-| 2017 | Byzo | Brainwash | 10 |
-| 2017 | Delik | MVP | 20 |
-| 2017 | Ego | Pozor Na To Ego | 15 |
-| 2017 | Eusebio | La Farándula | 15 |
-| 2017 | Radimo | Are We Now Here Or Nowhere? | 15 |
-| 2017 | Majself | Trip | 17 |
-| 2017 | Samuel Tomeček | Ikony | 13 |
-| 2017 | Modré Hory | Luxus Clan | 12 |
-| 2017 | Otecko | Špina | 11 |
-| 2017 | P.A.T | 3.U.M.F. | 19 |
-| 2017 | Ota Petřina | Petra Janů, Petra & Petřina | 50 |
-| 2017 | Pil C | V Rádiu Hral Elán, Keď Umrel Tupac | 12 |
-| 2017 | Plexo | Nočné Mory | 16 |
-| 2017 | Psycho Rhyme | REC | 12 |
-| 2017 | Psycho Rhyme | Projext Rap | 8 |
-| 2017 | Radikal Chef | Freeride 2 | 14 |
-| 2017 | Regie | Kontrast | 15 |
-| 2017 | Samey | Mama Neviem Kedy Prídem Domov | 12 |
-| 2017 | Separ | Trilogy | 53 |
-| 2017 | Smack | Terapie | 14 |
-| 2017 | Tkx | Z Východnej Európy Na Strechu Sveta | 17 |
-| 2017 | Viktor Sheen | Jungler | 13 |
-| 2017 | Vojtaano | The Beast Of Vojtaano | 20 |
-| 2018 | Delik | Mníška V Sexshope | 13 |
-| 2018 | Fejbs | Fabka | 13 |
-| 2018 | Frank Flames | Multiversal | 21 |
-| 2018 | Last | Echo | 13 |
-| 2018 | Lvcas Dope | Diamant | 12 |
-| 2018 | Mega M | RTWLR. | 16 |
-| 2018 | P.A.T | Franto | 20 |
-| 2018 | Prezident Lourajder | DROPBOX | 8 |
-| 2018 | Psycho Rhyme | Ouu | 8 |
-| 2018 | Psycho Rhyme | Vÿkÿvÿ | 13 |
-| 2018 | Renne Dang | Zmrdlife3 | 9 |
-| 2018 | Robin Zoot | Tvoje Máma Ví, Co Je Námrd | 11 |
-| 2018 | Viktor Sheen | Grál | 13 |
-| 2018 | Special Beatz | Barter | 13 |
-| 2018 | Tafrob | Není Co Ztratit 2 | 10 |
-| 2018 | Terapia | #Robíme ART | 14 |
-| 2018 | Vr | Proud | 17 |
-| 2018 | Xindl X | Sexy Exity | 14 |
-| 2018 | Zverina | Mali Ste Sa Lepšie Učiť | 14 |
-| 2018 | Čistychov | Yak Orol | 18 |
-| 2019 | Aless | Druhá Šanca | 13 |
-| 2019 | Klaudia Farkašová | Len Ona | 11 |
-| 2019 | Dano Kapitán | Kakashi | 13 |
-| 2019 | Delik | Trash Talk Tape | 19 |
-| 2019 | Ironkap | Nemesis II | 11 |
-| 2019 | Konex | Corretto | 11 |
-| 2019 | Majself | Romeo A Julia | 18 |
-| 2019 | Mega M | 44 | 10 |
-| 2019 | P.A.T | Revenant | 15 |
-| 2019 | Plexo | AU! | 15 |
-| 2019 | Psycho Rhyme | Sicko Rhyme | 13 |
-| 2019 | Radikal Chef | Freeride 3 | 14 |
-| 2019 | MC Rida Radar | Nonstophigh | 14 |
-| 2019 | Samey | XYZ | 9 |
-| 2019 | SHIMMI | Obyčajné Deti | 8 |
-| 2019 | Smack | P'S A Love 2 | 15 |
-| 2019 | Sorty | Tamagoči | 12 |
+| 2010 | Bene | Záblesky Geniality / Úlomky Šialenstva | 14 |
+| 2010 | Biely | Biele Mixtape | 13 |
+| 2010 | DJ Wich | Al Capone's Vault | 16 |
+| 2010 | Dara Rolins | Keby Som Bola Princezná Arabela – Snehulienka A 7 Pretekárov | 26 |
+| 2010 | Grimaso | Let The Beat Come True | 18 |
+| 2010 | Indy | KMBL | 17 |
+| 2010 | Ironkap | Nemesis | 18 |
+| 2010 | Jay Diesel | Deset | 11 |
+| 2010 | Dj Opia | Sample Meeting | 19 |
+| 2010 | Kenny Rough | Páni Kluci | 13 |
+| 2010 | Xindl X | Praxe Relativity | 14 |
+| 2011 | DJ Wich | Nomad 2 (The Long Way Home) | 21 |
+| 2011 | Ironkap | The Almighty Ironkap | 11 |
+| 2011 | Otecko | To Som Ja | 14 |
+| 2011 | Plexo | Kopanec Múzy | 12 |
+| 2011 | MOMO | Stratená Rovnováha | 15 |
+| 2011 | Xindl X | Xpívánky | 27 |
+| 2011 | Čistychov | Rap/Evolúcia (P.D.P.) | 16 |
+| 2012 | eLPe | XXL | 13 |
+| 2012 | DJ Enemy | Grand Prix | 15 |
+| 2012 | Delik | XXX Tape | 18 |
+| 2012 | Ego | Žijeme Len Raz (Mixtape) | 9 |
+| 2012 | Ektor | Tetris | 16 |
+| 2012 | Kali | Konec Je Nový Začiatok | 18 |
+| 2012 | Ironkap | Ni九e-One-One | 11 |
+| 2012 | Majself | Siedmy Archanjel | 15 |
+| 2012 | Biely | R.E.T.R.O | 13 |
+| 2012 | Čistychov | Sin Limite | 25 |
+| 2012 | Radikal Chef | Počiatok | 14 |
+| 2012 | Sergei Barracuda | Pouliční Ekonomická - Nechvalně Proslulý | 15 |
+| 2013 | Gleb | Stanica Zoo Mixtape | 13 |
+| 2013 | H16 | Rýmy Hudba Boh | 16 |
+| 2013 | Precedens | Co Nám Zbejvá (Komplet 1982-1984) | 32 |
+| 2013 | Kali | Užívam Si To | 16 |
+| 2013 | Katarzia | Generácia Y | 15 |
+| 2013 | Konex | Loading | 18 |
+| 2013 | Majself | Parfem | 18 |
+| 2013 | Miky Mora | Rep Vol. 2 | 13 |
+| 2013 | Modré Hory | Big Beat | 12 |
+| 2013 | Plexo | Manuál | 17 |
+| 2013 | Tafrob | Krásný Ztráty | 15 |
+| 2013 | Tafrob | Headshot | 15 |
+| 2013 | Viktor Sheen | Winning mixtape | 16 |
+| 2013 | Zverina | Umelecké Delo | 16 |
+| 2014 | Dj Opia | Film Tape | 20 |
+| 2014 | Evil Dope | Produkt Doby | 15 |
+| 2014 | Gleb | Stanica Zoo Mixtape Vol. II | 19 |
+| 2014 | Hugo Toxxx | Trash Rap | 22 |
+| 2014 | Ironkap | Homecoming | 11 |
+| 2014 | Jickson | KNZLLR | 16 |
+| 2014 | MC Gey | Opičí Král Vrací Úder | 17 |
+| 2014 | Plexo | Votrelec | 12 |
+| 2014 | Refew | Z Místa | 15 |
+| 2014 | Klaudia Farkašová | Ver Mi | 16 |
+| 2014 | MC Rida Radar | Stolen Beats Vol. II | 11 |
+| 2014 | Slipo | Kde Je Rap? | 14 |
+| 2014 | Xindl X | G2 Acoustic Stage | 32 |
+| 2014 | Young Tay | Nadhled | 11 |
