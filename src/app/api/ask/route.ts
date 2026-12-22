@@ -14,6 +14,7 @@ import { ask } from "@/lib/ai/ask";
 import { askCache } from "@/lib/ai/cache";
 import { askLimiter, identityFromRequest } from "@/lib/ai/rate-limit";
 import { answerFromSentinel } from "@/lib/sentinel/answer";
+import type { AskTurn } from "@/lib/ai/types";
 
 export const runtime = "nodejs";
 // AI odpovědi jsou dynamické — nikdy nestaticky.
@@ -30,6 +31,21 @@ export async function POST(request: Request): Promise<Response> {
   const body = await request.json().catch(() => null);
   const question = typeof body?.question === "string" ? body.question.trim() : "";
   const wantStream = body?.stream === true;
+  const history: AskTurn[] = Array.isArray(body?.history)
+    ? body.history
+        .slice(-6)
+        .filter((h: unknown): h is AskTurn => Boolean(h) && typeof (h as AskTurn).question === "string")
+        .map((h: AskTurn) => ({
+          question: String(h.question).slice(0, 300),
+          answer: typeof h.answer === "string" ? h.answer.slice(0, 1000) : undefined,
+          sources: Array.isArray(h.sources)
+            ? h.sources
+                .filter((s) => s && typeof s.id === "string" && typeof s.title === "string" && typeof s.type === "string")
+                .slice(0, 8)
+                .map((s) => ({ id: s.id, title: s.title, type: s.type }))
+            : undefined,
+        }))
+    : [];
 
   if (!question) {
     return json({ error: "Chybí 'question'." }, 400);
@@ -50,7 +66,9 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   // ── Cache ────────────────────────────────────────────────────────────────
-  const cached = askCache.get(question);
+  // Cache jen pro bezstavové dotazy; stejná otázka s jinou historií může
+  // znamenat jinou odpověď ("jeho nejnovější tracky").
+  const cached = history.length === 0 ? askCache.get(question) : null;
   if (cached) {
     if (wantStream) return streamFromResult(cached);
     return json({ ...cached, meta: { ...cached.meta, cached: true } });
@@ -72,7 +90,7 @@ export async function POST(request: Request): Promise<Response> {
   // ── AI ────────────────────────────────────────────────────────────────────
   let result;
   try {
-    result = await ask(question);
+    result = await ask(question, { history });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "neznámá chyba";
     console.error("[api/ask] chyba:", msg);
@@ -80,7 +98,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   // Cache jen ověřené odpovědi (neověřené neukládat).
-  if (result.verified) askCache.set(question, result);
+  if (result.verified && history.length === 0) askCache.set(question, result);
 
   if (wantStream) return streamFromResult(result);
   return json(result, 200, { "X-RateLimit-Remaining": String(rl.remaining) });

@@ -19,7 +19,7 @@ import {
 } from "./entity-resolver";
 import { buildGraphIndex, buildGrounding, computeGlobalStats, entityUrl, type GraphIndex } from "./grounding";
 import { validateAnswer } from "./validate";
-import type { AskResult, GateResult, ResolvedEntity } from "./types";
+import type { AskResult, AskTurn, GateResult, ResolvedEntity } from "./types";
 
 const OLLAMA_URL = process.env.OLLAMA_API_URL || "https://ollama.com/v1/chat/completions";
 const MODEL = process.env.OLLAMA_MODEL || "deepseek-v4.1-flash";
@@ -52,8 +52,14 @@ ABSOLUTNÍ PRAVIDLA (bez výjimky):
 7. Když se ptají na "nejčastěji" a více položek má stejný počet, uveď všechny a napiš, že je shoda.
 8. Odpovídej česky, stručně, ale s chutí — ne jako encyklopedie. Co je v datech, podávej zajímavě: klidně zmíň konkrétní číslo ("50 společných tracků"), kuriozitu nebo pointu. Pořád jen z kontextu, nic si nevymýšlej.`;
 
-function buildUserPrompt(question: string, text: string, edges: string, computed: string): string {
-  return `KONTEXT:
+function buildUserPrompt(
+  question: string,
+  text: string,
+  edges: string,
+  computed: string,
+  historyText = "",
+): string {
+  return `${historyText ? `PŘEDCHOZÍ KONVERZACE (použij jen pro výklad „jeho/její/má“; fakta ber z KONTEXTU):\n${historyText}\n\n` : ""}KONTEXT:
 ${text}
 
 VZTAHY V GRAFU:
@@ -106,18 +112,62 @@ export function gate(question: string, resolver: ResolverIndex): GateResult {
 export interface AskOptions {
   maxAttempts?: number;
   onToken?: (t: string) => void;
+  /** Předchozí dotazy pro follow-up ("jeho nejnovější tracky"). */
+  history?: AskTurn[];
 }
 
 export async function ask(question: string, opts: AskOptions = {}): Promise<AskResult> {
   const t0 = Date.now();
   const { entities, resolver, graph } = getIndexes();
   const maxAttempts = opts.maxAttempts ?? 2;
+  const history = (opts.history ?? []).slice(-6);
+  const historyText = history
+    .map((h) => {
+      const a = (h.answer ?? "").replace(/\s+/g, " ").slice(0, 700);
+      return a ? `U: ${h.question}\nA: ${a}` : `U: ${h.question}`;
+    })
+    .join("\n");
+  const followUp =
+    /\b(jeho|její|jejich|ten|ta|to|tento|tahle|tohle|má|mají|měl|měla)\b/i.test(question);
 
   // 1) Resolve
   const g = gate(question, resolver);
   // Kopie (NE alias) — focus se níže rozšíří o global-stats entity, ale
   // g.entities musí zůstat původní dotazované entity (fallback zdrojů).
   const focus: ResolvedEntity[] = [...g.entities];
+  const currentConfident = g.entities.some((e) => e.score >= 60);
+
+  // Follow-up bez vlastní entity ("jeho nejnovější tracky") dotáhne kontext
+  // z předchozího dotazu/odpovědi. Nepřebíráme ho, když aktuální dotaz
+  // obsahuje jasnou entitu — jinak by "kolik má Ektor alb" zdědil jiného interpreta.
+  let historyFocus: ResolvedEntity[] = [];
+  if (history.length && followUp && !currentConfident) {
+    const last = [...history].reverse().find((h) => (h.sources ?? []).length > 0);
+    const priority = ["artist", "album", "track", "label", "producer", "collective"];
+    const sources = [...(last?.sources ?? [])].sort(
+      (a, b) => priority.indexOf(a.type) - priority.indexOf(b.type),
+    );
+    for (const s of sources) {
+      const e = entities[s.id];
+      if (!e) continue;
+      if (historyFocus.some((h) => h.id === e.id)) continue;
+      historyFocus.push({ id: e.id, type: e.type, slug: e.slug, title: e.title, score: 70, via: "history" });
+      if (historyFocus.length >= 3) break;
+    }
+    if (historyFocus.length === 0 && last) {
+      for (const r of resolveEntities(last.question, resolver, 4)) {
+        if (r.score < 50) continue;
+        const e = entities[r.id];
+        if (!e) continue;
+        historyFocus.push({ ...r, score: 65, via: "history" });
+        if (historyFocus.length >= 2) break;
+      }
+    }
+    if (historyFocus.length > 0) {
+      focus.length = 0;
+      focus.push(...historyFocus);
+    }
+  }
 
   // Globální agregace ("kdo má nejvíc tracků", "nejstarší album") — vždy
   // dostupné, ať už dotaz míří na konkrétní entitu nebo ne.
@@ -140,9 +190,10 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
   const computedWithGlobal = [ctx.computed, globalStats.text].filter(Boolean).join("\n\n");
   const validationCtx = {
     ...ctx,
+    text: [ctx.text, historyText].filter(Boolean).join("\n\n"),
     computed: computedWithGlobal,
   };
-  const userPrompt = buildUserPrompt(question, ctx.text, ctx.edges, computedWithGlobal);
+  const userPrompt = buildUserPrompt(question, ctx.text, ctx.edges, computedWithGlobal, historyText);
   let answer = "";
   let attempts = 0;
   let attempt = 0;
@@ -206,7 +257,7 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
   }
   // Fallback: odpověď žádný titul nezmiňuje (např. „nemáme") → ukaž dotazované entity.
   if (sources.length === 0) {
-    for (const f of g.entities) {
+    for (const f of [...g.entities, ...historyFocus]) {
       const e = entities[f.id];
       if (!e) continue;
       const url = entityUrl(e.type, e.slug);

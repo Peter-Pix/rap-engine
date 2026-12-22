@@ -14,7 +14,7 @@ export interface ResolvedEntity {
   /** Skóre shody (vyšší = jistější). */
   score: number;
   /** Jak byla nalezena — pro debug. */
-  via: "exact" | "partial" | "alias";
+  via: "exact" | "partial" | "alias" | "history";
 }
 
 /** Gate výsledek: můžeme odpovídat? */
@@ -39,6 +39,13 @@ export interface GroundingContext {
   allowedIds: Set<string>;
   /** Whitelist: URL, které LLM smí použít. */
   allowedUrls: Set<string>;
+}
+
+/** Jeden předchozí dotaz pro follow-up kontext ("jeho nejnovější tracky"). */
+export interface AskTurn {
+  question: string;
+  answer?: string;
+  sources?: { id: string; title: string; type: string }[];
 }
 
 /** Výsledek validace odpovědi. */

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildGraphIndex, computeFacts } from "./grounding";
+import { buildGraphIndex, buildGrounding, computeFacts } from "./grounding";
 import type { CacheEntities } from "@/lib/content/cache-builder";
 import type { GraphEdge } from "@/lib/content/types";
 import type { ResolvedEntity } from "./types";
@@ -61,4 +61,26 @@ test("computeFacts: bez společných skladeb vrátí explicitní nulu", () => {
   const gi = buildGraphIndex(graph);
   const out = computeFacts(entities, gi, [mk("artist_d", "artist")]);
   assert.match(out, /[Žž]ádné doložené společné skladby/);
+});
+
+test("follow-up kontext: nejnovější tracky jsou v computed i ve whitelistu", () => {
+  const e: CacheEntities = {
+    artist_x: { ...ent("artist_x", "artist", "X"), outbound: { HAS_ALBUM: ["album_old", "album_new"] } },
+    album_old: { ...ent("album_old", "album", "Old"), extraMeta: { year: 2019 }, publishedAt: "2019-01-01" } as never,
+    album_new: { ...ent("album_new", "album", "New"), extraMeta: { year: 2024 }, publishedAt: "2024-01-01" } as never,
+    track_old: { ...ent("track_old", "track", "Old Track"), outbound: { HAS_ARTIST: ["artist_x"], BELONGS_TO_ALBUM: ["album_old"] } },
+    track_new: { ...ent("track_new", "track", "New Track"), outbound: { HAS_ARTIST: ["artist_x"], BELONGS_TO_ALBUM: ["album_new"] } },
+  };
+  const g: GraphEdge[] = [
+    { from: "artist_x", relation: "HAS_ALBUM", to: "album_old" },
+    { from: "artist_x", relation: "HAS_ALBUM", to: "album_new" },
+    { from: "track_old", relation: "HAS_ARTIST", to: "artist_x" },
+    { from: "track_new", relation: "HAS_ARTIST", to: "artist_x" },
+  ];
+  const gi = buildGraphIndex(g);
+  const focusX: ResolvedEntity[] = [{ id: "artist_x", type: "artist", title: "X", slug: "x", score: 70, via: "history" }];
+  const ctx = buildGrounding(e, gi, focusX, { maxNeighbors: 5 });
+  assert.match(ctx.computed, /Nejnovější skladby: New Track \(New, 2024\)/);
+  assert.ok(ctx.allowedIds.has("track_new"), "nejnovější track musí být ve whitelistu");
+  assert.ok(ctx.allowedIds.has("album_new"), "nejnovější album musí být ve whitelistu");
 });

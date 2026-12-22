@@ -50,6 +50,56 @@ function titleOf(entities: CacheEntities, id: string): string {
   return entities[id]?.title ?? id;
 }
 
+function yearOf(entities: CacheEntities, id: string): number {
+  const e = entities[id];
+  if (!e) return 0;
+  const y = (e.extraMeta as Record<string, unknown> | undefined)?.year;
+  if (typeof y === "number" && Number.isFinite(y)) return y;
+  const p = parseInt(String(e.publishedAt ?? ""), 10);
+  return Number.isFinite(p) ? p : 0;
+}
+
+interface LatestItem {
+  id: string;
+  title: string;
+  type: "track" | "album";
+  year: number;
+  albumTitle?: string;
+}
+
+/** Nejnovější skladby a alba interpreta podle roku alba. */
+function latestArtistItems(
+  entities: CacheEntities,
+  gi: GraphIndex,
+  artistId: string,
+  trackLimit = 6,
+  albumLimit = 4,
+): { tracks: LatestItem[]; albums: LatestItem[] } {
+  const tracks: LatestItem[] = [];
+  const seen = new Set<string>();
+  for (const e of gi.in.get(artistId) ?? []) {
+    if (e.relation !== "HAS_ARTIST") continue;
+    const t = entities[e.from];
+    if (!t || t.type !== "track" || seen.has(t.id)) continue;
+    seen.add(t.id);
+    const albumIds = ((t.outbound ?? {}) as Record<string, string[]>).BELONGS_TO_ALBUM ?? [];
+    const album = albumIds.map((id) => entities[id]).find((a) => a && a.type === "album");
+    const year = album ? yearOf(entities, album.id) : yearOf(entities, t.id);
+    tracks.push({ id: t.id, title: t.title, type: "track", year, albumTitle: album?.title });
+  }
+  tracks.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, "cs"));
+
+  const albums: LatestItem[] = [];
+  const artist = entities[artistId];
+  for (const id of (((artist?.outbound ?? {}) as Record<string, string[]>).HAS_ALBUM ?? [])) {
+    const a = entities[id];
+    if (!a || a.type !== "album") continue;
+    albums.push({ id: a.id, title: a.title, type: "album", year: yearOf(entities, a.id) });
+  }
+  albums.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, "cs"));
+  return { tracks: tracks.slice(0, trackLimit), albums: albums.slice(0, albumLimit) };
+}
+
 /**
  * Spočítá skutečné společné skladby mezi `artistId` a každým dalším umělcem.
  *
@@ -139,6 +189,20 @@ export function computeFacts(
     } else {
       lines.push("  Žádné doložené společné skladby s jiným umělcem v datech.");
     }
+
+    const latest = latestArtistItems(entities, gi, f.id);
+    if (latest.tracks.length) {
+      lines.push(
+        `  Nejnovější skladby: ${latest.tracks
+          .map((t) => `${t.title}${t.albumTitle ? ` (${t.albumTitle}, ${t.year || "?"})` : ""}`)
+          .join(", ")}.`,
+      );
+    }
+    if (latest.albums.length) {
+      lines.push(
+        `  Nejnovější alba: ${latest.albums.map((a) => `${a.title} (${a.year || "?"})`).join(", ")}.`,
+      );
+    }
   }
   return lines.join("\n");
 }
@@ -217,6 +281,23 @@ export function buildGrounding(
         edges.push(`${trackEnt.title} —[${pe.relation}]→ ${otherEnt.title}`);
         parts.push(`### ${otherEnt.title} (${otherEnt.type}, id: ${other})\nURL: ${entityUrl(otherEnt.type, otherEnt.slug)}\n${(otherEnt.description || "").slice(0, 200)}`);
       }
+    }
+  }
+
+  // 3b) Nejnovější skladby/alba interpreta — pro follow-up "jeho nejnovější tracky".
+  for (const f of focus) {
+    if (f.type !== "artist") continue;
+    const latest = latestArtistItems(entities, gi, f.id);
+    for (const item of [...latest.tracks, ...latest.albums]) {
+      const ent = entities[item.id];
+      if (!ent) continue;
+      if (!allowedIds.has(item.id)) {
+        allowedIds.add(item.id);
+        parts.push(
+          `### ${ent.title} (${ent.type}, id: ${item.id})\nURL: ${entityUrl(ent.type, ent.slug)}\n${(ent.description || "").slice(0, 200)}`,
+        );
+      }
+      edges.push(`${f.title} —[${item.type === "track" ? "HAS_ARTIST" : "HAS_ALBUM"}]→ ${ent.title}`);
     }
   }
 

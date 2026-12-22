@@ -143,12 +143,20 @@ export function AskPanel({ open, onClose }: AskPanelProps) {
 
       const controller = new AbortController();
       abortRef.current = controller;
+      const history = turns
+        .filter((t) => !t.streaming && t.answer)
+        .slice(-6)
+        .map((t) => ({
+          question: t.question,
+          answer: t.answer.slice(0, 1000),
+          sources: t.sources.map((s) => ({ id: s.id, title: s.title, type: s.type })),
+        }));
 
       try {
         const res = await fetch("/api/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: trimmed, stream: true }),
+          body: JSON.stringify({ question: trimmed, stream: true, history }),
           signal: controller.signal,
         });
 
