@@ -50,6 +50,9 @@ jobs:
       - name: Unit a datové testy (blokují)
         run: npm test
 
+      - name: SEO pilot regression checks
+        run: node --import=tsx --test scripts/seo-pilot.test.mjs
+
       - name: Check final catalog
         run: node scripts/freeze/check.mjs built
 

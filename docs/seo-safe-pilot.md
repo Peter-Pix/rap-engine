@@ -1,0 +1,9 @@
+# První SEO pilot • 4rap.cz
+
+Porovnávat proti větvi codex/catalog-freeze-20261222. Při nasazení oddělit technickou opravu edead06 od titulku 4058081. Nezavádět změny pravomocí a workflow z uzávěry prostřednictvím SEO. Nejprve samostatně rozhodnout o aktivaci uzávěry.
+
+1. Po technické změně ověřit /robots.txt, načtení veřejného JS, CSS a fotografií, /sitemap.xml, /hledat?q=rap a /zanry/grime. V GSC porovnat vykreslení profilu před a po. Zkontrolovat indexaci a přesměrování /temata a /nalady. Zmizet z mapy mají jen dvě adresy. Ostatní indexační prahy zachovat.
+2. Vybrat 28 dokončených dní po stabilizaci technické změny. GSC Web, přesná URL https://4rap.cz/raperi, den, zařízení, země a dotaz. Výkon všech dotazů i viditelných dotazů odděleně. Zaznamenat CTR ze součtů, pozici, počet kliků. Předem vybrat srovnatelné nezměněné rozcestníky podle zařízení a pozice, případně výsledek označit jen za případovou studii.
+3. Nasadit samostatně titulek. Po potvrzeném načtení Googlem a kontrole titulku v SERP měřit stejných 28 dní. Nevydávat historických 69 kliků a 9336 zobrazení za současnou referenci. Při stejných počtech zobrazení znamená +0,2 procentního bodu přibližně 19 kliků navíc za původní půlrok.
+4. Od změny CTR odečíst změnu srovnávací skupiny. Při posunu pozice přes jedno místo znovu rozdělit podle pozice. Nízký vzorek pod 20 kliků za okno prodloužit na 56 dní. Při opakovaném propadu relevantních kliků srovnatelných dotazů vrátit titulku původní znění. Při zlepšení o 0,2 bodu a bez propadu kliků otestovat jiný rozcestník samostatně.
+5. Krimi Dawgz, Die Mannschaft a Forest Blunt ponechat beze změny. Při regresi canonical, noindex, výpadku mapy nebo neúplném obsahu zastavit vydání. Žádné automatické vydávání dalších stránek, nové zdroje, importy nebo úpravy uzamčeného katalogu.
