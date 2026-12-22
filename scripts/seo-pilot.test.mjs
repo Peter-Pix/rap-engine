@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import robots from '../src/app/robots.ts'
-import sitemap from '../src/app/sitemap.ts'
+import robotsModule from '../src/app/robots.ts'
+import sitemapModule from '../src/app/sitemap.ts'
 import { metadata as artists } from '../src/app/raperi/page.tsx'
 import { metadata as search } from '../src/app/hledat/page.tsx'
 import { generatePageMetadata } from '../src/lib/content/page-helpers.tsx'
@@ -10,6 +10,9 @@ import { stripFrontmatter } from '../src/lib/content/mdx.tsx'
 import { STATIC_ROUTES } from '../src/lib/indexation/sitemap-generator.ts'
 import { TYPE_ROUTE_MAP } from '../src/lib/content/constants.ts'
 
+// tsx may expose the default export through a CommonJS namespace.
+const robots = robotsModule.default ?? robotsModule
+const sitemap = sitemapModule.default ?? sitemapModule
 const json = name => JSON.parse(readFileSync('.content-cache/' + name + '.json', 'utf8'))
 const entities = json('entities')
 test('allow public rendering assets while retaining exclusions', () => {
@@ -58,5 +61,11 @@ test('Grime and mixed line endings, retaining article separators',()=>{
   assert.equal(stripFrontmatter('---\n\n---\n---\nText\n---'), '---\nText\n---')
   const changed = Object.values(entities).filter(e=>e.content && stripFrontmatter(e.content)!==e.content.replace(/^---\n[\s\S]*?\n---\n?/,'').trim())
   console.log('MDX changed vs baseline:', changed.length, changed.slice(0,12).map(e=>e.id))
-  for (const e of changed) assert.ok(stripFrontmatter(e.content).length, e.id)
+  assert.deepEqual(changed.map(e=>e.id).sort(), ["genre_drill","genre_drum-and-bass","genre_experimental-rap","genre_glitch-hop","genre_grime","genre_street-rap","genre_uk-garage","genre_underground-rap","label_lavutaris-records"].sort())
+  for (const e of changed) {
+    const body = stripFrontmatter(e.content)
+    assert.ok(body.length, e.id)
+    assert.doesNotMatch(body, /^(---|slug:|title:|publishedAt:)/)
+    assert.ok(e.content.trimEnd().endsWith(body))
+  }
 })
