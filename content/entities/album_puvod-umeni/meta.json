@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/1053532722"
   },
   "verification": "verified",
-  "image": "/images/albums/puvod-umeni.webp"
+  "image": "/images/albums/puvod-umeni.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

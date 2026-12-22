@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Sakito z 2026.",
-  "image": "/images/albums/uz-vie.webp"
+  "image": "/images/albums/uz-vie.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

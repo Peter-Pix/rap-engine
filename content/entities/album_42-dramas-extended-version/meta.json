@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1154945191"
   },
   "verification": "verified",
-  "image": "/images/albums/42-dramas-extended-version.webp"
+  "image": "/images/albums/42-dramas-extended-version.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

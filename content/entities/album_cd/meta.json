@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1118897092"
   },
   "verification": "verified",
-  "image": "/images/albums/cd.webp"
+  "image": "/images/albums/cd.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

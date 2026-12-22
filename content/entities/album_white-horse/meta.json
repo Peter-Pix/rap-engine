@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1071728752"
   },
   "verification": "verified",
-  "image": "/images/albums/white-horse.webp"
+  "image": "/images/albums/white-horse.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

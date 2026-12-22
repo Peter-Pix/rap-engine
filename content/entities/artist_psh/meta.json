@@ -25,5 +25,9 @@
   "sourceUrls": [
     "https://cs.wikipedia.org/wiki/PSH"
   ],
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

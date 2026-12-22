@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/996048181"
   },
   "verification": "verified",
-  "image": "/images/albums/rainy-days.webp"
+  "image": "/images/albums/rainy-days.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

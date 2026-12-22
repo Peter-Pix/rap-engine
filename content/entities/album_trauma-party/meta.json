@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/968420421"
   },
   "verification": "verified",
-  "image": "/images/albums/trauma-party.webp"
+  "image": "/images/albums/trauma-party.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

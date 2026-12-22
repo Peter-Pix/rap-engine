@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/923172251"
   },
   "verification": "verified",
-  "image": "/images/albums/yolo-afterparty.webp"
+  "image": "/images/albums/yolo-afterparty.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

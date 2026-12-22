@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/664024511"
   },
   "verification": "verified",
-  "image": "/images/albums/kamaratky-v-noci.webp"
+  "image": "/images/albums/kamaratky-v-noci.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

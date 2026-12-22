@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/235401282"
   },
   "verification": "partial",
-  "image": "/images/albums/ok.webp"
+  "image": "/images/albums/ok.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

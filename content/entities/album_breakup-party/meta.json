@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/739508401"
   },
   "verification": "verified",
-  "image": "/images/albums/breakup-party.webp"
+  "image": "/images/albums/breakup-party.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

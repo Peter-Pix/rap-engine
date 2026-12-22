@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/239100412"
   },
   "verification": "partial",
-  "image": "/images/albums/311.webp"
+  "image": "/images/albums/311.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

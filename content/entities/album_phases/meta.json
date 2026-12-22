@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/83599892"
   },
   "verification": "partial",
-  "image": "/images/albums/phases.webp"
+  "image": "/images/albums/phases.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/210463792"
   },
   "verification": "verified",
-  "image": "/images/albums/slova.webp"
+  "image": "/images/albums/slova.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

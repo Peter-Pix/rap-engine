@@ -8,5 +8,9 @@
   "sourceUrls": {
     "discogs": "https://www.discogs.com/artist/4347721"
   },
-  "publishedAt": "2026-12-21"
+  "publishedAt": "2026-12-21",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

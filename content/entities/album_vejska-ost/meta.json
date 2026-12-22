@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Mike Trafik z 2024.",
-  "image": "/images/albums/vejska-ost.webp"
+  "image": "/images/albums/vejska-ost.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

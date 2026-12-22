@@ -8,5 +8,9 @@
   "status": "draft",
   "draftReason": "minimal-data-2026-06-19",
   "image": "/images/artists/kyle-junior.webp",
-  "verification": "unverified"
+  "verification": "unverified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

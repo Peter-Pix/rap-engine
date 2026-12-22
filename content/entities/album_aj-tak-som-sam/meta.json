@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Sakito z 2026.",
-  "image": "/images/albums/aj-tak-som-sam.webp"
+  "image": "/images/albums/aj-tak-som-sam.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

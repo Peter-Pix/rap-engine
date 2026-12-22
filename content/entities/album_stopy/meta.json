@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/868213162"
   },
   "verification": "verified",
-  "image": "/images/albums/stopy.webp"
+  "image": "/images/albums/stopy.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

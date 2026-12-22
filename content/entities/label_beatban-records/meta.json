@@ -14,5 +14,9 @@
   "sourceUrls": [
     "https://www.discogs.com/label/499419"
   ],
-  "verification": "partial"
+  "verification": "partial",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

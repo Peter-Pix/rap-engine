@@ -13,5 +13,9 @@
   "sourceUrls": [
     "https://www.discogs.com/label/678225"
   ],
-  "verification": "partial"
+  "verification": "partial",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

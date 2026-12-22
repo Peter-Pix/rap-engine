@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/82547032"
   },
   "verification": "partial",
-  "image": "/images/albums/red-card.webp"
+  "image": "/images/albums/red-card.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/878852082"
   },
   "verification": "verified",
-  "image": "/images/albums/eu-got-talent-vol-1.webp"
+  "image": "/images/albums/eu-got-talent-vol-1.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/895002612"
   },
   "verification": "verified",
-  "image": "/images/albums/mier.webp"
+  "image": "/images/albums/mier.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

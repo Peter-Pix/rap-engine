@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1009018111"
   },
   "verification": "verified",
-  "image": "/images/albums/mainstream-nba.webp"
+  "image": "/images/albums/mainstream-nba.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

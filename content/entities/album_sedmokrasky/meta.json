@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/700388421"
   },
   "verification": "verified",
-  "image": "/images/albums/sedmokrasky.webp"
+  "image": "/images/albums/sedmokrasky.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

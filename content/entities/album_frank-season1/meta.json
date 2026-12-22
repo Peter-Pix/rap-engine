@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Sakito z 2026.",
-  "image": "/images/albums/frank-season1.webp"
+  "image": "/images/albums/frank-season1.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

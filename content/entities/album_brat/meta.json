@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/764734091"
   },
   "verification": "verified",
-  "image": "/images/albums/brat.webp"
+  "image": "/images/albums/brat.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

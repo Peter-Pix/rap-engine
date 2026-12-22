@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/76217082"
   },
   "verification": "verified",
-  "image": "/images/albums/akta-x.webp"
+  "image": "/images/albums/akta-x.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

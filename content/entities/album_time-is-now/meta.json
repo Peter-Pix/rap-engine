@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/7354018"
   },
   "verification": "verified",
-  "image": "/images/albums/time-is-now.webp"
+  "image": "/images/albums/time-is-now.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

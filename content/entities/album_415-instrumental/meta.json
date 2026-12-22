@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/804222911"
   },
   "verification": "verified",
-  "image": "/images/albums/415-instrumental.webp"
+  "image": "/images/albums/415-instrumental.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

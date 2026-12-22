@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/695939261"
   },
   "verification": "verified",
-  "image": "/images/albums/na-moj-dusu.webp"
+  "image": "/images/albums/na-moj-dusu.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

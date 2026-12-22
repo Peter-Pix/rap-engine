@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/619925421"
   },
   "verification": "verified",
-  "image": "/images/albums/gremlin-2014.webp"
+  "image": "/images/albums/gremlin-2014.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

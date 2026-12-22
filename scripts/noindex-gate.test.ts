@@ -85,4 +85,20 @@ describe("noindex gate", () => {
       );
     }
   });
+
+  it("žádná tenká stránka (content <400) není indexovatelná", () => {
+    const thinTypes = new Set(["artist", "producer", "label", "album", "track"]);
+    for (const id of ids) {
+      const e = entities[id];
+      if (!thinTypes.has(e.type)) continue;
+      const content = (e.content ?? "").length;
+      if (content >= 400) continue;
+      const em = e.extraMeta ?? {};
+      assert.strictEqual(
+        em.noindex === true || em.isStub === true,
+        true,
+        `${id} (${e.type}) má jen ${content} znaků, ale není noindex`,
+      );
+    }
+  });
 });

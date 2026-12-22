@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/190450422"
   },
   "verification": "partial",
-  "image": "/images/albums/multi.webp"
+  "image": "/images/albums/multi.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

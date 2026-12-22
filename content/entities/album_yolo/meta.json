@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/862857242"
   },
   "verification": "verified",
-  "image": "/images/albums/yolo.webp"
+  "image": "/images/albums/yolo.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

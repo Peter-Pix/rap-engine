@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/911158401"
   },
   "verification": "verified",
-  "image": "/images/albums/majitel.webp"
+  "image": "/images/albums/majitel.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

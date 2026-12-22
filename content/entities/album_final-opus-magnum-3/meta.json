@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1008148171"
   },
   "verification": "verified",
-  "image": "/images/albums/final-opus-magnum-3.webp"
+  "image": "/images/albums/final-opus-magnum-3.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

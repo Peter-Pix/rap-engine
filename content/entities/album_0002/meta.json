@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/49896562"
   },
   "verification": "partial",
-  "image": "/images/albums/0002.webp"
+  "image": "/images/albums/0002.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

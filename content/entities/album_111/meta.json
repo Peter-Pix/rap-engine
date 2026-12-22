@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/145148622"
   },
   "verification": "partial",
-  "image": "/images/albums/111.webp"
+  "image": "/images/albums/111.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

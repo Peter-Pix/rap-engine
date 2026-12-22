@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/704592031"
   },
   "verification": "partial",
-  "image": "/images/albums/laska.webp"
+  "image": "/images/albums/laska.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

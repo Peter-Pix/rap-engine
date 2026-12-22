@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/1213560"
   },
   "verification": "partial",
-  "image": "/images/albums/d2.webp"
+  "image": "/images/albums/d2.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

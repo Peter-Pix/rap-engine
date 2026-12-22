@@ -7,5 +7,9 @@
   "publishedAt": "2024-01-01",
   "status": "draft",
   "city": "Brno",
-  "verification": "unverified"
+  "verification": "unverified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

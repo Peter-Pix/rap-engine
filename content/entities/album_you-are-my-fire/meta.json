@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/773516741"
   },
   "verification": "verified",
-  "image": "/images/albums/you-are-my-fire.webp"
+  "image": "/images/albums/you-are-my-fire.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

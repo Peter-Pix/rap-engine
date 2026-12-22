@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/855941612"
   },
   "verification": "verified",
-  "image": "/images/albums/madonna-yoloading.webp"
+  "image": "/images/albums/madonna-yoloading.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

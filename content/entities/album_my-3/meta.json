@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/79328512"
   },
   "verification": "verified",
-  "image": "/images/albums/my-3.webp"
+  "image": "/images/albums/my-3.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

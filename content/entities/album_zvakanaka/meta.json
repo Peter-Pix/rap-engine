@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/623267371"
   },
   "verification": "verified",
-  "image": "/images/albums/zvakanaka.webp"
+  "image": "/images/albums/zvakanaka.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

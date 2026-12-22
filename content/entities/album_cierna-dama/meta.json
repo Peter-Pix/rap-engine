@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1080118022"
   },
   "verification": "verified",
-  "image": "/images/albums/cierna-dama.webp"
+  "image": "/images/albums/cierna-dama.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

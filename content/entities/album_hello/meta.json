@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/568268581"
   },
   "verification": "partial",
-  "image": "/images/albums/hello.webp"
+  "image": "/images/albums/hello.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

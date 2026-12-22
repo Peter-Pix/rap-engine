@@ -11,5 +11,9 @@
   "sourceUrls": {
     "discogs": "https://www.discogs.com/master/1670855"
   },
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/874850852"
   },
   "verification": "verified",
-  "image": "/images/albums/sigma.webp"
+  "image": "/images/albums/sigma.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

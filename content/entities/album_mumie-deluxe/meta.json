@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/282956312"
   },
   "verification": "verified",
-  "image": "/images/albums/mumie-deluxe.webp"
+  "image": "/images/albums/mumie-deluxe.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

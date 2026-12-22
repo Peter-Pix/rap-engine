@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/685746"
   },
   "verification": "partial",
-  "image": "/images/albums/rapstar.webp"
+  "image": "/images/albums/rapstar.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

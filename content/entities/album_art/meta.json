@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/1068559391"
   },
   "verification": "verified",
-  "image": "/images/albums/art.webp"
+  "image": "/images/albums/art.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1128419371"
   },
   "verification": "verified",
-  "image": "/images/albums/brassislava.webp"
+  "image": "/images/albums/brassislava.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

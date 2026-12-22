@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/527698842"
   },
   "verification": "verified",
-  "image": "/images/albums/the-golden-touch.webp"
+  "image": "/images/albums/the-golden-touch.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

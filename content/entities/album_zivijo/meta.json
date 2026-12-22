@@ -19,5 +19,9 @@
   "sourceUrls": {
     "deezer": "https://www.deezer.com/album/797840641"
   },
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

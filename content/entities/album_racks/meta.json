@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Dollar Prync z 2025.",
-  "image": "/images/albums/racks.webp"
+  "image": "/images/albums/racks.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/896421972"
   },
   "verification": "verified",
-  "image": "/images/albums/muj-sport-klenot.webp"
+  "image": "/images/albums/muj-sport-klenot.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

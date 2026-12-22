@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/557430192"
   },
   "verification": "verified",
-  "image": "/images/albums/benihana.webp"
+  "image": "/images/albums/benihana.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

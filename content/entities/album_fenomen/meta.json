@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/629337141"
   },
   "verification": "partial",
-  "image": "/images/albums/fenomen.webp"
+  "image": "/images/albums/fenomen.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -18,5 +18,9 @@
     "deezer": "https://www.deezer.com/album/377278807"
   },
   "verification": "verified",
-  "image": "/images/albums/tlak.webp"
+  "image": "/images/albums/tlak.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

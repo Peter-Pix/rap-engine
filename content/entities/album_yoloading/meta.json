@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/843385392"
   },
   "verification": "verified",
-  "image": "/images/albums/yoloading.webp"
+  "image": "/images/albums/yoloading.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Refew z 2024.",
-  "image": "/images/albums/live-at-forum.webp"
+  "image": "/images/albums/live-at-forum.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

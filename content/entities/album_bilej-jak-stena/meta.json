@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Smack z 2025.",
-  "image": "/images/albums/bilej-jak-stena.webp"
+  "image": "/images/albums/bilej-jak-stena.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

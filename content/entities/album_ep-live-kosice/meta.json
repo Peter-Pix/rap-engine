@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Kali z 2026.",
-  "image": "/images/albums/ep-live-kosice.webp"
+  "image": "/images/albums/ep-live-kosice.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

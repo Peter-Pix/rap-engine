@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/1133275861"
   },
   "verification": "verified",
-  "image": "/images/albums/tak-sa-pozeraj.webp"
+  "image": "/images/albums/tak-sa-pozeraj.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

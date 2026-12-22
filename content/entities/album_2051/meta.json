@@ -21,5 +21,9 @@
   "sourceUrls": {
     "deezer": "https://www.deezer.com/album/6170453"
   },
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/253929582"
   },
   "verification": "partial",
-  "image": "/images/albums/bad-vibe.webp"
+  "image": "/images/albums/bad-vibe.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

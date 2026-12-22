@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/209614182"
   },
   "verification": "verified",
-  "image": "/images/albums/horizonty.webp"
+  "image": "/images/albums/horizonty.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

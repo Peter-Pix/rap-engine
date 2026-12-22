@@ -18,5 +18,9 @@
   "sourceUrls": {
     "deezer": "https://www.deezer.com/album/276843332"
   },
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

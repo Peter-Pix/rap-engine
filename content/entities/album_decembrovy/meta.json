@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Kali z 2024.",
-  "image": "/images/albums/decembrovy.webp"
+  "image": "/images/albums/decembrovy.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

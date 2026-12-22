@@ -15,5 +15,9 @@
   "sourceUrls": [
     "https://www.discogs.com/label/29515"
   ],
-  "verification": "partial"
+  "verification": "partial",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

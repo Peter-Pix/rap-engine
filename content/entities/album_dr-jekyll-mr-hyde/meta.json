@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Kali z 2024.",
-  "image": "/images/albums/dr-jekyll-mr-hyde.webp"
+  "image": "/images/albums/dr-jekyll-mr-hyde.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

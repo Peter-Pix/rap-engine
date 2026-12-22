@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/539364"
   },
   "verification": "partial",
-  "image": "/images/albums/knockout.webp"
+  "image": "/images/albums/knockout.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

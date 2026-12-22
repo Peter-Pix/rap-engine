@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/670164821"
   },
   "verification": "partial",
-  "image": "/images/albums/lonely.webp"
+  "image": "/images/albums/lonely.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

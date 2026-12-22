@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/225123732"
   },
   "verification": "verified",
-  "image": "/images/albums/utopeny-v-case.webp"
+  "image": "/images/albums/utopeny-v-case.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

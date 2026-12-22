@@ -5,5 +5,9 @@
   "description": "Label MIKYMUSIC",
   "slug": "mikymusic",
   "founded": 2020,
-  "publishedAt": "2026-06-11"
+  "publishedAt": "2026-06-11",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

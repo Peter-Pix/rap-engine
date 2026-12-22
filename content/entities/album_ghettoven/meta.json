@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/571248111"
   },
   "verification": "verified",
-  "image": "/images/albums/ghettoven.webp"
+  "image": "/images/albums/ghettoven.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

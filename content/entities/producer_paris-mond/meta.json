@@ -8,6 +8,9 @@
   "sourceUrls": {
     "discogs": "https://www.discogs.com/artist/5122144"
   },
-  "extraMeta": {},
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  },
   "publishedAt": "2026-12-21"
 }

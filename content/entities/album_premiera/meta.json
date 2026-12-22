@@ -18,5 +18,9 @@
     "deezer": "https://www.deezer.com/album/189471942"
   },
   "verification": "partial",
-  "image": "/images/albums/premiera.webp"
+  "image": "/images/albums/premiera.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

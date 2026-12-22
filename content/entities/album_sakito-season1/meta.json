@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Sakito z 2026.",
-  "image": "/images/albums/sakito-season1.webp"
+  "image": "/images/albums/sakito-season1.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

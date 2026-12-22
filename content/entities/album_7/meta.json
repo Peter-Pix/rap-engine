@@ -14,5 +14,9 @@
     "deezer": "https://www.deezer.com/album/66467322"
   },
   "verification": "partial",
-  "image": "/images/albums/7.webp"
+  "image": "/images/albums/7.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

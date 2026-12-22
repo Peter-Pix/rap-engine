@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/739230111"
   },
   "verification": "verified",
-  "image": "/images/albums/yg-ep.webp"
+  "image": "/images/albums/yg-ep.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

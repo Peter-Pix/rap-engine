@@ -18,5 +18,9 @@
     "deezer": "https://www.deezer.com/album/460333565"
   },
   "verification": "verified",
-  "image": "/images/albums/pohrebni-hlidka.webp"
+  "image": "/images/albums/pohrebni-hlidka.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/539734732"
   },
   "verification": "verified",
-  "image": "/images/albums/departura.webp"
+  "image": "/images/albums/departura.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

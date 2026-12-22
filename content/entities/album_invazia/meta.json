@@ -11,5 +11,9 @@
     "deezer": "https://www.deezer.com/album/568299421"
   },
   "verification": "verified",
-  "image": "/images/albums/invazia.webp"
+  "image": "/images/albums/invazia.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

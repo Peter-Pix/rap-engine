@@ -11,5 +11,9 @@
   },
   "verification": "verified",
   "description": "Album od Řezník z 2026.",
-  "image": "/images/albums/for-you.webp"
+  "image": "/images/albums/for-you.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

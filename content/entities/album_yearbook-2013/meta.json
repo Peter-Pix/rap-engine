@@ -15,5 +15,9 @@
     "deezer": "https://www.deezer.com/album/9111043"
   },
   "verification": "verified",
-  "image": "/images/albums/yearbook-2013.webp"
+  "image": "/images/albums/yearbook-2013.webp",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }

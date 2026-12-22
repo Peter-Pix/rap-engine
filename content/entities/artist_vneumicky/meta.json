@@ -9,5 +9,9 @@
   "city": "Plzeň",
   "status": "active",
   "note": "Duo, ne solo. Reprezentují konkrétní plzeňské čtvrti (Skvrňany, Bory), což dodává textu geografickou autenticitu. Zdroje: Magazine Slush, Instagram, regionální eventy.",
-  "verification": "unverified"
+  "verification": "unverified",
+  "extraMeta": {
+    "noindex": true,
+    "noindexReason": "thin content (<400)"
+  }
 }
