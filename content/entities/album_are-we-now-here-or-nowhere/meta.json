@@ -15,10 +15,78 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "Vinyl"
+      {
+        "name": "Vinyl",
+        "descriptions": [
+          "LP"
+        ],
+        "qty": "2"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-11-20",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8594047980323",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "VINYLLA MIN38 A(2) SST K -45616-",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "VINYLLA MIN38 B SST K -45616-",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "VINYLLA MIN38 C SST K -45617-",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "VINYLLA MIN38 D SST K -45617-",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Manufactured By",
+        "name": "Vinylla Media"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Minority Records (2)"
+      },
+      {
+        "role": "Pressed By",
+        "name": "Schallplattenfabrik Pallas GmbH"
+      },
+      {
+        "role": "Pressed By",
+        "name": "Schallplattenfabrik Pallas GmbH"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Studio Jižák"
+      },
+      {
+        "role": "Lacquer Cut At",
+        "name": "SST GmbH"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Minority Records",
+        "id": 70772,
+        "catno": "MIN38"
+      }
+    ]
   }
 }

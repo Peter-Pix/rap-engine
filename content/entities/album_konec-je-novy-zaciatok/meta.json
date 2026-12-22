@@ -15,10 +15,33 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2012",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588004756038",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Bottleshop Records",
+        "id": 499498,
+        "catno": "N417 0010-2-331"
+      }
+    ]
   }
 }

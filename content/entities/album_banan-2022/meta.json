@@ -15,10 +15,34 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2022-06-10",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588005205160",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Kali Records",
+        "id": 613744,
+        "catno": "none"
+      }
+    ]
   }
 }

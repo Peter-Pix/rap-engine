@@ -15,10 +15,33 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-03-22",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588005487047",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Peter Pann Production",
+        "id": 590866,
+        "catno": "8588005487047"
+      }
+    ]
   }
 }

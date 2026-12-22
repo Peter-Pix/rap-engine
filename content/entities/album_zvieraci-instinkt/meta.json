@@ -15,10 +15,66 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2009",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588004 007048",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588004007048",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "N 417 0004-2-331",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Sound Fabrik (2)"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Odbery Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Odbery Records"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Odbery Records",
+        "id": 499516,
+        "catno": "N417 0004-2-331"
+      }
+    ]
   }
 }

@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2022-11-25",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "602448902429",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Universal Music Group",
+        "id": 38404,
+        "catno": "4890242"
+      }
+    ]
   }
 }

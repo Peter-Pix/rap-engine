@@ -15,10 +15,60 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-11-29",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 586018 990110",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8586018990110",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Delik - MVP [Barcode Section]",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Masif Sound"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ruka Hore",
+        "id": 1411393,
+        "catno": "8586018990110"
+      }
+    ]
   }
 }

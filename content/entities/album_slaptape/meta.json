@@ -15,10 +15,47 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Mixed"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-03-04",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "0041",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Bigg Boss"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Star Works Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Star Works Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Bigg Boss",
+        "id": 124755,
+        "catno": "BOSS 0041"
+      }
+    ]
   }
 }

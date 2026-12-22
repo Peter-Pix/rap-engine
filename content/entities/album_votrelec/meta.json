@@ -15,10 +15,64 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-04-15",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 373036",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005373036",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "PLEXO A INFINIT - VOTRELEC",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Neni Problem"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Neni Problem"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Beattuners Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Beattuners Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Beattuners Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Neni Problem",
+        "id": 651953,
+        "catno": "2342-001-2"
+      }
+    ]
   }
 }

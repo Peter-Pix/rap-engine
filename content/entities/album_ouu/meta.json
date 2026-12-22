@@ -15,10 +15,28 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic & Slovakia",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "AAC",
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Blakkwood Records",
+        "id": 678918,
+        "catno": "none"
+      }
+    ]
   }
 }

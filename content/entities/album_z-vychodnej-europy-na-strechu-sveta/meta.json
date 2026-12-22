@@ -15,10 +15,42 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-06-25",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "TKX - Z vychodnej europy na strechu sveta",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "TKX Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "TKX Records"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "TKX Records",
+        "id": 744996,
+        "catno": "none"
+      }
+    ]
   }
 }

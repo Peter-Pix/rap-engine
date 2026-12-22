@@ -15,10 +15,33 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-05-24",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Majself & Grizzly - NEPTUN",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Neni Problem",
+        "id": 651953,
+        "catno": "2478-002-2"
+      }
+    ]
   }
 }

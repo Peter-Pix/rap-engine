@@ -15,10 +15,70 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013-05-28",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 279888",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005279888",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "2107 002-2",
+        "description": null
+      },
+      {
+        "type": "Mastering SID Code",
+        "value": "DFM04",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Spirit Music (2)"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "FatMusic Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit Music",
+        "id": 559068,
+        "catno": "2107 002-2"
+      }
+    ]
   }
 }

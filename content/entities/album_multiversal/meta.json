@@ -15,10 +15,28 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018-12-21",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Hypno808",
+        "id": 634602,
+        "catno": "HYPNO808_CD015"
+      }
+    ]
   }
 }

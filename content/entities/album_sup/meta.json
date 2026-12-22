@@ -15,10 +15,65 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2009-12-14",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "85901 6 69086 2 0",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8590166908620",
+        "description": "String"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "669 086-2",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "EMI Czech Republic s.r.o."
+      },
+      {
+        "role": "Recorded At",
+        "name": "Background Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Sound Fabrik (2)"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Masif Sound"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Blind Deaf Records",
+        "id": 221438,
+        "catno": "none"
+      },
+      {
+        "name": "EMI",
+        "id": 26126,
+        "catno": "6 69086 2"
+      }
+    ]
   }
 }

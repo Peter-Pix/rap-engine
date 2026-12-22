@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Mixed"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-08-30",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "HUGO TOXXX - TRASH RAP",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Hypno808",
+        "id": 634602,
+        "catno": "HYPNO808_CD010"
+      }
+    ]
   }
 }

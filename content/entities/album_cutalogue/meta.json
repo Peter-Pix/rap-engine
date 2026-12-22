@@ -15,10 +15,84 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2006",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8594056290222",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "ZRDISC 4076",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "X Production"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Zee Prime Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "X Production"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Zee Prime Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Stork Media"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio 33 Obroty"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Tone Armed Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "PMP Pro Mix Production"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Background Studio"
+      },
+      {
+        "role": "Pressed By",
+        "name": "ZRDisc"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "X Production",
+        "id": 61190,
+        "catno": "XP-022"
+      },
+      {
+        "name": "Zee Prime Records",
+        "id": 87103,
+        "catno": "none"
+      }
+    ]
   }
 }

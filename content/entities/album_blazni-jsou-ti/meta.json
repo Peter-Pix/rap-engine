@@ -15,10 +15,40 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2001-01-00",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Zee Prime Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Zee Prime Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio Jalovec"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Zee Prime Records",
+        "id": 87103,
+        "catno": "STZP-001-2"
+      }
+    ]
   }
 }

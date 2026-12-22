@@ -15,10 +15,42 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-07-07",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Smack - Terapie",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Mixed At",
+        "name": "IO.LAB"
+      },
+      {
+        "role": "Mastered At",
+        "name": "IO.LAB"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Archetyp 51",
+        "id": 815589,
+        "catno": "A51012"
+      }
+    ]
   }
 }

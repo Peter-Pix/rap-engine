@@ -15,10 +15,88 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "886972715827",
+        "description": null
+      },
+      {
+        "type": "Label Code",
+        "value": "LC00199",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "GEMA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "[Sony BMG Music Entertainment logo] 52574846/886972711582 22",
+        "description": null
+      },
+      {
+        "type": "Mastering SID Code",
+        "value": "IFPI LB 46",
+        "description": null
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "IFPI 0790",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Sony BMG Music Entertainment (Czech Republic) s.r.o."
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Sony BMG Music Entertainment (Czech Republic) s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Sony BMG Music Entertainment (Czech Republic) s.r.o."
+      },
+      {
+        "role": "Produced At",
+        "name": "Neo Lab"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Neo Lab"
+      },
+      {
+        "role": "Glass Mastered At",
+        "name": "Sonopress Arvato"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Epic",
+        "id": 1005,
+        "catno": "88697271582"
+      }
+    ]
   }
 }

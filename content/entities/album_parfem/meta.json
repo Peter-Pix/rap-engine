@@ -15,10 +15,43 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 373029",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005373029",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "SOZA",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Neni Problem",
+        "id": 651953,
+        "catno": "2270-001-2"
+      }
+    ]
   }
 }

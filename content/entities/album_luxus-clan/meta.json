@@ -15,10 +15,93 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-11-24",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588059 373754",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588059373754",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Modre hory - Luxus clan",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA/BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Sonic Cat Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Buriers HQ"
+      },
+      {
+        "role": "Recorded At",
+        "name": "The Audio Architeks"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Chris Smalley's Basement"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Jámor Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Mrs. Abbadessa's Basement"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Under The Catalpas"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Slnko Records"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Hustle And Fitness"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Sonic Cat Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Vlado Meller Mastering"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Hustle And Fitness",
+        "id": 546758,
+        "catno": "2863-001-2"
+      }
+    ]
   }
 }

@@ -15,10 +15,38 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-11-20",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Katakomby",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "I111807",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Old Kids",
+        "id": 928297,
+        "catno": "none"
+      }
+    ]
   }
 }

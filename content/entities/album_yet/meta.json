@@ -15,10 +15,46 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-05-17",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "VR/NOBODY - YET.",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Star Works Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Studio Jižák"
+      },
+      {
+        "role": "Mastered At",
+        "name": "masterpiece"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (VR/NOBODY Self-released)",
+        "id": 849906,
+        "catno": "none"
+      }
+    ]
   }
 }

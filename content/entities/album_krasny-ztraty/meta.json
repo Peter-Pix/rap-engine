@@ -15,10 +15,52 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594056 290734",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8594056290734",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "TAFROB XP073",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "X Production"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "X Production"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "X Production",
+        "id": 61190,
+        "catno": "XP073"
+      }
+    ]
   }
 }

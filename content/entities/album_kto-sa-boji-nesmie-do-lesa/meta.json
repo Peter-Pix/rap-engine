@@ -15,10 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2025-01-31",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "8586018998185",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "8586018998185",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Virgin Music"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Universal Music Slovak Republic",
+        "id": 2868503,
+        "catno": "none"
+      }
+    ]
   }
 }

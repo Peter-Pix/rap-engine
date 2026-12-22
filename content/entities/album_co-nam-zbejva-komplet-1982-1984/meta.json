@@ -15,10 +15,74 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Compilation",
+          "Deluxe Edition",
+          "Reissue"
+        ],
+        "qty": "2"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594042 900586",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8594042900586",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "G 13 053 2 A",
+        "description": "CD1"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "G 13 053 2 B",
+        "description": "CD2"
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Galén"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Galén"
+      },
+      {
+        "role": "Pressed By",
+        "name": "Fermata a.s."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Galén",
+        "id": 405379,
+        "catno": "G 13 053 2"
+      }
+    ]
   }
 }

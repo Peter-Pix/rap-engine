@@ -15,10 +15,66 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-12-12",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 595600 500095",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8595600500095",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "BLKKWD 007-14",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Blakkwood Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Blakkwood Records"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Bontonland, a.s."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Blakkwood Records",
+        "id": 678918,
+        "catno": "BLKKWD 007-14"
+      }
+    ]
   }
 }

@@ -15,10 +15,28 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "AAC",
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-06-15",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Sky Club Benelux",
+        "id": 1569747,
+        "catno": "none"
+      }
+    ]
   }
 }

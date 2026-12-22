@@ -15,10 +15,57 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Limited Edition",
+          "Numbered"
+        ],
+        "qty": "2"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2025-06-20",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8586018998680",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Pil C & Brassi"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Pil C & Brassi"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Manufactured By",
+        "name": "Ctrl+C s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Pil C Self-released)",
+        "id": 4161205,
+        "catno": "8586018998680"
+      },
+      {
+        "name": "Not On Label (Luca Brassi10x Self-released)",
+        "id": 4161208,
+        "catno": "8586018998680"
+      }
+    ]
   }
 }

@@ -79,6 +79,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only-existing", action="store_true", help="Jen alba bez importBatch (původní dataset)")
+    ap.add_argument("--only-imported", action="store_true", help="Jen alba s importBatch")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--offset", type=int, default=0)
     args = ap.parse_args()
     token = load_token()
     cache = json.loads(CACHE.read_text())
@@ -128,7 +131,10 @@ def main() -> int:
         if e.get("type") == "album"
         and (e.get("extraMeta") or {}).get("discogsReleaseId")
         and (not args.only_existing or not (e.get("extraMeta") or {}).get("importBatch"))
+        and (not args.only_imported or (e.get("extraMeta") or {}).get("importBatch"))
     ]
+    albums = sorted(albums)
+    albums = albums[args.offset: args.offset + args.limit] if args.limit else albums[args.offset:]
 
     stats = Counter()
     feature_credits: list[dict] = []

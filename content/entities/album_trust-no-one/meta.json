@@ -15,10 +15,47 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "1998",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 595026 690820",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8 595026 690820",
+        "description": "Scanned"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Možnosti Indies Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Možnosti Indies Records"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Indies Records",
+        "id": 42854,
+        "catno": "MWM001-2"
+      }
+    ]
   }
 }

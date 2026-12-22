@@ -15,10 +15,51 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2009",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 585016 704422",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8585016704422",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Závodský s.r.o."
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Závodský s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Závodský s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Zavodsky",
+        "id": 222132,
+        "catno": "167044-2"
+      }
+    ]
   }
 }

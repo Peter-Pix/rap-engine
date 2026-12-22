@@ -15,10 +15,42 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8585016704026",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Závodský s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Závodský s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Zavodsky",
+        "id": 222132,
+        "catno": "167040-2"
+      }
+    ]
   }
 }

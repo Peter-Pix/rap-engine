@@ -15,10 +15,42 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2019-09-01",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8586018990882",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Made By",
+        "name": "AZCD"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "F*CK THEM",
+        "id": 1192139,
+        "catno": "none"
+      }
+    ]
   }
 }

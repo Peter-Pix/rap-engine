@@ -15,10 +15,27 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-01-10",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Archetyp 51",
+        "id": 815589,
+        "catno": "A51 010"
+      }
+    ]
   }
 }

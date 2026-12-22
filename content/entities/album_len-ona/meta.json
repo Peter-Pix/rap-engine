@@ -15,10 +15,62 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2019",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 205139",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005205139",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "2114-012-2",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA",
+        "description": "Boxed"
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": "Boxed"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Kali Records (5)"
+      },
+      {
+        "role": "Recorded At",
+        "name": "StudioLaboratory"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Kali Records",
+        "id": 613744,
+        "catno": "2114-012-2"
+      }
+    ]
   }
 }

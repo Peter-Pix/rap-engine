@@ -15,10 +15,77 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2007-07-18",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594056 290314",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8594056290314",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "ZRDISC 5087 XP 031",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Blind Deaf Records"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "X Production"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Blind Deaf Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "X Production"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Stork Media"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Petr DUP X Sedláček"
+      },
+      {
+        "role": "Pressed By",
+        "name": "ZRDisc"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Blind Deaf Records",
+        "id": 221438,
+        "catno": "none"
+      },
+      {
+        "name": "X Production",
+        "id": 61190,
+        "catno": "XP 031"
+      }
+    ]
   }
 }

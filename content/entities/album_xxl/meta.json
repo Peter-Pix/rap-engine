@@ -15,10 +15,61 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2012-11-22",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 279017",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005279017",
+        "description": "Scanned"
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "BILLY HOLLYWOOD a ELPE - XXL",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Spirit Music (2)"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Spirit Music (2)"
+      },
+      {
+        "role": "Recorded At",
+        "name": "FatMusic Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit Music",
+        "id": 559068,
+        "catno": "2107 001-2"
+      }
+    ]
   }
 }

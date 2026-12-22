@@ -15,10 +15,84 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-09-18",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588004 573277",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588004573277",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Strapo - Versus",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "White Trash (6)"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "White Trash (6)"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio La Familia De Sangre"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Fatmusic Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Sound Fabrik (2)"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Anapol Audio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Soundline"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "White Trash",
+        "id": 1450222,
+        "catno": "8588004573277"
+      }
+    ]
   }
 }

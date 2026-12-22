@@ -15,10 +15,56 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2020-06-22",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 279079",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005279079",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "8588005279079",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Mixed At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio Enterprise (2)"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit Music",
+        "id": 559068,
+        "catno": "none"
+      }
+    ]
   }
 }

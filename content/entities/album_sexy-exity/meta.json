@@ -15,10 +15,85 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic & Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "6 02577 03865 5 ",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "602577038655",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "770 386-5 [Barcode Section]",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA/BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Universal Music"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Universal Music s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Universal Music s.r.o."
+      },
+      {
+        "role": "Recorded At",
+        "name": "Dema Creative Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "RG Savour"
+      },
+      {
+        "role": "Recorded At",
+        "name": "DC Sound"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Bang Europe"
+      },
+      {
+        "role": "Mixed At",
+        "name": "DC Sound"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Biotech Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Universal Music Group",
+        "id": 38404,
+        "catno": "770 386-5"
+      }
+    ]
   }
 }

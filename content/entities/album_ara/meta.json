@@ -15,10 +15,38 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2022-04-00",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "0602445811854",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Universal Music s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Central Gang",
+        "id": 1894499,
+        "catno": "none"
+      }
+    ]
   }
 }

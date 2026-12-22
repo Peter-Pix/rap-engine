@@ -15,10 +15,33 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "AAC",
+          "Album"
+        ],
+        "qty": "10"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2023-05-05",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Championship Music s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Majk Spirit Self-released)",
+        "id": 528592,
+        "catno": "none"
+      }
+    ]
   }
 }

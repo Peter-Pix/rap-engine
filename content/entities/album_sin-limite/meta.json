@@ -15,12 +15,69 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD",
-      "DVD",
-      "All Media"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "DVD",
+        "descriptions": [
+          "DVD-Video"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "All Media",
+        "descriptions": [],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2012",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 592841 000018",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8592841000018",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "MS12A01 /CD",
+        "description": "CD"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "MS12A01 /DVD",
+        "description": "DVD"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Mafia Records (7)"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Mafia Records (7)"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Mafia Records",
+        "id": 634230,
+        "catno": "MS12A01"
+      }
+    ]
   }
 }

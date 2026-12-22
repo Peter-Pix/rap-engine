@@ -15,10 +15,42 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2010-05-31",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588004523012",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Beatban Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Beatban Records"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Beatban Records",
+        "id": 499419,
+        "catno": "1667-001-2"
+      }
+    ]
   }
 }

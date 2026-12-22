@@ -15,10 +15,75 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2012-11-30",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "50999 7 39158 2 9",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "5099973915829",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "739 158-2",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Marketed By",
+        "name": "EMI"
+      },
+      {
+        "role": "Distributed By",
+        "name": "EMI"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "EMI Czech Republic s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "EMI Czech Republic s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Tvoj Tatko Records",
+        "id": 1113040,
+        "catno": "50999 7 39158 2 9"
+      },
+      {
+        "name": "EMI",
+        "id": 26126,
+        "catno": "50999 7 39158 2 9"
+      }
+    ]
   }
 }

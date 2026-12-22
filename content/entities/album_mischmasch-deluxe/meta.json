@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Deluxe Edition"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2025-04-25",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "5021732782731",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Indigo (75) Self-released)",
+        "id": 4132927,
+        "catno": "5021732782731"
+      }
+    ]
   }
 }

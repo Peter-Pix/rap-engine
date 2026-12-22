@@ -15,10 +15,32 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2012-07-31",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Rooftop Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Shotouts Records",
+        "id": 761449,
+        "catno": "none"
+      }
+    ]
   }
 }

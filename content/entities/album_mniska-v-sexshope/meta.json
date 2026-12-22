@@ -15,10 +15,48 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018-12-14",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 586018 990547",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8586018990547",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Delik - Mniska v sexshope [Barcode Section]",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Delik (2) Self-released)",
+        "id": 1381592,
+        "catno": "8586018990547"
+      }
+    ]
   }
 }

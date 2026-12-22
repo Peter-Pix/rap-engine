@@ -15,10 +15,33 @@
     "discogsDataQuality": null,
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "AAC",
+          "Mini-Album"
+        ],
+        "qty": "8"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2024-06-07",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Virgin Music"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Comebackgang",
+        "id": 779511,
+        "catno": "none"
+      }
+    ]
   }
 }

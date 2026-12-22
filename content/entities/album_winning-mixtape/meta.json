@@ -15,10 +15,43 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "MP3",
+          "Album"
+        ],
+        "qty": "16"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013-03-15",
+    "discogsIdentifiers": [
+      {
+        "type": "Other",
+        "value": "none",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Record Company",
+        "name": "PVP Label"
+      },
+      {
+        "role": "Recorded By",
+        "name": "Not On Label (Charles Sheen Self-released)"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Charles Sheen Self-released)",
+        "id": 1298037,
+        "catno": "none"
+      }
+    ]
   }
 }

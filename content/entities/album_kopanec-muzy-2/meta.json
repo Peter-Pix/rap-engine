@@ -15,10 +15,56 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "2"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-06-01",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 597148 165712",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Plexo-Mugis - Kopanec muzy 2_CD1",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Plexo-Mugis - Kopanec muzy 2_CD2",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Anapol Audio"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Neni Problem"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Neni Problem"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Neni Problem",
+        "id": 651953,
+        "catno": "2342-002-2"
+      }
+    ]
   }
 }

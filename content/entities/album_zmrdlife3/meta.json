@@ -15,10 +15,36 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Blakkwood Records s.r.o."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Blakkwood Records s.r.o."
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Blakkwood Records",
+        "id": 678918,
+        "catno": "BLKKWD 001-18"
+      }
+    ]
   }
 }

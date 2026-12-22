@@ -15,10 +15,55 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic & Slovakia",
     "discogsFormats": [
-      "Vinyl"
+      {
+        "name": "Vinyl",
+        "descriptions": [
+          "LP",
+          "Album",
+          "Limited Edition",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2026",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "none",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "325185M1/A 02722682",
+        "description": "Side A, stamped"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "325185M2/B 02722690",
+        "description": "Side X, stamped"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Warner Music Czech Republic"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Media"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Annet X Self-released)",
+        "id": 4805583,
+        "catno": "none"
+      }
+    ]
   }
 }

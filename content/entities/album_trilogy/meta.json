@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Limited Edition"
+        ],
+        "qty": "3"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-11-06",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8586018990127",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Ruka Hore",
+        "id": 1411393,
+        "catno": "8586018990127"
+      }
+    ]
   }
 }

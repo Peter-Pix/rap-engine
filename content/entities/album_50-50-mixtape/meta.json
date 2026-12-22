@@ -15,10 +15,47 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Mixed"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008-09-29",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588004007031",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Odbery Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Odbery Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Zion 5 Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Odbery Records",
+        "id": 499516,
+        "catno": "N417 0002-2-331"
+      }
+    ]
   }
 }

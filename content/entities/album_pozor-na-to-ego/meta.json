@@ -15,10 +15,76 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-12-18",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 586018 990165",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8586018990165",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "POZOR NA TO EGO [Barcode Section]",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Feel Free Studios"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Feel Free Studios"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Musae Polymnia"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Chop Down Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Mushla"
+      },
+      {
+        "role": "Recorded At",
+        "name": "The Losh Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Feel Free Studios"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Tvoj Tatko Records",
+        "id": 1113040,
+        "catno": "none"
+      }
+    ]
   }
 }

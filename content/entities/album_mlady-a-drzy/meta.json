@@ -15,10 +15,93 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic & Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2005",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 28767 16562 2",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "828767165622",
+        "description": null
+      },
+      {
+        "type": "Label Code",
+        "value": "LC 00116",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "[Sonopress Arvato Logo] 51681071/82876716562 21",
+        "description": null
+      },
+      {
+        "type": "Mastering SID Code",
+        "value": "IFPI LB 50",
+        "description": null
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "IFPI 0754",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA/OSA/BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Sony BMG Music Entertainment"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Sony BMG Czech Republic"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Sony BMG Czech Republic"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Ivory Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Ivory Studio"
+      },
+      {
+        "role": "Glass Mastered At",
+        "name": "Sonopress Arvato"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ariola",
+        "id": 5410,
+        "catno": "8287671656 2"
+      },
+      {
+        "name": "Sony BMG Music Entertainment",
+        "id": 53569,
+        "catno": "8287671656 2"
+      }
+    ]
   }
 }

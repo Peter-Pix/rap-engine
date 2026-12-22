@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "FLAC",
+          "MP3",
+          "Album"
+        ],
+        "qty": "9"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2023-03-16",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Universal Music"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Hakally Records",
+        "id": 2410165,
+        "catno": "none"
+      }
+    ]
   }
 }

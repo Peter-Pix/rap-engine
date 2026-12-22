@@ -15,10 +15,56 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 586010 200934 ",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8586010200934 ",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA/BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "ALEF Film & Media Group"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "ALEF Film & Media Group"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "UN Film"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "ALEF Film & Media Group",
+        "id": 1248802,
+        "catno": "R288 0001 2 331"
+      }
+    ]
   }
 }

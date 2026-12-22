@@ -15,10 +15,27 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2019-06-28",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Milion+",
+        "id": 822315,
+        "catno": "000 000-25"
+      }
+    ]
   }
 }

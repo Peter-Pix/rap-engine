@@ -15,10 +15,52 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-03-31",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588006 135015",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588006135015",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Spiri+ Y [Barcode Section]",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Spirit MBA"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Little Beat Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit MBA",
+        "id": 829639,
+        "catno": "none"
+      }
+    ]
   }
 }

@@ -15,10 +15,54 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-10-06",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588006734010",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "MaD Life"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Anapol Audio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Anapol Audio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "VTR Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "VTR Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "MaD Life",
+        "id": 1254765,
+        "catno": "2686001-2"
+      }
+    ]
   }
 }

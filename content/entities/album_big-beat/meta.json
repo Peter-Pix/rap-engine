@@ -15,10 +15,76 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013-11-08",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588002 826788",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588002826788",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "ZA2528 SZ 0053-2-331",
+        "description": null
+      },
+      {
+        "type": "Mastering SID Code",
+        "value": "IFPI LD02",
+        "description": null
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "IFPI 5J54",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Slnko Records"
+      },
+      {
+        "role": "Glass Mastered At",
+        "name": "GZ Digital Media"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Digital Media"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Slnko Records",
+        "id": 88707,
+        "catno": "SZ 0053 2 331"
+      }
+    ]
   }
 }

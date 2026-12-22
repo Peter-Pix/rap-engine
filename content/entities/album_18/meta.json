@@ -15,10 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-04-13",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Aless - 18",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "8588006725445",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Studio La Familia De Sangre"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ruka Hore",
+        "id": 1411393,
+        "catno": "8588006725445"
+      }
+    ]
   }
 }

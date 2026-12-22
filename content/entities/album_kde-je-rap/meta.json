@@ -15,10 +15,89 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-04-07",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 726016",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005726016",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "A32532",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "S A H - KDE JE RAP",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Hajtkovič Records"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Hajtkovič Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Kebar Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio La Familia De Sangre"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Anapol Audio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Feel Free Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "MOJA RECords"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Made By",
+        "name": "AZCD"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Hajtkovič Records",
+        "id": 678225,
+        "catno": "2330 - 001 - 2"
+      }
+    ]
   }
 }

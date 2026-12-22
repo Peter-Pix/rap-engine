@@ -15,10 +15,37 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2022-06-22",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Record Company",
+        "name": "Warner Music Czech Republic"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Hypno808",
+        "id": 634602,
+        "catno": "HYPNO808_CD022"
+      }
+    ]
   }
 }

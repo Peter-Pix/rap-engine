@@ -15,10 +15,57 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-06-06",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8588005373036",
+        "description": null
+      },
+      {
+        "type": "ISRC",
+        "value": "SKG811700101 - SKG811700116",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "2342-003-2",
+        "description": "SOZA"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Plexo - Nocne mory",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Neni Problem"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Neni Problem"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Neni Problem",
+        "id": 651953,
+        "catno": "2342-003-2"
+      }
+    ]
   }
 }

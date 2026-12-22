@@ -15,10 +15,54 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2006-07-01",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "ZRDISC 4473",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Studio Jižák"
+      },
+      {
+        "role": "Recorded At",
+        "name": "P.A.Trick Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio Koliba"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Studio Jižák"
+      },
+      {
+        "role": "Pressed By",
+        "name": "ZRDisc"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ty Nikdy",
+        "id": 236653,
+        "catno": "001"
+      }
+    ]
   }
 }

@@ -15,10 +15,62 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-05-03",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "BB 0037",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Bigg Boss"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Bigg Boss"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Star Works Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "NoExist Studio"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Golden Touch Studio (2)"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Star Works Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Star Works Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Bigg Boss",
+        "id": 124755,
+        "catno": "BOSS-0037"
+      }
+    ]
   }
 }

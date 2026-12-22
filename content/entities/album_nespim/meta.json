@@ -15,10 +15,51 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588006 415018",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588006415018",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Record Company",
+        "name": "Fair Play Music Records"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Littlebeat"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Littlebeat"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label",
+        "id": 1818,
+        "catno": "2597-001-2"
+      }
+    ]
   }
 }

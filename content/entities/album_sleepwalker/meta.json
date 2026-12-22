@@ -15,10 +15,38 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-12-21",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Sleepwalker",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Hypno808"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Hypno808",
+        "id": 634602,
+        "catno": "HYPNO808_CD013"
+      }
+    ]
   }
 }

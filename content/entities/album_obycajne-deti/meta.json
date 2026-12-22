@@ -15,10 +15,34 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "File"
+      {
+        "name": "File",
+        "descriptions": [
+          "FLAC",
+          "MP3",
+          "Album"
+        ],
+        "qty": "8"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2019-07-02",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Shimmi Self-released)",
+        "id": 4439232,
+        "catno": "none"
+      },
+      {
+        "name": "Not On Label (Milly (24) Self-released)",
+        "id": 4452691,
+        "catno": "none"
+      }
+    ]
   }
 }

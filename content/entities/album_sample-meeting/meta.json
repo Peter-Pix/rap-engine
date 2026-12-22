@@ -15,10 +15,53 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Limited Edition",
+          "Numbered"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2010",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594056 290611",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8594056290611",
+        "description": "Scanned"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "X Production"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "X Production"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Petr DUP X Sedláček"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "X Production",
+        "id": 61190,
+        "catno": "XP061"
+      }
+    ]
   }
 }

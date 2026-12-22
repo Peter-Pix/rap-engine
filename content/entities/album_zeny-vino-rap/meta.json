@@ -15,10 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-06-04",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8586018990462",
+        "description": "Sticker"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Zverina - Zeny vino rap [Barcode Section]",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "VTR Studio"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Zverina Art",
+        "id": 855534,
+        "catno": "none"
+      }
+    ]
   }
 }

@@ -15,10 +15,71 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "Vinyl"
+      {
+        "name": "Vinyl",
+        "descriptions": [
+          "LP",
+          "Compilation",
+          "Limited Edition"
+        ],
+        "qty": "2"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-12-20",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "138684E3/A",
+        "description": "Runout A"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "138684E4/A",
+        "description": "Runout B"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "138684E1/A",
+        "description": "Runout C"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "138684E2/A",
+        "description": "Runout D"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Spirit MBA"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Little Beat Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Soundshine Studio"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Media"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit MBA",
+        "id": 829639,
+        "catno": "none"
+      }
+    ]
   }
 }

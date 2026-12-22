@@ -15,12 +15,92 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD",
-      "CD",
-      "All Media"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "All Media",
+        "descriptions": [
+          "Compilation",
+          "Remastered"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2010",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 584019 012428",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8584019012428",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "DIKUS SK 2690 F0288 CD 1 OPUS 91 0124-2",
+        "description": "CD1"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "DIKUS SK 2691 F0288 CD 2 OPUS 91 0124-2",
+        "description": "CD2"
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "DFM05",
+        "description": "Both CDs"
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM, SOZA",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Opus a.s."
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Opus a.s."
+      },
+      {
+        "role": "Pressed By",
+        "name": "Diskus SK"
+      },
+      {
+        "role": "Pressed By",
+        "name": "Diskus SK"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Opus",
+        "id": 20727,
+        "catno": "910124-2"
+      }
+    ]
   }
 }

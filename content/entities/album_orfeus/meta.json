@@ -15,10 +15,55 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-05-31",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 590166 919329",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "0047",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Bigg Boss"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Barrandov Sound Music Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Barrandov Sound Music Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "SAGE audio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Bigg Boss",
+        "id": 124755,
+        "catno": "BOSS-0047"
+      }
+    ]
   }
 }

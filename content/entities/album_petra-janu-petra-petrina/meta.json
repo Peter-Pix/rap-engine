@@ -15,14 +15,137 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD",
-      "CD",
-      "CD",
-      "CD",
-      "All Media"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Reissue"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "All Media",
+        "descriptions": [
+          "Compilation",
+          "Remastered"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "0 99925 63812 2",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "099925638122",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "OSA",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "BIEM",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "[GZ logotype] DA1923 SU 6381-2/CD1",
+        "description": "Disc 1"
+      },
+      {
+        "type": "Barcode",
+        "value": "[GZ logotype] DA1924 SU 6381-2/CD2",
+        "description": "Disc 2"
+      },
+      {
+        "type": "Barcode",
+        "value": "[GZ logotype] DA2309 SU 6381-2/CD3",
+        "description": "Disc 3"
+      },
+      {
+        "type": "Barcode",
+        "value": "[GZ logotype] DA2317 SU 6381-2/CD4",
+        "description": "Disc 4"
+      },
+      {
+        "type": "Mastering SID Code",
+        "value": "IFPI LD02",
+        "description": "Disc 1 to 4"
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "IFPI 5J83",
+        "description": "Disc 1 to 4"
+      },
+      {
+        "type": "Label Code",
+        "value": "LC 00358",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Remastered At",
+        "name": "ADK Prague"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Media"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Media"
+      },
+      {
+        "role": "Pressed By",
+        "name": "GZ Media"
+      },
+      {
+        "role": "Printed By",
+        "name": "GZ Media"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Supraphon",
+        "id": 21873,
+        "catno": "SU 6381-2"
+      }
+    ]
   }
 }

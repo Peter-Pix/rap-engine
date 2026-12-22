@@ -15,10 +15,44 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2010",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Rooftop Studio"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Rooftop Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Rooftop Studio"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Kap (2)"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Shotouts Records",
+        "id": 761449,
+        "catno": "KAP-001"
+      }
+    ]
   }
 }

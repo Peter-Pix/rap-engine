@@ -77,6 +77,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--create-producers", action="store_true", help="Založit chybějící producent entity (jinak jen report)")
+    parser.add_argument("--only-imported", action="store_true", help="Jen alba s importBatch")
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--offset", type=int, default=0)
     args = parser.parse_args()
     token = load_token()
     cache = json.loads(CACHE.read_text())
@@ -102,7 +105,10 @@ def main() -> int:
     skipped: list[dict] = []
 
     albums = [(eid, (e.get("extraMeta") or {}).get("discogsReleaseId")) for eid, e in cache.items()
-              if e.get("type") == "album" and (e.get("extraMeta") or {}).get("discogsReleaseId")]
+              if e.get("type") == "album" and (e.get("extraMeta") or {}).get("discogsReleaseId")
+              and (not args.only_imported or (e.get("extraMeta") or {}).get("importBatch"))]
+    albums = sorted(albums)
+    albums = albums[args.offset: args.offset + args.limit] if args.limit else albums[args.offset:]
 
     for album_id, release_id in albums:
         data = discogs_get(f"https://api.discogs.com/releases/{release_id}", token)

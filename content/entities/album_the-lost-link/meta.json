@@ -15,11 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "UK, Europe & US",
     "discogsFormats": [
-      "CD",
-      "File"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      },
+      {
+        "name": "File",
+        "descriptions": [
+          "MP3",
+          "Album",
+          "Stereo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-03-27",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "1 9039434182 4(Printed)",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "190394341824",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Dubplanet Media",
+        "id": 991901,
+        "catno": "GMSCD2"
+      }
+    ]
   }
 }

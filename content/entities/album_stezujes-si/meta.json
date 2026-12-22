@@ -15,10 +15,52 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594065 920066",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8594065920066",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Produkce CZECH MULTIMEDIA INTERACTIVE",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Dick'n'Roll Studio"
+      },
+      {
+        "role": "Distributed By",
+        "name": "Maximum Underground"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "MusicLovers",
+        "id": 834736,
+        "catno": "none"
+      }
+    ]
   }
 }

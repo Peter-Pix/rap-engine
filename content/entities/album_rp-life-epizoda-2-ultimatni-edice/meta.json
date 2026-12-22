@@ -15,10 +15,29 @@
     "discogsDataQuality": null,
     "discogsCountry": "Czech Republic & Slovakia",
     "discogsFormats": [
-      "Vinyl"
+      {
+        "name": "Vinyl",
+        "descriptions": [
+          "LP",
+          "Deluxe Edition",
+          "Limited Edition"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2024-12-09",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Ty Nikdy",
+        "id": 236653,
+        "catno": "TNKDVNL059"
+      }
+    ]
   }
 }

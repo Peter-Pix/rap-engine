@@ -1,268 +1,1531 @@
 {
   "mode": "apply",
-  "albums": 37,
-  "feature_credits": 141,
-  "beat_credits": 27,
+  "albums": 108,
+  "feature_credits": 527,
+  "beat_credits": 83,
   "duration_fills": 0,
-  "unresolved": 21,
+  "unresolved": 167,
   "new_entities": [
-    "artist_amk",
-    "artist_c-monts",
-    "artist_cass",
-    "artist_david-dale",
-    "artist_douny",
-    "artist_gigi-garbor",
-    "artist_guilty-simpson",
-    "artist_hi-def",
-    "artist_kgirgag",
-    "artist_ley-lofaj",
-    "artist_matylda",
-    "artist_moja-rec",
-    "artist_planet-asia",
-    "artist_rasco",
-    "artist_sax",
-    "artist_shivoz-mokujin",
-    "artist_tomba-bomba",
-    "artist_tono-s",
-    "artist_toxic",
-    "artist_zemevzduch"
+    "artist_2-de",
+    "artist_block-125",
+    "artist_block-mccloud",
+    "artist_chang",
+    "artist_corte-cir",
+    "artist_dar",
+    "artist_dead-clipper",
+    "artist_duane-flames",
+    "artist_esenpe",
+    "artist_jens-east",
+    "artist_kruscifix",
+    "artist_la-conexion",
+    "artist_lnly-j",
+    "artist_m-u-s",
+    "artist_mirka-miskechova",
+    "artist_never-sol",
+    "artist_nikol-kassell",
+    "artist_pellon-mc",
+    "artist_petr-luftner",
+    "artist_raek",
+    "artist_sabina-krovakova",
+    "artist_saimonsa",
+    "artist_sedlaci",
+    "artist_tao-quit",
+    "artist_undead-orchestra",
+    "artist_wugabo",
+    "artist_wuty",
+    "artist_young-leosia",
+    "producer_billy-hollywood",
+    "producer_come4you",
+    "producer_g-bod",
+    "producer_mortem",
+    "producer_phoeni-cz",
+    "producer_podojkravu"
   ],
   "new_artists": [
-    "artist_amk",
-    "artist_c-monts",
-    "artist_cass",
-    "artist_david-dale",
-    "artist_douny",
-    "artist_gigi-garbor",
-    "artist_guilty-simpson",
-    "artist_hi-def",
-    "artist_kgirgag",
-    "artist_ley-lofaj",
-    "artist_matylda",
-    "artist_moja-rec",
-    "artist_planet-asia",
-    "artist_rasco",
-    "artist_sax",
-    "artist_shivoz-mokujin",
-    "artist_tomba-bomba",
-    "artist_tono-s",
-    "artist_toxic",
-    "artist_zemevzduch"
+    "artist_2-de",
+    "artist_block-125",
+    "artist_block-mccloud",
+    "artist_chang",
+    "artist_corte-cir",
+    "artist_dar",
+    "artist_dead-clipper",
+    "artist_duane-flames",
+    "artist_esenpe",
+    "artist_jens-east",
+    "artist_kruscifix",
+    "artist_la-conexion",
+    "artist_lnly-j",
+    "artist_m-u-s",
+    "artist_mirka-miskechova",
+    "artist_never-sol",
+    "artist_nikol-kassell",
+    "artist_pellon-mc",
+    "artist_petr-luftner",
+    "artist_raek",
+    "artist_sabina-krovakova",
+    "artist_saimonsa",
+    "artist_sedlaci",
+    "artist_tao-quit",
+    "artist_undead-orchestra",
+    "artist_wugabo",
+    "artist_wuty",
+    "artist_young-leosia"
   ],
-  "new_producers": [],
+  "new_producers": [
+    "producer_billy-hollywood",
+    "producer_come4you",
+    "producer_g-bod",
+    "producer_mortem",
+    "producer_phoeni-cz",
+    "producer_podojkravu"
+  ],
   "held": [
     {
-      "name": "vercetti",
-      "discogs_id": 8124621,
+      "album": "album_t-e-r-a-p-i-e",
+      "reason": "The read operation timed out"
+    },
+    {
+      "album": "album_the-bang-mixtape-vol-1",
+      "reason": "The read operation timed out"
+    },
+    {
+      "album": "album_trilogie-vinyl-box",
+      "reason": "<urlopen error _ssl.c:1129: The handshake operation timed out>"
+    },
+    {
+      "album": "album_uzivam-si-to-2013",
+      "reason": "The read operation timed out"
+    },
+    {
+      "album": "album_xpivanky",
+      "reason": "The read operation timed out"
+    },
+    {
+      "name": "Jananas",
+      "discogs_id": 5567513,
       "kind": "artist",
-      "example": "album_bloom",
-      "reason": "blízká shoda: [('artist_vercetti-cg', 'Vercetti CG')]"
+      "example": "album_sexy-exity",
+      "reason": "The read operation timed out"
+    },
+    {
+      "name": "Eusebio Nicolás Mena",
+      "discogs_id": 3853466,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 51] Network is unreachable>"
+    },
+    {
+      "name": "El Micha",
+      "discogs_id": 2584897,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Candyman",
+      "discogs_id": 1613620,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "blízká shoda: [('artist_candy-mane', 'Candy Mane'), ('artist_candy-mane', 'Candymane')]"
+    },
+    {
+      "name": "K-Merun",
+      "discogs_id": 3853456,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Kirel",
+      "discogs_id": 3853463,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Pucho Man",
+      "discogs_id": 3853467,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "T.N.T. La Resistencia",
+      "discogs_id": 3853468,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Yoani Star",
+      "discogs_id": 3752800,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "El Médico",
+      "discogs_id": 776356,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "El Aldeano",
+      "discogs_id": 1356528,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Damian",
+      "discogs_id": 3853459,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Insurrecto",
+      "discogs_id": 2626466,
+      "kind": "artist",
+      "example": "album_sin-limite",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Antony Puig",
+      "discogs_id": 8794984,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Damian The Lion",
+      "discogs_id": 11492861,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Lafer",
+      "discogs_id": 11492864,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Pi Lawton",
+      "discogs_id": 11492867,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Cubanazo",
+      "discogs_id": 11492870,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Yosanly Carrion",
+      "discogs_id": 11492873,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Nahoy",
+      "discogs_id": 11492876,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "FG",
+      "discogs_id": 11492879,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Yung Alpha",
+      "discogs_id": 11492882,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Xara",
+      "discogs_id": 11492885,
+      "kind": "artist",
+      "example": "album_sin-limite-vol-2",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Kay",
+      "discogs_id": 527966,
+      "kind": "artist",
+      "example": "album_slaptape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Baar",
+      "discogs_id": 1199354,
+      "kind": "artist",
+      "example": "album_slaptape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Lešek Semelka",
+      "discogs_id": 352388,
+      "kind": "artist",
+      "example": "album_slaptape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Marat",
+      "discogs_id": 3424291,
+      "kind": "artist",
+      "example": "album_sleepwalker",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Wako",
+      "discogs_id": 3764138,
+      "kind": "artist",
+      "example": "album_sleepwalker",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "DJ Arsen",
+      "discogs_id": 3826939,
+      "kind": "artist",
+      "example": "album_sleepwalker",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "King Dubaj",
+      "discogs_id": 9398446,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Dr. Ramay",
+      "discogs_id": 9398452,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "AlegZ",
+      "discogs_id": 9398455,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Bighorse",
+      "discogs_id": 4780796,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Luna 99",
+      "discogs_id": 7671966,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Tayler Prof",
+      "discogs_id": 9398458,
+      "kind": "artist",
+      "example": "album_slovensky-hollywood",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Gabriela Heclová",
+      "discogs_id": 4355853,
+      "kind": "artist",
+      "example": "album_snilek",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "MC Kaput",
+      "discogs_id": 3628289,
+      "kind": "artist",
+      "example": "album_stanica-zoo-mixtape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "MC Mikael",
+      "discogs_id": 3944531,
+      "kind": "artist",
+      "example": "album_stolen-beats-vol-ii",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Tanko",
+      "discogs_id": 3200631,
+      "kind": "artist",
+      "example": "album_stratena-rovnovaha",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Dyzivv",
+      "discogs_id": 6198399,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Wu",
+      "discogs_id": 5934490,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Nexx",
+      "discogs_id": 3073767,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Badman",
+      "discogs_id": 7760141,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Tony T",
+      "discogs_id": 12341875,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Wares",
+      "discogs_id": 10466089,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Denzzy",
+      "discogs_id": 14715205,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "enzy810",
+      "discogs_id": 10411708,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Freeyay",
+      "discogs_id": 14615103,
+      "kind": "artist",
+      "example": "album_suburbia",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Kudi D",
+      "discogs_id": 3575307,
+      "kind": "artist",
+      "example": "album_sup",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Plio",
+      "discogs_id": 3621319,
+      "kind": "artist",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Slay",
+      "discogs_id": 4564951,
+      "kind": "artist",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "60p Beatz",
+      "discogs_id": 5878625,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "B.O.P.",
+      "discogs_id": 3890977,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "JLSXND7RS",
+      "discogs_id": 4351933,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Jammz",
+      "discogs_id": 4275348,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Soulcox",
+      "discogs_id": 3621988,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Kletis",
+      "discogs_id": 5321850,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Leaf Ar",
+      "discogs_id": 5878624,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "MERAK",
+      "discogs_id": 1379646,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Naume",
+      "discogs_id": 5878623,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Syx",
+      "discogs_id": 5878622,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "WZ",
+      "discogs_id": 3886914,
+      "kind": "producer",
+      "example": "album_terapie",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "BIXI",
+      "discogs_id": 14616429,
+      "kind": "artist",
+      "example": "album_tesi-me-refew",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Denzyy",
+      "discogs_id": 14616432,
+      "kind": "artist",
+      "example": "album_tesi-me-refew",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Baby G",
+      "discogs_id": 12267268,
+      "kind": "artist",
+      "example": "album_torzo",
+      "reason": "blízká shoda: [('artist_baby', 'Baby'), ('artist_baby', '\"Baby\"')]"
+    },
+    {
+      "name": "Stokár",
+      "discogs_id": 3992307,
+      "kind": "artist",
+      "example": "album_trash-rap",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Pridenyyy",
+      "discogs_id": 7457554,
+      "kind": "artist",
+      "example": "album_trash-talk-tape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Michelangelo",
+      "discogs_id": 16383028,
+      "kind": "artist",
+      "example": "album_trash-talk-tape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Layla",
+      "discogs_id": 3232215,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Gramo Rokkaz",
+      "discogs_id": 3200276,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Rakaa-Iriscience",
+      "discogs_id": 194274,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "King Ivan",
+      "discogs_id": 4414016,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Matej S",
+      "discogs_id": 3542082,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Minimo",
+      "discogs_id": 1826448,
+      "kind": "artist",
+      "example": "album_trilogy",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Dualit",
+      "discogs_id": 5346797,
+      "kind": "artist",
+      "example": "album_trip",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Danosť",
+      "discogs_id": 3118240,
+      "kind": "artist",
+      "example": "album_umelecke-delo",
+      "reason": "blízká shoda: [('artist_cistychov', 'Dano')]"
+    },
+    {
+      "name": "Slavoj",
+      "discogs_id": 3130956,
+      "kind": "artist",
+      "example": "album_umelecke-delo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Smola A Hrušky",
+      "discogs_id": 3268354,
+      "kind": "artist",
+      "example": "album_umelecke-delo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Smola A Hrušky",
+      "discogs_id": 3268354,
+      "kind": "producer",
+      "example": "album_umelecke-delo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Shomi",
+      "discogs_id": 3120800,
+      "kind": "artist",
+      "example": "album_umelecke-delo",
+      "reason": "blízká shoda: [('producer_trevor-horn', 'Hom')]"
+    },
+    {
+      "name": "Čontofalsky",
+      "discogs_id": 3542744,
+      "kind": "artist",
+      "example": "album_umelecke-delo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Xegesis",
+      "discogs_id": 3575295,
+      "kind": "artist",
+      "example": "album_uz-je-cas",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Rune",
+      "discogs_id": 3575297,
+      "kind": "artist",
+      "example": "album_uz-je-cas",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Rames",
+      "discogs_id": 3575296,
+      "kind": "artist",
+      "example": "album_uz-je-cas",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Evvie",
+      "discogs_id": 10832515,
+      "kind": "artist",
+      "example": "album_velkej-pruser",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Atry",
+      "discogs_id": 10832518,
+      "kind": "artist",
+      "example": "album_velkej-pruser",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Lukáš Mareček",
+      "discogs_id": 1976681,
+      "kind": "artist",
+      "example": "album_velkej-pruser",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "MC Sscisal",
+      "discogs_id": 3825921,
+      "kind": "artist",
+      "example": "album_velkej-pruser",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Mayo",
+      "discogs_id": 10832524,
+      "kind": "artist",
+      "example": "album_velkej-pruser",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Gabryell",
+      "discogs_id": 4351664,
+      "kind": "artist",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Hrdlorez Boris",
+      "discogs_id": 3563093,
+      "kind": "artist",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Turbo T",
+      "discogs_id": 3200574,
+      "kind": "artist",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Esso",
+      "discogs_id": 4338863,
+      "kind": "producer",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Infinit",
+      "discogs_id": 3636015,
+      "kind": "producer",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Viktor Hazard",
+      "discogs_id": 1184037,
+      "kind": "producer",
+      "example": "album_versus",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Bekim",
+      "discogs_id": 3781562,
+      "kind": "artist",
+      "example": "album_votrelec",
+      "reason": "blízká shoda: [('artist_eki', 'Eki')]"
+    },
+    {
+      "name": "Marcus G",
+      "discogs_id": 13529551,
+      "kind": "artist",
+      "example": "album_wau",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "TVRNFLX",
+      "discogs_id": 7499731,
+      "kind": "artist",
+      "example": "album_woah",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Tonya Graves",
+      "discogs_id": 1609420,
+      "kind": "artist",
+      "example": "album_xiii-death",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Reset",
+      "discogs_id": 3232140,
+      "kind": "artist",
+      "example": "album_xxx-tape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Lúzer",
+      "discogs_id": 2596972,
+      "kind": "artist",
+      "example": "album_xxx-tape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Ewa Farna",
+      "discogs_id": 702506,
+      "kind": "artist",
+      "example": "album_y-white",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Barbara Weiss",
+      "discogs_id": 4465250,
+      "kind": "artist",
+      "example": "album_y-white",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Osem",
+      "discogs_id": 10070035,
+      "kind": "artist",
+      "example": "album_yak-orol",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Elis Mraz",
+      "discogs_id": 4088420,
+      "kind": "artist",
+      "example": "album_yak-orol",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "K.S.T.",
+      "discogs_id": 10070041,
+      "kind": "artist",
+      "example": "album_yak-orol",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Klefo",
+      "discogs_id": 10070044,
+      "kind": "artist",
+      "example": "album_yak-orol",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Tea Sofia",
+      "discogs_id": 11339780,
+      "kind": "artist",
+      "example": "album_yo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Diego aldn",
+      "discogs_id": 10444378,
+      "kind": "artist",
+      "example": "album_yo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Gabriell",
+      "discogs_id": 551569,
+      "kind": "artist",
+      "example": "album_yo",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Duch",
+      "discogs_id": 8706364,
+      "kind": "artist",
+      "example": "album_z-domu-prec",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "mess",
+      "discogs_id": 11140913,
+      "kind": "artist",
+      "example": "album_z-domu-prec",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "David Čokoláda",
+      "discogs_id": 811821,
+      "kind": "artist",
+      "example": "album_z-mista",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Zachar Kulikov",
+      "discogs_id": 3782599,
+      "kind": "artist",
+      "example": "album_z-mista",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "PeeBeer",
+      "discogs_id": 3782600,
+      "kind": "artist",
+      "example": "album_z-mista",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Haarp",
+      "discogs_id": 4809536,
+      "kind": "producer",
+      "example": "album_z-vychodnej-europy-na-strechu-sveta",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "DJ Miko",
+      "discogs_id": 3200277,
+      "kind": "artist",
+      "example": "album_zablesky-geniality-ulomky-sialenstva",
+      "reason": "blízká shoda: [('artist_dj-mikroman', 'DJ Mikro'), ('producer_dj-mako', 'DJ Mako')]"
+    },
+    {
+      "name": "Izzy OG",
+      "discogs_id": 10444390,
+      "kind": "artist",
+      "example": "album_zeitgeist",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Jordan Haj",
+      "discogs_id": 3282297,
+      "kind": "artist",
+      "example": "album_zeleny-oci-cerny-srdce",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Škrupo",
+      "discogs_id": 3065301,
+      "kind": "artist",
+      "example": "album_zeny-vino-rap",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Škabo",
+      "discogs_id": 480730,
+      "kind": "artist",
+      "example": "album_zeny-vino-rap",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Jarek Nohavica",
+      "discogs_id": 1040184,
+      "kind": "artist",
+      "example": "album_zeny-vino-rap",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Rust2Dust",
+      "discogs_id": 4447793,
+      "kind": "artist",
+      "example": "album_zeny-vino-rap",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "David Steel",
+      "discogs_id": 3050130,
+      "kind": "artist",
+      "example": "album_zijeme-len-raz-mixtape",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Jasmin",
+      "discogs_id": 121261,
+      "kind": "artist",
+      "example": "album_zivot-je-moc",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "IAM Oskar",
+      "discogs_id": 14615028,
+      "kind": "artist",
+      "example": "album_zivot-je-moc",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Marcel Palonder",
+      "discogs_id": 2501459,
+      "kind": "artist",
+      "example": "album_zvieraci-instinkt",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Jano Dice",
+      "discogs_id": 3628160,
+      "kind": "artist",
+      "example": "album_zvieraci-instinkt",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Osemskij",
+      "discogs_id": 3130952,
+      "kind": "artist",
+      "example": "album_zvieraci-instinkt",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Promiskuito",
+      "discogs_id": 3130960,
+      "kind": "artist",
+      "example": "album_zvieraci-instinkt",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "name": "Sketa",
+      "discogs_id": 3130953,
+      "kind": "artist",
+      "example": "album_zvieraci-instinkt",
+      "reason": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
     }
   ],
   "feature_tracks": [
-    "track_blako-baby-voice",
-    "track_blako-freestyle",
-    "track_blako-muny",
-    "track_blako-nelituju",
-    "track_blako-nevnimam-time",
-    "track_blako-podej-mi-to",
-    "track_blako-z-dalky",
-    "track_dj-fatte-bez-faktury-feat-kato",
-    "track_dj-fatte-ctrl-alt-delete",
-    "track_dj-fatte-hadi-jazyk",
-    "track_dj-fatte-je-to-v-nas-feat-sax",
-    "track_dj-fatte-nechci-v-usich-bordel-feat-moja-rec",
-    "track_dj-fatte-piratstvi-feat-douny-tomba",
-    "track_dj-fatte-pres-caru-feat-zemevzduch",
-    "track_dj-fatte-superschopnost",
-    "track_dj-wich-another-chance-feat-gigi-gabor",
-    "track_dj-wich-bad-in-love",
-    "track_dj-wich-be-brief-feat-cmonts",
-    "track_dj-wich-bloodhounds",
-    "track_dj-wich-broke-feat-dara-rolins",
-    "track_dj-wich-cesta-feat-rytmus-ego-kali",
-    "track_dj-wich-chardonnay-feat-cis-t",
-    "track_dj-wich-finger",
-    "track_dj-wich-gold-chain-era",
-    "track_dj-wich-hey-girl",
-    "track_dj-wich-litat-feat-separ",
-    "track_dj-wich-living-proof",
-    "track_dj-wich-love-na-ruce-feat-p-a-t",
-    "track_dj-wich-my-hands",
-    "track_dj-wich-nikdy-znovu-feat-paulie-garand",
-    "track_dj-wich-so-loco-feat-la4-ektor",
-    "track_dj-wich-somebody-else-feat-rasco",
-    "track_dj-wich-soudnost-feat-refew",
-    "track_dj-wich-starrider",
-    "track_dj-wich-the-long-way-home-feat-sixin",
-    "track_dj-wich-the-type",
-    "track_dj-wich-when-i-get-there",
-    "track_ektor-dalsi-kamen-deluxe",
-    "track_ektor-diky",
-    "track_ektor-kde-si-byl",
-    "track_ektor-myslim-to-vazne",
-    "track_ektor-pridaj-sa",
-    "track_ektor-rapgame",
-    "track_ektor-stop",
-    "track_ektor-tak-uz-to-balishcocote",
-    "track_ektor-to-je-klic-deluxe",
-    "track_ektor-zmiz",
-    "track_filip-konvalinka-babylon-feat-ley-lofaj",
-    "track_filip-konvalinka-cesta-male-mandarinky-feat-matylda",
-    "track_filip-konvalinka-priciny-feat-james-cole",
-    "track_filip-konvalinka-stary-psi-feat-rest",
-    "track_filip-konvalinka-vic-nez-kdy-jindy-feat-shivoz",
-    "track_grey256-nesmrtelny",
-    "track_grey256-praha-ii",
-    "track_grey256-prazdnej",
-    "track_grey256-rage",
-    "track_hasan-barkas",
-    "track_hasan-kontinent-2",
-    "track_hasan-ocean",
-    "track_hasan-smaragd",
-    "track_hasan-story",
-    "track_hasan-t-h-h-l",
-    "track_hasan-zvedlej-prostrednik",
-    "track_maniak-diky-moc",
-    "track_maniak-furt-muze-bejt-hur",
-    "track_maniak-jednou-to-da",
-    "track_maniak-jen-tak-z-nuly",
-    "track_maniak-limity",
-    "track_maniak-luxus-a-spina",
-    "track_maniak-maniak-vs-gey",
-    "track_maniak-n-b-p-k",
-    "track_maniak-nacositu",
-    "track_maniak-najednou",
-    "track_maniak-ofiko-rmx",
-    "track_maniak-ovecky",
-    "track_maniak-pasacek-hoes",
-    "track_maniak-poviem-ano",
-    "track_maniak-slaba-sila",
-    "track_maniak-zakazane-uvolneni",
-    "track_marpo-bylo-toho-dost",
-    "track_marpo-celej-blokk",
-    "track_marpo-emma",
-    "track_marpo-hollywood",
-    "track_marpo-milost",
-    "track_marpo-moment",
-    "track_peter-pann-chuti-mi-to",
-    "track_peter-pann-distrikt",
-    "track_peter-pann-down",
-    "track_peter-pann-el-baro",
-    "track_peter-pann-hola",
-    "track_peter-pann-jak-ma-byt",
-    "track_peter-pann-kali-a-peter-pann",
-    "track_peter-pann-kocka-ladu",
-    "track_peter-pann-lovci-falosnych-peral",
-    "track_peter-pann-na-plazi",
-    "track_peter-pann-ona-to-ma",
-    "track_peter-pann-plamene",
-    "track_peter-pann-stroj",
-    "track_peter-pann-tam-kam",
-    "track_peter-pann-tanec-s-diablom",
-    "track_peter-pann-vyzva",
-    "track_robin-zoot-boulevard",
-    "track_robin-zoot-vafle",
-    "track_separ-aura"
+    "track_adrian-suburbia",
+    "track_adrian-vitaj-v-realite-2",
+    "track_adrian-z-dialky",
+    "track_aless-nechaj-to-plavat",
+    "track_aless-svetla",
+    "track_aless-zenatoma",
+    "track_aless-znamenia",
+    "track_bene-jebat-na-to",
+    "track_bene-paranoja",
+    "track_bene-prachy-filmy-klipy-a-stastie",
+    "track_bene-transakcia",
+    "track_bene-vsetci-ti-chlapi",
+    "track_bene-vsetky-tie-zenske",
+    "track_biely-loco",
+    "track_biely-stale-jedina",
+    "track_cistychov-ako-vietor",
+    "track_cistychov-ayayay",
+    "track_cistychov-beriem-si-svoje",
+    "track_cistychov-chce-to-stale",
+    "track_cistychov-detsky-plac",
+    "track_cistychov-diario-de-um-mc",
+    "track_cistychov-heelou",
+    "track_cistychov-ja-som-o-k",
+    "track_cistychov-je-to-ako-ma-byt",
+    "track_cistychov-kopy",
+    "track_cistychov-kruh",
+    "track_cistychov-la-calle",
+    "track_cistychov-la-sangre",
+    "track_cistychov-loyal-ty",
+    "track_cistychov-mas-que-tu",
+    "track_cistychov-nadej",
+    "track_cistychov-nehaj-ju-odist",
+    "track_cistychov-nemusim-nic",
+    "track_cistychov-pod-kapotou",
+    "track_cistychov-se-te-quemo-el-arroz",
+    "track_cistychov-se-te-ve-la-vida",
+    "track_cistychov-se-te-ve-la-vida-2",
+    "track_cistychov-sin-limite",
+    "track_cistychov-sin-limite-2",
+    "track_cistychov-te-quiero-tener",
+    "track_cistychov-toto-neni-hudba",
+    "track_cistychov-ulicou-blokmi",
+    "track_cistychov-viera",
+    "track_cistychov-vylet",
+    "track_cistychov-vysady-kralov",
+    "track_cistychov-yak-orol",
+    "track_cistychov-zivot-co-zijeme",
+    "track_delik-buss-it",
+    "track_delik-dazd",
+    "track_delik-do-hlavne",
+    "track_delik-dva-mikrofony-jedno-mpc",
+    "track_delik-funky-shit",
+    "track_delik-highlander",
+    "track_delik-kym-skapem",
+    "track_delik-najlepsi-cas-mojho-zivota",
+    "track_delik-rock-and-roll",
+    "track_delik-ujasnime-si-fakty",
+    "track_delik-v-oceane",
+    "track_delik-za-ten-beat-a-za-ten-flow",
+    "track_delik-zdrham",
+    "track_dj-opia-baby-face",
+    "track_dj-opia-brno-feat-brno-all-star-team",
+    "track_dj-opia-debil",
+    "track_dj-opia-jak-tohle-skonci",
+    "track_dj-opia-michal",
+    "track_dj-opia-o-k",
+    "track_dj-opia-zazivaci-potize",
+    "track_dj-wich-all-my-life",
+    "track_dokkeytino-moc-moc",
+    "track_dokkeytino-plne-tasky",
+    "track_dokkeytino-vyvoleni-2",
+    "track_dokkeytino-vzdat-to-je-moc-easy",
+    "track_dokkeytino-za-mnou",
+    "track_ego-asmr",
+    "track_ego-kazdy-den",
+    "track_ego-sexxxy-thomas-fronix-remix",
+    "track_elpe-ciel-je-cesta",
+    "track_elpe-co-nam-chyba",
+    "track_elpe-preto-chcem-byt-sam",
+    "track_frank-flames-ahoj-cau",
+    "track_frank-flames-bubbletrip",
+    "track_frank-flames-coura",
+    "track_frank-flames-dendrarium",
+    "track_frank-flames-felim-blok-remix",
+    "track_frank-flames-goner",
+    "track_frank-flames-insane",
+    "track_frank-flames-koniec",
+    "track_frank-flames-milion-fans",
+    "track_frank-flames-nutkani",
+    "track_frank-flames-osm-nula-osm-remix",
+    "track_frank-flames-ranvej",
+    "track_frank-flames-spicy",
+    "track_frank-flames-stop",
+    "track_frayer-flexking-big-showbiznis",
+    "track_frayer-flexking-bomby-jak-bitch",
+    "track_frayer-flexking-centrifuga",
+    "track_frayer-flexking-hey-bla",
+    "track_frayer-flexking-hypebitch",
+    "track_frayer-flexking-nehehe",
+    "track_frayer-flexking-nemam-cas",
+    "track_frayer-flexking-nie-si-trap",
+    "track_frayer-flexking-one",
+    "track_frayer-flexking-rakety-jak-pizza",
+    "track_frayer-flexking-stokarske-r-n-b",
+    "track_gleb-power",
+    "track_h16-angel-2",
+    "track_h16-chcem-ta-tu-2",
+    "track_h16-co-vlastne-vieme-2",
+    "track_h16-lalala-2",
+    "track_h16-na-dne-2",
+    "track_h16-tieto-chvile-2",
+    "track_hasan-krazy",
+    "track_hasan-petr-pavel-2",
+    "track_hugo-toxxx-flausim-all-day",
+    "track_hugo-toxxx-jedu-jako-bauch-jointel-rmx",
+    "track_hugo-toxxx-legendy",
+    "track_ironkap-slzy-mesta",
+    "track_ironkap-vrat-se-do-hrobu",
+    "track_ironkap-walk-away",
+    "track_james-cole-hore",
+    "track_jckpt-best-boo",
+    "track_jckpt-blubofo",
+    "track_johny-machette-at-tu-neni-ticho-2",
+    "track_johny-machette-spasitele-2",
+    "track_karlo-diamanty-od-yza-2",
+    "track_karlo-finsky-sauny-svedsky-stoly",
+    "track_karlo-plny-valov",
+    "track_klaudia-farkasova-ako-bonnie-a-clyde",
+    "track_klaudia-farkasova-dnes-mam-chut",
+    "track_klaudia-farkasova-ja-sa-smejem-ajajaaj",
+    "track_klaudia-farkasova-ona-je",
+    "track_klaudia-farkasova-usmev",
+    "track_klaudia-farkasova-vlny",
+    "track_majk-spirit-dobyjeme-svet",
+    "track_majk-spirit-dobyjeme-svet-2",
+    "track_majk-spirit-euro-gang",
+    "track_majk-spirit-len-tak",
+    "track_majk-spirit-mama-original-version",
+    "track_majk-spirit-netrep",
+    "track_majk-spirit-no-a-co",
+    "track_majk-spirit-no-a-co-2",
+    "track_majk-spirit-primetime",
+    "track_majk-spirit-primetime-2",
+    "track_majk-spirit-sampuss",
+    "track_majk-spirit-sampuss-2",
+    "track_majk-spirit-slovo",
+    "track_majk-spirit-svetla",
+    "track_majk-spirit-svetla-2",
+    "track_majk-spirit-ypsilon",
+    "track_majk-spirit-ypsilon-2",
+    "track_majk-spirit-zbojnik",
+    "track_majk-spirit-zbojnik-2",
+    "track_majk-spirit-zlato",
+    "track_majself-chraneny-svedok",
+    "track_majself-den-za-dnom",
+    "track_majself-duch",
+    "track_majself-iba-ja",
+    "track_majself-jazvy",
+    "track_majself-jedno",
+    "track_majself-komu-verit",
+    "track_majself-medicine",
+    "track_majself-necakam",
+    "track_majself-nechajte-ma-dychat",
+    "track_majself-nerev",
+    "track_majself-nezavisli",
+    "track_majself-pohlad-hore",
+    "track_majself-r-i-p",
+    "track_majself-raj",
+    "track_majself-s-tebou",
+    "track_majself-scenar",
+    "track_majself-talizman",
+    "track_majself-tanec-v-dazdi",
+    "track_majself-telepatia",
+    "track_majself-tretie-oko",
+    "track_majself-trofej",
+    "track_majself-vidim",
+    "track_majself-zijem-to-pre",
+    "track_mc-rida-radar-detox",
+    "track_mc-rida-radar-motto",
+    "track_mc-rida-radar-wanna-be",
+    "track_mc-wohnout-levna",
+    "track_mc-wohnout-zdravim-gangstery",
+    "track_mega-m-aventador",
+    "track_mega-m-ex",
+    "track_mega-m-padaj-von",
+    "track_mega-m-zombie",
+    "track_mike-trafik-cara-cigo-drink",
+    "track_mike-trafik-cas-neceka",
+    "track_mike-trafik-cesta",
+    "track_mike-trafik-deti-prazdnoty-remix",
+    "track_mike-trafik-draulim-jak-bauch",
+    "track_mike-trafik-eskapady-2",
+    "track_mike-trafik-gastrotour-2",
+    "track_mike-trafik-hurikan",
+    "track_mike-trafik-ja-to-rikal-2",
+    "track_mike-trafik-jsem-jeden-z-tech",
+    "track_mike-trafik-kurvy-chlast-chlebicky-remix",
+    "track_mike-trafik-milujem-porno",
+    "track_mike-trafik-nadzemi-2",
+    "track_mike-trafik-nemam-zajem-sk-remix",
+    "track_mike-trafik-pervitin-herak",
+    "track_mike-trafik-platim-predem-2",
+    "track_mike-trafik-pop",
+    "track_mike-trafik-prazsky-producenti-jsou-top",
+    "track_mike-trafik-proc-jsi-proboha-na-me-tak-zla",
+    "track_mike-trafik-pulnocni-blues",
+    "track_mike-trafik-rocky",
+    "track_mike-trafik-slap-bigg-boss-fam",
+    "track_mike-trafik-tady-vladnu-ja",
+    "track_mike-trafik-toto-je-slaptape-mxtp-warm-up",
+    "track_mike-trafik-v-cechach-je-vsechno-fajn",
+    "track_mike-trafik-vrecia-kosti",
+    "track_mike-trafik-vypadam-snad-jako-dealer",
+    "track_mike-trafik-wolfuv-revir",
+    "track_mike-trafik-zdrhej-unreleased-edit",
+    "track_mike-trafik-zizen",
+    "track_miky-mora-policajny-stat-2",
+    "track_miky-mora-rep-2",
+    "track_miky-mora-rychlo-prec-2",
+    "track_miky-mora-rymy-2",
+    "track_momo-vrchnost-a-luza",
+    "track_nik-tendo-365247-2",
+    "track_nik-tendo-6-feet-2",
+    "track_nik-tendo-goyard-2",
+    "track_nik-tendo-hrajes-si-na-co-2",
+    "track_nik-tendo-loyal-2",
+    "track_nik-tendo-milujou-crew-2",
+    "track_nik-tendo-restart-2",
+    "track_nik-tendo-tempo-2",
+    "track_otecko-bravo",
+    "track_otecko-davaj-pozor",
+    "track_otecko-dobre-rano",
+    "track_otecko-idem-tvrdo",
+    "track_otecko-mac-gyver",
+    "track_otecko-nezabudni",
+    "track_otecko-nic-viac",
+    "track_otecko-opity-clovek-robi-hluposti",
+    "track_otecko-peniaze",
+    "track_otecko-spina",
+    "track_otecko-t-o-p",
+    "track_otecko-takto-hovorime-my",
+    "track_otecko-uspechy",
+    "track_otecko-volam-ti-z-budky",
+    "track_p-a-t-mam-sen",
+    "track_pil-c-1-uchom-dnu-2-von",
+    "track_pil-c-co-s-tym",
+    "track_pil-c-community-service-2",
+    "track_pil-c-inverzia-2",
+    "track_pil-c-inverzia-bonus-2",
+    "track_pil-c-laska-nie-2",
+    "track_pil-c-mamaididit",
+    "track_pil-c-neni-stre-s-2",
+    "track_pil-c-nesmrtelni",
+    "track_pil-c-princezny-a-zamky",
+    "track_pil-c-silent-hill-2",
+    "track_pil-c-special-one",
+    "track_pil-c-tony",
+    "track_pio-squad-cerny-penizek",
+    "track_pio-squad-nikdy",
+    "track_plexo-neni-cas",
+    "track_plexo-vsade-dobre-doma-najlepsie",
+    "track_porsche-boy-baby-relax",
+    "track_porsche-boy-chcel-som-iba",
+    "track_porsche-boy-dodge-viper",
+    "track_psycho-rhyme-cabrio",
+    "track_psycho-rhyme-dejte-mi-clit",
+    "track_psycho-rhyme-et",
+    "track_psycho-rhyme-friendly-content",
+    "track_psycho-rhyme-holy-smoke",
+    "track_psycho-rhyme-memoria",
+    "track_psycho-rhyme-morava-sektor",
+    "track_psycho-rhyme-rap-tape",
+    "track_psycho-rhyme-sicko-rhyme",
+    "track_psycho-rhyme-transformer-n-bentley",
+    "track_psycho-rhyme-trash-talkin",
+    "track_psycho-rhyme-treedays",
+    "track_psycho-rhyme-yupi-yoo",
+    "track_radikal-chef-euphoria",
+    "track_radikal-chef-kluce",
+    "track_radikal-chef-ostrielany-hrac",
+    "track_radikal-chef-samozrejme",
+    "track_radikal-chef-savage-queen",
+    "track_radikal-chef-the-northface",
+    "track_radikal-chef-vsetky-baby",
+    "track_refew-cesta",
+    "track_refew-divokej-zapad",
+    "track_refew-nechci-jinou",
+    "track_refew-nechci-vic",
+    "track_refew-neni-koho-dissit",
+    "track_refew-nepatram",
+    "track_refew-neuc-vorla-litat",
+    "track_refew-tady-vladnu-ja",
+    "track_reznik-tisic-mil",
+    "track_reznik-trendy-zmrdi",
+    "track_reznik-we-re-gonna-fuck-you-up",
+    "track_robin-zoot-emma-smetana",
+    "track_robin-zoot-lovim-love",
+    "track_robin-zoot-vindaloo",
+    "track_robin-zoot-zlutej-snih",
+    "track_samey-cool",
+    "track_samey-doba",
+    "track_samey-ferrari-mindset",
+    "track_samey-lotus",
+    "track_samey-track-1",
+    "track_samey-v-korunach-stromov",
+    "track_separ-90te-2",
+    "track_separ-bublina-2",
+    "track_separ-buldozer-2",
+    "track_separ-cesta-2",
+    "track_separ-co-chcem-2",
+    "track_separ-do-oci-2",
+    "track_separ-fenix-2",
+    "track_separ-gojira-2",
+    "track_separ-hnus-2",
+    "track_separ-jak-si-mohol-2",
+    "track_separ-jemiedno-2",
+    "track_separ-ked-ideme-von-2",
+    "track_separ-napicu-pristup-2",
+    "track_separ-nejdeto-2",
+    "track_separ-nesmrtelny-2",
+    "track_separ-niekto-by-chcel-2",
+    "track_separ-strazca-2",
+    "track_separ-tymto-2",
+    "track_separ-uspech-2",
+    "track_separ-vaz-si-co-mas-2",
+    "track_separ-vitaj-vo-finale-2",
+    "track_separ-vitaz-2",
+    "track_separ-vzdycky-bol-2",
+    "track_sergei-barracuda-asteroidy",
+    "track_sergei-barracuda-cisty-dope",
+    "track_sergei-barracuda-himalaje-ii",
+    "track_sergei-barracuda-nijagara",
+    "track_sergei-barracuda-pozehnan-jako-ted",
+    "track_sergei-barracuda-ty-si-to-zaslouzis",
+    "track_sergei-barracuda-u-hranice",
+    "track_sergei-barracuda-vzdy-extra",
+    "track_sergei-barracuda-zustane-mezi-nama",
+    "track_sharlota-co-je-vic",
+    "track_sharlota-darko",
+    "track_sharlota-donnie",
+    "track_sharlota-dori-x-sharlota",
+    "track_sharlota-jebu-te",
+    "track_sharlota-karma",
+    "track_sharlota-lit",
+    "track_sharlota-milano",
+    "track_sharlota-nechci",
+    "track_sharlota-neverim",
+    "track_sharlota-pull-up",
+    "track_sharlota-vlna",
+    "track_sharlota-ze-zidle",
+    "track_shimmi-hey-hey",
+    "track_shimmi-justkid",
+    "track_shimmi-ladovy-swag",
+    "track_shimmi-laska-love-cas",
+    "track_shimmi-ok-nebyt-ok",
+    "track_shimmi-opium",
+    "track_shimmi-otazky-2",
+    "track_shimmi-stop",
+    "track_shimmi-studio-51-2",
+    "track_shimmi-yak-2",
+    "track_shimmi-zavri-oci",
+    "track_smack-bez-hranic",
+    "track_smack-dal-sem-spliff",
+    "track_smack-kimbo-slice",
+    "track_smack-lyrickej-shotgun",
+    "track_smack-moje-mesto",
+    "track_smack-pszs",
+    "track_smack-vyhejbam-se",
+    "track_sorty-filter",
+    "track_sorty-free",
+    "track_sorty-tamagoci",
+    "track_strapo-samouk-2",
+    "track_strapo-stoji-mi-rap",
+    "track_strapo-tulak",
+    "track_tafrob-saty-delaj-cloveka",
+    "track_tafrob-stydim-se",
+    "track_tkx-2izbovy-byt",
+    "track_tkx-ad-astra",
+    "track_tkx-celebrity-rehab",
+    "track_tkx-zeitgeist",
+    "track_vr-co-ti-muzu-dat",
+    "track_vr-kazdodenni",
+    "track_vr-nahotel",
+    "track_vr-vibe",
+    "track_vr-vzpominam",
+    "track_vr-zhasni",
+    "track_xindl-x-naruby",
+    "track_xindl-x-nejlepsi-zvukar-je-playback",
+    "track_xindl-x-pouze-jednou",
+    "track_xindl-x-vecne-neverna",
+    "track_yung-barber-nyc",
+    "track_zverina-15-minut-slavy",
+    "track_zverina-aj-tak-ma-stale-laka",
+    "track_zverina-bomberman",
+    "track_zverina-bozie-mlyny",
+    "track_zverina-daj-im-zarobit",
+    "track_zverina-dilerska",
+    "track_zverina-ina",
+    "track_zverina-kde-by-zme-bez-vaz-boli",
+    "track_zverina-kladzivo",
+    "track_zverina-mam-rad",
+    "track_zverina-ona-a-on",
+    "track_zverina-povedz-mi",
+    "track_zverina-pre-tuto-chvilu",
+    "track_zverina-prezident",
+    "track_zverina-rapman",
+    "track_zverina-slovenska-hadzana",
+    "track_zverina-sperman",
+    "track_zverina-to-se-neda",
+    "track_zverina-ukazujem-mier",
+    "track_zverina-ulica",
+    "track_zverina-utok-na-parlament"
   ],
   "beat_tracks": [
-    "track_dj-wich-1000x",
-    "track_dj-wich-broke-feat-dara-rolins",
-    "track_dj-wich-cesta-feat-rytmus-ego-kali",
-    "track_dj-wich-chardonnay-feat-cis-t",
-    "track_dj-wich-hate",
-    "track_dj-wich-litat-feat-separ",
-    "track_dj-wich-love-na-ruce-feat-p-a-t",
-    "track_dj-wich-nikdy-znovu-feat-paulie-garand",
-    "track_dj-wich-prazdno",
-    "track_dj-wich-sorry",
-    "track_dj-wich-soudnost-feat-refew",
-    "track_dj-wich-wannabe",
-    "track_maniak-deti-z-ballerbynu",
-    "track_maniak-maniak-vs-gey",
-    "track_maniak-nelituju-niceho",
-    "track_marpo-bylo-toho-dost",
-    "track_marpo-celej-blokk",
-    "track_marpo-emma",
-    "track_marpo-epilogue",
-    "track_marpo-hollywood",
-    "track_marpo-milost",
-    "track_marpo-moment",
-    "track_marpo-pravidla",
-    "track_marpo-prologue",
-    "track_marpo-tak-kdo-3",
-    "track_marpo-zavri-hubu-pt-2"
+    "track_biely-strateni",
+    "track_h16-angel-2",
+    "track_h16-celu-noc-2",
+    "track_h16-chcem-ta-tu-2",
+    "track_h16-co-vlastne-vieme-2",
+    "track_h16-ideme-spolu-2",
+    "track_h16-intro",
+    "track_h16-jak-doma-2",
+    "track_h16-lalala-2",
+    "track_h16-na-dne-2",
+    "track_h16-nech-ti-nejebe-iii-2",
+    "track_h16-nechaj-ma-zit-2",
+    "track_h16-nemam-cas-2",
+    "track_h16-pripraveny-2",
+    "track_h16-stresujuci-blahobyt-2",
+    "track_h16-tieto-chvile-2",
+    "track_h16-vitaz-2",
+    "track_klaudia-farkasova-ako-bonnie-a-clyde",
+    "track_klaudia-farkasova-dnes-mam-chut",
+    "track_klaudia-farkasova-dnes-to-nedam",
+    "track_klaudia-farkasova-hurikan",
+    "track_klaudia-farkasova-ja-sa-smejem-ajajaaj",
+    "track_klaudia-farkasova-nedokonala",
+    "track_klaudia-farkasova-ona-je",
+    "track_klaudia-farkasova-placem-naposledy",
+    "track_klaudia-farkasova-poza",
+    "track_klaudia-farkasova-tancuj",
+    "track_klaudia-farkasova-tancujem-pre-teba",
+    "track_klaudia-farkasova-usmev",
+    "track_klaudia-farkasova-velke-sny",
+    "track_klaudia-farkasova-vlny",
+    "track_paulie-garand-at-soused-zhury-boucha",
+    "track_paulie-garand-holka-jedna-blahova",
+    "track_paulie-garand-holy-ud",
+    "track_paulie-garand-hrrr-na-ne",
+    "track_paulie-garand-jaroslav",
+    "track_paulie-garand-jeste-jednu-kavu-prosim",
+    "track_paulie-garand-kejtry-hejtra",
+    "track_paulie-garand-krucinal",
+    "track_paulie-garand-lukrativ",
+    "track_paulie-garand-ona-me-uhani",
+    "track_paulie-garand-onuce",
+    "track_paulie-garand-podprahova",
+    "track_paulie-garand-sen",
+    "track_paulie-garand-sloni-bugy",
+    "track_paulie-garand-tys-bejval-mamin-hodnej-syn",
+    "track_reznik-nejsem-dobrej-spolecnik",
+    "track_reznik-nesnasim-vsechno-pt-2",
+    "track_reznik-nirvana",
+    "track_reznik-pan-au-2",
+    "track_reznik-rise-za-zrcadlem",
+    "track_reznik-s-ckshyt",
+    "track_reznik-serednej-zmrd",
+    "track_reznik-tisic-mil",
+    "track_reznik-trendy-zmrdi",
+    "track_reznik-uz-ani-nevim",
+    "track_reznik-uz-nechci-zit-na-tyhle-planete",
+    "track_reznik-vsechny-zabit",
+    "track_reznik-zadnej-cil",
+    "track_reznik-zplozenej-peklem",
+    "track_smack-anna-mimieux",
+    "track_smack-bez-hranic",
+    "track_smack-kimbo-slice",
+    "track_smack-terapie",
+    "track_smack-vyhejbam-se",
+    "track_smack-zpatky-do-prace",
+    "track_strapo-diery",
+    "track_strapo-janeviemus",
+    "track_strapo-jano",
+    "track_strapo-navod",
+    "track_strapo-nemy-plac-album-version",
+    "track_strapo-neni-malo",
+    "track_strapo-samouk-2",
+    "track_strapo-stoji-mi-rap",
+    "track_strapo-strecing",
+    "track_strapo-tulak",
+    "track_strapo-vdacny",
+    "track_strapo-versus",
+    "track_tkx-chlapci-vy-neviete-o-kokaine-nic",
+    "track_tkx-genesis-911",
+    "track_tkx-mojmu-bohu",
+    "track_tkx-story",
+    "track_tkx-tenax"
   ],
   "duration_tracks": [],
   "album_patches": [
     {
-      "album": "album-deti-z-ballerbynu",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-05-04",
-        "discogsFormats": [
-          {
-            "name": "File",
-            "descriptions": [
-              "AAC",
-              "Single"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Bigg Boss"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Bigg Boss",
-            "id": 124755,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_2-mouchy-1-ranou",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2026-06-00",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Ty Nikdy",
-            "id": 236653,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_33",
+      "album": "album_prototypes",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
         "discogsCountry": "Slovakia",
-        "discogsReleased": "2022-04-14",
+        "discogsReleased": "2022-06-30",
         "discogsFormats": [
           {
             "name": "CD",
@@ -275,13 +1538,117 @@
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "8 588005 487078 >",
-            "description": "Printed"
+            "value": "8586018993524",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018993524"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_proud",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2018-06-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Stereo"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (VR/NOBODY Self-released)",
+            "id": 849906,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_psychedelia2020",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-03-15",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018991704",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "F*CK THEM",
+            "id": 1192139,
+            "catno": "8586018991704"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_r-e-t-r-o",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2012",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588004 756052",
+            "description": "Text"
           },
           {
             "type": "Barcode",
-            "value": "8588005487078",
+            "value": "8588004756052",
             "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "N417 0012-2-331",
+            "description": null
           },
           {
             "type": "Rights Society",
@@ -289,8 +1656,205 @@
             "description": null
           },
           {
+            "type": "Rights Society",
+            "value": "BIEM",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Bottleshop Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Bottleshop Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Bottleshop Records",
+            "id": 499498,
+            "catno": "N417 0012-2-331"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rap-bro",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2024-04-19",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Virgin Music"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Universal Music Czech Republic",
+            "id": 1466379,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rap-evolucia-p-d-p",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2011-02-14",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8588004756014",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Bottleshop Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Bottleshop Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Bottleshop Records",
+            "id": 499498,
+            "catno": "N417 0008-2-331"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_ready-2-dive",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2022-06-22",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Stereo"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Record Company",
+            "name": "Warner Music Czech Republic"
+          },
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Hypno808",
+            "id": 634602,
+            "catno": "HYPNO808_CD022"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rec",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2017-06-01",
+        "discogsFormats": [
+          {
+            "name": "CDr",
+            "descriptions": [
+              "Album",
+              "Limited Edition",
+              "Stereo"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Psycho Rhyme Self-released)",
+            "id": 1581282,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rep-vol-2-2013",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2013",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 487016",
+            "description": null
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005487016",
+            "description": null
+          },
+          {
             "type": "Matrix / Runout",
-            "value": "PETER PANN - 33",
+            "value": "Miky Mora a Peter Pann",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
             "description": null
           }
         ],
@@ -299,16 +1863,1121 @@
           {
             "name": "Peter Pann Production",
             "id": 590866,
-            "catno": "2206-008-2"
+            "catno": "2206 001-2"
           }
         ]
       }
     },
     {
-      "album": "album_airon-meidan",
+      "album": "album_restart-lunazar",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2020-09-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Milion+",
+            "id": 822315,
+            "catno": "000 000-32"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_revenant",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2019-05-19",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990776",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Pozor Records",
+            "id": 1382568,
+            "catno": "8586018990776"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_riot",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2020-01-20",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "FLAC",
+              "Album"
+            ],
+            "qty": "11"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label",
+            "id": 1818,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rise-za-zrcadlem",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2016-04-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "Reznik Rise Za Zrcadlem",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "ZNK"
+          },
+          {
+            "role": "Recorded At",
+            "name": "ZNK Productions Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "ZNK",
+            "id": 306001,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_robime-art",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2018-12-04",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Terapia (5) Self-released)",
+            "id": 1832354,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_romeo-a-julia",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2019",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Neni Problem",
+            "id": 651953,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_room-service",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic & Slovakia",
+        "discogsReleased": "2026-01-28",
+        "discogsFormats": [
+          {
+            "name": "Cassette",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Milion+",
+            "id": 822315,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rp-life-epizoda-2-ultimatni-edice",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": null,
+        "discogsCountry": "Czech Republic & Slovakia",
+        "discogsReleased": "2024-12-09",
+        "discogsFormats": [
+          {
+            "name": "Vinyl",
+            "descriptions": [
+              "LP",
+              "Deluxe Edition",
+              "Limited Edition"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Ty Nikdy",
+            "id": 236653,
+            "catno": "TNKDVNL059"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rtwlr",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2018-11-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990592",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Pozor Records",
+            "id": 1382568,
+            "catno": "8586018990592"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rust-prosperita",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2023-06-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Skerocuda",
+            "id": 1897988,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_rymy-hudba-boh",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2013-05-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 279888",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005279888",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "2107 002-2",
+            "description": null
+          },
+          {
+            "type": "Mastering SID Code",
+            "value": "DFM04",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit Music (2)"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "FatMusic Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit Music",
+            "id": 559068,
+            "catno": "2107 002-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_s-laskou-lukas",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": null,
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2023-02-14",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018994446",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Comebackgang",
+            "id": 779511,
+            "catno": "007"
+          },
+          {
+            "name": "Universal Music Group",
+            "id": 38404,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sam-sebou",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-03-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018991063",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sample-meeting",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2010",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Limited Edition",
+              "Numbered"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 594056 290611",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8594056290611",
+            "description": "Scanned"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "X Production"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "X Production"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Petr DUP X Sedláček"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "X Production",
+            "id": 61190,
+            "catno": "XP061"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sextape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2020-05-08",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "2"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "BLKKWD 002-20 CD1",
+            "description": "CD1"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "BLKKWD 002-20 CD2",
+            "description": "CD2"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Recorded At",
+            "name": "Blakk Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Psycho Record Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "BLKKWD 002-20"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sexy-exity",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic & Slovakia",
+        "discogsReleased": "2018",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "6 02577 03865 5 ",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "602577038655",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "770 386-5 [Barcode Section]",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "OSA/BIEM",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Universal Music"
+          },
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Universal Music s.r.o."
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Universal Music s.r.o."
+          },
+          {
+            "role": "Recorded At",
+            "name": "Dema Creative Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "RG Savour"
+          },
+          {
+            "role": "Recorded At",
+            "name": "DC Sound"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Bang Europe"
+          },
+          {
+            "role": "Mixed At",
+            "name": "DC Sound"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Biotech Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Universal Music Group",
+            "id": 38404,
+            "catno": "770 386-5"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sicko-rhyme",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2019-10-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_siedmy-archanjel",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2012",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Majself Self-released)",
+            "id": 638320,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sin-limite",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2012",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          },
+          {
+            "name": "DVD",
+            "descriptions": [
+              "DVD-Video"
+            ],
+            "qty": "1"
+          },
+          {
+            "name": "All Media",
+            "descriptions": [],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 592841 000018",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8592841000018",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "MS12A01 /CD",
+            "description": "CD"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "MS12A01 /DVD",
+            "description": "DVD"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Mafia Records (7)"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Mafia Records (7)"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Mafia Records",
+            "id": 634230,
+            "catno": "MS12A01"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sin-limite-vol-2",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2022-07-08",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018993173",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "D.O.G. Records",
+            "id": 2833610,
+            "catno": "8586018993173"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_skinny-b",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2017-06-15",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "AAC",
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Sky Club Benelux",
+            "id": 1569747,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_slaptape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2015-03-04",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Mixed"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "0041",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Bigg Boss"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Star Works Studio"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Star Works Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Bigg Boss",
+            "id": 124755,
+            "catno": "BOSS 0041"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sleepwalker",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2015-12-21",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "Sleepwalker",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Hypno808"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Hypno808",
+            "id": 634602,
+            "catno": "HYPNO808_CD013"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_slovensky-hollywood",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2021-05-15",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018991643",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          },
+          {
+            "role": "Made By",
+            "name": "AZCD"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "F*CK THEM",
+            "id": 1192139,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_snilek",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2015-03-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Johny Machette Self-released)",
+            "id": 831327,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_spekulant",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-12-11",
+        "discogsFormats": [
+          {
+            "name": "CDr",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Mega M Self-released)",
+            "id": 4315702,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_spina",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2017-12-06",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990103",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018990103"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_stanica-zoo-mixtape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2013-05-17",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Limited Edition"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "I Love Party Production",
+            "id": 612973,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_stanica-zoo-mixtape-vol-ii",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2014-06-19",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "MP3",
+              "Album"
+            ],
+            "qty": "19"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "I Love Party Production",
+            "id": 612973,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_stezujes-si",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
         "discogsCountry": "Czech Republic",
         "discogsReleased": "2008",
         "discogsFormats": [
@@ -323,91 +2992,46 @@
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "8590166906329",
+            "value": "8 594065 920066",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8594065920066",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Produkce CZECH MULTIMEDIA INTERACTIVE",
             "description": null
           }
         ],
-        "discogsCompanies": [],
+        "discogsCompanies": [
+          {
+            "role": "Recorded At",
+            "name": "Dick'n'Roll Studio"
+          },
+          {
+            "role": "Distributed By",
+            "name": "Maximum Underground"
+          }
+        ],
         "discogsLabels": [
           {
-            "name": "MejDej Records",
-            "id": 559598,
+            "name": "MusicLovers",
+            "id": 834736,
             "catno": "none"
           }
         ]
       }
     },
     {
-      "album": "album_ak-47",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-02-09",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "EP"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8 590166 919022",
-            "description": "Text"
-          },
-          {
-            "type": "Barcode",
-            "value": "8590166919022",
-            "description": "Scanned"
-          },
-          {
-            "type": "Matrix / Runout",
-            "value": "0045",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Bigg Boss"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Bigg Boss"
-          },
-          {
-            "role": "Recorded At",
-            "name": "Star Works Studio"
-          },
-          {
-            "role": "Mixed At",
-            "name": "Star Works Studio"
-          },
-          {
-            "role": "Mastered At",
-            "name": "IO.LAB"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Bigg Boss",
-            "id": 124755,
-            "catno": "BOSS - 0045"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_al-capones-vault",
+      "album": "album_stokar",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2010",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-12-14",
         "discogsFormats": [
           {
             "name": "CD",
@@ -420,57 +3044,522 @@
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "8 594056 297566",
-            "description": "Text"
-          },
-          {
-            "type": "Matrix / Runout",
-            "value": "The Untouchables",
+            "value": "8586018991629",
             "description": null
           }
         ],
         "discogsCompanies": [
           {
-            "role": "Produced At",
-            "name": "Skoop Studios"
-          },
-          {
-            "role": "Recorded At",
-            "name": "Skoop Studios"
-          },
-          {
-            "role": "Mixed At",
-            "name": "Skoop Studios"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Studio Svengali"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Kupuj Original"
+            "role": "Distributed By",
+            "name": "Ruka Hore"
           }
         ],
         "discogsLabels": [
           {
-            "name": "Kupuj Original",
-            "id": 261190,
-            "catno": "8594056297566"
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018991629"
           }
         ]
       }
     },
     {
-      "album": "album_bloom",
+      "album": "album_stolen-beats-vol-ii",
       "patch": {
         "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2022-09-02",
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2014-06-27",
         "discogsFormats": [
           {
             "name": "CD",
             "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "Stolen Beat II",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Bodák Records",
+            "id": 721895,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_stratena-rovnovaha",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2011-10-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588004 756021",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588004756021",
+            "description": "Scanned"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Bottleshop Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Bottleshop Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Bottleshop Records",
+            "id": 499498,
+            "catno": "N417 0009-2-331"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_suburbia",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2025-05-01",
+        "discogsFormats": [
+          {
+            "name": "CDr",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Crow Production s. r. o.",
+            "id": 4653765,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_sup",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2009-12-14",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "85901 6 69086 2 0",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8590166908620",
+            "description": "String"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "669 086-2",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "EMI Czech Republic s.r.o."
+          },
+          {
+            "role": "Recorded At",
+            "name": "Background Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Sound Fabrik (2)"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Masif Sound"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Blind Deaf Records",
+            "id": 221438,
+            "catno": "none"
+          },
+          {
+            "name": "EMI",
+            "id": 26126,
+            "catno": "6 69086 2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_tabita",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2024-05-24",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "BLKKWD 003-24"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_tamagoci",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2019-04-15",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990707",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018990707"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_tentokrat-2024",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2024-03-15",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Grey (36) Self-released)",
+            "id": 4727775,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_terapie",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2017-07-07",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "Smack - Terapie",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Mixed At",
+            "name": "IO.LAB"
+          },
+          {
+            "role": "Mastered At",
+            "name": "IO.LAB"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Archetyp 51",
+            "id": 815589,
+            "catno": "A51012"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_tesi-me-refew",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2023-10-30",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "BLKKWD 005-23"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_the-almighty-ironkap",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2011",
+        "discogsFormats": [
+          {
+            "name": "CDr",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "CD-R 80 UG (10129105)",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Mastered At",
+            "name": "Rooftop Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (IronKap Self-released)",
+            "id": 674944,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_the-beast-of-vojtaano",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2017",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "2"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "0190295744724",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Monitor",
+            "id": 29515,
+            "catno": "0190295744724"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_the-chronicles-of-a-nomad",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2007",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 590166 904325",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8590166904325",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "NIRONIC",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "OSA",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "EMI Czech Republic s.r.o."
+          },
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "P.A.Trick Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "P.A.Trick Records"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Wichlab"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Biotech Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "P.A.Trick Records",
+            "id": 88335,
+            "catno": "669043-2"
+          },
+          {
+            "name": "EMI",
+            "id": 26126,
+            "catno": "669043-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_the-lost-link",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "UK, Europe & US",
+        "discogsReleased": "2016-03-27",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          },
+          {
+            "name": "File",
+            "descriptions": [
+              "MP3",
               "Album",
               "Stereo"
             ],
@@ -480,32 +3569,66 @@
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "5054197200168",
+            "value": "1 9039434182 4(Printed)",
+            "description": null
+          },
+          {
+            "type": "Barcode",
+            "value": "190394341824",
             "description": null
           }
         ],
-        "discogsCompanies": [
-          {
-            "role": "Distributed By",
-            "name": "Warner Music Czech Republic s.r.o."
-          }
-        ],
+        "discogsCompanies": [],
         "discogsLabels": [
           {
-            "name": "Warner Music Czech Republic",
-            "id": 233417,
-            "catno": "5054197200168"
+            "name": "Dubplanet Media",
+            "id": 991901,
+            "catno": "GMSCD2"
           }
         ]
       }
     },
     {
-      "album": "album_cocktail-party",
+      "album": "album_tinocaine",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-01-24",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2023-03-16",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "FLAC",
+              "MP3",
+              "Album"
+            ],
+            "qty": "9"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Universal Music"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Hakally Records",
+            "id": 2410165,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_to-som-ja",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2011",
         "discogsFormats": [
           {
             "name": "CD",
@@ -517,27 +3640,248 @@
         ],
         "discogsIdentifiers": [
           {
+            "type": "Barcode",
+            "value": "8588004523029",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Beatban Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Beatban Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Beatban Records",
+            "id": 499419,
+            "catno": "1667-002-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_torzo",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2022-12-12",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "avantgarda muzik",
+            "id": 229136,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_trash-rap",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2014-08-30",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Mixed"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
             "type": "Matrix / Runout",
-            "value": "Robin Zoot - Cocktail Party",
+            "value": "HUGO TOXXX - TRASH RAP",
             "description": null
           }
         ],
         "discogsCompanies": [],
         "discogsLabels": [
           {
-            "name": "Milion+",
-            "id": 822315,
-            "catno": "000 000-7"
+            "name": "Hypno808",
+            "id": 634602,
+            "catno": "HYPNO808_CD010"
           }
         ]
       }
     },
     {
-      "album": "album_diamant",
+      "album": "album_trash-talk-tape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2019-11-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990974",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8 586018 990974",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Delik – Trash Talk Tape [Barcode Section]",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (Delik (2) Self-released)",
+            "id": 1381592,
+            "catno": "8586018990974"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_trilogy",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2017-11-06",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Limited Edition"
+            ],
+            "qty": "3"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990127",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018990127"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_trip",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2017-09-21",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Neni Problem",
+            "id": 651953,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_trust-no-one",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Correct",
         "discogsCountry": "Czech Republic",
+        "discogsReleased": "1998",
+        "discogsFormats": [
+          {
+            "name": "CDr",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 595026 690820",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8 595026 690820",
+            "description": "Scanned"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Možnosti Indies Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Možnosti Indies Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Indies Records",
+            "id": 42854,
+            "catno": "MWM001-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_tvoje-mama-vi-co-je-namrd",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic & Slovakia",
         "discogsReleased": "2018",
         "discogsFormats": [
           {
@@ -548,53 +3892,663 @@
             "qty": "1"
           }
         ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Milion+",
+            "id": 822315,
+            "catno": "000 000-21"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_umelecke-delo",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2013-11-05",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "8 590166 921322",
+            "value": "8 588005 279277",
             "description": "Text"
           },
           {
             "type": "Barcode",
-            "value": "8590166921322",
+            "value": "8588005279277",
             "description": "Scanned"
           },
           {
             "type": "Matrix / Runout",
-            "value": "GTR004/18",
+            "value": "Zverina",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit Music (2)"
+          },
+          {
+            "role": "Recorded At",
+            "name": "KuulFabrik"
+          },
+          {
+            "role": "Recorded At",
+            "name": "V Tvojej Riti"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit Music",
+            "id": 559068,
+            "catno": "2107-003-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_update",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2023-11-10",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018995795",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Deep Dive s.r.o.",
+            "id": 3708513,
+            "catno": "8586018995795"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_uz-je-cas",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2007",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8595557700487",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "All In",
+            "id": 696273,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_v-radiu-hral-elan-ked-umrel-tupac",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2017-11-13",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Comebackgang",
+            "id": 779511,
+            "catno": "002"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_ve-spatny-cas-na-spravnym-miste-2024",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2024-02-16",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Milion+",
+            "id": 822315,
+            "catno": "000 000-50"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_velkej-pruser",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2022-02-22",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Limited Edition",
+              "Numbered"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 594056 291144",
+            "description": "Printed"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Opia - Velkej Pruser",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "X Production",
+            "id": 61190,
+            "catno": "XP114"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_ver-mi",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2014-11-17",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 205061 ",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005205061 ",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Kali Records",
+            "id": 613744,
+            "catno": "2114-006-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_versus",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2015-09-18",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588004 573277",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588004573277",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Strapo - Versus",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "White Trash (6)"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "White Trash (6)"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Studio La Familia De Sangre"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Fatmusic Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Sound Fabrik (2)"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Anapol Audio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Soundline"
+          },
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "White Trash",
+            "id": 1450222,
+            "catno": "8588004573277"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_vojna",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": null,
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2024-06-07",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "AAC",
+              "Mini-Album"
+            ],
+            "qty": "8"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Virgin Music"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Comebackgang",
+            "id": 779511,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_votrelec",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2014-04-15",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 373036",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005373036",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "PLEXO A INFINIT - VOTRELEC",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Neni Problem"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Neni Problem"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Beattuners Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Beattuners Studio"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Beattuners Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Neni Problem",
+            "id": 651953,
+            "catno": "2342-001-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_vsetko-bude-dobre",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2021-11-01",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018992145",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018992145"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_vykyvy",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic & Slovakia",
+        "discogsReleased": "2018",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "AAC",
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_vzyvali-satana-ogari-z-kychove-gdyz-meli-na-poli-uz-vsecko-hotove",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2007",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 595026 660526",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8595026660526",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "MAM 605-2",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "OSA",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "BIEM",
             "description": null
           }
         ],
         "discogsCompanies": [
           {
             "role": "Recorded At",
-            "name": "Golden Touch Studio (2)"
+            "name": "Studio Citron"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Sorea Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Sorea Studio"
           },
           {
             "role": "Recorded At",
-            "name": "Rooftop Studio"
-          },
-          {
-            "role": "Recorded At",
-            "name": "Blakk Studio"
+            "name": "Studio V"
           }
         ],
         "discogsLabels": [
           {
-            "name": "Golden Touch Records",
-            "id": 463815,
-            "catno": "GTR 004/18"
+            "name": "Indies Happy Trails",
+            "id": 188931,
+            "catno": "MAM605-2"
           }
         ]
       }
     },
     {
-      "album": "album_done",
+      "album": "album_wau",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2022",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 205184",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005205184",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "2114-017-2",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
+            "description": "Boxed"
+          },
+          {
+            "type": "Rights Society",
+            "value": "BIEM",
+            "description": "Boxed"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Kali Records (5)"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Kali Records",
+            "id": 613744,
+            "catno": "2114-017-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_well-done-2025",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
         "discogsCountry": "Czech Republic",
-        "discogsReleased": "2025-04-25",
+        "discogsReleased": "2025-11-28",
         "discogsFormats": [
           {
             "name": "Vinyl",
@@ -611,74 +4565,72 @@
           {
             "name": "Ty Nikdy",
             "id": 236653,
-            "catno": "TNKDVNL060"
+            "catno": "TNKDVNL064"
           },
           {
             "name": "Kuffenheim Sound",
             "id": 1464464,
-            "catno": "KS_LP0007"
+            "catno": "KS_LP0008"
           }
         ]
       }
     },
     {
-      "album": "album_harambe-bars",
+      "album": "album_winning-mixtape",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
         "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-10-13",
+        "discogsReleased": "2013-03-15",
         "discogsFormats": [
           {
             "name": "File",
             "descriptions": [
-              "AAC",
-              "Single"
+              "MP3",
+              "Album"
             ],
-            "qty": "1"
+            "qty": "16"
           }
         ],
-        "discogsIdentifiers": [],
+        "discogsIdentifiers": [
+          {
+            "type": "Other",
+            "value": "none",
+            "description": null
+          }
+        ],
         "discogsCompanies": [
           {
-            "role": "Phonographic Copyright (p)",
-            "name": "Bigg Boss"
+            "role": "Record Company",
+            "name": "PVP Label"
           },
           {
-            "role": "Mixed At",
-            "name": "Barrandov Sound Music Studio"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Barrandov Sound Music Studio"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Bigg Boss"
+            "role": "Recorded By",
+            "name": "Not On Label (Charles Sheen Self-released)"
           }
         ],
         "discogsLabels": [
           {
-            "name": "Bigg Boss",
-            "id": 124755,
+            "name": "Not On Label (Charles Sheen Self-released)",
+            "id": 1298037,
             "catno": "none"
           }
         ]
       }
     },
     {
-      "album": "album_hlavne-at-se-to-nedovi-mama",
+      "album": "album_woah",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2018",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-02-29",
         "discogsFormats": [
           {
             "name": "File",
             "descriptions": [
               "AAC",
-              "Single"
+              "Album"
             ],
             "qty": "1"
           }
@@ -687,19 +4639,998 @@
         "discogsCompanies": [],
         "discogsLabels": [
           {
-            "name": "Bigg Boss",
-            "id": 124755,
+            "name": "Not On Label (Shimmi Self-released)",
+            "id": 4439232,
+            "catno": "none"
+          },
+          {
+            "name": "Not On Label (WhoisPG Self-released)",
+            "id": 4439235,
             "catno": "none"
           }
         ]
       }
     },
     {
-      "album": "album_human-writes",
+      "album": "album_xiii-death",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2024-12-11",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (IronKap Self-released)",
+            "id": 674944,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_xxl",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2012-11-22",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588005 279017",
+            "description": "Printed"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588005279017",
+            "description": "Scanned"
+          },
+          {
+            "type": "Rights Society",
+            "value": "SOZA",
+            "description": null
+          },
+          {
+            "type": "Barcode",
+            "value": "BILLY HOLLYWOOD a ELPE - XXL",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Spirit Music (2)"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit Music (2)"
+          },
+          {
+            "role": "Recorded At",
+            "name": "FatMusic Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit Music",
+            "id": 559068,
+            "catno": "2107 001-2"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_xxx-tape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2012-07-11",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "I Love Party Production",
+            "id": 612973,
+            "catno": "none"
+          },
+          {
+            "name": "Good Fellaz Production",
+            "id": 396837,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_xyz",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2019-09-01",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990882",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          },
+          {
+            "role": "Made By",
+            "name": "AZCD"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "F*CK THEM",
+            "id": 1192139,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_y-best-of",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2015-12-20",
+        "discogsFormats": [
+          {
+            "name": "Vinyl",
+            "descriptions": [
+              "LP",
+              "Compilation",
+              "Limited Edition"
+            ],
+            "qty": "2"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "138684E3/A",
+            "description": "Runout A"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "138684E4/A",
+            "description": "Runout B"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "138684E1/A",
+            "description": "Runout C"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "138684E2/A",
+            "description": "Runout D"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit MBA"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Little Beat Studio"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Pressed By",
+            "name": "GZ Media"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit MBA",
+            "id": 829639,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_y-black",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2015-03-31",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588006 135015",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588006135015",
+            "description": "Scanned"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Spiri+ Y [Barcode Section]",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit MBA"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Little Beat Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit MBA",
+            "id": 829639,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_y-white",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2015-05-05",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8 588006 135022",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "8588006135022",
+            "description": null
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Spiri+ Y white",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Spirit MBA"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Little Beat Studio"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Soundshine Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Soundshine Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Spirit MBA",
+            "id": 829639,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_ya",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2022-12-23",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "RRG420 s.r.o.",
+            "id": 3710232,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_yak-orol",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2018-06-17",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990455",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Chop Down Records",
+            "id": 1396308,
+            "catno": "001"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_yet",
       "patch": {
         "discogsMasterId": null,
         "discogsDataQuality": "Correct",
         "discogsCountry": "Czech Republic",
+        "discogsReleased": "2015-05-17",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "VR/NOBODY - YET.",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Recorded At",
+            "name": "Star Works Studio"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Studio Jižák"
+          },
+          {
+            "role": "Mastered At",
+            "name": "masterpiece"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Not On Label (VR/NOBODY Self-released)",
+            "id": 849906,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_yo",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2022-06-07",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018993029",
+            "description": null
+          },
+          {
+            "type": "ISRC",
+            "value": "CZUM72200543",
+            "description": "DNEŠOK JE O TEBE"
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          },
+          {
+            "role": "Manufactured By",
+            "name": "AZCD"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "ConspiracyFlat Studio",
+            "id": 1726031,
+            "catno": "8586018993029"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_z-domu-prec",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2022-04-25",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album",
+              "Stereo"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_z-mista",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2014-05-03",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "BB 0037",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Copyright (c)",
+            "name": "Bigg Boss"
+          },
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Bigg Boss"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Star Works Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "NoExist Studio"
+          },
+          {
+            "role": "Recorded At",
+            "name": "Golden Touch Studio (2)"
+          },
+          {
+            "role": "Mixed At",
+            "name": "Star Works Studio"
+          },
+          {
+            "role": "Mastered At",
+            "name": "Star Works Studio"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Bigg Boss",
+            "id": 124755,
+            "catno": "BOSS-0037"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_z-vychodnej-europy-na-strechu-sveta",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2017-06-25",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "TKX - Z vychodnej europy na strechu sveta",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "TKX Records"
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "TKX Records"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "TKX Records",
+            "id": 744996,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zablesky-geniality-ulomky-sialenstva",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2010-12-00",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "MP3",
+              "Album"
+            ],
+            "qty": "14"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Kompot",
+            "id": 612741,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zapadlo-varle",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2016-08-07",
+        "discogsFormats": [
+          {
+            "name": "File",
+            "descriptions": [
+              "MP3",
+              "Album"
+            ],
+            "qty": "15"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Ty Nikdy",
+            "id": 236653,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zeitgeist",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2023-05-10",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "TKX Records",
+            "id": 744996,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zeleny-oci-cerny-srdce",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2023-04-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8590166929328",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Warner Music Czech Republic s.r.o.",
+            "id": 266156,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zenatoma",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2020-11-22",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Matrix / Runout",
+            "value": "Aless - Zenatoma [Barcode Section]",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Ruka Hore",
+            "id": 1411393,
+            "catno": "8586018991407"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zeny-vino-rap",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Slovakia",
+        "discogsReleased": "2015-06-04",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "8586018990462",
+            "description": "Sticker"
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "Zverina - Zeny vino rap [Barcode Section]",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Recorded At",
+            "name": "VTR Studio"
+          },
+          {
+            "role": "Distributed By",
+            "name": "Ruka Hore"
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Zverina Art",
+            "id": 855534,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zijeme-len-raz-mixtape",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2012-11-30",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [
+          {
+            "type": "Barcode",
+            "value": "50999 7 39158 2 9",
+            "description": "Text"
+          },
+          {
+            "type": "Barcode",
+            "value": "5099973915829",
+            "description": null
+          },
+          {
+            "type": "Matrix / Runout",
+            "value": "739 158-2",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "OSA",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "BIEM",
+            "description": null
+          }
+        ],
+        "discogsCompanies": [
+          {
+            "role": "Marketed By",
+            "name": "EMI"
+          },
+          {
+            "role": "Distributed By",
+            "name": "EMI"
+          },
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "EMI Czech Republic s.r.o."
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "EMI Czech Republic s.r.o."
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Tvoj Tatko Records",
+            "id": 1113040,
+            "catno": "50999 7 39158 2 9"
+          },
+          {
+            "name": "EMI",
+            "id": 26126,
+            "catno": "50999 7 39158 2 9"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zivot-je-moc",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2025-11-28",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [],
+        "discogsLabels": [
+          {
+            "name": "Universal Music Czech Republic",
+            "id": 1466379,
+            "catno": "none"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zmrdlife3",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Needs Vote",
+        "discogsCountry": "Czech Republic",
+        "discogsReleased": "2018",
+        "discogsFormats": [
+          {
+            "name": "CD",
+            "descriptions": [
+              "Album"
+            ],
+            "qty": "1"
+          }
+        ],
+        "discogsIdentifiers": [],
+        "discogsCompanies": [
+          {
+            "role": "Phonographic Copyright (p)",
+            "name": "Blakkwood Records s.r.o."
+          },
+          {
+            "role": "Copyright (c)",
+            "name": "Blakkwood Records s.r.o."
+          }
+        ],
+        "discogsLabels": [
+          {
+            "name": "Blakkwood Records",
+            "id": 678918,
+            "catno": "BLKKWD 001-18"
+          }
+        ]
+      }
+    },
+    {
+      "album": "album_zvieraci-instinkt",
+      "patch": {
+        "discogsMasterId": null,
+        "discogsDataQuality": "Correct",
+        "discogsCountry": "Slovakia",
         "discogsReleased": "2009",
         "discogsFormats": [
           {
@@ -710,928 +5641,52 @@
             "qty": "1"
           }
         ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Not On Label",
-            "id": 1818,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_husky",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2018-06-11",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Bigg Boss",
-            "id": 124755,
-            "catno": "0063"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_koupili-jsme-boha-aby-za-nas-makal",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2026",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Matrix / Runout",
-            "value": "Side A: 313691E1/A  02476155",
-            "description": null
-          },
-          {
-            "type": "Matrix / Runout",
-            "value": "Side B: 313691E2/A  02475592",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Not On Label",
-            "id": 1818,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_maniak-vs-gey",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-10-02",
-        "discogsFormats": [
-          {
-            "name": "File",
-            "descriptions": [
-              "AAC",
-              "Single"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Bigg Boss"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Bigg Boss",
-            "id": 124755,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_mc-ktory-vedel-privela",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Slovakia",
-        "discogsReleased": "2007",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "EP"
-            ],
-            "qty": "1"
-          }
-        ],
         "discogsIdentifiers": [
           {
             "type": "Barcode",
-            "value": "8588003553027",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Copyright (c)",
-            "name": "JM Company s.r.o."
-          },
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "JM Company s.r.o."
-          },
-          {
-            "role": "Recorded At",
-            "name": "Zion 5 Studio"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Zion 5 Studio"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "JK Records",
-            "id": 1406892,
-            "catno": "R148 0003-2-331"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_melodrama",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": null,
-        "discogsCountry": "Czech Republic & Slovakia",
-        "discogsReleased": "2025-02-27",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Limited Edition",
-              "Numbered"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "02167185",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Copyright (c)",
-            "name": "Starworks Entertainment S.r.o."
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Starworks Entertainment S.r.o.",
-            "id": 4165126,
-            "catno": "2167185"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_mixdown-season",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Slovakia",
-        "discogsReleased": "2025-08-00",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Album",
-              "Limited Edition",
-              "Numbered"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Mixdown Records",
-            "id": 890611,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_mladej-hladovej",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2020-03-30",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8590166923821",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Warner Music Czech Republic s.r.o."
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Warner Music Czech Republic s.r.o."
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Escape",
-            "id": 20680,
-            "catno": "8590166923821"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_monarchia",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Slovakia",
-        "discogsReleased": "2026-07-03",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album",
-              "Limited Edition",
-              "Numbered"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8586010202471",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Manufactured By",
-            "name": "Ctrl+C s.r.o."
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "DMS Records",
-            "id": 776311,
-            "catno": "8586010202471"
-          },
-          {
-            "name": "Geptor s.r.o.",
-            "id": 4654806,
-            "catno": "8586010202471"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_nelituju-niceho",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2017-01-31",
-        "discogsFormats": [
-          {
-            "name": "File",
-            "descriptions": [
-              "AAC",
-              "Single"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Bigg Boss"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Bigg Boss"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Bigg Boss",
-            "id": 124755,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_nomad-2",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2011-06-03",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8 590166 911927",
-            "description": "Printed"
-          },
-          {
-            "type": "Barcode",
-            "value": "8590166911927",
-            "description": "Scanned"
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Distributed By",
-            "name": "EMI Czech Republic s.r.o."
-          },
-          {
-            "role": "Distributed By",
-            "name": "EMI Czech Republic s.r.o."
-          },
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "PVP Label"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "PVP Label"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "PVP Label",
-            "id": 300624,
-            "catno": "PVP 001-11"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_ocean",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-05-31",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Matrix / Runout",
-            "value": "Hasan J052501",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Milion+",
-            "id": 822315,
-            "catno": "000 000-9"
-          },
-          {
-            "name": "RFTS",
-            "id": 989343,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_ofiko-mixtape",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2016-06-22",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Mixtape"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [
-          {
-            "role": "Phonographic Copyright (p)",
-            "name": "Blakkwood Records"
-          },
-          {
-            "role": "Copyright (c)",
-            "name": "Blakkwood Records"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Blakkwood Records",
-            "id": 678918,
-            "catno": "BLKKWD 002-16"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_original",
-      "patch": {
-        "discogsMasterId": 1960426,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2020-06-12",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8 590166 924026",
+            "value": "8 588004 007048",
             "description": "Text"
           },
           {
             "type": "Barcode",
-            "value": "8590166924026",
+            "value": "8588004007048",
             "description": "Scanned"
           },
           {
             "type": "Matrix / Runout",
-            "value": "8590166924026",
+            "value": "N 417 0004-2-331",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "OSA",
+            "description": null
+          },
+          {
+            "type": "Rights Society",
+            "value": "BIEM",
             "description": null
           }
         ],
         "discogsCompanies": [
           {
             "role": "Recorded At",
-            "name": "99@The Lab"
+            "name": "Sound Fabrik (2)"
           },
-          {
-            "role": "Mixed At",
-            "name": "Audiogarden Studio"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Audiogarden Studio"
-          },
-          {
-            "role": "Distributed By",
-            "name": "Warner Music Group"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Not On Label (Ektor Self-released)",
-            "id": 798991,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_original-deluxe",
-      "patch": {
-        "discogsMasterId": 1960426,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2021-03-19",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album",
-              "Deluxe Edition",
-              "Limited Edition",
-              "Numbered"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [
-          {
-            "role": "Recorded At",
-            "name": "99@The Lab"
-          },
-          {
-            "role": "Mixed At",
-            "name": "Audiogarden Studio"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Audiogarden Studio"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Not On Label (Ektor Self-released)",
-            "id": 798991,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_progress",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Slovakia",
-        "discogsReleased": "2017",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8588005487054",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Peter Pann Production",
-            "id": 590866,
-            "catno": "2206-006-2"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_r-ot",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Correct",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2013-09-30",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8 595600 500064",
-            "description": "Printed"
-          },
-          {
-            "type": "Barcode",
-            "value": "8595600500064",
-            "description": "Scanned"
-          },
-          {
-            "type": "Matrix / Runout",
-            "value": "PVP 007-13",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
           {
             "role": "Phonographic Copyright (p)",
-            "name": "PVP Label"
+            "name": "Odbery Records"
           },
           {
             "role": "Copyright (c)",
-            "name": "PVP Label"
-          },
-          {
-            "role": "Distributed By",
-            "name": "Parlophone Czech Republic s.r.o."
+            "name": "Odbery Records"
           }
         ],
         "discogsLabels": [
           {
-            "name": "PVP Label",
-            "id": 300624,
-            "catno": "PVP 007-13"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_rawbir",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2013",
-        "discogsFormats": [
-          {
-            "name": "CDr",
-            "descriptions": [
-              "EP"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Not On Label (Maniak (15) Self-released)",
-            "id": 743333,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_reflex",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2022-04-22",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Ty Nikdy",
-            "id": 236653,
-            "catno": "TNKDVNL038"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_rev",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2024-02-21",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Ty Nikdy",
-            "id": 236653,
-            "catno": "TNKDVNL054"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_sativa",
-      "patch": {
-        "discogsMasterId": 3763218,
-        "discogsDataQuality": null,
-        "discogsCountry": "Czech Republic & Slovakia",
-        "discogsReleased": "2024-11-11",
-        "discogsFormats": [
-          {
-            "name": "Vinyl",
-            "descriptions": [
-              "LP",
-              "Album",
-              "Numbered",
-              "Stereo"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Universal Music Group",
-            "id": 38404,
-            "catno": "7562986"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_teraz-uz-naozaj",
-      "patch": {
-        "discogsMasterId": 3671538,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Slovakia",
-        "discogsReleased": "2008",
-        "discogsFormats": [
-          {
-            "name": "CDr",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Not On Label (DMS (13) Self-released)",
-            "id": 4765968,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_tetris",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2012-10-29",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [
-          {
-            "type": "Barcode",
-            "value": "8 590166 914621",
-            "description": "Printed"
-          },
-          {
-            "type": "Barcode",
-            "value": "8590166914621",
-            "description": "Scanned"
-          },
-          {
-            "type": "Matrix / Runout",
-            "value": "GTR 001-12",
-            "description": null
-          }
-        ],
-        "discogsCompanies": [
-          {
-            "role": "Recorded At",
-            "name": "Wichlab"
-          },
-          {
-            "role": "Mixed At",
-            "name": "Wichlab"
-          },
-          {
-            "role": "Mastered At",
-            "name": "Wichlab"
-          }
-        ],
-        "discogsLabels": [
-          {
-            "name": "Golden Touch Records",
-            "id": 463815,
-            "catno": "GTR 001-12"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_to-je-vrazda-napsal",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2023-05-02",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album",
-              "Limited Edition",
-              "Numbered"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Ach Ano",
-            "id": 2505334,
-            "catno": "none"
-          }
-        ]
-      }
-    },
-    {
-      "album": "album_trap-menu",
-      "patch": {
-        "discogsMasterId": null,
-        "discogsDataQuality": "Needs Vote",
-        "discogsCountry": "Czech Republic",
-        "discogsReleased": "2023-05-31",
-        "discogsFormats": [
-          {
-            "name": "CD",
-            "descriptions": [
-              "Album"
-            ],
-            "qty": "1"
-          }
-        ],
-        "discogsIdentifiers": [],
-        "discogsCompanies": [],
-        "discogsLabels": [
-          {
-            "name": "Iced Out",
-            "id": 2866718,
-            "catno": "none"
+            "name": "Odbery Records",
+            "id": 499516,
+            "catno": "N417 0004-2-331"
           }
         ]
       }
@@ -1639,26 +5694,61 @@
   ],
   "labels": [
     {
-      "key": "biggboss",
-      "name": "Bigg Boss",
+      "key": "rukahore",
+      "name": "Ruka Hore",
       "ids": [
-        124755
+        1411393
       ],
       "catnos": [
-        "0063",
-        "BOSS - 0045"
+        "8586018990103",
+        "8586018990127",
+        "8586018990707",
+        "8586018991407",
+        "8586018991629",
+        "8586018992145",
+        "8586018993524"
       ]
     },
     {
-      "key": "tynikdy",
-      "name": "Ty Nikdy",
+      "key": "fckthem",
+      "name": "F*CK THEM",
       "ids": [
-        236653
+        1192139
       ],
       "catnos": [
-        "TNKDVNL038",
-        "TNKDVNL054",
-        "TNKDVNL060"
+        "8586018991704"
+      ]
+    },
+    {
+      "key": "bottleshoprecords",
+      "name": "Bottleshop Records",
+      "ids": [
+        499498
+      ],
+      "catnos": [
+        "N417 0008-2-331",
+        "N417 0009-2-331",
+        "N417 0012-2-331"
+      ]
+    },
+    {
+      "key": "universalmusicczechrepublic",
+      "name": "Universal Music Czech Republic",
+      "ids": [
+        1466379
+      ],
+      "catnos": []
+    },
+    {
+      "key": "hypno808",
+      "name": "Hypno808",
+      "ids": [
+        634602
+      ],
+      "catnos": [
+        "HYPNO808_CD010",
+        "HYPNO808_CD013",
+        "HYPNO808_CD022"
       ]
     },
     {
@@ -1668,36 +5758,7 @@
         590866
       ],
       "catnos": [
-        "2206-006-2",
-        "2206-008-2"
-      ]
-    },
-    {
-      "key": "mejdejrecords",
-      "name": "MejDej Records",
-      "ids": [
-        559598
-      ],
-      "catnos": []
-    },
-    {
-      "key": "kupujoriginal",
-      "name": "Kupuj Original",
-      "ids": [
-        261190
-      ],
-      "catnos": [
-        "8594056297566"
-      ]
-    },
-    {
-      "key": "warnermusicczechrepublic",
-      "name": "Warner Music Czech Republic",
-      "ids": [
-        233417
-      ],
-      "catnos": [
-        "5054197200168"
+        "2206 001-2"
       ]
     },
     {
@@ -1707,116 +5768,80 @@
         822315
       ],
       "catnos": [
-        "000 000-7",
-        "000 000-9"
+        "000 000-21",
+        "000 000-32",
+        "000 000-50"
       ]
     },
     {
-      "key": "goldentouchrecords",
-      "name": "Golden Touch Records",
+      "key": "pozorrecords",
+      "name": "Pozor Records",
       "ids": [
-        463815
+        1382568
       ],
       "catnos": [
-        "GTR 001-12",
-        "GTR 004/18"
+        "8586018990592",
+        "8586018990776"
       ]
     },
     {
-      "key": "kuffenheimsound",
-      "name": "Kuffenheim Sound",
+      "key": "znk",
+      "name": "ZNK",
       "ids": [
-        1464464
-      ],
-      "catnos": [
-        "KS_LP0007"
-      ]
-    },
-    {
-      "key": "jkrecords",
-      "name": "JK Records",
-      "ids": [
-        1406892
-      ],
-      "catnos": [
-        "R148 0003-2-331"
-      ]
-    },
-    {
-      "key": "starworksentertainmentsro",
-      "name": "Starworks Entertainment S.r.o.",
-      "ids": [
-        4165126
-      ],
-      "catnos": [
-        "2167185"
-      ]
-    },
-    {
-      "key": "mixdownrecords",
-      "name": "Mixdown Records",
-      "ids": [
-        890611
+        306001
       ],
       "catnos": []
     },
     {
-      "key": "escape",
-      "name": "Escape",
+      "key": "neniproblem",
+      "name": "Neni Problem",
       "ids": [
-        20680
+        651953
       ],
       "catnos": [
-        "8590166923821"
+        "2342-001-2"
       ]
     },
     {
-      "key": "dmsrecords",
-      "name": "DMS Records",
+      "key": "tynikdy",
+      "name": "Ty Nikdy",
       "ids": [
-        776311
+        236653
       ],
       "catnos": [
-        "8586010202471"
+        "TNKDVNL059",
+        "TNKDVNL064"
       ]
     },
     {
-      "key": "geptorsro",
-      "name": "Geptor s.r.o.",
+      "key": "skerocuda",
+      "name": "Skerocuda",
       "ids": [
-        4654806
-      ],
-      "catnos": [
-        "8586010202471"
-      ]
-    },
-    {
-      "key": "pvplabel",
-      "name": "PVP Label",
-      "ids": [
-        300624
-      ],
-      "catnos": [
-        "PVP 001-11",
-        "PVP 007-13"
-      ]
-    },
-    {
-      "key": "rfts",
-      "name": "RFTS",
-      "ids": [
-        989343
+        1897988
       ],
       "catnos": []
     },
     {
-      "key": "blakkwoodrecords",
-      "name": "Blakkwood Records",
+      "key": "spiritmusic",
+      "name": "Spirit Music",
       "ids": [
-        678918
+        559068
       ],
       "catnos": [
-        "BLKKWD 002-16"
+        "2107 001-2",
+        "2107 002-2",
+        "2107-003-2"
+      ]
+    },
+    {
+      "key": "comebackgang",
+      "name": "Comebackgang",
+      "ids": [
+        779511
+      ],
+      "catnos": [
+        "002",
+        "007"
       ]
     },
     {
@@ -1826,24 +5851,354 @@
         38404
       ],
       "catnos": [
-        "7562986"
+        "770 386-5"
       ]
     },
     {
-      "key": "achano",
-      "name": "Ach Ano",
+      "key": "xproduction",
+      "name": "X Production",
       "ids": [
-        2505334
+        61190
+      ],
+      "catnos": [
+        "XP061",
+        "XP114"
+      ]
+    },
+    {
+      "key": "blakkwoodrecords",
+      "name": "Blakkwood Records",
+      "ids": [
+        678918
+      ],
+      "catnos": [
+        "BLKKWD 001-18",
+        "BLKKWD 002-20",
+        "BLKKWD 003-24",
+        "BLKKWD 005-23"
+      ]
+    },
+    {
+      "key": "mafiarecords",
+      "name": "Mafia Records",
+      "ids": [
+        634230
+      ],
+      "catnos": [
+        "MS12A01"
+      ]
+    },
+    {
+      "key": "dogrecords",
+      "name": "D.O.G. Records",
+      "ids": [
+        2833610
+      ],
+      "catnos": [
+        "8586018993173"
+      ]
+    },
+    {
+      "key": "skyclubbenelux",
+      "name": "Sky Club Benelux",
+      "ids": [
+        1569747
       ],
       "catnos": []
     },
     {
-      "key": "icedout",
-      "name": "Iced Out",
+      "key": "biggboss",
+      "name": "Bigg Boss",
       "ids": [
-        2866718
+        124755
+      ],
+      "catnos": [
+        "BOSS 0041",
+        "BOSS-0037"
+      ]
+    },
+    {
+      "key": "ilovepartyproduction",
+      "name": "I Love Party Production",
+      "ids": [
+        612973
       ],
       "catnos": []
+    },
+    {
+      "key": "musiclovers",
+      "name": "MusicLovers",
+      "ids": [
+        834736
+      ],
+      "catnos": []
+    },
+    {
+      "key": "bodakrecords",
+      "name": "Bodák Records",
+      "ids": [
+        721895
+      ],
+      "catnos": []
+    },
+    {
+      "key": "crowproductionsro",
+      "name": "Crow Production s. r. o.",
+      "ids": [
+        4653765
+      ],
+      "catnos": []
+    },
+    {
+      "key": "blinddeafrecords",
+      "name": "Blind Deaf Records",
+      "ids": [
+        221438
+      ],
+      "catnos": []
+    },
+    {
+      "key": "emi",
+      "name": "EMI",
+      "ids": [
+        26126
+      ],
+      "catnos": [
+        "50999 7 39158 2 9",
+        "6 69086 2",
+        "669043-2"
+      ]
+    },
+    {
+      "key": "archetyp51",
+      "name": "Archetyp 51",
+      "ids": [
+        815589
+      ],
+      "catnos": [
+        "A51012"
+      ]
+    },
+    {
+      "key": "monitor",
+      "name": "Monitor",
+      "ids": [
+        29515
+      ],
+      "catnos": [
+        "0190295744724"
+      ]
+    },
+    {
+      "key": "patrickrecords",
+      "name": "P.A.Trick Records",
+      "ids": [
+        88335
+      ],
+      "catnos": [
+        "669043-2"
+      ]
+    },
+    {
+      "key": "dubplanetmedia",
+      "name": "Dubplanet Media",
+      "ids": [
+        991901
+      ],
+      "catnos": [
+        "GMSCD2"
+      ]
+    },
+    {
+      "key": "hakallyrecords",
+      "name": "Hakally Records",
+      "ids": [
+        2410165
+      ],
+      "catnos": []
+    },
+    {
+      "key": "beatbanrecords",
+      "name": "Beatban Records",
+      "ids": [
+        499419
+      ],
+      "catnos": [
+        "1667-002-2"
+      ]
+    },
+    {
+      "key": "avantgardamuzik",
+      "name": "avantgarda muzik",
+      "ids": [
+        229136
+      ],
+      "catnos": []
+    },
+    {
+      "key": "indiesrecords",
+      "name": "Indies Records",
+      "ids": [
+        42854
+      ],
+      "catnos": [
+        "MWM001-2"
+      ]
+    },
+    {
+      "key": "deepdivesro",
+      "name": "Deep Dive s.r.o.",
+      "ids": [
+        3708513
+      ],
+      "catnos": [
+        "8586018995795"
+      ]
+    },
+    {
+      "key": "allin",
+      "name": "All In",
+      "ids": [
+        696273
+      ],
+      "catnos": []
+    },
+    {
+      "key": "kalirecords",
+      "name": "Kali Records",
+      "ids": [
+        613744
+      ],
+      "catnos": [
+        "2114-006-2",
+        "2114-017-2"
+      ]
+    },
+    {
+      "key": "whitetrash",
+      "name": "White Trash",
+      "ids": [
+        1450222
+      ],
+      "catnos": [
+        "8588004573277"
+      ]
+    },
+    {
+      "key": "indieshappytrails",
+      "name": "Indies Happy Trails",
+      "ids": [
+        188931
+      ],
+      "catnos": [
+        "MAM605-2"
+      ]
+    },
+    {
+      "key": "kuffenheimsound",
+      "name": "Kuffenheim Sound",
+      "ids": [
+        1464464
+      ],
+      "catnos": [
+        "KS_LP0008"
+      ]
+    },
+    {
+      "key": "goodfellazproduction",
+      "name": "Good Fellaz Production",
+      "ids": [
+        396837
+      ],
+      "catnos": []
+    },
+    {
+      "key": "spiritmba",
+      "name": "Spirit MBA",
+      "ids": [
+        829639
+      ],
+      "catnos": []
+    },
+    {
+      "key": "rrg420sro",
+      "name": "RRG420 s.r.o.",
+      "ids": [
+        3710232
+      ],
+      "catnos": []
+    },
+    {
+      "key": "chopdownrecords",
+      "name": "Chop Down Records",
+      "ids": [
+        1396308
+      ],
+      "catnos": [
+        "001"
+      ]
+    },
+    {
+      "key": "conspiracyflatstudio",
+      "name": "ConspiracyFlat Studio",
+      "ids": [
+        1726031
+      ],
+      "catnos": [
+        "8586018993029"
+      ]
+    },
+    {
+      "key": "tkxrecords",
+      "name": "TKX Records",
+      "ids": [
+        744996
+      ],
+      "catnos": []
+    },
+    {
+      "key": "kompot",
+      "name": "Kompot",
+      "ids": [
+        612741
+      ],
+      "catnos": []
+    },
+    {
+      "key": "warnermusicczechrepublicsro",
+      "name": "Warner Music Czech Republic s.r.o.",
+      "ids": [
+        266156
+      ],
+      "catnos": []
+    },
+    {
+      "key": "zverinaart",
+      "name": "Zverina Art",
+      "ids": [
+        855534
+      ],
+      "catnos": []
+    },
+    {
+      "key": "tvojtatkorecords",
+      "name": "Tvoj Tatko Records",
+      "ids": [
+        1113040
+      ],
+      "catnos": [
+        "50999 7 39158 2 9"
+      ]
+    },
+    {
+      "key": "odberyrecords",
+      "name": "Odbery Records",
+      "ids": [
+        499516
+      ],
+      "catnos": [
+        "N417 0004-2-331"
+      ]
     }
   ]
 }

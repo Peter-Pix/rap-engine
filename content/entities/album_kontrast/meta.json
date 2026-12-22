@@ -15,10 +15,42 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2017-04-13",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Regie - Kontrast",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Mixed At",
+        "name": "Cracker Studio"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Cracker Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Not On Label (Regie (2) Self-released)",
+        "id": 883584,
+        "catno": "none"
+      }
+    ]
   }
 }

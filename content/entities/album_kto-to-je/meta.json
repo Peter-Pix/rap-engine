@@ -15,10 +15,60 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2015-05-29",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 279017",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005279017",
+        "description": "Scanned"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "2107-006-2",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Recorded At",
+        "name": "Gitano Records"
+      },
+      {
+        "role": "Recorded At",
+        "name": "VTR Studio"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Spirit Music (2)"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Spirit Music (2)"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Spirit Music",
+        "id": 559068,
+        "catno": "2107-006-2"
+      }
+    ]
   }
 }

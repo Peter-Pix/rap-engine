@@ -15,10 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2020+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2022-06-07",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8586018993029",
+        "description": null
+      },
+      {
+        "type": "ISRC",
+        "value": "CZUM72200543",
+        "description": "DNEŠOK JE O TEBE"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "Ruka Hore"
+      },
+      {
+        "role": "Manufactured By",
+        "name": "AZCD"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "ConspiracyFlat Studio",
+        "id": 1726031,
+        "catno": "8586018993029"
+      }
+    ]
   }
 }

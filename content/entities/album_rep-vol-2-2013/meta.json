@@ -15,10 +15,48 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2013",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588005 487016",
+        "description": null
+      },
+      {
+        "type": "Barcode",
+        "value": "8588005487016",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "Miky Mora a Peter Pann",
+        "description": null
+      },
+      {
+        "type": "Rights Society",
+        "value": "SOZA",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [],
+    "discogsLabels": [
+      {
+        "name": "Peter Pann Production",
+        "id": 590866,
+        "catno": "2206 001-2"
+      }
+    ]
   }
 }

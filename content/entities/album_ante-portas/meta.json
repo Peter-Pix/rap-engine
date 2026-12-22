@@ -15,10 +15,76 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2008",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 590166 906626",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8590166906626",
+        "description": "Scanned"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Headdy"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Base Records (10)"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Headdy"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Base Records (10)"
+      },
+      {
+        "role": "Distributed By",
+        "name": "EMI Czech Republic s.r.o."
+      },
+      {
+        "role": "Recorded At",
+        "name": "Studio Base"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Studio Jižák"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Studio Jižák"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "EMI",
+        "id": 26126,
+        "catno": "669066-2"
+      },
+      {
+        "name": "Base Records",
+        "id": 506923,
+        "catno": "none"
+      }
+    ]
   }
 }

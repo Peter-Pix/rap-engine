@@ -15,10 +15,59 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-03-28",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "ROSECK - DESPERAT",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Ty Nikdy"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Garand Brand"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Ty Nikdy"
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Garand Brand"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Garand Sound"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ty Nikdy",
+        "id": 236653,
+        "catno": "TNKD027"
+      },
+      {
+        "name": "Garand Brand",
+        "id": 1016437,
+        "catno": "none"
+      }
+    ]
   }
 }

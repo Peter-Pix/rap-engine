@@ -15,10 +15,46 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2010-09-01",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "ZRDISC 6913",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Ty Nikdy"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Včera Večer Studio"
+      },
+      {
+        "role": "Pressed By",
+        "name": "ZRDisc"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Ty Nikdy",
+        "id": 236653,
+        "catno": "006"
+      }
+    ]
   }
 }

@@ -15,10 +15,36 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CDr"
+      {
+        "name": "CDr",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2014-12-05",
+    "discogsIdentifiers": [],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "ZNK"
+      },
+      {
+        "role": "Recorded At",
+        "name": "ZNK Productions Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "ZNK",
+        "id": 306001,
+        "catno": "none"
+      }
+    ]
   }
 }

@@ -15,10 +15,47 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2010+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2011-10-28",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 588004 756021",
+        "description": "Text"
+      },
+      {
+        "type": "Barcode",
+        "value": "8588004756021",
+        "description": "Scanned"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Bottleshop Records"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Bottleshop Records"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Bottleshop Records",
+        "id": 499498,
+        "catno": "N417 0009-2-331"
+      }
+    ]
   }
 }

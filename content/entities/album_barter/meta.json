@@ -15,10 +15,47 @@
     "discogsDataQuality": "Correct",
     "discogsCountry": "Slovakia",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2018-06-11",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8585050000016",
+        "description": "String"
+      },
+      {
+        "type": "Barcode",
+        "value": "8 585050 000016",
+        "description": "Printed"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "Comebackgang"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Comebackgang"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Comebackgang",
+        "id": 779511,
+        "catno": "003"
+      }
+    ]
   }
 }

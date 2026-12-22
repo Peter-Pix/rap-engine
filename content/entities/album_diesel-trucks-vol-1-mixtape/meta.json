@@ -15,10 +15,55 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album",
+          "Mixed",
+          "Promo"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-1900+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2007",
+    "discogsIdentifiers": [
+      {
+        "type": "Mastering SID Code",
+        "value": "IFPI LT22",
+        "description": null
+      },
+      {
+        "type": "Mould SID Code",
+        "value": "IFPI UU083",
+        "description": null
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "705620",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "Jim Beam Music"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "P.A.trick Records",
+        "id": 88335,
+        "catno": "none"
+      },
+      {
+        "name": "Jim Beam",
+        "id": 622514,
+        "catno": "none"
+      }
+    ]
   }
 }

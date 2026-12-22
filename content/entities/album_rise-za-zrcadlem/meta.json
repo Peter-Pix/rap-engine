@@ -15,10 +15,42 @@
     "discogsDataQuality": "Needs Vote",
     "discogsCountry": "Czech Republic",
     "discogsFormats": [
-      "CD"
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
     ],
     "importBatch": "discography-2015+",
     "noindex": true,
-    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění."
+    "tracklistNote": "Import z Discogs — tracklist a kredity k doplnění.",
+    "discogsMasterId": null,
+    "discogsReleased": "2016-04-28",
+    "discogsIdentifiers": [
+      {
+        "type": "Matrix / Runout",
+        "value": "Reznik Rise Za Zrcadlem",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Copyright (c)",
+        "name": "ZNK"
+      },
+      {
+        "role": "Recorded At",
+        "name": "ZNK Productions Studio"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "ZNK",
+        "id": 306001,
+        "catno": "none"
+      }
+    ]
   }
 }
