@@ -13,8 +13,8 @@ export const ROOT = path.resolve(__dirname, "..", "..");
 export const DATA = path.join(ROOT, ".data", "phase3");
 export const ENTITIES = path.join(ROOT, "content", "entities");
 
-export const RM_KEY = process.env.RAP_MONITOR_KEY || "b9d03638f3df4fe49ee5e75ab26d0803";
-export const RM_BASE = "https://rap-monitor.base44.app/api";
+export const RM_KEY = "";
+export const RM_BASE = "";
 export const OLLAMA_URL = "https://ollama.com/api/chat";
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL || "deepseek-v4.1-flash";
 
@@ -70,21 +70,7 @@ export function artistOf(t: any, entities: Record<string, any>): string {
 
 /** Stáhne všechny RM Song entity (stránkování po 500). */
 export async function fetchRmSongs(): Promise<any[]> {
-  const out: any[] = [];
-  let skip = 0;
-  for (;;) {
-    const r = await fetch(`${RM_BASE}/entities/Song?limit=500&skip=${skip}`, {
-      headers: { api_key: RM_KEY },
-    });
-    if (!r.ok) break;
-    const j: any = await r.json();
-    const arr = Array.isArray(j) ? j : (j.data ?? j.items ?? []);
-    if (!arr.length) break;
-    out.push(...arr);
-    skip += 500;
-    if (arr.length < 500) break;
-  }
-  return out;
+  throw new Error("Unverified collection service disabled");
 }
 
 /**

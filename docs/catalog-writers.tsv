@@ -1,0 +1,335 @@
+path	signals	policy
+.github/workflows/content-integrity.yml	delegate	check/build
+.github/workflows/check-interviews.yml	delegate	blocked entry
+.github/workflows/check-releases.yml	delegate	blocked entry
+.github/workflows/ingest-events.yml	remote,delegate	paused job
+e2e/ask.spec.ts	remote	review
+scripts/add-collab-related-artists.py	files	hold
+scripts/add-important-to-44rap.ts	files,collection	blocked entry
+scripts/add-missing-to-rkg.ts	files,collection	blocked entry
+scripts/add-new-artists-from-base44.ts	files,delegate,collection	blocked entry
+scripts/add-producers-2.py	files	hold
+scripts/add-producers.py	files	hold
+scripts/add-short-tags-21-50.ts	files	hold
+scripts/add-short-tags.ts	files	hold
+scripts/aggregate-artist-sources.py	files	hold
+scripts/album-metadata.py	manual-review	hold
+scripts/analyze-interviews.py	files	hold
+scripts/analyze-orphan-tracks.py	files	hold
+scripts/apply-noindex-to-generated.ts	files	hold
+scripts/apply-thin-noindex.py	files	hold
+scripts/archive-foreign-artists.py	files	hold
+scripts/audit-album-consistency.py	files	hold
+scripts/audit-album-tracklists.ts	files	hold
+scripts/audit-deezer-feat.ts	manual-review	hold
+scripts/audit-graph-integrity.py	files	hold
+scripts/audit-knowledge-base.py	files	hold
+scripts/audit-taxonomy.ts	manual-review	hold
+scripts/audited-albums.test.ts	manual-review	check/build
+scripts/backfill-artist-wiki-sources.py	files	hold
+scripts/backfill-deezer-artist-ids.py	files	hold
+scripts/backfill-deezer-ids-search.py	files	hold
+scripts/backfill-deezer-urls.ts	files	hold
+scripts/backfill-descriptions.ts	files	hold
+scripts/backfill-discogs.py	files	hold
+scripts/backfill-mbid.py	files	hold
+scripts/backfill-transcript-meta.py	files	hold
+scripts/backfill-verification-status.py	files	hold
+scripts/backfill-wiki-bio.py	files	hold
+scripts/batch-add-youtube-embeds.ts	files	hold
+scripts/batch-deezer-search.py	files,delegate	hold
+scripts/batch-download-artist-photos.py	files,delegate	hold
+scripts/batch-download-lastfm.py	files,delegate	hold
+scripts/batch-import-images.ts	files,delegate	hold
+scripts/batch-import-tracks.ts	files,collection	blocked entry
+scripts/batch-youtube-serpapi.ts	files	hold
+scripts/build-content-cache.ts	remote	check/build
+scripts/build-graph-layout.ts	files,remote	check/build
+scripts/bulk-create-rapmonitor-artists.py	remote,delegate,collection	blocked entry
+scripts/cache-consistency.test.ts	manual-review	check/build
+scripts/check-content-coverage.ts	manual-review	hold
+scripts/check-content-regression.ts	delegate	check/build
+scripts/check-existing-artists.py	manual-review	hold
+scripts/check-new-interviews.py	manual-review	blocked entry
+scripts/check-new-releases.py	manual-review	blocked entry
+scripts/check-not-in-rkg.ts	collection	blocked entry
+scripts/check-youtube-mismatches.py	manual-review	hold
+scripts/clean-ai-album-descriptions.py	files	hold
+scripts/clean-aiestimates-relations.py	files	hold
+scripts/clean-transcripts.py	files	hold
+scripts/cleanup-dangling-relations.ts	files	hold
+scripts/cleanup-entities.ts	files,remote	hold
+scripts/cleanup-genre-redundancy.ts	files	hold
+scripts/cleanup-imported-tracks.py	files	hold
+scripts/cleanup-orphan-tracks.py	files	hold
+scripts/collect-feat-artist-ids.py	files	hold
+scripts/connect-orphan-features.py	files	hold
+scripts/correct-transcript.py	files	hold
+scripts/create-genre-stubs-2.ts	files	hold
+scripts/create-genre-stubs.ts	files,remote	hold
+scripts/create-locations.ts	files	hold
+scripts/create-producer-entities.ts	files,collection	blocked entry
+scripts/create-stub-entities.ts	files	hold
+scripts/credit-gap-queue.py	files	hold
+scripts/data-survey.ts	manual-review	hold
+scripts/data/taxonomy-map.ts	collection	hold
+scripts/dedup-claims.py	files	hold
+scripts/dedup-entities.ts	files,remote	hold
+scripts/dedup-exact-album-tracks.py	files	hold
+scripts/dedup-key-albums.ts	files,collection	hold
+scripts/dedup-tracks-by-deezer-id.py	files	hold
+scripts/deezer/build-index.ts	files	hold
+scripts/deezer/bulk-enrich.ts	files	hold
+scripts/deezer/dry-run.ts	manual-review	hold
+scripts/deezer/enrich-album.ts	files	hold
+scripts/deezer/feat-enhance.ts	files	hold
+scripts/detect-mentions.py	files	hold
+scripts/diarize-align.py	files,delegate	hold
+scripts/discogs-album-import.py	files	hold
+scripts/discogs-artist-enrich.py	files,remote	hold
+scripts/discogs-credits.py	files	hold
+scripts/discogs-discographies.py	files	hold
+scripts/discogs-extra-import.py	files,remote	hold
+scripts/discogs-label-catalogs.py	files	hold
+scripts/download-album-covers.py	files	hold
+scripts/download-artist-images.ts	files,delegate,collection	hold
+scripts/download-deezer-artist-images.py	files,delegate	hold
+scripts/e2e-smoke-test.mjs	manual-review	hold
+scripts/enrich-album-metadata.py	files	hold
+scripts/enrich-albums.ts	files,remote	hold
+scripts/enrich-artist-descriptions.ts	files,remote	hold
+scripts/enrich-artists.ts	files,remote	hold
+scripts/enrich-location-hubs.py	files	hold
+scripts/enrich-locations-44rap.ts	files,collection	blocked entry
+scripts/enrich-mb-credits.py	manual-review	hold
+scripts/enrich-producers-from-rm.ts	files,collection	blocked entry
+scripts/enrich-stub-tracks.py	files	hold
+scripts/enrich-taxonomies.ts	files,remote	hold
+scripts/enrich-taxonomy-p5.ts	files,remote	hold
+scripts/enrich-top-artists-generate.py	files	hold
+scripts/enrich-top-artists.py	manual-review	hold
+scripts/enrich-track-descriptions.py	files	hold
+scripts/enrich-track-genres-from-rm.ts	files,collection	blocked entry
+scripts/enrich-track-stubs-dryrun.py	collection	hold
+scripts/enrich-youtube-oembed.ts	files	hold
+scripts/extract-claims.py	files	hold
+scripts/extract-existing-youtube.ts	files	hold
+scripts/extract-youtube-facts.py	files,delegate	hold
+scripts/factual-index-gate.py	files	hold
+scripts/fetch-album-covers-v2.py	files	hold
+scripts/fetch-album-covers.py	files	hold
+scripts/fetch-deezer-feats-api.py	files	hold
+scripts/fetch-rap-monitor-feats.ts	files,collection	blocked entry
+scripts/fetch-rapmonitor-all.ts	files,collection	blocked entry
+scripts/fill-thin-cards.py	files	hold
+scripts/find-deezer-artist-images.py	files	hold
+scripts/find-short-interviews.py	delegate	hold
+scripts/fix-alba-image-paths.py	files	hold
+scripts/fix-album-artist-links-pass2.py	files	hold
+scripts/fix-album-artist-links.py	files	hold
+scripts/fix-album-backlinks.py	files	hold
+scripts/fix-album-primary-artists.py	files	hold
+scripts/fix-album-years-deezer.py	files	hold
+scripts/fix-album-years-discogs.py	files	hold
+scripts/fix-album-years.py	files	hold
+scripts/fix-broken-album-covers.py	files	hold
+scripts/fix-broken-refs.ts	files,remote	hold
+scripts/fix-collab-to-artists.py	files	hold
+scripts/fix-contaminated-albums.py	files	hold
+scripts/fix-empty-mdx.py	files	hold
+scripts/fix-empty-relations.ts	files	hold
+scripts/fix-escaped-brackets.ts	files	hold
+scripts/fix-feat-sources-titles.py	files,collection	blocked entry
+scripts/fix-graph-integrity.py	files,remote	hold
+scripts/fix-group-albums.py	files	hold
+scripts/fix-key-album-tables.py	files	hold
+scripts/fix-labels-milion.py	files	hold
+scripts/fix-locations.ts	files,collection	blocked entry
+scripts/fix-mdx-imports.ts	files	hold
+scripts/fix-noindex-thin-tracks.py	files	hold
+scripts/fix-phase3ab-unblock.py	files	hold
+scripts/fix-phase3c-noindex.py	files	hold
+scripts/fix-post-rytmus.ts	files,remote	hold
+scripts/fix-produced-by.py	files,collection	hold
+scripts/fix-self-feats.py	files	hold
+scripts/fix-track-primary-artists.py	files	hold
+scripts/fix-zero-edge-artists.py	files,remote	hold
+scripts/ga4-digest.py	manual-review	hold
+scripts/ga4-errors.py	manual-review	hold
+scripts/ga4-history.py	manual-review	hold
+scripts/gen-article-charts.py	files	hold
+scripts/generate-feat-tracks.ts	files	hold
+scripts/generate-rm-feat-tracks.ts	files,collection	blocked entry
+scripts/generate-structured-cards.ts	files	hold
+scripts/hourly-sync.ts	files,delegate,collection	blocked entry
+scripts/import-15-profiles.py	files	hold
+scripts/import-44rap-to-rkg.ts	files,collection	blocked entry
+scripts/import-articles.ts	files	hold
+scripts/import-artist-image.ts	files,delegate	hold
+scripts/import-base44-profiles.ts	files,delegate,collection	blocked entry
+scripts/import-deezer-csv.ts	files	hold
+scripts/import-deezer-feats.ts	files	hold
+scripts/import-ego.ts	files	hold
+scripts/import-genre-content.ts	files	hold
+scripts/import-marpo.ts	files	hold
+scripts/import-missing-feats.py	files	hold
+scripts/import-rap-monitor-tracks.ts	files,collection	blocked entry
+scripts/import-rapedia-kg.ts	files	hold
+scripts/import-rapzzz-biographies.ts	files	hold
+scripts/import-reference-data.ts	files	hold
+scripts/import-rm-lyrics-tracks.ts	files,remote,delegate,collection	blocked entry
+scripts/import-rm-solo-tracks.ts	files,collection	blocked entry
+scripts/import-rytmus.ts	files	hold
+scripts/import-separ.ts	files	hold
+scripts/import-taxonomy.ts	files	hold
+scripts/import-tracklist-tracks.ts	files	hold
+scripts/import-tracks-online.py	files	hold
+scripts/import-verified-names-v2.ts	files	hold
+scripts/import-verified-names.ts	files	hold
+scripts/import.js	files	hold
+scripts/ingest-batch-short.py	files,delegate	hold
+scripts/ingest-events.py	files	blocked entry
+scripts/ingest-interviews.py	files,delegate	hold
+scripts/ingest-transcripts.py	files,delegate	hold
+scripts/inherit-track-images.py	files	hold
+scripts/install-hooks.sh	delegate	guarded
+scripts/lib/content-guard.test.ts	files	check/build
+scripts/lib/content-guard.ts	manual-review	hold
+scripts/link-album-labels-from-meta.ts	files	hold
+scripts/link-albums-to-artists-pass2.py	files	hold
+scripts/link-albums-to-artists-pass3.py	files	hold
+scripts/link-albums-to-artists.py	files	hold
+scripts/link-deezer-feats.py	files	hold
+scripts/link-orphan-albums.py	files	hold
+scripts/link-tracks-to-albums.py	files	hold
+scripts/map-taxonomies.ts	files	hold
+scripts/mark-missing-tracklists.py	files	hold
+scripts/merge-artist-duplicates.ts	files	hold
+scripts/merge-taxonomy-duplicates.py	files	hold
+scripts/migrate-legacy-to-entities.ts	files,remote	hold
+scripts/migrate-relations-styles-to-genres.ts	files	hold
+scripts/noindex-gate.test.ts	collection	check/build
+scripts/normalize-artist-images.sh	manual-review	hold
+scripts/normalize-artist-names.py	files,delegate	hold
+scripts/normalize-editorial-notes.py	files	hold
+scripts/normalize-relation-ids.ts	files	hold
+scripts/og-image.test.ts	manual-review	check/build
+scripts/optimize-hero-screenshot.mjs	manual-review	hold
+scripts/pages-render.test.ts	manual-review	check/build
+scripts/phase3/generate-batch.ts	files,remote,collection	blocked entry
+scripts/phase3/lib.ts	files,collection	collector disabled
+scripts/phase3/run-c-queue.ts	delegate,collection	blocked entry
+scripts/phase3/select-batch.ts	collection	blocked entry
+scripts/phase3/status.ts	collection	blocked entry
+scripts/phase3/upgrade-single-track.ts	files,remote,collection	blocked entry
+scripts/pr-isrc-apply.py	files	hold
+scripts/pr3-reconcile.py	files	hold
+scripts/preflight.py	manual-review	check/build
+scripts/process-downloaded-photos.py	files,delegate	hold
+scripts/process-new-photos.py	files	hold
+scripts/propagate-track-signals-to-artists.py	files	hold
+scripts/rap-monitor-background-sync.py	files,remote,delegate,collection	blocked entry
+scripts/rebuild-track-mdx-v2.py	files,collection	blocked entry
+scripts/rebuild-track-mdx.py	files	hold
+scripts/reconcile-album-headers.py	files	hold
+scripts/refine-autosubs.py	files,remote,delegate	hold
+scripts/remove-44rap-marker.ts	files,collection	blocked entry
+scripts/remove-orphan-mood-theme.py	files	hold
+scripts/render-network-image.mjs	manual-review	hold
+scripts/research-zero-edge-artists.py	files	hold
+scripts/revalidate-channels.py	files	hold
+scripts/scan-ai-hallucinations.py	files	hold
+scripts/search-index-public.test.ts	manual-review	check/build
+scripts/sentinel/cli.py	files,database	read only
+scripts/sentinel/schema.sql	database,remote	hold
+scripts/sentinel/visibility-gate.py	database,remote	blocked entry
+scripts/smart-linker.ts	files	hold
+scripts/smoke-test-cache.test.ts	manual-review	check/build
+scripts/spike/ask-e2e.ts	manual-review	hold
+scripts/spike/ask-rag-spike.mjs	remote	hold
+scripts/spike/guardrails-spike.mjs	remote	hold
+scripts/strip-ai-boilerplate.py	files	hold
+scripts/strip-ai-emdata.py	files,collection	hold
+scripts/strip-ai-essay-mdx.py	files	hold
+scripts/strip-ai-mood-theme.py	files	hold
+scripts/strip-ai-prose.py	files	hold
+scripts/strip-ai-sections.py	files	hold
+scripts/strip-ai-taglines.py	files	hold
+scripts/strip-album-tracklist-sections.py	files	hold
+scripts/strip-all-ai-sections.py	files	hold
+scripts/strip-location-description.ts	files	hold
+scripts/strip-lyrics-meta.py	files,collection	hold
+scripts/strip-mdx-tracklist.ts	files	hold
+scripts/stub-ego.ts	files	hold
+scripts/sync-44rap-to-rap-monitor.ts	collection	blocked entry
+scripts/sync-album-description.py	files	hold
+scripts/sync-album-track-count.py	files	hold
+scripts/sync-artist-albums.py	files	hold
+scripts/sync-images-from-base44.ts	files,delegate,collection	blocked entry
+scripts/tag-genres.ts	files	hold
+scripts/transcribe-all.sh	manual-review	hold
+scripts/transcribe-smart.py	files,remote,delegate	hold
+scripts/triage-new-artists.py	files	hold
+scripts/triage-queues.py	files	check/build
+scripts/unblock-artists-with-albums.py	files	hold
+scripts/validate-content.test.ts	manual-review	check/build
+scripts/validate-content.ts	manual-review	check/build
+scripts/verify-album-years.py	files	hold
+scripts/verify-feat-ids.py	files	hold
+scripts/verify-feats-by-id.py	files	hold
+scripts/verify-feats-by-mb.py	files	hold
+scripts/verify-feats-by-title.py	files	hold
+scripts/verify-feats-deezer-contrib.py	files	hold
+scripts/verify-remaining-feats.py	files	hold
+scripts/verify-track-stubs.py	files,remote,collection	hold
+scripts/youtube-embed-finder.ts	files	hold
+scripts/youtube-find-channels.py	files	hold
+scripts/youtube-oauth-setup.py	files	hold
+scripts/yt-apply-matches.py	files	hold
+scripts/yt-backfill-tracks.py	files	hold
+scripts/yt-batch-search.py	files	hold
+scripts/yt-enrich-channels.py	files	hold
+scripts/yt-quota.sh	manual-review	hold
+scripts/yt-spotcheck-stubs.py	manual-review	hold
+scripts/yt-topic-discovery.py	files	hold
+scripts/yt-topic-verify.py	files	hold
+src/app/api/artist-application/route.ts	remote	review
+src/app/api/ask/route.ts	remote	review
+src/app/api/errors/route.ts	database,remote	review
+src/app/api/feedback/route.ts	remote	review
+src/app/api/sentinel/decide/route.ts	database,remote	blocked entry
+src/app/api/sentinel/login/route.ts	remote	review
+src/app/api/sentinel/logout/route.ts	remote	review
+src/app/api/v1/44rap/[...path]/route.ts	remote	blocked entry
+src/app/api/v1/artists/[slug]/route.ts	remote	local GET only
+src/app/api/v1/artists/route.ts	remote	local GET only
+src/app/api/v1/rap-monitor/[...path]/route.ts	remote	blocked entry
+src/app/api/v1/tracks/route.ts	remote	blocked entry
+src/app/error.tsx	remote	review
+src/app/page.tsx	collection	review
+src/app/sceny/page.tsx	remote	review
+src/app/sentinel/login/page.tsx	remote	review
+src/app/sentinel/page.tsx	remote	review
+src/app/zeptej-se/AskClient.tsx	remote	review
+src/components/ai/AskPanel.tsx	remote	review
+src/components/content/ArtistApplication.tsx	remote	review
+src/components/content/FeedbackForm.tsx	remote	review
+src/components/content/upcoming-events.tsx	collection	review
+src/components/graph/NetworkCanvas.tsx	files	review
+src/components/homepage/NetworkCanvasMini.tsx	files	review
+src/components/homepage/SubmitRapper.tsx	remote	review
+src/components/sentinel/DecideForm.tsx	remote	review
+src/lib/ai/ask.ts	remote	review
+src/lib/ai/cache.ts	remote	review
+src/lib/ai/rate-limit.ts	remote	review
+src/lib/ai/validate.ts	remote	review
+src/lib/api/44rap.ts	remote,collection	collector disabled
+src/lib/api/rap-monitor.ts	remote,collection	collector disabled
+src/lib/content/cache-builder.ts	files	review
+src/lib/content/cache-indexation.ts	files	review
+src/lib/content/events.ts	collection	review
+src/lib/content/images.ts	collection	review
+src/lib/content/schemas.ts	collection	review
+src/lib/content/types.ts	collection	review
+src/lib/seo/schema-org.ts	collection	review
+src/middleware.ts	remote	review

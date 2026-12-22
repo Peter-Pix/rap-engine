@@ -1,3 +1,4 @@
+import "./freeze/paused";
 import { getRappers } from "../src/lib/api/44rap";
 import * as fs from 'fs';
 import * as path from 'path';

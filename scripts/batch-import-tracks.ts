@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * Batch import RapMonitor complete tracks into knowledge graph entities.
  *

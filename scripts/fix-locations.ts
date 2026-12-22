@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * Location cleanup & enrichment.
  *

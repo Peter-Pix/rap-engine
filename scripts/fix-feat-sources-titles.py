@@ -17,6 +17,8 @@ Použití:
   python3 scripts/fix-feat-sources-titles.py            # dry-run
   python3 scripts/fix-feat-sources-titles.py --write    # zápis
 """
+raise SystemExit("Unverified collector cannot establish facts")
+
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENT = os.path.join(ROOT, "content", "entities")

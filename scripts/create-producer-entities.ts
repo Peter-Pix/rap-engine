@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * FÁZE 2 — Založení producentských entit z ověřených dat Rap Monitoru.
  *

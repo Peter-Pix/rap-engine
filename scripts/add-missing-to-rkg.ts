@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * Add missing 44rap artists to RKG + enrich existing ones with broken slugs
  *

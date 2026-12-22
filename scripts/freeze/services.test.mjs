@@ -15,3 +15,10 @@ test('unverified collectors never receive requests, including reads', async t =>
   }
   assert.equal(net.mock.callCount(),0)
 })
+
+test('legacy bulk collector is disabled even for cached job runners', async t => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw Error('unexpected network') })
+  const { fetchRmSongs } = await import('../phase3/lib.ts')
+  await assert.rejects(fetchRmSongs(), /disabled/)
+  assert.equal(net.mock.callCount(),0)
+})

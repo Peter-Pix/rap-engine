@@ -53,6 +53,12 @@ jobs:
       - name: Check final catalog
         run: node scripts/freeze/check.mjs built
 
+      - name: Full production command on freeze branch (no deployment)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/codex/catalog-freeze-20261222'
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
       - name: Preflight report (neblokuje)
         run: |
           python3 scripts/preflight.py . > /tmp/preflight.json || true

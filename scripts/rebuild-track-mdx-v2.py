@@ -11,6 +11,8 @@ NIKDY negeneruje AI text. Cíl: ≥ 400 znaků (noindex gate).
 
 Použití: python3 scripts/rebuild-track-mdx-v2.py [--write] [--min-content=N]
 """
+raise SystemExit("Unverified collector cannot establish facts")
+
 import json,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENT=os.path.join(ROOT,"content","entities")
