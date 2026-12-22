@@ -76,6 +76,7 @@ def bulk_create_artists(batch):
         return {"error": result.stdout or result.stderr}
 
 def main():
+    raise SystemExit("Catalog freeze: job paused")
     artists = get_czsk_artists()
     print(f"Found {len(artists)} CZ/SK artists to create")
     

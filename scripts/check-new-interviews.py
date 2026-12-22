@@ -60,6 +60,7 @@ def yt_get(url):
 
 
 def main():
+    raise SystemExit("Catalog freeze: job paused")
     # CI: klíč jde z env (secrets). Lokálně: .env.local.
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not key:

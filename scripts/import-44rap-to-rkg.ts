@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * Import 44rap data into RKG (Rap Knowledge Graph) — SAFE MODE
  *

@@ -9,7 +9,7 @@ test('production build command stops before cache generation or Next on drift', 
   const root = mkdtempSync(join(tmpdir(), '4rap-gate-'))
   t.after(() => rmSync(root, {recursive:true, force:true}))
   const path = name => join(root, name)
-  for (const name of ['package.json','scripts/freeze','content/entities','content/events.json','public/images']) {
+  for (const name of ['src/lib/content/images.ts','package.json','scripts/freeze','content/entities','content/events.json','public/images']) {
     cpSync(name, path(name), {recursive:true})
   }
   // Real package scripts and pinned reference. Only external build tools are probes.

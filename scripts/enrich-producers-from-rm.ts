@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * FÁZE 2 — Producenti: doplnění PRODUCED_BY vazeb z Rap Monitoru.
  *

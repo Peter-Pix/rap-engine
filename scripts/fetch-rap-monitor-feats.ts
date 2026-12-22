@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * FÁZE 1 — Stáhne feat. data z Rap Monitoru a uloží jako JSON snapshot.
  *

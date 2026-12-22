@@ -23,7 +23,8 @@ cat > "$HOOK_DIR/pre-commit" <<'HOOK'
 
 # Compare the staged tree, including partially staged files, before legacy overrides.
 tree=$(git write-tree) || exit 1
-if [ "$(git rev-parse "$tree:content")" != "22bf4230200016c743daef207e593cad5fdb9d98" ] ||
+if [ "$(git rev-parse "$tree:src/lib/content/images.ts")" != "e23295a48e9848307eab92c7e6c573b73dfed660" ] ||
+   [ "$(git rev-parse "$tree:content")" != "22bf4230200016c743daef207e593cad5fdb9d98" ] ||
    [ "$(git rev-parse "$tree:public/images")" != "b307b4879416916fd4299e3320b909c07e2b0b10" ]; then
   echo "Catalog freeze: staged catalog changes blocked." >&2
   exit 1

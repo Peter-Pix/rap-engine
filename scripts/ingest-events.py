@@ -138,6 +138,7 @@ def songkick_calendar(mbid: str) -> list[dict]:
 
 
 def main() -> int:
+    raise SystemExit("Catalog freeze: job paused")
     events = load_events()
     existing_ids = {e.get("id") for e in events}
 

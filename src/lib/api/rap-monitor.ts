@@ -1,40 +1,14 @@
-/**
- * Rap Monitor API client — proxy wrapper around https://rap-monitor.base44.app/api
- *
- * Entity types: Artist, Song, User
- * Same base44 architecture as 44rap, different schema.
- */
-
-const RAP_MONITOR_API = "https://rap-monitor.base44.app/api";
-// rap-monitor/Base44 API sdílí mrtvý Base44 klíč (account_api_key_blocked).
-const RAP_MONITOR_API_KEY = process.env.RAP_MONITOR_API_KEY || "";
-
+// Collection-only service. Never use as a catalog source or send writes.
 interface RapMonitorResponse<T = unknown> {
   data?: T;
   error?: string;
 }
 
 async function rapMonitorFetch<T = unknown>(
-  path: string,
-  options: RequestInit = {},
+  _path: string,
+  _options: RequestInit = {},
 ): Promise<RapMonitorResponse<T>> {
-  const url = `${RAP_MONITOR_API}${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      "api_key": RAP_MONITOR_API_KEY,
-      "Content-Type": "application/json",
-      ...(options.headers as Record<string, string>),
-    },
-  });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    return { error: `Rap Monitor API error ${res.status}: ${body}` };
-  }
-
-  const data = await res.json();
-  return { data: data as T };
+  return { error: "Unverified collection service disabled" };
 }
 
 // ─── Artist ────────────────────────────────────────────────────────────────

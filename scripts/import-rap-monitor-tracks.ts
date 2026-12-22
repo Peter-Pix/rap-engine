@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 
 /**
  * Enrich album `tracks.json` files with metadata from Rap Monitor API.

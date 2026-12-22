@@ -87,6 +87,7 @@ def save_results(songs):
     log(f"Saved {len(songs)} songs to {filepath}")
 
 def main():
+    raise SystemExit("Catalog freeze: job paused")
     log("=" * 60)
     log("RapMonitor Background Sync Started")
     log("=" * 60)

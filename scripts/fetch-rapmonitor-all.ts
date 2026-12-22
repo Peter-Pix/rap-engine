@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * Fetch all RapMonitor songs and save to JSON for analysis.
  */

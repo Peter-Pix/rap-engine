@@ -37,9 +37,13 @@ jobs:
           node scripts/freeze/check.mjs source
       - name: Prove the production command rejects mutations
         run: npm run freeze:test
+      - name: Inventory (paths and counts only)
+        run: python3 scripts/freeze/inventory.py
       - name: Instalace závislostí
         run: npm ci
 
+      - name: Collection services stay disconnected
+        run: node --import=tsx --test scripts/freeze/services.test.mjs
       - name: Build cache s validací (blokuje)
         run: npm run cache:build
 

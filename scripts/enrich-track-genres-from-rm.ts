@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * FÁZE 3a — Žánry tracků z Rap Monitoru.
  *

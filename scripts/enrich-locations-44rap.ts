@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * 44rap location enrichment.
  *

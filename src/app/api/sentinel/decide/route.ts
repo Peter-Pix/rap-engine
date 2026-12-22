@@ -4,6 +4,8 @@ import { requireAuth } from "@/lib/sentinel/auth";
 
 export const runtime = "nodejs";
 
+const catalogFrozen = () => true;
+
 const STATUS_BY_DECISION: Record<string, string> = {
   approve: "approved",
   reject: "rejected",
@@ -17,6 +19,7 @@ const STATUS_BY_DECISION: Record<string, string> = {
  */
 export async function POST(request: Request) {
   await requireAuth();
+  if (catalogFrozen()) return NextResponse.json({ error: "Catalog freeze" }, { status: 423 });
   const body = (await request.json().catch(() => ({}))) as {
     factId?: string;
     decision?: string;

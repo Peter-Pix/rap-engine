@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * Import sólovek z Rap Monitoru (skladby BEZ feat hosta).
  *

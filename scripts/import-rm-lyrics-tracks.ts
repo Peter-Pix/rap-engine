@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * Import chybějících skladeb z Rap Monitoru, kde RM má POUZE text (bez AI analýzy).
  *

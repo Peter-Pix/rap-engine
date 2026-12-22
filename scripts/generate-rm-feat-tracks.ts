@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "./freeze/paused";
 /**
  * FÁZE 1 — Generátor track entit z Rap Monitor feat dat.
  *

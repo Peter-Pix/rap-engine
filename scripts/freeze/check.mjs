@@ -11,6 +11,8 @@ try {
   const raw = readFileSync(new URL('./manifest.json', import.meta.url))
   if (createHash('sha256').update(raw).digest('hex') !== pin) throw Error('Manifest fingerprint mismatch')
   const baseline = JSON.parse(raw)
+  if (createHash('sha256').update(readFileSync('src/lib/content/images.ts')).digest('hex') !== '54dc170ef2d17372267b371ad95ca538f4bb313ce4b9ee0eaed44e02e6fd0344')
+    throw Error('Image assignments changed')
   if (!isDeepStrictEqual(sources(), baseline.sources)) throw Error('Catalog source differs from ' + baseline.commit)
   if (phase === 'built') {
     const actual = cache()

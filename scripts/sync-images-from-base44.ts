@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import "./freeze/paused";
 /**
  * sync-images-from-base44.ts — Stáhne profilové fotky rapperů z Base44 API
  *

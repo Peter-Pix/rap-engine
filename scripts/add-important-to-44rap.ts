@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * One-shot script: add important missing artists to 44rap
  *

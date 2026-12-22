@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import "./freeze/paused";
 /**
  * import-base44-profiles.ts — Dopíše `profile.json` k existujícím artistům z Base44
  *

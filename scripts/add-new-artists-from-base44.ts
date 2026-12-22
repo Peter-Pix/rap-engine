@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import "./freeze/paused";
 /**
  * add-new-artists-from-base44.ts — Přidá nové artisty z Base44 do lokální DB
  *

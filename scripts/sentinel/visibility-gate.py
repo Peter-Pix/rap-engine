@@ -43,6 +43,7 @@ def fail(msg):
 
 
 def main():
+    raise SystemExit("Catalog freeze: job paused")
     conn = connect()
     cur = conn.cursor()
 

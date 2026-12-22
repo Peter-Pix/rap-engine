@@ -80,6 +80,7 @@ def mb_get(url):
 
 
 def main():
+    raise SystemExit("Catalog freeze: job paused")
     days = 45
     if "--days" in sys.argv:
         days = int(sys.argv[sys.argv.index("--days") + 1])

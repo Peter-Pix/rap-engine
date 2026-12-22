@@ -1,15 +1,4 @@
-/**
- * 44rap API client — proxy wrapper around https://44rap.base44.app/api
- *
- * All requests are forwarded with the configured api_key.
- * This keeps the secret server-side only.
- */
-
-const BASE44_API = "https://44rap.base44.app/api";
-// 44rap/Base44 API je mrtvé (account_api_key_blocked od 11/2026). Klíč se už
-// nedrží natvrdo v kódu — jen přes env, pokud by se někdy znovu zprovoznil.
-const BASE44_API_KEY = process.env.BASE44_API_KEY || "";
-
+// Collection-only service. Never use as a catalog source or send writes.
 interface Base44Response<T = unknown> {
   data?: T;
   error?: string;
@@ -19,26 +8,10 @@ interface Base44Response<T = unknown> {
  * Generic fetch helper for 44rap API.
  */
 async function base44Fetch<T = unknown>(
-  path: string,
-  options: RequestInit = {},
+  _path: string,
+  _options: RequestInit = {},
 ): Promise<Base44Response<T>> {
-  const url = `${BASE44_API}${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      "api_key": BASE44_API_KEY,
-      "Content-Type": "application/json",
-      ...(options.headers as Record<string, string>),
-    },
-  });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    return { error: `44rap API error ${res.status}: ${body}` };
-  }
-
-  const data = await res.json();
-  return { data: data as T };
+  return { error: "Unverified collection service disabled" };
 }
 
 // ─── Rapper ───────────────────────────────────────────────────────────────

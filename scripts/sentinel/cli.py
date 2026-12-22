@@ -442,8 +442,11 @@ def main() -> None:
     rp.add_argument("fact_id")
     rp.add_argument("--reason", required=True)
     args = parser.parse_args()
+    if args.cmd not in ("status", "export"):
+        raise SystemExit("Catalog freeze: Sentinel is read-only")
 
     conn = connect()
+    conn.set_session(readonly=True)
     try:
         with conn:
             with conn.cursor() as cur:

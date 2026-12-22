@@ -1,12 +1,11 @@
 /**
  * GET /api/v1/artists — list/search artists
- * POST /api/v1/artists — create artist (proxied to 44rap)
  */
 
 import { withAuth } from "@/lib/api/auth";
 import { readEntities } from "@/lib/content/cache-reader";
 import type { CacheEntity } from "@/lib/content/cache-builder";
-import { getRappers, createRapper } from "@/lib/api/44rap";
+import { unavailable } from "@/lib/api/disabled";
 
 export const GET = withAuth(async (request: Request) => {
   const { searchParams } = new URL(request.url);
@@ -56,19 +55,7 @@ export const GET = withAuth(async (request: Request) => {
   return Response.json({ items, total, offset, limit });
 });
 
-export const POST = withAuth(async (request: Request) => {
-  const body = await request.json().catch(() => null);
-  if (!body || !body.artist_name) {
-    return Response.json({ error: "Missing required field: artist_name" }, { status: 400 });
-  }
-
-  const result = await createRapper(body);
-  if (result.error) {
-    return Response.json({ error: result.error }, { status: 502 });
-  }
-
-  return Response.json(result.data, { status: 201 });
-});
+export const POST = unavailable;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
 

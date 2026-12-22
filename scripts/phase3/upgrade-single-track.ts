@@ -1,4 +1,5 @@
 #!/usr/bin/env -S npx tsx
+import "../freeze/paused";
 /**
  * ⚠️ DEPRECATED (14. 10. 2026) — NESPOUŠTĚT bez ověření dat.
  *

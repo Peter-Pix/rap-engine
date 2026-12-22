@@ -1,3 +1,4 @@
+import "./freeze/paused";
 /**
  * Remove 44rap-import comment markers from MDX files.
  *
