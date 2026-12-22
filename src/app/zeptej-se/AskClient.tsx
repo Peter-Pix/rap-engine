@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { ENTITY_TYPE_COLORS, ENTITY_TYPE_LABELS } from "@/lib/search";
 import type { EntityType } from "@/lib/content/constants";
+import { getFollowUpSuggestions } from "@/lib/ai/suggestions";
 
 // ═══════════════════════════════════════════════════════════════
 // /ask — plná AI stránka nad knowledge graph.
@@ -98,6 +99,7 @@ export function AskClient() {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const followUps = useMemo(() => getFollowUpSuggestions(turns), [turns]);
 
   useEffect(() => {
     if (turns.length) {
@@ -289,6 +291,29 @@ export function AskClient() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Co dál — follow-upy podle poslední odpovědi */}
+        {turns.length > 0 && followUps.length > 0 && (
+          <div className="mb-5">
+            <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/30 mb-2">
+              Co dál
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {followUps.map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => submit(s.label)}
+                  className="ask-chip glass glass-hover text-left px-3 py-2 rounded-lg text-[12.5px] text-white/70 hover:text-white transition-colors disabled:opacity-40"
+                >
+                  <span className="mr-1 opacity-80">{s.icon}</span>
+                  {s.label}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 

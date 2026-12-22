@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { ENTITY_TYPE_COLORS, ENTITY_TYPE_LABELS } from "@/lib/search";
 import type { EntityType } from "@/lib/content/constants";
+import { getFollowUpSuggestions, getInitialSuggestions } from "@/lib/ai/suggestions";
 
 // ═══════════════════════════════════════════════════════════════
 // Ask panel — AI vrstva nad knowledge graph.
@@ -29,13 +30,7 @@ interface Turn {
   latencyMs?: number;
 }
 
-/** Guided otázky — to, co data reálně unesou. */
-const SUGGESTIONS: { label: string; icon: string }[] = [
-  { label: "S kým nejčastěji spolupracoval Yzomandias?", icon: "🤝" },
-  { label: "Kolik skladeb má Viktor Sheen?", icon: "🎵" },
-  { label: "Jaké žánry dělá Calin?", icon: "🎚️" },
-  { label: "Odkud je Paulie Garand?", icon: "📍" },
-];
+const INITIAL_SUGGESTIONS = getInitialSuggestions();
 
 function IconSpark() {
   return (
@@ -109,6 +104,7 @@ export function AskPanel({ open, onClose }: AskPanelProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const followUps = useMemo(() => getFollowUpSuggestions(turns), [turns]);
 
   // Focus při otevření
   useEffect(() => {
@@ -269,7 +265,7 @@ export function AskPanel({ open, onClose }: AskPanelProps) {
                 Odpovídám <strong className="text-white/70">jen z ověřených dat</strong>, takže si nic nevymýšlím.
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
-                {SUGGESTIONS.map((s, i) => (
+                {INITIAL_SUGGESTIONS.map((s, i) => (
                   <button
                     key={s.label}
                     onClick={() => submit(s.label)}
@@ -357,6 +353,29 @@ export function AskPanel({ open, onClose }: AskPanelProps) {
             </div>
           ))}
         </div>
+
+        {/* Co dál — follow-upy podle poslední odpovědi */}
+        {turns.length > 0 && followUps.length > 0 && (
+          <div className="px-5 pb-3.5">
+            <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/30 mb-2">
+              Co dál
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {followUps.map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => submit(s.label)}
+                  className="ask-chip glass glass-hover text-left px-2.5 py-1.5 rounded-lg text-[12px] text-white/70 hover:text-white transition-colors disabled:opacity-40"
+                >
+                  <span className="mr-1 opacity-80">{s.icon}</span>
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Input */}
         <form

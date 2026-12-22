@@ -48,6 +48,25 @@ test.describe("AI — /zeptej-se stránka", () => {
     await expect(source).toHaveAttribute("href", "/raperi/yzomandias");
   });
 
+  test("po odpovědi nabídne chytré follow-upy a nepoloží stejnou otázku dvakrát", async ({ page }) => {
+    const requestCount = await mockAskStream(page);
+    await page.goto("/zeptej-se");
+
+    await page.getByRole("button", { name: /Kdo má nejvíc featů/ }).click();
+    await expect(page.getByText("Yzomandias má v databázi několik spolupráci.")).toBeVisible();
+    await expect(page.getByText("Co dál", { exact: true })).toBeVisible();
+
+    const followUp = page.getByRole("button", { name: "Jaká alba Yzomandias vydal?" });
+    await expect(followUp).toBeVisible();
+    await followUp.click();
+
+    await expect.poll(() => requestCount()).toBe(2);
+    // Už položená otázka se nesmí nabízet znovu.
+    await expect(page.getByRole("button", { name: "Kdo má nejvíc featů?" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Jaká alba Yzomandias vydal?" })).toHaveCount(0);
+    await expect(page.getByText("Co dál", { exact: true })).toBeVisible();
+  });
+
   test("dvojí submit v téže event smyčce pošle jen jeden AI request", async ({ page }) => {
     const requestCount = await mockAskStream(page, 100);
     await page.goto("/zeptej-se");
