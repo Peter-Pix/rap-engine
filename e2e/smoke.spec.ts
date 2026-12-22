@@ -38,6 +38,17 @@ test.describe("smoke — stránka se načte", () => {
 });
 
 test.describe("smoke — navigace", () => {
+  test("homepage CTA vede na Zeptej se databáze, staré discovery CTA zmizely", async ({ page }) => {
+    await page.goto("/");
+    const main = page.locator("main").first();
+    const ask = main.locator('a[href="/zeptej-se"]').filter({ hasText: "Zeptej se databáze" }).first();
+    await expect(ask).toBeVisible();
+    await expect(main.locator('a[href="/cesta"]')).toHaveCount(0);
+    await expect(main.locator('a[href="/porovnat"]')).toHaveCount(0);
+    await ask.click();
+    await expect(page).toHaveURL(/\/zeptej-se$/);
+  });
+
   test("klik na logo z podstránky vrátí na homepage", async ({ page }) => {
     await page.goto("/raperi");
     await page.getByRole("link", { name: /4rap\.cz — domů|domů/i }).first().click();
