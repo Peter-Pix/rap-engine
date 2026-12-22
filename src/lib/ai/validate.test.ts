@@ -132,3 +132,13 @@ test("štítek s dvojtečkou neztlumí kontrolu (vymyšlené jméno v bold se ch
   assert.equal(r.ok, false);
   assert.ok(r.violations.some((v) => v.includes("Zzqx Pufrt")));
 });
+
+test("REGrese: skloňované jméno spolupracovníka z computed projde", () => {
+  const computed = "Nejvíc spoluprací: Sergei Barracuda (8), White Russian (6)";
+  const r = validateAnswer(
+    "Nejvíc toho nahrál se **Sergeiem Barracudou** (8) a **White Russian** (6).",
+    { ...ctx, computed },
+    entities,
+  );
+  assert.equal(r.ok, true, JSON.stringify(r.violations));
+});

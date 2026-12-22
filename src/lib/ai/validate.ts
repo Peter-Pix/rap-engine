@@ -59,7 +59,9 @@ export function validateAnswer(
   // Normalizovaný kontext — legitimní jména z biografií (občanská jména apod.)
   // se v něm vyskytují jako prostý text, ne jako samostatná entita. Když LLM
   // takové jméno zopakuje, je to uzemněné (ne halucinace).
-  const contextNorm = normalizeText(ctx.text);
+  // Do grounded kontextu patří i deterministicky spočtené hodnoty a hrany.
+  // Odpověď na "kdo je X" často cituje právě top spolupracovníky z computed.
+  const contextNorm = normalizeText([ctx.text, ctx.computed, ctx.edges].join("\n"));
 
   // Whitelist titulů (normalizovaně) pro porovnání jmen
   const allowedTitles = new Set<string>();
@@ -116,6 +118,14 @@ export function validateAnswer(
     // Uzemnění: jméno se vyskytuje v kontextu (např. občanské jméno „Ivan Oravec"
     // v biu Dokkeytina) → legitimní, ne halucinace.
     if (contextNorm.includes(n)) continue;
+
+    // České skloňování: "Sergeiem Barracudou" vs "Sergei Barracuda".
+    // Porovnej první 5 znaků každého významového slova proti kontextu.
+    const stems = words
+      .map((w) => normalizeText(w))
+      .filter((w) => w.length >= 4 && !isCommonWord(w))
+      .map((w) => w.slice(0, 5));
+    if (stems.length > 0 && stems.every((s) => contextNorm.includes(s))) continue;
 
     violations.push(`pravděpodobně vymyšlená entita: "${raw}"`);
   }

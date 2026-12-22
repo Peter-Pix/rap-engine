@@ -138,6 +138,10 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
   // Pokud dotaz míří na entitu, kterou nemáme (žádný focus), a dotaz
   // obsahuje "kolik/o kom" → tvrdé odmítnutí bez LLM.
   const computedWithGlobal = [ctx.computed, globalStats.text].filter(Boolean).join("\n\n");
+  const validationCtx = {
+    ...ctx,
+    computed: computedWithGlobal,
+  };
   const userPrompt = buildUserPrompt(question, ctx.text, ctx.edges, computedWithGlobal);
   let answer = "";
   let attempts = 0;
@@ -160,8 +164,11 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
       );
     }
     answer = await callLlm(messages, attempt === 1 ? 0.1 : 0.05);
-    const v = validateAnswer(answer, ctx, entities);
+    const v = validateAnswer(answer, validationCtx, entities);
     violations = v.violations;
+    if (process.env.ASK_DEBUG === "1") {
+      console.error("[ask-debug]", JSON.stringify({ question, attempt, violations, answer }, null, 2));
+    }
     if (v.ok) break;
   }
 
@@ -183,13 +190,15 @@ export async function ask(question: string, opts: AskOptions = {}): Promise<AskR
   // Zdroje = entity, které odpověď SKUTEČNĚ zmiňuje (ne celý focus/global stats).
   // Dřív se sem leaklo ~60 global-stats entit i pro jednoduchý dotaz.
   const answerNorm = normalizeText(finalAnswer);
+  const answerWords = ` ${answerNorm} `;
   const seenUrls = new Set<string>();
   const sources: AskResult["sources"] = [];
   for (const id of ctx.allowedIds) {
     const e = entities[id];
     if (!e) continue;
     const t = normalizeText(e.title);
-    if (!t || !answerNorm.includes(t)) continue;
+    // Celoslovní shoda — jinak se "Ego" chytí uvnitř "nego"/"kategorie".
+    if (!t || !answerWords.includes(` ${t} `)) continue;
     const url = entityUrl(e.type, e.slug);
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
