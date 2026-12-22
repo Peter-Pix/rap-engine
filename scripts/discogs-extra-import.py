@@ -78,6 +78,7 @@ def default_relations() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--only-existing", action="store_true", help="Jen alba bez importBatch (původní dataset)")
     args = ap.parse_args()
     token = load_token()
     cache = json.loads(CACHE.read_text())
@@ -124,7 +125,9 @@ def main() -> int:
     albums = [
         (eid, (e.get("extraMeta") or {}).get("discogsReleaseId"))
         for eid, e in cache.items()
-        if e.get("type") == "album" and (e.get("extraMeta") or {}).get("discogsReleaseId")
+        if e.get("type") == "album"
+        and (e.get("extraMeta") or {}).get("discogsReleaseId")
+        and (not args.only_existing or not (e.get("extraMeta") or {}).get("importBatch"))
     ]
 
     stats = Counter()

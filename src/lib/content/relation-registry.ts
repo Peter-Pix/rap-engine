@@ -119,7 +119,7 @@ export const RELATION_REGISTRY: readonly RelationRegistryEntry[] = [
   {
     authoringKey: "featuring",
     edgeType: "FEATURES",
-    expectsType: ["artist", "producer"],
+    expectsType: ["artist", "producer", "collective"],
     description: "Track features this artist",
   },
   {

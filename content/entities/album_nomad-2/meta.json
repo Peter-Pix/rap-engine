@@ -15,5 +15,59 @@
     "deezer": "https://www.deezer.com/album/155340182"
   },
   "verification": "verified",
-  "image": "/images/albums/nomad-2.webp"
+  "image": "/images/albums/nomad-2.webp",
+  "extraMeta": {
+    "discogsReleaseId": 3045794,
+    "discographyImport": "discography-2010+",
+    "discogsDataQuality": "Correct",
+    "discogsCountry": "Czech Republic",
+    "discogsFormats": [
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
+    ],
+    "discogsMasterId": null,
+    "discogsReleased": "2011-06-03",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 590166 911927",
+        "description": "Printed"
+      },
+      {
+        "type": "Barcode",
+        "value": "8590166911927",
+        "description": "Scanned"
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Distributed By",
+        "name": "EMI Czech Republic s.r.o."
+      },
+      {
+        "role": "Distributed By",
+        "name": "EMI Czech Republic s.r.o."
+      },
+      {
+        "role": "Phonographic Copyright (p)",
+        "name": "PVP Label"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "PVP Label"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "PVP Label",
+        "id": 300624,
+        "catno": "PVP 001-11"
+      }
+    ]
+  }
 }

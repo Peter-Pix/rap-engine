@@ -14,5 +14,63 @@
   "sourceUrls": {
     "discogs": "https://www.discogs.com/releases/3048676"
   },
-  "verification": "verified"
+  "verification": "verified",
+  "extraMeta": {
+    "discogsReleaseId": 3048676,
+    "discographyImport": "discography-2010+",
+    "discogsDataQuality": "Needs Vote",
+    "discogsCountry": "Czech Republic",
+    "discogsFormats": [
+      {
+        "name": "CD",
+        "descriptions": [
+          "Album"
+        ],
+        "qty": "1"
+      }
+    ],
+    "discogsMasterId": null,
+    "discogsReleased": "2010",
+    "discogsIdentifiers": [
+      {
+        "type": "Barcode",
+        "value": "8 594056 297566",
+        "description": "Text"
+      },
+      {
+        "type": "Matrix / Runout",
+        "value": "The Untouchables",
+        "description": null
+      }
+    ],
+    "discogsCompanies": [
+      {
+        "role": "Produced At",
+        "name": "Skoop Studios"
+      },
+      {
+        "role": "Recorded At",
+        "name": "Skoop Studios"
+      },
+      {
+        "role": "Mixed At",
+        "name": "Skoop Studios"
+      },
+      {
+        "role": "Mastered At",
+        "name": "Studio Svengali"
+      },
+      {
+        "role": "Copyright (c)",
+        "name": "Kupuj Original"
+      }
+    ],
+    "discogsLabels": [
+      {
+        "name": "Kupuj Original",
+        "id": 261190,
+        "catno": "8594056297566"
+      }
+    ]
+  }
 }
