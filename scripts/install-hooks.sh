@@ -21,6 +21,14 @@ cat > "$HOOK_DIR/pre-commit" <<'HOOK'
 # Viz scripts/check-content-regression.ts a scripts/lib/content-guard.ts.
 # Záměrný úbytek: CONTENT_REGRESSION_OK=1 git commit ...
 
+# Compare the staged tree, including partially staged files, before legacy overrides.
+tree=$(git write-tree) || exit 1
+if [ "$(git rev-parse "$tree:content")" != "22bf4230200016c743daef207e593cad5fdb9d98" ] ||
+   [ "$(git rev-parse "$tree:public/images")" != "b307b4879416916fd4299e3320b909c07e2b0b10" ]; then
+  echo "Catalog freeze: staged catalog changes blocked." >&2
+  exit 1
+fi
+
 if [ "$CONTENT_REGRESSION_OK" = "1" ]; then
   echo "⚠️  pre-commit: kontrola regrese obsahu PŘESKOČENA (CONTENT_REGRESSION_OK=1)"
   exit 0

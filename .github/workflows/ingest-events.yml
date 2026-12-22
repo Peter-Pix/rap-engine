@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   ingest:
+    # Catalog freeze: pause both schedule and manual dispatch.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

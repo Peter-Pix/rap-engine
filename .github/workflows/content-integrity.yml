@@ -29,23 +29,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify source tree against main
+      - name: Verify frozen Git sources and manifest
         run: |
           test "$(git rev-parse HEAD:content)" = "22bf4230200016c743daef207e593cad5fdb9d98"
           test "$(git rev-parse HEAD:public/images)" = "b307b4879416916fd4299e3320b909c07e2b0b10"
-          node --input-type=module -e "import { sources } from './scripts/freeze/snapshot.mjs'; console.log('BASELINE_SOURCE', JSON.stringify(sources()))"
-          git grep -lE 'INSERT INTO|UPDATE sentinel|DELETE FROM|writeFile|write_text|write_bytes|unlink|open\(.*[\x22]w|execSync|writeStream|\.commit\(' -- '*.py' '*.ts' '*.js' '*.mjs' '*.sh' '*.tsx' | sed 's/^/REVIEW /'
+          echo "72121a091474f2546550dad2a7d086e856d50c3f3e0685e5e27241c600df9742  scripts/freeze/manifest.json" | sha256sum -c -
+          node scripts/freeze/check.mjs source
+      - name: Prove the production command rejects mutations
+        run: npm run freeze:test
       - name: Instalace závislostí
         run: npm ci
 
       - name: Build cache s validací (blokuje)
         run: npm run cache:build
 
-      - name: Cache fingerprints
-        run: |
-          node --input-type=module -e "import { cache } from './scripts/freeze/snapshot.mjs'; console.log('BASELINE_CACHE', JSON.stringify(cache()))"
       - name: Unit a datové testy (blokují)
         run: npm test
+
+      - name: Check final catalog
+        run: node scripts/freeze/check.mjs built
 
       - name: Preflight report (neblokuje)
         run: |
