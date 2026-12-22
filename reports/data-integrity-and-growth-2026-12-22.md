@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **1 007 alb / 12 886 tracků / 330 interpretů / 86 labelů / 79 producentů**
+- **1 007 alb / 13 094 tracků / 330 interpretů / 86 labelů / 79 producentů**
 - Za dnešní importy: **324 alb** z Discogs diskografií (308 po sloučení duplicit), **4 746 tracků** vytvořeno, **+4 640** netto
 - **2 314 tracků s featuringem** (dřív 1 267), **576 tracků s produkcí** (dřív 511)
 - **0 chybějících cílů vazeb, 0 duplicitních ID, 0 chybějících protivazeb** album↔artist/label/track
@@ -54,16 +54,16 @@ Zálohy: `.backups/graph-integrity-fix-20261222/`, `.backups/discogs-*`.
 
 ## Zbývající legacy díry (ne z dnešních importů)
 
-- **63 alb bez tracků** (18 má `tracks.json` — lze dolinkovat)
+- **45 alb bez tracků** (18 alb dolinkováno z `tracks.json` — 208 tracků; zbytek bez zdroje)
 - **830 tracků bez alba** a **42 bez interpreta** (starší orphan tracky)
 - **498 alb bez labelu** (496 bez Discogs label metadat)
-- **1 album bez interpreta** (`album_krtek-forever`)
+- `album_krtek-forever` dořešeno → Yzomandias & Nik Tendo (MusicBrainz)
 - **4 orphan entity**: 2 články, 1 žánr, 1 lokace (taxonomie/editorial, ne chyba)
 - 4 okrajové katalogové případy: Törr (2×, metal), JohnyBoss* credit, Jakub Děkan – Srdce (404)
 
 ## Doporučený další krok
 
-1. Dolinkovat 18 alb z `tracks.json` a dořešit `album_krtek-forever`.
+1. ~~Dolinkovat 18 alb z `tracks.json` a dořešit `album_krtek-forever`.~~ Hotovo (208 tracků).
 2. Doplnit kredity (producenti/featuringy) u nových alb — teď je má jen část.
 3. Obsah pro nová alba, aby mohla z `noindex` ven.
 4. Legacy 830 tracků: rozhodnout, zda je dolinkovat, nebo archivovat.

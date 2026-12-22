@@ -1,10 +1,10 @@
 # Audit integrity grafu (22. 12. 2026)
 
-- entity: **15328** (track 12886, album 1007, claim 638, artist 330, genre 116, label 86, interview 83, producer 79, location 47, style 24, article 18, collective 9, scene 5)
+- entity: **15536** (track 13094, album 1007, claim 638, artist 330, genre 116, label 86, interview 83, producer 79, location 47, style 24, article 18, collective 9, scene 5)
 - chybějící cíle vazeb: **0**
-- alba: **1007** | bez tracků: **63** | bez interpreta: **1** | bez labelu: **496**
+- alba: **1007** | bez tracků: **45** | bez interpreta: **0** | bez labelu: **496**
 - alba s duplicitním release ID: **0** | duplicitní title+artist: **0**
-- tracky: **12886** | bez alba: **830** | bez interpreta: **42** | nevalidní slug: **0**
+- tracky: **13094** | bez alba: **830** | bez interpreta: **42** | nevalidní slug: **0**
 - tracky bez zpětné vazby album↔track: **0**
 - interpreti bez zpětné vazby album↔artist: **0**
 - labely bez zpětné vazby album↔label: **0**
