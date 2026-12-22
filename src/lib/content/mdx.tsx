@@ -2,10 +2,22 @@ import React from "react";
 
 // ─── Strip frontmatter ────────────────────────────────────────────────────
 
-const FRONTMATTER_RE = /^---\n[\s\S]*?\n---\n?/;
+const FRONTMATTER_RE = /^---\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/;
 
-function stripFrontmatter(mdx: string): string {
-  return mdx.replace(FRONTMATTER_RE, "").trim();
+export function stripFrontmatter(mdx: string): string {
+  const match = FRONTMATTER_RE.exec(mdx);
+  if (!match || match.index !== 0) return mdx.trim();
+  const body = mdx.slice(match[0].length).trim();
+  // Some imports prepend an empty header to an existing one. Never consume
+  // a second horizontal rule unless the enclosed block is entity metadata.
+  if (!(match[1] ?? "").trim()) {
+    const second = FRONTMATTER_RE.exec(body);
+    if (second?.index === 0 && /^title:/m.test(second[1]) && /^slug:/m.test(second[1]) &&
+        second[1].trim().split(/\r?\n/).every(line => /^[\w-]+:\s/.test(line))) {
+      return body.slice(second[0].length).trim();
+    }
+  }
+  return body;
 }
 
 // ─── Inline formatting ────────────────────────────────────────────────────

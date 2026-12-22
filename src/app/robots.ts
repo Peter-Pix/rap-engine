@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        // API a interní cesty — neindexovat
+        // Let crawlers render public chunks, fonts and optimized images.
+        allow: ["/", "/_next/static/", "/_next/image?"],
         disallow: ["/api/", "/_next/"],
       },
       // Bulk-těžaři dat (training datasety, necitují) — zakázat.

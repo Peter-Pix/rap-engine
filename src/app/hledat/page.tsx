@@ -5,6 +5,7 @@ import SearchClient from "./SearchClient";
 
 export const metadata: Metadata = {
   title: "Hledat",
+  robots: { index: false, follow: true },
   description: "Fulltextové vyhledávání napříč českou a slovenskou rapovou databází.",
 };
 

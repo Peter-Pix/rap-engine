@@ -79,8 +79,6 @@ export const STATIC_ROUTES: StaticRouteConfig[] = [
   { url: `${BASE_URL}/kolektivy`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/zanry`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/styly`, priority: 0.5, changeFrequency: "monthly" },
-  { url: `${BASE_URL}/temata`, priority: 0.5, changeFrequency: "monthly" },
-  { url: `${BASE_URL}/nalady`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/sceny`, priority: 0.5, changeFrequency: "monthly" },
   { url: `${BASE_URL}/cesta`, priority: 0.6, changeFrequency: "monthly" },
   { url: `${BASE_URL}/porovnat`, priority: 0.5, changeFrequency: "monthly" },
@@ -174,12 +172,10 @@ export function scoredEntityToEntry(
 export function generateSitemapEntries(
   scoredEntities: ScoredEntity[],
 ): MetadataRoute.Sitemap {
-  const today = new Date().toISOString().slice(0, 10);
 
   // Static routes
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({
     url: r.url,
-    lastModified: today,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));

@@ -24,26 +24,20 @@ import {
 } from "@/lib/indexation";
 import type { ScoredEntity } from "@/lib/indexation";
 
-const BASE_URL = "https://4rap.cz";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entities = readEntities();
   const inbound = readInbound();
 
-  if (!entities || !inbound) {
-    // Cache not built — return only static routes to avoid build failure
-    const today = new Date().toISOString().slice(0, 10);
-    return [
-      { url: `${BASE_URL}/`, lastModified: today, changeFrequency: "daily", priority: 1.0 },
-      { url: `${BASE_URL}/mapa`, lastModified: today, changeFrequency: "weekly", priority: 0.8 },
-    ];
+  if (!entities || !inbound || !Object.keys(entities).length || !Object.keys(inbound).length) {
+    throw new Error("Cannot publish sitemap without the catalog");
   }
 
   // Prefer pre-computed indexation state (fast path)
   const cached = readIndexationCache();
   let scored: ScoredEntity[];
 
-  if (cached) {
+  if (cached?.entities?.length) {
     // Re-hydrate lightweight scored entities from the build cache
     scored = cached.entities.map((c) => {
       const entity = entities[c.id];
@@ -62,5 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // Generate sitemap entries from AUTHORITATIVE entities
-  return generateSitemapEntries(scored);
+  const entries = generateSitemapEntries(scored);
+  if (!entries.some(({ url }) => new URL(url).pathname.split("/").length > 2)) {
+    throw new Error("Cannot publish a sitemap without entity pages");
+  }
+  return entries;
 }

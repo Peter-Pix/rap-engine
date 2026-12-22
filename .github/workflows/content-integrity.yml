@@ -9,7 +9,7 @@ name: Content integrity
 
 on:
   push:
-    branches: [main, codex/catalog-freeze-20261222]
+    branches: [main, codex/catalog-freeze-20261222, codex/seo-safe-pilot]
   pull_request:
 
 permissions:
