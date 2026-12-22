@@ -3,7 +3,7 @@ import { readEntities } from "@/lib/content/cache-reader";
 import { ArtistsListing, type ArtistCard } from "@/components/artists/ArtistsListing";
 
 export const metadata: Metadata = {
-  title: "Rappeři",
+  title: "Čeští a slovenští rappeři – seznam interpretů",
   description: "Kompletní seznam českých a slovenských rapperů, producentů a kolektivů.",
 };
 
