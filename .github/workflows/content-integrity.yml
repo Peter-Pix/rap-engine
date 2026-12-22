@@ -29,13 +29,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Baseline diagnostics
+      - name: Verify source tree against main
         run: |
-          git ls-tree HEAD:content
-          git ls-files content/entities | cut -d/ -f3 | sort -u | wc -l
-          git ls-files content/entities | awk -F/ '{print $NF}' | sort | uniq -c | sort -rn | head -20
-          git ls-files -s content/entities public/images | cut -d' ' -f1 | sort | uniq -c
-          git grep -lE 'INSERT INTO|UPDATE sentinel|DELETE FROM|writeFile|write_text|write_bytes|unlink\\(' -- src scripts | wc -l
+          test "$(git rev-parse HEAD:content)" = "22bf4230200016c743daef207e593cad5fdb9d98"
+          test "$(git rev-parse HEAD:public/images)" = "b307b4879416916fd4299e3320b909c07e2b0b10"
+          node --input-type=module -e "import { sources } from './scripts/freeze/snapshot.mjs'; console.log('BASELINE_SOURCE', JSON.stringify(sources()))"
+          git grep -lE 'INSERT INTO|UPDATE sentinel|DELETE FROM|writeFile|write_text|write_bytes|unlink|open\(.*[\x22]w|execSync|writeStream|\.commit\(' -- '*.py' '*.ts' '*.js' '*.mjs' '*.sh' '*.tsx' | sed 's/^/REVIEW /'
       - name: Instalace závislostí
         run: npm ci
 
@@ -44,8 +43,7 @@ jobs:
 
       - name: Cache fingerprints
         run: |
-          node -e "for(const k of ['graph','entities','routes']) {const x=require('./.content-cache/'+k+'.json'); console.log(k,Object.keys(x).length,Object.keys(Object.values(x)[0]));}"
-          git status --short -- content public/images
+          node --input-type=module -e "import { cache } from './scripts/freeze/snapshot.mjs'; console.log('BASELINE_CACHE', JSON.stringify(cache()))"
       - name: Unit a datové testy (blokují)
         run: npm test
 
