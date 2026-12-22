@@ -66,4 +66,46 @@ test.describe("Navigace — mobilní drawer", () => {
     await expect(page).toHaveURL(/\/producenti$/);
     await expect(nav).toBeHidden();
   });
+
+  test("menu jde scrollovat na konec a poslední položky jsou klikatelné", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Otevřít menu" }).click();
+    const nav = page.getByRole("navigation", { name: "Hlavní menu" });
+    await expect(nav).toBeVisible();
+
+    const scroller = nav.getByTestId("mobile-menu-scroll");
+    const dims = await scroller.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+    }));
+    expect(dims.scrollHeight, "menu nemá co scrollovat — poslední položky musí být pod foldem").toBeGreaterThan(
+      dims.clientHeight,
+    );
+
+    // Cesta a Porovnání jsou na konci menu
+    const names = (await nav.getByRole("link").allTextContents()).map((s) => s.replace(/\s+/g, " ").trim());
+    expect(names.slice(-2)).toEqual(["Cesta mezi rappery", "Porovnat rappery"]);
+
+    // scroll na konec a klik na Zeptej se databáze
+    await scroller.evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+    });
+    const ask = nav.getByRole("link", { name: "Zeptej se databáze" });
+    await expect(ask).toBeVisible();
+    await ask.click();
+    await expect(page).toHaveURL(/\/zeptej-se/);
+
+    // zpět a klik na Cesta mezi rappery
+    await page.goto("/");
+    await page.getByRole("button", { name: "Otevřít menu" }).click();
+    const nav2 = page.getByRole("navigation", { name: "Hlavní menu" });
+    const scroller2 = nav2.getByTestId("mobile-menu-scroll");
+    await scroller2.evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+    });
+    const cesta = nav2.getByRole("link", { name: "Cesta mezi rappery" });
+    await expect(cesta).toBeVisible();
+    await cesta.click();
+    await expect(page).toHaveURL(/\/cesta/);
+  });
 });

@@ -74,6 +74,15 @@ const ALL_ITEMS: NavItem[] = [
   ...DISCOVER_GROUPS.flatMap((g) => g.items),
 ];
 
+/**
+ * Mobilní pořadí skupin: "Propojení" (Cesta + Porovnání) až na konec.
+ * Na desktopu zůstává mega-menu beze změny.
+ */
+const MOBILE_GROUPS: NavGroup[] = [
+  ...DISCOVER_GROUPS.filter((g) => g.title !== "Propojení"),
+  ...DISCOVER_GROUPS.filter((g) => g.title === "Propojení"),
+];
+
 // ─── Icons ──────────────────────────────────────────────────────────────
 
 function IconMenu({ open }: { open: boolean }) {
@@ -451,10 +460,13 @@ export function Header() {
             className="fixed inset-0 top-14 z-[90] bg-black/40 backdrop-blur-sm lg:hidden"
           />
           <nav
-            className="absolute left-0 right-0 top-full z-[95] lg:hidden border-t border-white/[0.08] bg-zinc-950 shadow-2xl shadow-black/40"
+            className="absolute left-0 right-0 top-full z-[95] lg:hidden border-t border-white/[0.08] bg-zinc-950 shadow-2xl shadow-black/40 pointer-events-auto"
             aria-label="Hlavní menu"
           >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
+            <div
+              data-testid="mobile-menu-scroll"
+              className="mx-auto max-w-7xl px-4 sm:px-6 py-4 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain touch-pan-y pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+            >
               {/* Hlavní strana — nahoře, ať je hned vidět */}
               <Link
                 href="/"
@@ -480,7 +492,7 @@ export function Header() {
 
               <div className="h-px bg-white/[0.06] mb-4" />
 
-              {DISCOVER_GROUPS.map((group) => (
+              {MOBILE_GROUPS.filter((g) => g.title !== "Propojení").map((group) => (
                 <div key={group.title} className="mb-5 last:mb-0">
                   <h3 className="px-3 mb-2 text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-600">
                     {group.title}
@@ -510,6 +522,28 @@ export function Header() {
                 <IconSpark className="w-4 h-4" />
                 Zeptej se databáze
               </Link>
+
+              <div className="h-px bg-white/[0.06] my-3" />
+
+              {MOBILE_GROUPS.filter((g) => g.title === "Propojení").map((group) => (
+                <div key={group.title} className="mb-3">
+                  <h3 className="px-3 mb-2 text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-600">
+                    {group.title}
+                  </h3>
+                  <div className="flex flex-col gap-0.5">
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeMenu}
+                        className="px-3 py-2.5 text-base font-medium text-zinc-300 hover:text-zinc-100 hover:bg-white/[0.06] rounded-md transition-all duration-150"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </nav>
         </>
