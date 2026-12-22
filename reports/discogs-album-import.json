@@ -1,36 +1,35 @@
 {
  "mode": "apply",
- "yearFrom": 2010,
- "rows": 59,
- "albums": 58,
- "tracks": 940,
+ "yearFrom": 1900,
+ "rows": 33,
+ "albums": 32,
+ "tracks": 571,
  "held": [
   {
-   "release_id": "4976880",
+   "release_id": "1850012",
    "artist_eid": "artist_filip-konvalinka",
    "artist": "Törr",
-   "title": "Tempus Fugit",
-   "year": "2011",
-   "format": "CD, Album",
-   "label": "Törr Records",
-   "discogs_url": "https://www.discogs.com/release/4976880",
+   "title": "Witchhammer 20th Anniversary Special Edition Re-Release",
+   "year": "2007",
+   "format": "LP, RE + LP, Album, RE + Comp, Gat",
+   "label": "Monster Nation",
+   "discogs_url": "https://www.discogs.com/release/1850012",
    "reason": "interpret 'Törr' není v DB"
   }
  ],
  "errors": [],
  "createdAlbums": [
   {
-   "id": "album_zablesky-geniality-ulomky-sialenstva",
-   "release_id": 5080461,
-   "title": "Záblesky Geniality / Úlomky Šialenstva",
-   "slug": "zablesky-geniality-ulomky-sialenstva",
-   "year": 2010,
-   "artist": "artist_bene",
+   "id": "album_trust-no-one",
+   "release_id": 5580021,
+   "title": "Trust No One",
+   "slug": "trust-no-one",
+   "year": 1998,
+   "artist": "artist_nase-vec",
    "artists": [
-    "artist_bene",
-    "artist_delik"
+    "artist_nase-vec"
    ],
-   "artist_name": "Bene",
+   "artist_name": "Naše Věc",
    "labels": [],
    "genres": [
     "genre_hip-hop"
@@ -39,333 +38,234 @@
     "style_conscious"
    ],
    "tracks": [
-    "track_bene-robert-de-intro",
-    "track_bene-vsetci-ti-chlapi",
-    "track_bene-na-kave",
-    "track_bene-tazke-casy",
-    "track_bene-let-1234",
-    "track_bene-vsetky-tie-zenske",
-    "track_bene-prachy-filmy-klipy-a-stastie",
-    "track_bene-transakcia",
-    "track_bene-paranoja",
-    "track_bene-mp-fritzl",
-    "track_bene-rene-z-chicaga",
-    "track_bene-jebat-na-to",
-    "track_bene-vsetko-je-krasne",
-    "track_bene-outro-tautou"
+    "track_nase-vec-intro",
+    "track_nase-vec-vzpominky",
+    "track_nase-vec-tady-to-mas",
+    "track_nase-vec-kreslo-v-oku",
+    "track_nase-vec-karakamnakam",
+    "track_nase-vec-kurvoidni-vloska",
+    "track_nase-vec-pozor",
+    "track_nase-vec-zalezitost",
+    "track_nase-vec-zakaz-vstupu",
+    "track_nase-vec-paralela",
+    "track_nase-vec-naprav-nej-program",
+    "track_nase-vec-i-feel-good",
+    "track_nase-vec-outro"
    ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "File"
-   ],
-   "source": "https://www.discogs.com/release/5080461"
-  },
-  {
-   "id": "album_biele-mixtape",
-   "release_id": 8216622,
-   "title": "Biele Mixtape",
-   "slug": "biele-mixtape",
-   "year": 2010,
-   "artist": "artist_biely",
-   "artists": [
-    "artist_biely"
-   ],
-   "artist_name": "Biely",
-   "labels": [],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_biely-intro",
-    "track_biely-bouncuj",
-    "track_biely-sklamal-som",
-    "track_biely-kazdy-do-ma-pozna",
-    "track_biely-v-tom-viac",
-    "track_biely-za-cim",
-    "track_biely-randevu",
-    "track_biely-nocni-ftaci",
-    "track_biely-znicime-koberce",
-    "track_biely-zadne-vratka",
-    "track_biely-klauni",
-    "track_biely-sladka-chvila-s-nou",
-    "track_biely-cas-na-moj-hlas"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
+   "data_quality": "Correct",
+   "country": "Czech Republic",
    "formats": [
     "CDr"
    ],
-   "source": "https://www.discogs.com/release/8216622"
+   "source": "https://www.discogs.com/release/5580021"
   },
   {
-   "id": "album_al-capone-s-vault",
-   "release_id": 3048676,
-   "title": "Al Capone's Vault",
-   "slug": "al-capone-s-vault",
-   "year": 2010,
-   "artist": "artist_dj-wich",
+   "id": "album_blazni-jsou-ti",
+   "release_id": 5123236,
+   "title": "Blázni jsou ti...",
+   "slug": "blazni-jsou-ti",
+   "year": 2001,
+   "artist": "artist_nase-vec",
    "artists": [
-    "artist_dj-wich"
+    "artist_nase-vec"
    ],
-   "artist_name": "DJ Wich",
+   "artist_name": "Naše Věc",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_dj-wich-we-roll-hard-2",
-    "track_dj-wich-the-type-2",
-    "track_dj-wich-now-who-s-laughing-2",
-    "track_dj-wich-trust-2",
-    "track_dj-wich-superstar-2",
-    "track_dj-wich-gold-chain-era-2",
-    "track_dj-wich-listen-up-2",
-    "track_dj-wich-grizzly-2",
-    "track_dj-wich-young-hoes-2",
-    "track_dj-wich-hey-girl-2",
-    "track_dj-wich-angel-2",
-    "track_dj-wich-when-i-get-there-2",
-    "track_dj-wich-backstabbers-2",
-    "track_dj-wich-bloodhounds-2",
-    "track_dj-wich-what-s-wrong-2",
-    "track_dj-wich-back-where-i-started-2"
+    "track_nase-vec-intro-2",
+    "track_nase-vec-spohodlnela-brnenska-scena",
+    "track_nase-vec-pan",
+    "track_nase-vec-letsthelazne",
+    "track_nase-vec-vyjimecne-horkej",
+    "track_nase-vec-letsthesmutek",
+    "track_nase-vec-lanari",
+    "track_nase-vec-jazzis",
+    "track_nase-vec-blazni-jsou-ti",
+    "track_nase-vec-zvykni-si",
+    "track_nase-vec-estrada",
+    "track_nase-vec-letsthebambaataa",
+    "track_nase-vec-wo-tom-co-nam-roste",
+    "track_nase-vec-letsthezvuk",
+    "track_nase-vec-blazni-jsou-ti-2",
+    "track_nase-vec-tanec-na-odvracene-strane",
+    "track_nase-vec-outro-2",
+    "track_nase-vec-bytboxovy-dobrodruzstvi-nocni-bonus"
    ],
    "data_quality": "Needs Vote",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/3048676"
+   "source": "https://www.discogs.com/release/5123236"
   },
   {
-   "id": "album_keby-som-bola-princezna-arabela-snehulienka-a-7-pretekarov",
-   "release_id": 8574866,
-   "title": "Keby Som Bola Princezná Arabela – Snehulienka A 7 Pretekárov",
-   "slug": "keby-som-bola-princezna-arabela-snehulienka-a-7-pretekarov",
-   "year": 2010,
-   "artist": "artist_dara-rolins",
+   "id": "album_kodex-orthodox",
+   "release_id": 5124300,
+   "title": "Kodex Orthodox",
+   "slug": "kodex-orthodox",
+   "year": 2005,
+   "artist": "artist_apoka",
    "artists": [
-    "artist_dara-rolins"
+    "artist_apoka"
    ],
-   "artist_name": "Dara Rolins",
+   "artist_name": "Apoka",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_apoka-intro",
+    "track_apoka-battle",
+    "track_apoka-po-30ti-letech",
+    "track_apoka-prominte-mi",
+    "track_apoka-nedas-dostanes",
+    "track_apoka-skit-1",
+    "track_apoka-zkrizene-mece",
+    "track_apoka-jako-symboly",
+    "track_apoka-skit-2",
+    "track_apoka-upir",
+    "track_apoka-soucasna-mladez-zkazena",
+    "track_apoka-doba-pro-beat"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/5124300"
+  },
+  {
+   "id": "album_mlady-a-drzy",
+   "release_id": 7308912,
+   "title": "Mladý A Drzý",
+   "slug": "mlady-a-drzy",
+   "year": 2005,
+   "artist": "artist_samuel-tomecek",
+   "artists": [
+    "artist_samuel-tomecek"
+   ],
+   "artist_name": "Samuel Tomeček",
    "labels": [],
    "genres": [
     "genre_pop"
    ],
    "styles": [],
    "tracks": [
-    "track_dara-rolins-skolska-laska",
-    "track_dara-rolins-spravne-kroky",
-    "track_dara-rolins-mama-preco",
-    "track_dara-rolins-piesen-o-kamaratstve",
-    "track_dara-rolins-arabela",
-    "track_dara-rolins-vtedy-su-vianoce-2",
-    "track_dara-rolins-ukazte-mi-cestu",
-    "track_dara-rolins-az-raz-budem-ucitelkou",
-    "track_dara-rolins-prazdniny",
-    "track_dara-rolins-slavik-a-ruza",
-    "track_dara-rolins-pan-andersen",
-    "track_dara-rolins-cesta-do-rozpravky",
-    "track_dara-rolins-kralovstvo-mody",
-    "track_dara-rolins-kralovna-pred-zrkadlom",
-    "track_dara-rolins-stretnutie-2",
-    "track_dara-rolins-pochod-pretekarov",
-    "track_dara-rolins-upratovanie",
-    "track_dara-rolins-snehulienka",
-    "track_dara-rolins-pretekari-sa-predstavuju",
-    "track_dara-rolins-uspavanka",
-    "track_dara-rolins-zur",
-    "track_dara-rolins-kralovna-caruje",
-    "track_dara-rolins-striga",
-    "track_dara-rolins-prenasledovanie",
-    "track_dara-rolins-princova-aria",
-    "track_dara-rolins-velke-finale"
+    "track_samuel-tomecek-dobre-sa-mam",
+    "track_samuel-tomecek-again",
+    "track_samuel-tomecek-mlady-a-drzy",
+    "track_samuel-tomecek-iny",
+    "track_samuel-tomecek-co-teraz-a-co-potom",
+    "track_samuel-tomecek-cesta-do-teba",
+    "track_samuel-tomecek-plamen-pali-rieka-stupa",
+    "track_samuel-tomecek-deception",
+    "track_samuel-tomecek-wow",
+    "track_samuel-tomecek-nehori",
+    "track_samuel-tomecek-jesenna",
+    "track_samuel-tomecek-take-su"
    ],
    "data_quality": "Correct",
-   "country": "Slovakia",
+   "country": "Czech Republic & Slovakia",
    "formats": [
-    "CD",
-    "CD",
-    "All Media"
+    "CD"
    ],
-   "source": "https://www.discogs.com/release/8574866"
+   "source": "https://www.discogs.com/release/7308912"
   },
   {
-   "id": "album_let-the-beat-come-true",
-   "release_id": 4384556,
-   "title": "Let The Beat Come True",
-   "slug": "let-the-beat-come-true",
-   "year": 2010,
-   "artist": "artist_grimaso",
+   "id": "album_hlava-nehlava",
+   "release_id": 5117119,
+   "title": "Hlava Nehlava",
+   "slug": "hlava-nehlava",
+   "year": 2006,
+   "artist": "artist_headdy",
    "artists": [
-    "artist_grimaso"
+    "artist_headdy"
    ],
-   "artist_name": "Grimaso",
+   "artist_name": "Headdy",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_grimaso-intro-2",
-    "track_grimaso-music-is-my-life",
-    "track_grimaso-get-low",
-    "track_grimaso-v-tvojej-hlave",
-    "track_grimaso-hip-hop-ide-hore",
-    "track_grimaso-money-money-get-it-get-it",
-    "track_grimaso-really-real",
-    "track_grimaso-movement",
-    "track_grimaso-buh",
-    "track_grimaso-alibi",
-    "track_grimaso-tell-me",
-    "track_grimaso-do-it-big",
-    "track_grimaso-forbidden",
-    "track_grimaso-mantra-skit",
-    "track_grimaso-skener",
-    "track_grimaso-hip-hop-international",
-    "track_grimaso-closer-to-you",
-    "track_grimaso-get-low-remix"
+    "track_headdy-fade-in-intro",
+    "track_headdy-tak-to-delam-ja",
+    "track_headdy-all-nite",
+    "track_headdy-nase-muzika",
+    "track_headdy-bez-nazoru-album-version",
+    "track_headdy-mam-rad",
+    "track_headdy-zlo-nikdy-nespi",
+    "track_headdy-sex-pro-tebe-neni",
+    "track_headdy-ruce-pryc",
+    "track_headdy-x-fade-skit",
+    "track_headdy-drzime-spolu",
+    "track_headdy-domov",
+    "track_headdy-deti-chteji-beef",
+    "track_headdy-neco-za-neco",
+    "track_headdy-ne-cislo-2",
+    "track_headdy-dancin-machine",
+    "track_headdy-zlo-nikdy-nespi-dj-fatte-remix",
+    "track_headdy-fade-out-outro"
    ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
+   "data_quality": "Needs Vote",
+   "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/4384556"
+   "source": "https://www.discogs.com/release/5117119"
   },
   {
-   "id": "album_kmbl",
-   "release_id": 5246913,
-   "title": "KMBL",
-   "slug": "kmbl",
-   "year": 2010,
-   "artist": "artist_indy",
+   "id": "album_maly-pepek-mixtape-vol-01",
+   "release_id": 2585132,
+   "title": "Malý Pepek Mixtape Vol. 01",
+   "slug": "maly-pepek-mixtape-vol-01",
+   "year": 2006,
+   "artist": "artist_idea",
    "artists": [
-    "artist_indy"
+    "artist_idea"
    ],
-   "artist_name": "Indy",
+   "artist_name": "Idea",
    "labels": [
-    "label_mad-drum"
+    "label_ty-nikdy"
    ],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_indy-intro",
-    "track_indy-vitejte",
-    "track_indy-kmbl",
-    "track_indy-je-to-zly",
-    "track_indy-budu-tam",
-    "track_indy-srdce-a-love",
-    "track_indy-bajecny-klima",
-    "track_indy-co-budete-delat-vy",
-    "track_indy-ledove-ostri",
-    "track_indy-pizzaman",
-    "track_indy-prase-v-zivote",
-    "track_indy-klasixxx",
-    "track_indy-klobouky",
-    "track_indy-pulnocni-expres",
-    "track_indy-hicmaker",
-    "track_indy-jizni-komfort",
-    "track_indy-outro"
+    "track_idea-intro",
+    "track_idea-maly-pepek",
+    "track_idea-ty-chces-ja-mam",
+    "track_idea-16-bars",
+    "track_idea-sex-o-textu-live-from-sampler-radio-show",
+    "track_idea-nejde-to-bez-tebe",
+    "track_idea-diary-of-mc",
+    "track_idea-pocta-favoritum",
+    "track_idea-mcs",
+    "track_idea-ty-nikdy",
+    "track_idea-7-hrichu-live-from-usti-n-labem",
+    "track_idea-a-2",
+    "track_idea-zavet",
+    "track_idea-mozna-priste"
    ],
    "data_quality": "Needs Vote",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5246913"
+   "source": "https://www.discogs.com/release/2585132"
   },
   {
-   "id": "album_nemesis",
-   "release_id": 5139522,
-   "title": "Nemesis",
-   "slug": "nemesis",
-   "year": 2010,
-   "artist": "artist_ironkap",
-   "artists": [
-    "artist_ironkap"
-   ],
-   "artist_name": "Ironkap",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_ironkap-blaznova-moudrost",
-    "track_ironkap-force-unleashed",
-    "track_ironkap-autobio",
-    "track_ironkap-musel-jsem",
-    "track_ironkap-proc-ne",
-    "track_ironkap-zrcadlo",
-    "track_ironkap-mimo-kontrolu-alkohol-napsal-sam-skit",
-    "track_ironkap-brainwashing",
-    "track_ironkap-bojovnik",
-    "track_ironkap-superhero-2",
-    "track_ironkap-dum-voskovejch-figurin",
-    "track_ironkap-stiny",
-    "track_ironkap-osud",
-    "track_ironkap-ona",
-    "track_ironkap-nemesis-2",
-    "track_ironkap-kruh",
-    "track_ironkap-odplata-live-band",
-    "track_ironkap-brainwashing-remix"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CDr"
-   ],
-   "source": "https://www.discogs.com/release/5139522"
-  },
-  {
-   "id": "album_deset",
-   "release_id": 5140616,
-   "title": "Deset",
-   "slug": "deset",
-   "year": 2010,
-   "artist": "artist_jay-diesel",
-   "artists": [
-    "artist_jay-diesel"
-   ],
-   "artist_name": "Jay Diesel",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_jay-diesel-vic-nez-rap",
-    "track_jay-diesel-deset",
-    "track_jay-diesel-moje-pundy",
-    "track_jay-diesel-prave-ted",
-    "track_jay-diesel-posilam-k-zemi",
-    "track_jay-diesel-message",
-    "track_jay-diesel-vesmirnej-pohled",
-    "track_jay-diesel-nepsany-pravidla",
-    "track_jay-diesel-trny-duse",
-    "track_jay-diesel-pote",
-    "track_jay-diesel-moje-ex"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5140616"
-  },
-  {
-   "id": "album_sample-meeting",
-   "release_id": 5123334,
-   "title": "Sample Meeting",
-   "slug": "sample-meeting",
-   "year": 2010,
+   "id": "album_cutalogue",
+   "release_id": 5244091,
+   "title": "Cutalogue",
+   "slug": "cutalogue",
+   "year": 2006,
    "artist": "artist_dj-opia",
    "artists": [
     "artist_dj-opia"
@@ -377,1269 +277,578 @@
    ],
    "styles": [],
    "tracks": [
-    "track_dj-opia-film-o-nas-dvou",
-    "track_dj-opia-slyseli-jsme-slovo-bozi",
-    "track_dj-opia-kontakt",
-    "track_dj-opia-magneticka-renesance",
-    "track_dj-opia-ukaz-mi-tu-svoji-sexy-vecicku",
-    "track_dj-opia-je-to-v-poradku",
-    "track_dj-opia-hutnejsi-bombon",
-    "track_dj-opia-oci-mohou-nejen-videt",
-    "track_dj-opia-paka-zpatky-do-patku",
-    "track_dj-opia-vyyc-spinave-vyyc",
-    "track_dj-opia-noc",
-    "track_dj-opia-houstone-nemame-problem",
-    "track_dj-opia-uchop-muj-pop",
-    "track_dj-opia-offstrov",
-    "track_dj-opia-pribeh-o-albertu-h",
-    "track_dj-opia-kingkongspirace",
-    "track_dj-opia-melancho-echo",
-    "track_dj-opia-smuut",
-    "track_dj-opia-jsem-tvor-tvorim"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5123334"
-  },
-  {
-   "id": "album_pani-kluci",
-   "release_id": 5130853,
-   "title": "Páni Kluci",
-   "slug": "pani-kluci",
-   "year": 2010,
-   "artist": "artist_kenny-rough",
-   "artists": [
-    "artist_kenny-rough"
-   ],
-   "artist_name": "Kenny Rough",
-   "labels": [
-    "label_ty-nikdy"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_kenny-rough-chuva",
-    "track_kenny-rough-zkusenosti",
-    "track_kenny-rough-opravdu",
-    "track_kenny-rough-dvere",
-    "track_kenny-rough-jejich-svet",
-    "track_kenny-rough-driv-nez-jsem-prisel",
-    "track_kenny-rough-pocity",
-    "track_kenny-rough-nezmenim-kdo-te-vychoval-za-tyden",
-    "track_kenny-rough-mozna",
-    "track_kenny-rough-den-po-rozchodu",
-    "track_kenny-rough-konec",
-    "track_kenny-rough-profesionalove",
-    "track_kenny-rough-tretich-deset"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5130853"
-  },
-  {
-   "id": "album_praxe-relativity",
-   "release_id": 2571067,
-   "title": "Praxe Relativity",
-   "slug": "praxe-relativity",
-   "year": 2010,
-   "artist": "artist_xindl-x",
-   "artists": [
-    "artist_xindl-x"
-   ],
-   "artist_name": "Xindl X",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop",
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_xindl-x-chemie",
-    "track_xindl-x-laska-v-housce",
-    "track_xindl-x-mindracek",
-    "track_xindl-x-mlc-a-bud-rada",
-    "track_xindl-x-hollywood",
-    "track_xindl-x-nejsem-obtloustly",
-    "track_xindl-x-nejlepsi-kuchar",
-    "track_xindl-x-televizni-vysileni",
-    "track_xindl-x-trada-na-beroun",
-    "track_xindl-x-budeme-novi",
-    "track_xindl-x-moralni-sex",
-    "track_xindl-x-posledni-vecere",
-    "track_xindl-x-no-title",
-    "track_xindl-x-dysgrafik-radio-edit"
+    "track_dj-opia-in-s-tro",
+    "track_dj-opia-reign-in-blood",
+    "track_dj-opia-skla",
+    "track_dj-opia-niggdy-nepochybuj",
+    "track_dj-opia-go-to-the-record-store",
+    "track_dj-opia-eye-catcher",
+    "track_dj-opia-sam-sobe-panem",
+    "track_dj-opia-golden-czech-hands",
+    "track_dj-opia-elektro-ghetto",
+    "track_dj-opia-codziennie",
+    "track_dj-opia-deeper-into-wax-planet",
+    "track_dj-opia-omar-sharif",
+    "track_dj-opia-death-wish",
+    "track_dj-opia-daily-routine",
+    "track_dj-opia-krutor-exekutor",
+    "track_dj-opia-rocco-basstil",
+    "track_dj-opia-cesta-na-vrchol",
+    "track_dj-opia-beat-generation",
+    "track_dj-opia-6-45",
+    "track_dj-opia-vylet"
    ],
    "data_quality": "Correct",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/2571067"
+   "source": "https://www.discogs.com/release/5244091"
   },
   {
-   "id": "album_nomad-2-the-long-way-home",
-   "release_id": 3045794,
-   "title": "Nomad 2 (The Long Way Home)",
-   "slug": "nomad-2-the-long-way-home",
-   "year": 2011,
+   "id": "album_vzyvali-satana-ogari-z-kychove-gdyz-meli-na-poli-uz-vsecko-hotove",
+   "release_id": 2748023,
+   "title": "Vzývali Satana Ogaři Z Kychové, Gdyž Měli Na Poli Už Všecko Hotové",
+   "slug": "vzyvali-satana-ogari-z-kychove-gdyz-meli-na-poli-uz-vsecko-hotove",
+   "year": 2007,
+   "artist": "artist_oty-petrina",
+   "artists": [
+    "artist_oty-petrina"
+   ],
+   "artist_name": "Ota Petřina",
+   "labels": [],
+   "genres": [],
+   "styles": [],
+   "tracks": [
+    "track_ota-petrina-vzyvali-satana-ogari-z-kychove",
+    "track_ota-petrina-zakrical-sem-z-okna",
+    "track_ota-petrina-zapas-o-cerku",
+    "track_ota-petrina-takzvana-rana-od-zivota",
+    "track_ota-petrina-namisal-jsem-maltiska",
+    "track_ota-petrina-sotva-sem-sa-ozenil",
+    "track_ota-petrina-proc-nejsu-manicka",
+    "track_ota-petrina-svaty-mikulas",
+    "track_ota-petrina-janovy-kridelka",
+    "track_ota-petrina-uz-dopili-v-cernem-lese",
+    "track_ota-petrina-proc-sem-sem-sel",
+    "track_ota-petrina-my-mame-zranicu-po-zakopanicu",
+    "track_ota-petrina-vecirek-s-prateli"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/2748023"
+  },
+  {
+   "id": "album_the-chronicles-of-a-nomad",
+   "release_id": 3045826,
+   "title": "The Chronicles Of A Nomad",
+   "slug": "the-chronicles-of-a-nomad",
+   "year": 2007,
    "artist": "artist_dj-wich",
    "artists": [
-    "artist_dj-wich"
+    "artist_dj-wich",
+    "artist_nironic"
    ],
    "artist_name": "DJ Wich",
-   "labels": [
-    "label_pvp-label"
-   ],
+   "labels": [],
    "genres": [
-    "genre_hip-hop"
+    "genre_hip-hop",
+    "genre_pop"
    ],
    "styles": [],
    "tracks": [
-    "track_dj-wich-begin-again-2",
-    "track_dj-wich-wanna-chill-2",
-    "track_dj-wich-once-upon-a-skit-2",
-    "track_dj-wich-once-upon-a-time-2",
-    "track_dj-wich-keep-it-quite-2",
-    "track_dj-wich-living-proof-2",
-    "track_dj-wich-spitting-on-skit",
-    "track_dj-wich-bad-in-love-2",
-    "track_dj-wich-the-beat-skit",
-    "track_dj-wich-be-brief",
-    "track_dj-wich-to-the-top-skit-2",
-    "track_dj-wich-against-the-rules-2",
-    "track_dj-wich-dreaming-2",
-    "track_dj-wich-finger-2",
-    "track_dj-wich-so-loco",
-    "track_dj-wich-so-closer",
-    "track_dj-wich-my-hands-2",
-    "track_dj-wich-starrider-2",
-    "track_dj-wich-30-and-loud-2",
-    "track_dj-wich-till-the-morning-2",
-    "track_dj-wich-the-long-way-home"
+    "track_dj-wich-n-y-c-z",
+    "track_dj-wich-best-thing-2",
+    "track_dj-wich-all-my-life",
+    "track_dj-wich-12-15-2",
+    "track_dj-wich-ladies-and-gentleman-2",
+    "track_dj-wich-7-ways-to-sunday-2",
+    "track_dj-wich-in-this-2",
+    "track_dj-wich-lady",
+    "track_dj-wich-nomad-2",
+    "track_dj-wich-a-yo-2",
+    "track_dj-wich-rufes-2",
+    "track_dj-wich-revolution-2",
+    "track_dj-wich-sometimes-2",
+    "track_dj-wich-the-hustle-2",
+    "track_dj-wich-right-now-2",
+    "track_dj-wich-blood-2",
+    "track_dj-wich-the-real-intro-2",
+    "track_dj-wich-the-real-hip-hop-2"
    ],
    "data_quality": "Correct",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/3045794"
+   "source": "https://www.discogs.com/release/3045826"
   },
   {
-   "id": "album_the-almighty-ironkap",
-   "release_id": 5571030,
-   "title": "The Almighty Ironkap",
-   "slug": "the-almighty-ironkap",
-   "year": 2011,
-   "artist": "artist_ironkap",
+   "id": "album_kto-da-viac",
+   "release_id": 4227913,
+   "title": "Kto Dá Viac",
+   "slug": "kto-da-viac",
+   "year": 2007,
+   "artist": "artist_grimaso",
    "artists": [
-    "artist_ironkap"
+    "artist_grimaso"
    ],
-   "artist_name": "Ironkap",
+   "artist_name": "Grimaso",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_ironkap-je-to-sexy-bejt-zase-tady",
-    "track_ironkap-co-dal",
-    "track_ironkap-zvlastni-narod",
-    "track_ironkap-novej-den",
-    "track_ironkap-poslouchej",
-    "track_ironkap-slzy-mesta",
-    "track_ironkap-i-kdyby-skit",
-    "track_ironkap-zlomeny-kridla",
-    "track_ironkap-walk-away",
-    "track_ironkap-diky",
-    "track_ironkap-zpravy"
+    "track_grimaso-intro-3",
+    "track_grimaso-navod",
+    "track_grimaso-odpocivaj-v-pokoji",
+    "track_grimaso-toto-je",
+    "track_grimaso-kde-mas-flou",
+    "track_grimaso-bigup",
+    "track_grimaso-moh-bych-ale-nechce-se-mi",
+    "track_grimaso-rock-2",
+    "track_grimaso-skrecjeb",
+    "track_grimaso-v-mene-ulic",
+    "track_grimaso-everywhere-we-go",
+    "track_grimaso-jak-sa-vies-hybat",
+    "track_grimaso-tomu-vrrr",
+    "track_grimaso-bang-bang",
+    "track_grimaso-the-1-for-me",
+    "track_grimaso-vsetci-sa-pytaju",
+    "track_grimaso-leto-na-sidlisku",
+    "track_grimaso-drvic-na-odpadky",
+    "track_grimaso-niekedy",
+    "track_grimaso-spomalime-svet",
+    "track_grimaso-toto-je-omne",
+    "track_grimaso-zi-s-tym-co-mas",
+    "track_grimaso-kto-da-viac-2"
    ],
-   "data_quality": "Needs Vote",
+   "data_quality": "Correct",
    "country": "Czech Republic",
    "formats": [
-    "CDr"
+    "CD"
    ],
-   "source": "https://www.discogs.com/release/5571030"
+   "source": "https://www.discogs.com/release/4227913"
   },
   {
-   "id": "album_to-som-ja",
-   "release_id": 4384467,
-   "title": "To Som Ja",
-   "slug": "to-som-ja",
-   "year": 2011,
-   "artist": "artist_otecko",
+   "id": "album_uz-je-cas",
+   "release_id": 5151443,
+   "title": "Už Je Čas",
+   "slug": "uz-je-cas",
+   "year": 2007,
+   "artist": "artist_jckpt",
    "artists": [
-    "artist_otecko"
+    "artist_jckpt"
    ],
-   "artist_name": "Otecko",
+   "artist_name": "Jckpt",
    "labels": [],
    "genres": [
-    "genre_hip-hop"
+    "genre_hip-hop",
+    "genre_pop"
    ],
    "styles": [
     "style_conscious"
    ],
    "tracks": [
-    "track_otecko-to-som-ja",
-    "track_otecko-rychly-mestsky-zivot",
-    "track_otecko-takto-hovorime-my",
-    "track_otecko-mac-gyver",
-    "track_otecko-napicu-swag",
-    "track_otecko-idem-tvrdo",
-    "track_otecko-v-tychto-uliciach",
-    "track_otecko-dobre-rano",
-    "track_otecko-t-o-p",
-    "track_otecko-peniaze",
-    "track_otecko-davaj-pozor",
-    "track_otecko-uspechy",
-    "track_otecko-volam-ti-z-budky",
-    "track_otecko-opity-clovek-robi-hluposti"
+    "track_jckpt-uz-je-cas",
+    "track_jckpt-prochazim-skrz",
+    "track_jckpt-best-boo",
+    "track_jckpt-dluzis-koncis",
+    "track_jckpt-day-dreamin",
+    "track_jckpt-kam-jde",
+    "track_jckpt-reunited",
+    "track_jckpt-milovat-te-neni-spravne",
+    "track_jckpt-cim-dal-vic",
+    "track_jckpt-hejbej",
+    "track_jckpt-blubofo",
+    "track_jckpt-do-babe",
+    "track_jckpt-konec-slecno"
    ],
    "data_quality": "Needs Vote",
-   "country": "Slovakia",
+   "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/4384467"
+   "source": "https://www.discogs.com/release/5151443"
   },
   {
-   "id": "album_kopanec-muzy",
-   "release_id": 5575742,
-   "title": "Kopanec Múzy",
-   "slug": "kopanec-muzy",
-   "year": 2011,
-   "artist": "artist_plexo",
+   "id": "album_diesel-trucks-vol-1-mixtape",
+   "release_id": 5927246,
+   "title": "Diesel Trucks Vol.1 Mixtape",
+   "slug": "diesel-trucks-vol-1-mixtape",
+   "year": 2007,
+   "artist": "artist_jay-diesel",
    "artists": [
-    "artist_plexo"
+    "artist_jay-diesel"
    ],
-   "artist_name": "Plexo",
+   "artist_name": "Jay Diesel",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_plexo-kopanec-muzy-2",
-    "track_plexo-pomedzi-prsty-2",
-    "track_plexo-pochovavam-reci-2",
-    "track_plexo-treti-svet-2",
-    "track_plexo-ulica-jak-ulica-2",
-    "track_plexo-asi-som-sa-zamiloval-2",
-    "track_plexo-ty-mi-nevypravaj-2",
-    "track_plexo-predstav-si-2",
-    "track_plexo-cas-je-svina-2",
-    "track_plexo-obycajna-zena-2",
-    "track_plexo-horuci-zemiak-2",
-    "track_plexo-najkrajsia-vec"
+    "track_jay-diesel-doup-track-intro",
+    "track_jay-diesel-mrdam-te",
+    "track_jay-diesel-trading-places",
+    "track_jay-diesel-invaze",
+    "track_jay-diesel-bright-lights-big-city",
+    "track_jay-diesel-doup-tape-crunk",
+    "track_jay-diesel-rnb-spenks-interludin-bro-deges",
+    "track_jay-diesel-kupuj-original",
+    "track_jay-diesel-the-re-up",
+    "track_jay-diesel-nemuzes-vedet",
+    "track_jay-diesel-rororo",
+    "track_jay-diesel-sittin-on-23z",
+    "track_jay-diesel-don-cicoooon-kino-sos-remix",
+    "track_jay-diesel-say-hello-to-my-little-friend",
+    "track_jay-diesel-nas-nezastavi-nic-p-e",
+    "track_jay-diesel-lookin-at-you",
+    "track_jay-diesel-you-know-the-deal",
+    "track_jay-diesel-stuntin-like-my-daddy",
+    "track_jay-diesel-pro-svy-ciciny-a-cokly",
+    "track_jay-diesel-cross-that-line",
+    "track_jay-diesel-d-o-p-tape",
+    "track_jay-diesel-we-fly-high-remix",
+    "track_jay-diesel-whatchu-want",
+    "track_jay-diesel-spousta",
+    "track_jay-diesel-origo-shit-screwed-and-c-h",
+    "track_jay-diesel-you-dont-know",
+    "track_jay-diesel-kupuj-origo-d-trucks"
    ],
    "data_quality": "Needs Vote",
-   "country": "Slovakia",
+   "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5575742"
+   "source": "https://www.discogs.com/release/5927246"
   },
   {
-   "id": "album_stratena-rovnovaha",
-   "release_id": 4403893,
-   "title": "Stratená Rovnováha",
-   "slug": "stratena-rovnovaha",
-   "year": 2011,
-   "artist": "artist_momo",
+   "id": "album_the-bang-mixtape-vol-1",
+   "release_id": 5574541,
+   "title": "The Bang! Mixtape Vol. 1",
+   "slug": "the-bang-mixtape-vol-1",
+   "year": 2007,
+   "artist": "artist_marpo",
    "artists": [
-    "artist_momo",
-    "artist_peter-pann"
+    "artist_marpo"
    ],
-   "artist_name": "MOMO",
+   "artist_name": "Marpo",
    "labels": [],
    "genres": [
-    "genre_hip-hop",
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_marpo-intro-2",
+    "track_marpo-lets-go",
+    "track_marpo-jak-se-jmenujes",
+    "track_marpo-ja-a-ty",
+    "track_marpo-line-em-up",
+    "track_marpo-kroutis-se-u-tyce",
+    "track_marpo-verim-svejm",
+    "track_marpo-co-o-me-vis",
+    "track_marpo-statut-vojaka",
+    "track_marpo-co-po-me-chces",
+    "track_marpo-uz-to-nikdy-nebude-stejny",
+    "track_marpo-ta-vec-u-pasu",
+    "track_marpo-rockstar",
+    "track_marpo-nech-je-mluvit",
+    "track_marpo-mrdam-te-2",
+    "track_marpo-na-konci-cesty",
+    "track_marpo-19982006",
+    "track_marpo-outro-2"
+   ],
+   "data_quality": "Correct",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/5574541"
+  },
+  {
+   "id": "album_neni-co-ztratit",
+   "release_id": 5146940,
+   "title": "Není Co Ztratit",
+   "slug": "neni-co-ztratit",
+   "year": 2007,
+   "artist": "artist_tafrob",
+   "artists": [
+    "artist_tafrob"
+   ],
+   "artist_name": "Tafrob",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_tafrob-intro-2",
+    "track_tafrob-tady-jsem",
+    "track_tafrob-neni-co-ztratit",
+    "track_tafrob-musis-si-to-osefovat",
+    "track_tafrob-dneska-v-noci",
+    "track_tafrob-stiny-remix",
+    "track_tafrob-kdybych-nebyl-rapper",
+    "track_tafrob-dj-is-not-a-jukebox",
+    "track_tafrob-dam-ti-co-budes-chtit-those-simple-things-can-work",
+    "track_tafrob-konec-hry-nevis-jak-je-tezky-pt-2",
+    "track_tafrob-knockout",
+    "track_tafrob-striprep",
+    "track_tafrob-chtel-jsem-mit",
+    "track_tafrob-unos-remix",
+    "track_tafrob-skoncilo-to"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/5146940"
+  },
+  {
+   "id": "album_jebat-mixtape",
+   "release_id": 6147771,
+   "title": "Jebať Mixtape",
+   "slug": "jebat-mixtape",
+   "year": 2007,
+   "artist": "artist_tragikomix",
+   "artists": [
+    "artist_tragikomix"
+   ],
+   "artist_name": "Tragikomix",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_tragikomix-intro",
+    "track_tragikomix-trojsky-kon",
+    "track_tragikomix-koniec-hry",
+    "track_tragikomix-pornostar",
+    "track_tragikomix-z-vysky",
+    "track_tragikomix-iba-dalsia-betonova-story",
+    "track_tragikomix-jebat",
+    "track_tragikomix-biely-kvet-skit",
+    "track_tragikomix-bereme-drogy",
+    "track_tragikomix-cocaine-linea",
+    "track_tragikomix-chcel-som",
+    "track_tragikomix-ideme-dalej",
+    "track_tragikomix-703",
+    "track_tragikomix-outro",
+    "track_tragikomix-tequila-a-piwo-soundphreakers-dnb-remix"
+   ],
+   "data_quality": null,
+   "country": "Slovakia",
+   "formats": [
+    "File"
+   ],
+   "source": "https://www.discogs.com/release/6147771"
+  },
+  {
+   "id": "album_muzika",
+   "release_id": 10298265,
+   "title": "Muzika",
+   "slug": "muzika",
+   "year": 2008,
+   "artist": "artist_samuel-tomecek",
+   "artists": [
+    "artist_samuel-tomecek"
+   ],
+   "artist_name": "Samuel Tomeček",
+   "labels": [],
+   "genres": [
     "genre_pop"
    ],
    "styles": [],
    "tracks": [
-    "track_momo-uvod",
-    "track_momo-volali-ste-doktora",
-    "track_momo-jak-to",
-    "track_momo-lode-na-vode",
-    "track_momo-iluzia-slobody",
-    "track_momo-bla-bla-bla",
-    "track_momo-vrchnost-a-luza",
-    "track_momo-dom-za-vahom",
-    "track_momo-ozranska",
-    "track_momo-meck-ludek",
-    "track_momo-stratena-rovnovaha",
-    "track_momo-cim-chces-byt",
-    "track_momo-nova-14",
-    "track_momo-tazko-je-zit-lahko",
-    "track_momo-zaver"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/4403893"
-  },
-  {
-   "id": "album_xpivanky",
-   "release_id": 3229709,
-   "title": "Xpívánky",
-   "slug": "xpivanky",
-   "year": 2011,
-   "artist": "artist_xindl-x",
-   "artists": [
-    "artist_xindl-x"
-   ],
-   "artist_name": "Xindl X",
-   "labels": [],
-   "genres": [
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_xindl-x-andel",
-    "track_xindl-x-styky",
-    "track_xindl-x-relativni-blues",
-    "track_xindl-x-nech-to-konovi",
-    "track_xindl-x-muj-cil",
-    "track_xindl-x-mamut",
-    "track_xindl-x-sitosti-vam-oznamujeme",
-    "track_xindl-x-cert-nas-vem",
-    "track_xindl-x-pac-a-pusu",
-    "track_xindl-x-moje-mala-mila",
-    "track_xindl-x-zadany-a-nezadouci",
-    "track_xindl-x-restart",
-    "track_xindl-x-cool-v-plote",
-    "track_xindl-x-dysgrafik",
-    "track_xindl-x-chemie-2",
-    "track_xindl-x-laska-v-housce-2",
-    "track_xindl-x-mindracek-2",
-    "track_xindl-x-mlc-a-bud-rada-2",
-    "track_xindl-x-hollywood-2",
-    "track_xindl-x-nejsem-obtloustly-2",
-    "track_xindl-x-nejlepsi-kuchar-2",
-    "track_xindl-x-televizni-vysileni-2",
-    "track_xindl-x-trada-na-beroun-2",
-    "track_xindl-x-budeme-novi-2",
-    "track_xindl-x-moralni-sex-2",
-    "track_xindl-x-posledni-vecere-2",
-    "track_xindl-x-mimo-misu"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/3229709"
-  },
-  {
-   "id": "album_rap-evolucia-p-d-p",
-   "release_id": 4384729,
-   "title": "Rap/Evolúcia (P.D.P.)",
-   "slug": "rap-evolucia-p-d-p",
-   "year": 2011,
-   "artist": "artist_cistychov",
-   "artists": [
-    "artist_cistychov"
-   ],
-   "artist_name": "Čistychov",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [
-    "style_conscious"
-   ],
-   "tracks": [
-    "track_cistychov-r-evolucintro",
-    "track_cistychov-co-sa-s-vami-stalo",
-    "track_cistychov-otvorte-si-oci",
-    "track_cistychov-nieco-tu-je-divne",
-    "track_cistychov-rap-evolucia",
-    "track_cistychov-p-d-p",
-    "track_cistychov-kolka-bije",
-    "track_cistychov-zivot-co-zijeme",
-    "track_cistychov-la-calle",
-    "track_cistychov-slepa-laska",
-    "track_cistychov-nadej",
-    "track_cistychov-sin-limite",
-    "track_cistychov-se-te-ve-la-vida",
-    "track_cistychov-chce-to-stale",
-    "track_cistychov-kolka-bije-telefon-remix",
-    "track_cistychov-p-d-p-2"
+    "track_samuel-tomecek-v-dolinach",
+    "track_samuel-tomecek-ucitel",
+    "track_samuel-tomecek-saxafon",
+    "track_samuel-tomecek-rozpis",
+    "track_samuel-tomecek-spln",
+    "track_samuel-tomecek-had",
+    "track_samuel-tomecek-zastavka",
+    "track_samuel-tomecek-dzez",
+    "track_samuel-tomecek-rozcvicka",
+    "track_samuel-tomecek-kozmonautika",
+    "track_samuel-tomecek-sedumnact-let",
+    "track_samuel-tomecek-trinast-kav",
+    "track_samuel-tomecek-o-maria",
+    "track_samuel-tomecek-krt",
+    "track_samuel-tomecek-zo-svadby",
+    "track_samuel-tomecek-jetelicek",
+    "track_samuel-tomecek-noty",
+    "track_samuel-tomecek-vodaren-i",
+    "track_samuel-tomecek-zofre",
+    "track_samuel-tomecek-kolotoc",
+    "track_samuel-tomecek-ulica",
+    "track_samuel-tomecek-padak",
+    "track_samuel-tomecek-ludia-si-pamataju",
+    "track_samuel-tomecek-prehravky",
+    "track_samuel-tomecek-ked-si-to-zratam",
+    "track_samuel-tomecek-zahrada",
+    "track_samuel-tomecek-dej-mi-vic-sve-lasky",
+    "track_samuel-tomecek-gyongyhaju-lany",
+    "track_samuel-tomecek-dasa",
+    "track_samuel-tomecek-kukurica",
+    "track_samuel-tomecek-vodaren-ii",
+    "track_samuel-tomecek-kreslim-si-ruzu",
+    "track_samuel-tomecek-anca-pichacka",
+    "track_samuel-tomecek-z-baru",
+    "track_samuel-tomecek-kantata",
+    "track_samuel-tomecek-zima",
+    "track_samuel-tomecek-na-vychod",
+    "track_samuel-tomecek-sirava",
+    "track_samuel-tomecek-s-dierami-vo-vreckach",
+    "track_samuel-tomecek-moria",
+    "track_samuel-tomecek-dievcata",
+    "track_samuel-tomecek-baby-do-not-cry",
+    "track_samuel-tomecek-golden-lip",
+    "track_samuel-tomecek-hymna-ako-piesen-prace",
+    "track_samuel-tomecek-popred-nas",
+    "track_samuel-tomecek-juncova-predstava",
+    "track_samuel-tomecek-podakovanie"
    ],
    "data_quality": "Correct",
    "country": "Slovakia",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/4384729"
+   "source": "https://www.discogs.com/release/10298265"
   },
   {
-   "id": "album_xxl",
-   "release_id": 5114736,
-   "title": "XXL",
-   "slug": "xxl",
-   "year": 2012,
-   "artist": "artist_elpe",
+   "id": "album_ante-portas",
+   "release_id": 5117039,
+   "title": "Ante Portas",
+   "slug": "ante-portas",
+   "year": 2008,
+   "artist": "artist_headdy",
    "artists": [
-    "artist_elpe"
+    "artist_headdy"
    ],
-   "artist_name": "eLPe",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop",
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_elpe-xxl",
-    "track_elpe-ciel-je-cesta",
-    "track_elpe-moje-stare-radio",
-    "track_elpe-ona-mi-da",
-    "track_elpe-kracam",
-    "track_elpe-co-nam-chyba",
-    "track_elpe-ja-a-moje-druhe-ja",
-    "track_elpe-preto-chcem-byt-sam",
-    "track_elpe-nikdy-to-nevzda",
-    "track_elpe-tucnak",
-    "track_elpe-ked-sa-vratim-domov",
-    "track_elpe-ked-ju-najdem",
-    "track_elpe-moment"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5114736"
-  },
-  {
-   "id": "album_grand-prix",
-   "release_id": 5337832,
-   "title": "Grand Prix",
-   "slug": "grand-prix",
-   "year": 2012,
-   "artist": "artist_dj-enemy",
-   "artists": [
-    "artist_dj-enemy"
-   ],
-   "artist_name": "DJ Enemy",
+   "artist_name": "Headdy",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_dj-enemy-intro",
-    "track_dj-enemy-grandhotel",
-    "track_dj-enemy-feelin-hood",
-    "track_dj-enemy-milujem",
-    "track_dj-enemy-perpetuum-mobile",
-    "track_dj-enemy-ty-mi-to-das",
-    "track_dj-enemy-vratit-tak-cas",
-    "track_dj-enemy-hned-ted",
-    "track_dj-enemy-fnuk-fnuk",
-    "track_dj-enemy-where-the-wild-things-are",
-    "track_dj-enemy-ty-to-neznas",
-    "track_dj-enemy-musis-hrat",
-    "track_dj-enemy-psychopat",
-    "track_dj-enemy-walk-hard",
-    "track_dj-enemy-end-of-the-ego"
+    "track_headdy-ante-portas",
+    "track_headdy-faya-we-burn",
+    "track_headdy-mam-co-chces",
+    "track_headdy-zacni-u-sebe",
+    "track_headdy-bez-a-ber",
+    "track_headdy-it-s-ok",
+    "track_headdy-zmeny",
+    "track_headdy-slunce-ganja-chlast-a-erotika",
+    "track_headdy-dalo-mi-silu",
+    "track_headdy-u-make-me-better",
+    "track_headdy-moc-mluvis",
+    "track_headdy-musime-to-mit",
+    "track_headdy-az-dosud"
    ],
    "data_quality": "Correct",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5337832"
+   "source": "https://www.discogs.com/release/5117039"
   },
   {
-   "id": "album_xxx-tape",
-   "release_id": 5082175,
-   "title": "XXX Tape",
-   "slug": "xxx-tape",
-   "year": 2012,
-   "artist": "artist_delik",
+   "id": "album_stezujes-si",
+   "release_id": 6927556,
+   "title": "Stěžuješ Si",
+   "slug": "stezujes-si",
+   "year": 2008,
+   "artist": "artist_mc-wohnout",
    "artists": [
-    "artist_delik"
+    "artist_mc-wohnout"
    ],
-   "artist_name": "Delik",
+   "artist_name": "Mc Wohnout",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
-   "styles": [
-    "style_conscious"
-   ],
-   "tracks": [
-    "track_delik-ujasnime-si-fakty",
-    "track_delik-ja-ostavam-ja",
-    "track_delik-highlander",
-    "track_delik-gazda",
-    "track_delik-funky-shit",
-    "track_delik-v-oceane",
-    "track_delik-chiller-skit",
-    "track_delik-pojdem-dole",
-    "track_delik-dva-mikrofony-jedno-mpc",
-    "track_delik-rock-and-roll",
-    "track_delik-blizky-blizko",
-    "track_delik-zapisky-blazna",
-    "track_delik-je-to-mozne",
-    "track_delik-handlovske-noci",
-    "track_delik-najlepsi-cas-mojho-zivota",
-    "track_delik-moja-teoria",
-    "track_delik-za-prve-skit",
-    "track_delik-zijem-v-svete"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5082175"
-  },
-  {
-   "id": "album_zijeme-len-raz-mixtape",
-   "release_id": 4100320,
-   "title": "Žijeme Len Raz (Mixtape)",
-   "slug": "zijeme-len-raz-mixtape",
-   "year": 2012,
-   "artist": "artist_ego",
-   "artists": [
-    "artist_ego"
-   ],
-   "artist_name": "Ego",
-   "labels": [
-    "label_tvoj-tatko-records"
-   ],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop",
-    "genre_pop"
-   ],
    "styles": [],
    "tracks": [
-    "track_ego-zijeme-len-raz-2",
-    "track_ego-skus-ma-chapat-maiky-beatz-original",
-    "track_ego-pome-sa-zblaznit",
-    "track_ego-kazdy-den",
-    "track_ego-zdravim",
-    "track_ego-sexxxy-thomas-fronix-remix",
-    "track_ego-noc-patri-nam",
-    "track_ego-neprosim",
-    "track_ego-dobre-casy"
+    "track_mc-wohnout-intro",
+    "track_mc-wohnout-stezujes-si",
+    "track_mc-wohnout-verim-svejm",
+    "track_mc-wohnout-levna",
+    "track_mc-wohnout-druha-sance",
+    "track_mc-wohnout-pro-sebe",
+    "track_mc-wohnout-praha",
+    "track_mc-wohnout-workoholik",
+    "track_mc-wohnout-zdravim-gangstery",
+    "track_mc-wohnout-chtej-vic",
+    "track_mc-wohnout-chces-job",
+    "track_mc-wohnout-outro",
+    "track_mc-wohnout-tma-2005"
    ],
    "data_quality": "Correct",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/4100320"
+   "source": "https://www.discogs.com/release/6927556"
   },
   {
-   "id": "album_tetris-2012",
-   "release_id": 3998554,
-   "title": "Tetris",
-   "slug": "tetris-2012",
-   "year": 2012,
-   "artist": "artist_ektor",
-   "artists": [
-    "artist_ektor",
-    "artist_dj-wich"
-   ],
-   "artist_name": "Ektor",
-   "labels": [
-    "label_golden-touch-records"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_ektor-regulerni-tetris-intro-2",
-    "track_ektor-je-mi-to-fuk-2",
-    "track_ektor-stop-2",
-    "track_ektor-loket-z-vokna-2",
-    "track_ektor-check-in-2",
-    "track_ektor-kde-si-byl-2",
-    "track_ektor-na-nas-2",
-    "track_ektor-number-1-2",
-    "track_ektor-zmiz-2",
-    "track_ektor-smula-2",
-    "track_ektor-loser-2",
-    "track_ektor-rapgame-2",
-    "track_ektor-jednou-to-budem-mit-2",
-    "track_ektor-to-si-fak-rek",
-    "track_ektor-myslim-to-vazne-2",
-    "track_ektor-zdravim-outro-2"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/3998554"
-  },
-  {
-   "id": "album_konec-je-novy-zaciatok",
-   "release_id": 5047921,
-   "title": "Konec Je Nový Začiatok",
-   "slug": "konec-je-novy-zaciatok",
-   "year": 2012,
-   "artist": "artist_kali",
-   "artists": [
-    "artist_kali",
-    "artist_peter-pann"
-   ],
-   "artist_name": "Kali",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_kali-poprava",
-    "track_kali-je-mi-luto",
-    "track_kali-ples-priser",
-    "track_kali-zevraj",
-    "track_kali-chvilu-sam",
-    "track_kali-ked-zivot-chuti",
-    "track_kali-sladke-sny",
-    "track_kali-chce-to-cas",
-    "track_kali-iny-zivot",
-    "track_kali-nadych",
-    "track_kali-kym-si-pre-mna-pride",
-    "track_kali-kazdy-moze",
-    "track_kali-sklamal-som",
-    "track_kali-nenavist",
-    "track_kali-noc-patri-nam",
-    "track_kali-chcem-viac",
-    "track_kali-konec-je-novy-zaciatok",
-    "track_kali-kym-si-pre-mna-pride-2"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5047921"
-  },
-  {
-   "id": "album_nie-one-one",
-   "release_id": 3998724,
-   "title": "Ni九e-One-One",
-   "slug": "nie-one-one",
-   "year": 2012,
-   "artist": "artist_ironkap",
-   "artists": [
-    "artist_ironkap"
-   ],
-   "artist_name": "Ironkap",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_ironkap-posledni-ohen-last-fire",
-    "track_ironkap-unik-escape",
-    "track_ironkap-911",
-    "track_ironkap-gotham-2",
-    "track_ironkap-oni-rikaj-they-say",
-    "track_ironkap-rychle-a-zbesile-fast-n-furious",
-    "track_ironkap-psycho",
-    "track_ironkap-vlci-wolves",
-    "track_ironkap-pribeh-draka-dragon-s-tale",
-    "track_ironkap-vzestupy-a-pady-ups-n-downs",
-    "track_ironkap-problemy-problems"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CDr"
-   ],
-   "source": "https://www.discogs.com/release/3998724"
-  },
-  {
-   "id": "album_siedmy-archanjel",
-   "release_id": 5262076,
-   "title": "Siedmy Archanjel",
-   "slug": "siedmy-archanjel",
-   "year": 2012,
-   "artist": "artist_majself",
-   "artists": [
-    "artist_majself"
-   ],
-   "artist_name": "Majself",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_majself-jeden",
-    "track_majself-vidim",
-    "track_majself-nulovy-dialog",
-    "track_majself-medicine",
-    "track_majself-pohlad-hore",
-    "track_majself-srdce",
-    "track_majself-francuzsky-bozk",
-    "track_majself-nezavisli",
-    "track_majself-tu-a-teraz",
-    "track_majself-komu-verit",
-    "track_majself-ty",
-    "track_majself-krizovatky",
-    "track_majself-chraneny-svedok",
-    "track_majself-nikdy",
-    "track_majself-tretie-oko"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5262076"
-  },
-  {
-   "id": "album_r-e-t-r-o",
-   "release_id": 4403938,
-   "title": "R.E.T.R.O",
-   "slug": "r-e-t-r-o",
-   "year": 2012,
-   "artist": "artist_biely",
-   "artists": [
-    "artist_biely"
-   ],
-   "artist_name": "Biely",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop",
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_biely-sexy-senorita",
-    "track_biely-strateni",
-    "track_biely-tma",
-    "track_biely-can-u-feel-it",
-    "track_biely-hovnovkufri",
-    "track_biely-nlip",
-    "track_biely-chcem-sa-teba-spytat",
-    "track_biely-citim-to",
-    "track_biely-este-jeden",
-    "track_biely-ty",
-    "track_biely-milion-ciest",
-    "track_biely-stale-jedina",
-    "track_biely-posledny-krat"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/4403938"
-  },
-  {
-   "id": "album_sin-limite",
-   "release_id": 5747003,
-   "title": "Sin Limite",
-   "slug": "sin-limite",
-   "year": 2012,
-   "artist": "artist_cistychov",
-   "artists": [
-    "artist_cistychov"
-   ],
-   "artist_name": "Čistychov",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_cistychov-diario-de-um-mc",
-    "track_cistychov-locuras",
-    "track_cistychov-si-te-vas",
-    "track_cistychov-se-te-ve-la-vida-2",
-    "track_cistychov-show-me",
-    "track_cistychov-el-rap-no-muere",
-    "track_cistychov-heelou",
-    "track_cistychov-fria-como-hielo",
-    "track_cistychov-sin-limite-2",
-    "track_cistychov-una-loca-como-tu",
-    "track_cistychov-mas-que-tu",
-    "track_cistychov-sexo-maniatica",
-    "track_cistychov-se-te-quemo-el-arroz",
-    "track_cistychov-te-quiero-tener",
-    "track_cistychov-la-sangre",
-    "track_cistychov-sin-limite-3",
-    "track_cistychov-el-rap-no-muere-2",
-    "track_cistychov-se-te-ve-la-vida-3",
-    "track_cistychov-si-te-vas-2",
-    "track_cistychov-mas-que-tu-2",
-    "track_cistychov-loca-como-tu",
-    "track_cistychov-show-me-2",
-    "track_cistychov-fria-como-hielo-2",
-    "track_cistychov-se-te-quemo-el-arroz-2",
-    "track_cistychov-sin-limite-documentario"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD",
-    "DVD",
-    "All Media"
-   ],
-   "source": "https://www.discogs.com/release/5747003"
-  },
-  {
-   "id": "album_pociatok",
-   "release_id": 5566009,
-   "title": "Počiatok",
-   "slug": "pociatok",
-   "year": 2012,
-   "artist": "artist_radikal-chef",
-   "artists": [
-    "artist_radikal-chef"
-   ],
-   "artist_name": "Radikal Chef",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop",
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_radikal-chef-pociatok",
-    "track_radikal-chef-bez-iluzie",
-    "track_radikal-chef-domov-mam-len-jeden",
-    "track_radikal-chef-dako-prezijem",
-    "track_radikal-chef-navzdy",
-    "track_radikal-chef-daleko-prec",
-    "track_radikal-chef-mp3-generacia",
-    "track_radikal-chef-aky-zivot-taky-rap",
-    "track_radikal-chef-mlady-slovak",
-    "track_radikal-chef-vychutnavam-nudu",
-    "track_radikal-chef-neni-sa-za-co-hanbit-2",
-    "track_radikal-chef-spln",
-    "track_radikal-chef-nemusia-ti-verit",
-    "track_radikal-chef-z-temnoty-do-svetla"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5566009"
-  },
-  {
-   "id": "album_poulicni-ekonomicka-nechvalne-prosluly",
-   "release_id": 5563367,
-   "title": "Pouliční Ekonomická - Nechvalně Proslulý",
-   "slug": "poulicni-ekonomicka-nechvalne-prosluly",
-   "year": 2012,
-   "artist": "artist_sergei-barracuda",
-   "artists": [
-    "artist_sergei-barracuda"
-   ],
-   "artist_name": "Sergei Barracuda",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_sergei-barracuda-intro",
-    "track_sergei-barracuda-diamant-ve-spine",
-    "track_sergei-barracuda-clint-eastwood",
-    "track_sergei-barracuda-klice-sveta",
-    "track_sergei-barracuda-sefuju",
-    "track_sergei-barracuda-roztahni-nohy",
-    "track_sergei-barracuda-jakozekurvocoje",
-    "track_sergei-barracuda-kruhy",
-    "track_sergei-barracuda-tohle-neni-lovesong",
-    "track_sergei-barracuda-monte-carlo",
-    "track_sergei-barracuda-zasobuju-blok",
-    "track_sergei-barracuda-zoo-ii",
-    "track_sergei-barracuda-ice-cube",
-    "track_sergei-barracuda-endorfin",
-    "track_sergei-barracuda-nech-me-zarit"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5563367"
-  },
-  {
-   "id": "album_stanica-zoo-mixtape",
-   "release_id": 5264106,
-   "title": "Stanica Zoo Mixtape",
-   "slug": "stanica-zoo-mixtape",
-   "year": 2013,
-   "artist": "artist_gleb",
-   "artists": [
-    "artist_gleb"
-   ],
-   "artist_name": "Gleb",
-   "labels": [],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_gleb-zoo-intro",
-    "track_gleb-bomba",
-    "track_gleb-barbar-conan",
-    "track_gleb-separovany-odpad",
-    "track_gleb-jazda",
-    "track_gleb-zoo-skit",
-    "track_gleb-fakujem-ta",
-    "track_gleb-co-sa-deje-mou",
-    "track_gleb-power",
-    "track_gleb-take-off-freestyle",
-    "track_gleb-sem-a-tam",
-    "track_gleb-daj-si-slap",
-    "track_gleb-stanica-zoo"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5264106"
-  },
-  {
-   "id": "album_rymy-hudba-boh",
-   "release_id": 4680461,
-   "title": "Rýmy Hudba Boh",
-   "slug": "rymy-hudba-boh",
-   "year": 2013,
-   "artist": "artist_h16",
-   "artists": [
-    "artist_h16"
-   ],
-   "artist_name": "H16",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [
-    "style_conscious"
-   ],
-   "tracks": [
-    "track_h16-intro",
-    "track_h16-nech-ti-nejebe-iii-2",
-    "track_h16-nemam-cas-2",
-    "track_h16-ideme-spolu-2",
-    "track_h16-celu-noc-2",
-    "track_h16-tieto-chvile-2",
-    "track_h16-angel-2",
-    "track_h16-na-dne-2",
-    "track_h16-pripraveny-2",
-    "track_h16-vitaz-2",
-    "track_h16-jak-doma-2",
-    "track_h16-chcem-ta-tu-2",
-    "track_h16-lalala-2",
-    "track_h16-co-vlastne-vieme-2",
-    "track_h16-stresujuci-blahobyt-2",
-    "track_h16-nechaj-ma-zit-2"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/4680461"
-  },
-  {
-   "id": "album_co-nam-zbejva-komplet-1982-1984",
-   "release_id": 6415594,
-   "title": "Co Nám Zbejvá (Komplet 1982-1984)",
-   "slug": "co-nam-zbejva-komplet-1982-1984",
-   "year": 2013,
-   "artist": "artist_precedens",
-   "artists": [
-    "artist_precedens"
-   ],
-   "artist_name": "Precedens",
-   "labels": [],
-   "genres": [
-    "genre_electronic"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_precedens-divka-a-smrt",
-    "track_precedens-unaveny-nic",
-    "track_precedens-vlci",
-    "track_precedens-avanti-1",
-    "track_precedens-delam-ze-spim",
-    "track_precedens-zlaty-kriz",
-    "track_precedens-hrbitov-chudych-psu-a-kocek",
-    "track_precedens-hladova-jitra",
-    "track_precedens-dneska-vecer",
-    "track_precedens-vselijaky-vojska",
-    "track_precedens-hlidacova-smrt",
-    "track_precedens-uz-se-za-zlym-jejim-stinem",
-    "track_precedens-zviratka",
-    "track_precedens-tygr",
-    "track_precedens-vstric-slunnejm-dnum",
-    "track_precedens-ceska-golgota",
-    "track_precedens-co-nam-zbejva",
-    "track_precedens-zlata-nedele",
-    "track_precedens-za-malo-penez",
-    "track_precedens-vlci-2",
-    "track_precedens-ticho",
-    "track_precedens-tango",
-    "track_precedens-budiky",
-    "track_precedens-zviratka-2",
-    "track_precedens-avanti-i",
-    "track_precedens-unava",
-    "track_precedens-pusty-domy",
-    "track_precedens-tygr-2",
-    "track_precedens-psi",
-    "track_precedens-vezeni",
-    "track_precedens-valcik",
-    "track_precedens-pes-zlocinec"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/6415594"
-  },
-  {
-   "id": "album_uzivam-si-to-2013",
-   "release_id": 5148533,
-   "title": "Užívam Si To",
-   "slug": "uzivam-si-to-2013",
-   "year": 2013,
-   "artist": "artist_kali",
-   "artists": [
-    "artist_kali",
-    "artist_peter-pann"
-   ],
-   "artist_name": "Kali",
-   "labels": [
-    "label_kali-records"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_kali-uzivam-si-to-2",
-    "track_kali-co-je-vac-2",
-    "track_kali-s-o-s-2",
-    "track_kali-lepsie-casy-2",
-    "track_kali-sorytakynejsom",
-    "track_kali-neni-to-o-tom-2",
-    "track_kali-no-a-co-2",
-    "track_kali-usmev-2",
-    "track_kali-doteraz-2",
-    "track_kali-skola-2",
-    "track_kali-je-tazke-najst-2",
-    "track_kali-zalubil-sa-on-2",
-    "track_kali-bol-raz-jeden-kral-2",
-    "track_kali-mozno-tato-2",
-    "track_kali-ake-by-to-bolo-2",
-    "track_kali-konecna"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5148533"
-  },
-  {
-   "id": "album_generacia-y",
-   "release_id": 9340263,
-   "title": "Generácia Y",
-   "slug": "generacia-y",
-   "year": 2013,
-   "artist": "artist_katarzia",
-   "artists": [
-    "artist_katarzia"
-   ],
-   "artist_name": "Katarzia",
-   "labels": [],
-   "genres": [
-    "genre_electronic"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_katarzia-utekam",
-    "track_katarzia-spytala-som-sa",
-    "track_katarzia-dunaj",
-    "track_katarzia-tancuj-tancuj",
-    "track_katarzia-knock-drop",
-    "track_katarzia-z-vagneho-jasne",
-    "track_katarzia-toto-co-je",
-    "track_katarzia-generacia-y",
-    "track_katarzia-paranoje",
-    "track_katarzia-mozgove-sfery",
-    "track_katarzia-mama",
-    "track_katarzia-infantilny-punk",
-    "track_katarzia-ticho-na-svete",
-    "track_katarzia-zbohom-laska",
-    "track_katarzia-cokoladky"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/9340263"
-  },
-  {
-   "id": "album_loading",
-   "release_id": 5622338,
-   "title": "Loading",
-   "slug": "loading",
-   "year": 2013,
-   "artist": "artist_konex",
-   "artists": [
-    "artist_konex"
-   ],
-   "artist_name": "Konex",
-   "labels": [
-    "label_pvp-label"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_konex-r-nacks-intro",
-    "track_konex-ldng",
-    "track_konex-valter-g-pali-hydro-skit",
-    "track_konex-tmave-okuliare",
-    "track_konex-we-so-arrogant",
-    "track_konex-to-vis-ze-jo",
-    "track_konex-jeffrey-speaks-skit",
-    "track_konex-jeffrey-dahmer",
-    "track_konex-abe-speaks-skit",
-    "track_konex-tvuj-zlej-sen",
-    "track_konex-exploze",
-    "track_konex-istota",
-    "track_konex-my-patnas",
-    "track_konex-jsem-original",
-    "track_konex-moje-party",
-    "track_konex-shoutsout-2-myself-official-rmx",
-    "track_konex-nemam-nouzi",
-    "track_konex-bic"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CDr"
-   ],
-   "source": "https://www.discogs.com/release/5622338"
-  },
-  {
-   "id": "album_parfem",
-   "release_id": 5389442,
-   "title": "Parfem",
-   "slug": "parfem",
-   "year": 2013,
-   "artist": "artist_majself",
-   "artists": [
-    "artist_majself"
-   ],
-   "artist_name": "Majself",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_majself-parfem",
-    "track_majself-vitaz",
-    "track_majself-rajska-zahrada",
-    "track_majself-purpurove-rieky",
-    "track_majself-stastny-clovek",
-    "track_majself-mame-sa-dobre",
-    "track_majself-neni-problem",
-    "track_majself-utek-z-alcatrazu",
-    "track_majself-navonok",
-    "track_majself-zajtra",
-    "track_majself-v-dave",
-    "track_majself-nehaj-tak",
-    "track_majself-osudova",
-    "track_majself-dojdes-nato-sam",
-    "track_majself-den-ked-sa-zastavila-zem",
-    "track_majself-jedina-vec",
-    "track_majself-milion-dovodov",
-    "track_majself-sny-sa-plnia"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CDr"
-   ],
-   "source": "https://www.discogs.com/release/5389442"
-  },
-  {
-   "id": "album_rep-vol-2-2013",
-   "release_id": 4917008,
-   "title": "Rep Vol. 2",
-   "slug": "rep-vol-2-2013",
-   "year": 2013,
+   "id": "album_20-08",
+   "release_id": 4298861,
+   "title": "20.08",
+   "slug": "20-08",
+   "year": 2008,
    "artist": "artist_miky-mora",
    "artists": [
-    "artist_miky-mora",
-    "artist_peter-pann"
+    "artist_miky-mora"
    ],
    "artist_name": "Miky Mora",
-   "labels": [
-    "label_peter-pann-production"
-   ],
+   "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
-   "styles": [
-    "style_conscious"
-   ],
+   "styles": [],
    "tracks": [
-    "track_miky-mora-rep-2",
-    "track_miky-mora-staci-iba-pocuvat-2",
-    "track_miky-mora-generacia-revolucie-2",
-    "track_miky-mora-zivot-je-kratky-2",
-    "track_miky-mora-rymy-2",
-    "track_miky-mora-stary-reper-skit",
-    "track_miky-mora-vas-pach-2",
-    "track_miky-mora-policajny-stat-2",
-    "track_miky-mora-ked-sa-hybes-2",
-    "track_miky-mora-je-ti-jedno-2-2",
-    "track_miky-mora-rychlo-prec-2",
-    "track_miky-mora-tralalala-2",
-    "track_miky-mora-je-ti-jedno-bonus"
+    "track_miky-mora-intro",
+    "track_miky-mora-ked-pridem-ja-2",
+    "track_miky-mora-zly-syn-2",
+    "track_miky-mora-miesta-odkial-som-2",
+    "track_miky-mora-byznys-2",
+    "track_miky-mora-ja-e-ona",
+    "track_miky-mora-vela-takych-2",
+    "track_miky-mora-rozdiely-2",
+    "track_miky-mora-tvrdy-zivot-2",
+    "track_miky-mora-iba-tebe-2",
+    "track_miky-mora-reklama",
+    "track_miky-mora-sen-ulice-2",
+    "track_miky-mora-moj-zivot-je-skutocny-2",
+    "track_miky-mora-hit-2",
+    "track_miky-mora-zvratene-povahy-2",
+    "track_miky-mora-pod-ruskom-2",
+    "track_miky-mora-stalo-sa-neraz-2",
+    "track_miky-mora-neviem-prestat-remix",
+    "track_miky-mora-outro-2",
+    "track_miky-mora-p-a-r-t-y-2"
    ],
-   "data_quality": "Needs Vote",
+   "data_quality": "Correct",
    "country": "Slovakia",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/4917008"
+   "source": "https://www.discogs.com/release/4298861"
   },
   {
-   "id": "album_big-beat",
-   "release_id": 5165528,
-   "title": "Big Beat",
-   "slug": "big-beat",
-   "year": 2013,
+   "id": "album_modre-hory",
+   "release_id": 4371607,
+   "title": "Modré Hory",
+   "slug": "modre-hory",
+   "year": 2008,
    "artist": "artist_modre-hory",
    "artists": [
     "artist_modre-hory"
@@ -1653,74 +862,391 @@
     "style_conscious"
    ],
    "tracks": [
-    "track_modre-hory-country-2008",
-    "track_modre-hory-150",
-    "track_modre-hory-bigbit",
-    "track_modre-hory-urbanluzer",
-    "track_modre-hory-flashback",
-    "track_modre-hory-bastogne",
-    "track_modre-hory-zaklinadlo",
-    "track_modre-hory-bubliny",
-    "track_modre-hory-runnin",
-    "track_modre-hory-novy-svet",
-    "track_modre-hory-prehovor",
-    "track_modre-hory-jednoizbak"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5165528"
-  },
-  {
-   "id": "album_manual",
-   "release_id": 5262594,
-   "title": "Manuál",
-   "slug": "manual",
-   "year": 2013,
-   "artist": "artist_plexo",
-   "artists": [
-    "artist_plexo"
-   ],
-   "artist_name": "Plexo",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_plexo-manual",
-    "track_plexo-zase-naspat",
-    "track_plexo-vikend",
-    "track_plexo-vravel-si-nieco",
-    "track_plexo-obycajny-chlap",
-    "track_plexo-len-jedinej",
-    "track_plexo-cierna-diera",
-    "track_plexo-nevyspytatelny-svet",
-    "track_plexo-zatvor-dvere",
-    "track_plexo-maly-vesmir",
-    "track_plexo-toto-si-necakal",
-    "track_plexo-koruny",
-    "track_plexo-krizovatky",
-    "track_plexo-na-ramenach",
-    "track_plexo-noa",
-    "track_plexo-chcel-som-len",
-    "track_plexo-najkrajsia-vec-2"
+    "track_modre-hory-intro",
+    "track_modre-hory-kazdy-vecer",
+    "track_modre-hory-kazde-rano",
+    "track_modre-hory-energia-sa-musi-hybat",
+    "track_modre-hory-nautilus",
+    "track_modre-hory-flautilus",
+    "track_modre-hory-svet-2000",
+    "track_modre-hory-shimabara",
+    "track_modre-hory-walkin",
+    "track_modre-hory-svet-3000",
+    "track_modre-hory-po-vine-je-pravda",
+    "track_modre-hory-len-oni-a-priestor",
+    "track_modre-hory-cirkus",
+    "track_modre-hory-outro",
+    "track_modre-hory-hotel-365"
    ],
    "data_quality": "Needs Vote",
    "country": "Slovakia",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5262594"
+   "source": "https://www.discogs.com/release/4371607"
   },
   {
-   "id": "album_krasny-ztraty",
-   "release_id": 5388260,
-   "title": "Krásný Ztráty",
-   "slug": "krasny-ztraty",
-   "year": 2013,
+   "id": "album_dobre-slohy-mixtape",
+   "release_id": 4371754,
+   "title": "Dobré Slohy Mixtape",
+   "slug": "dobre-slohy-mixtape",
+   "year": 2008,
+   "artist": "artist_modre-hory",
+   "artists": [
+    "artist_modre-hory"
+   ],
+   "artist_name": "Modré Hory",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [
+    "style_conscious"
+   ],
+   "tracks": [
+    "track_modre-hory-intro-2",
+    "track_modre-hory-hudba-pre-ludi",
+    "track_modre-hory-kazde-rano-2",
+    "track_modre-hory-kazde-rano-3",
+    "track_modre-hory-jeden-svet-nestaci-bootleg",
+    "track_modre-hory-love-never-dies-helen-s-love-theme",
+    "track_modre-hory-medzi-letom-a-zimou",
+    "track_modre-hory-kazde-rano-4",
+    "track_modre-hory-hotel-365-2",
+    "track_modre-hory-bol-som-dlho-prec",
+    "track_modre-hory-1-41",
+    "track_modre-hory-but-oda-but-oda-a-long-time-a-long-time-it-is",
+    "track_modre-hory-kazde-rano-5",
+    "track_modre-hory-kazde-rano-6",
+    "track_modre-hory-apartman-24-7",
+    "track_modre-hory-casostroj",
+    "track_modre-hory-peko-skit",
+    "track_modre-hory-looking-at-the-world",
+    "track_modre-hory-vidim-ich",
+    "track_modre-hory-demon-s-telom",
+    "track_modre-hory-momenty",
+    "track_modre-hory-history",
+    "track_modre-hory-bene-skit",
+    "track_modre-hory-modre-hory",
+    "track_modre-hory-nedelne-blues",
+    "track_modre-hory-kazde-rano-7",
+    "track_modre-hory-space-blues"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Slovakia",
+   "formats": [
+    "File"
+   ],
+   "source": "https://www.discogs.com/release/4371754"
+  },
+  {
+   "id": "album_mikrofon-je-rucna-zbran",
+   "release_id": 4383799,
+   "title": "Mikrofón Je Ručná Zbraň",
+   "slug": "mikrofon-je-rucna-zbran",
+   "year": 2008,
+   "artist": "artist_moloch-vlavo",
+   "artists": [
+    "artist_moloch-vlavo"
+   ],
+   "artist_name": "Moloch Vlavo",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_moloch-vlavo-co-vomne-ostalo",
+    "track_moloch-vlavo-mikrofon-je-moja-rucna-zbran",
+    "track_moloch-vlavo-asi-to-tak-malo-byt",
+    "track_moloch-vlavo-p-o-h",
+    "track_moloch-vlavo-jeden-hlas-jeden-ciel",
+    "track_moloch-vlavo-to-steba-urobili-oni",
+    "track_moloch-vlavo-vsade-naokolo",
+    "track_moloch-vlavo-exelentny-ukaz",
+    "track_moloch-vlavo-respekt-verzus-smrt",
+    "track_moloch-vlavo-povedal-ze-love-da-potom",
+    "track_moloch-vlavo-chut-zit",
+    "track_moloch-vlavo-na-ulici",
+    "track_moloch-vlavo-minuty-strachu",
+    "track_moloch-vlavo-moloch",
+    "track_moloch-vlavo-tu"
+   ],
+   "data_quality": "Correct",
+   "country": "Slovakia",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/4383799"
+  },
+  {
+   "id": "album_50-50-mixtape",
+   "release_id": 4403698,
+   "title": "50:50 Mixtape",
+   "slug": "50-50-mixtape",
+   "year": 2008,
+   "artist": "artist_strapo",
+   "artists": [
+    "artist_strapo"
+   ],
+   "artist_name": "Strapo",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_strapo-intro",
+    "track_strapo-svaly-maju-oci",
+    "track_strapo-skratky",
+    "track_strapo-sandoval",
+    "track_strapo-strateny-jazyk",
+    "track_strapo-autodiss-nenapravitelna-ema",
+    "track_strapo-p-a-n-k-proste-absolutne-nebezpecny-kripel",
+    "track_strapo-cenim-ze-cenis",
+    "track_strapo-bluuuz",
+    "track_strapo-spino-alias-dj-spinhandz",
+    "track_strapo-johny-bulvar",
+    "track_strapo-juzansky-typ",
+    "track_strapo-sorry",
+    "track_strapo-hejtery-gulateho-stola",
+    "track_strapo-recept",
+    "track_strapo-ak-to-takto-pojde-dalej",
+    "track_strapo-50-50",
+    "track_strapo-troy-akapela"
+   ],
+   "data_quality": "Correct",
+   "country": "Slovakia",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/4403698"
+  },
+  {
+   "id": "album_d-2-remixy",
+   "release_id": 3294072,
+   "title": "D-2 (Remixy)",
+   "slug": "d-2-remixy",
+   "year": 2008,
+   "artist": "artist_dara-rolins",
+   "artists": [
+    "artist_dara-rolins"
+   ],
+   "artist_name": "Dara Rolins",
+   "labels": [],
+   "genres": [
+    "genre_electronic",
+    "genre_hip-hop",
+    "genre_pop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_dara-rolins-na-teba-sa-divam-vs-tuzim-jan-klenik-remix",
+    "track_dara-rolins-give-me-back-dj-moskito-introbeat-remix-2",
+    "track_dara-rolins-rush-gerionty-popklubmix-2",
+    "track_dara-rolins-2much-4love-dj-mad-skill-remix-2",
+    "track_dara-rolins-tuzim-2007-psh-remix",
+    "track_dara-rolins-hold-on-2me-dj-mad-skill-feat-lil-deezy",
+    "track_dara-rolins-tell-me-love-dj-neo",
+    "track_dara-rolins-disco-love-dj-boss-remix",
+    "track_dara-rolins-owner-of-a-lonely-heart-robert-burian-remix",
+    "track_dara-rolins-2much-4love-dj-braun-s-nightphunk-love-dub-2",
+    "track_dara-rolins-tuzim-veneer-remix",
+    "track_dara-rolins-slowly-mj-cole-s-classic-2-step-mix-2",
+    "track_dara-rolins-if-jan-klenik-remix",
+    "track_dara-rolins-znamenie-dj-neo-closer-remix-2",
+    "track_dara-rolins-feel-like-i-m-dancing-dj-wich",
+    "track_dara-rolins-nadych-vydych-jan-klenik-remix",
+    "track_dara-rolins-let-s-go-big-fish-feat-nironic",
+    "track_dara-rolins-party-dj-viktor-hazard-feat-rytmus",
+    "track_dara-rolins-volny-pad-dj-trafik-feat-orion",
+    "track_dara-rolins-rush-naughty-by-nature-dj-mad-skill-remix-2"
+   ],
+   "data_quality": "Correct",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/3294072"
+  },
+  {
+   "id": "album_caviar-bukkake-fetus-exitus",
+   "release_id": 3206202,
+   "title": "Caviar Bukkake Fetus Exitus",
+   "slug": "caviar-bukkake-fetus-exitus",
+   "year": 2008,
+   "artist": "artist_reznik",
+   "artists": [
+    "artist_reznik"
+   ],
+   "artist_name": "Řezník",
+   "labels": [
+    "label_znk"
+   ],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_reznik-intro-caviar-bukkake",
+    "track_reznik-reznik-uz-je-zpatky-vole",
+    "track_reznik-vladce-apokalyps",
+    "track_reznik-mrdka-vsechny-pocaka",
+    "track_reznik-snuff-porn-gore-and-soddom",
+    "track_reznik-nez-se-rozedni",
+    "track_reznik-dope-jak-chicago-hope",
+    "track_reznik-ritual-inkarnace",
+    "track_reznik-mc-pulkin",
+    "track_reznik-nocni-vrazdeni",
+    "track_reznik-prasece-v-deutschlandu",
+    "track_reznik-ja-reknu-reznik-vy-nereknete-nic-skit",
+    "track_reznik-nerdi-nerdi",
+    "track_reznik-depresivni-stavy",
+    "track_reznik-pills-that-i-take",
+    "track_reznik-face-rape",
+    "track_reznik-konecny-reseni",
+    "track_reznik-moje-maska",
+    "track_reznik-outro-fetus-exitus"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Czech Republic",
+   "formats": [
+    "CDr"
+   ],
+   "source": "https://www.discogs.com/release/3206202"
+  },
+  {
+   "id": "album_human-writes-2009",
+   "release_id": 4515575,
+   "title": "Human Writes",
+   "slug": "human-writes-2009",
+   "year": 2009,
+   "artist": "artist_dj-wich",
+   "artists": [
+    "artist_dj-wich"
+   ],
+   "artist_name": "DJ Wich",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_dj-wich-ready-2",
+    "track_dj-wich-its-all-up-to-you-take-my-hand",
+    "track_dj-wich-look-up-in-the-sky-2",
+    "track_dj-wich-another-chance",
+    "track_dj-wich-in-my-life-2",
+    "track_dj-wich-im-comin-home",
+    "track_dj-wich-somebody-else",
+    "track_dj-wich-im-a-robot",
+    "track_dj-wich-let-me-hear-you-say-it-2",
+    "track_dj-wich-in-my-life-mad-skill-remix"
+   ],
+   "data_quality": "Correct",
+   "country": "Czech Republic",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/4515575"
+  },
+  {
+   "id": "album_dobre-slohy-2",
+   "release_id": 4371995,
+   "title": "Dobré Slohy 2",
+   "slug": "dobre-slohy-2",
+   "year": 2009,
+   "artist": "artist_modre-hory",
+   "artists": [
+    "artist_modre-hory"
+   ],
+   "artist_name": "Modré Hory",
+   "labels": [],
+   "genres": [
+    "genre_hip-hop"
+   ],
+   "styles": [
+    "style_conscious"
+   ],
+   "tracks": [
+    "track_modre-hory-hudba-pre-ludi-2",
+    "track_modre-hory-krasa",
+    "track_modre-hory-3",
+    "track_modre-hory-tunel",
+    "track_modre-hory-par-barov-o-baroch",
+    "track_modre-hory-fineflow",
+    "track_modre-hory-byk",
+    "track_modre-hory-ste-uz-cista-stacilo",
+    "track_modre-hory-post",
+    "track_modre-hory-producent-a-samovrah-2007",
+    "track_modre-hory-vojnove-zony",
+    "track_modre-hory-12",
+    "track_modre-hory-deti",
+    "track_modre-hory-migiliti-e-magati",
+    "track_modre-hory-underground-2007",
+    "track_modre-hory-priserie",
+    "track_modre-hory-bez-nazvu",
+    "track_modre-hory-jebem-stastnych",
+    "track_modre-hory-energia-sa-musi-hybat-2",
+    "track_modre-hory-kazdy-vecer-2",
+    "track_modre-hory-nautilus-demo-2007",
+    "track_modre-hory-political-demo-2008",
+    "track_modre-hory-zivocisny-lifestyle-demo-2008",
+    "track_modre-hory-dazd-demo-2008",
+    "track_modre-hory-acid-demo-2008",
+    "track_modre-hory-vsetko-je-vsetko-demo-2008"
+   ],
+   "data_quality": "Needs Vote",
+   "country": "Slovakia",
+   "formats": [
+    "File"
+   ],
+   "source": "https://www.discogs.com/release/4371995"
+  },
+  {
+   "id": "album_ako-v-nirvane",
+   "release_id": 7312887,
+   "title": "Ako V Nirváne",
+   "slug": "ako-v-nirvane",
+   "year": 2009,
+   "artist": "artist_samuel-tomecek",
+   "artists": [
+    "artist_samuel-tomecek"
+   ],
+   "artist_name": "Samuel Tomeček",
+   "labels": [],
+   "genres": [
+    "genre_pop"
+   ],
+   "styles": [],
+   "tracks": [
+    "track_samuel-tomecek-ako-v-nirvane",
+    "track_samuel-tomecek-jekyll-hyde",
+    "track_samuel-tomecek-to-co-chces",
+    "track_samuel-tomecek-cheddar-man",
+    "track_samuel-tomecek-black-jack-love",
+    "track_samuel-tomecek-blue-sky-light",
+    "track_samuel-tomecek-zivot-nie-je-len",
+    "track_samuel-tomecek-o-muche-a-psovi",
+    "track_samuel-tomecek-nesmies-vraviet-nie",
+    "track_samuel-tomecek-promised-land",
+    "track_samuel-tomecek-reggae-from-venice-presne-viem",
+    "track_samuel-tomecek-hollywood",
+    "track_samuel-tomecek-nahodou"
+   ],
+   "data_quality": "Correct",
+   "country": "Slovakia",
+   "formats": [
+    "CD"
+   ],
+   "source": "https://www.discogs.com/release/7312887"
+  },
+  {
+   "id": "album_sup",
+   "release_id": 5146994,
+   "title": "Sup",
+   "slug": "sup",
+   "year": 2009,
    "artist": "artist_tafrob",
    "artists": [
     "artist_tafrob"
@@ -1732,117 +1258,122 @@
    ],
    "styles": [],
    "tracks": [
-    "track_tafrob-intro",
-    "track_tafrob-treti-album",
-    "track_tafrob-salingrad",
-    "track_tafrob-zvedni-pest",
-    "track_tafrob-krasny-ztraty",
-    "track_tafrob-letime-pryc",
-    "track_tafrob-karel",
-    "track_tafrob-kocovina",
-    "track_tafrob-stejne-jako-ty",
-    "track_tafrob-lauf",
-    "track_tafrob-je-treba-zabit-tafroba",
-    "track_tafrob-budoucnost-2",
-    "track_tafrob-karma",
-    "track_tafrob-andel",
-    "track_tafrob-rikaji"
+    "track_tafrob-sup-intro",
+    "track_tafrob-slzy-krev-a-pot-album-remix",
+    "track_tafrob-nejvetsi-cech",
+    "track_tafrob-tvuj-idol",
+    "track_tafrob-lacine-ne",
+    "track_tafrob-sexdrug",
+    "track_tafrob-gamer",
+    "track_tafrob-saty-delaj-cloveka",
+    "track_tafrob-stydim-se",
+    "track_tafrob-posledni-panna",
+    "track_tafrob-proc",
+    "track_tafrob-vzpominky-na-vcerejsek",
+    "track_tafrob-vsechno-co-mam",
+    "track_tafrob-to-sou-oni"
    ],
-   "data_quality": "Correct",
+   "data_quality": "Needs Vote",
    "country": "Czech Republic",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5388260"
+   "source": "https://www.discogs.com/release/5146994"
   },
   {
-   "id": "album_headshot",
-   "release_id": 5395520,
-   "title": "Headshot",
-   "slug": "headshot",
-   "year": 2013,
-   "artist": "artist_tafrob",
+   "id": "album_mdma-mixtape",
+   "release_id": 6147701,
+   "title": "MDMA Mixtape",
+   "slug": "mdma-mixtape",
+   "year": 2009,
+   "artist": "artist_tragikomix",
    "artists": [
-    "artist_tafrob",
-    "artist_radikal-chef"
+    "artist_tragikomix"
    ],
-   "artist_name": "Tafrob",
+   "artist_name": "Tragikomix",
    "labels": [],
    "genres": [
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_tafrob-neznicitelni",
-    "track_tafrob-uz-nikdy",
-    "track_tafrob-headshot",
-    "track_tafrob-vyplatovy-kral",
-    "track_tafrob-vydrz",
-    "track_tafrob-pro-prachy-vsechno",
-    "track_tafrob-aplaus-a-fame",
-    "track_tafrob-rapstroje",
-    "track_tafrob-shitparty",
-    "track_tafrob-posadnuta",
-    "track_tafrob-to-najlepsie-pride",
-    "track_tafrob-tlumice",
-    "track_tafrob-j-bat-svet",
-    "track_tafrob-rekviem",
-    "track_tafrob-co-kdyby"
+    "track_tragikomix-intro-2",
+    "track_tragikomix-tkx-show",
+    "track_tragikomix-toto-je-diss",
+    "track_tragikomix-analne-dobrodruzstva",
+    "track_tragikomix-papieriky",
+    "track_tragikomix-casto",
+    "track_tragikomix-cele-stare-crew-2",
+    "track_tragikomix-leto-na-sidlisku",
+    "track_tragikomix-chlapci-z-mesta",
+    "track_tragikomix-papierova-pravda",
+    "track_tragikomix-ja-robim-graffiti",
+    "track_tragikomix-purpurova-voda",
+    "track_tragikomix-moja-stara-ulica",
+    "track_tragikomix-tequila-pivo",
+    "track_tragikomix-za-tvoje",
+    "track_tragikomix-gambler",
+    "track_tragikomix-kriminal-ci-beaty",
+    "track_tragikomix-mdma",
+    "track_tragikomix-tesla"
    ],
-   "data_quality": "Needs Vote",
+   "data_quality": "Correct",
    "country": "Slovakia",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5395520"
+   "source": "https://www.discogs.com/release/6147701"
   },
   {
-   "id": "album_winning-mixtape",
-   "release_id": 26504279,
-   "title": "Winning mixtape",
-   "slug": "winning-mixtape",
-   "year": 2013,
-   "artist": "artist_viktor-sheen",
+   "id": "album_funkcne-remixy",
+   "release_id": 3823555,
+   "title": "Funkčné Remixy",
+   "slug": "funkcne-remixy",
+   "year": 2009,
+   "artist": "artist_vec",
    "artists": [
-    "artist_viktor-sheen"
+    "artist_vec"
    ],
-   "artist_name": "Viktor Sheen",
+   "artist_name": "Vec",
    "labels": [],
    "genres": [
+    "genre_electronic",
     "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_viktor-sheen-intro-2",
-    "track_viktor-sheen-strach-prod-orpax",
-    "track_viktor-sheen-winning-prod-charles-sheen",
-    "track_viktor-sheen-mjuzik-prod-donie-darko",
-    "track_viktor-sheen-hehe-pt-2",
-    "track_viktor-sheen-ejsep-prod-cehabeats",
-    "track_viktor-sheen-kush-s-ni",
-    "track_viktor-sheen-nejsem-zdejsi",
-    "track_viktor-sheen-watch-this",
-    "track_viktor-sheen-",
-    "track_viktor-sheen-flyin",
-    "track_viktor-sheen-neresit-shit-prod-gruzo",
-    "track_viktor-sheen-hele-sheen-prod-lyrix",
-    "track_viktor-sheen-prestan-psat",
-    "track_viktor-sheen-cool",
-    "track_viktor-sheen-outro-prod-nobody"
+    "track_vec-funkcny-veteran-veneer-remix",
+    "track_vec-pamatate-kardinal-korec-paulie-garand-remix",
+    "track_vec-kurva-hrdy-sugar-sugar-remix",
+    "track_vec-toto-je-to-co-sme-chceli-karaoke-tundra-dj-spinhandz-remix",
+    "track_vec-nikdy-nevies-richard-muller-the-autumnist-remix",
+    "track_vec-polarna-noc-gerionty-kokaina-mix",
+    "track_vec-bez-teba-tina-dj-wich-remix",
+    "track_vec-tu-supa-undotrib-remix",
+    "track_vec-prepnuti-zverina-no-money-remix",
+    "track_vec-pamatate-miretz-remix",
+    "track_vec-rosada-lux-remix",
+    "track_vec-turista-pio-squad-foolk-remix",
+    "track_vec-mam-sa-bohemsky-dobre-ppe-remix",
+    "track_vec-1-milion-delik-a-zverina",
+    "track_vec-funkcny-veteran-emonoizboyz-remix",
+    "track_vec-polarna-noc-cartonnage-remix",
+    "track_vec-turista-pio-squad-l-plus-remix",
+    "track_vec-tu-supa-side9000-remix"
    ],
    "data_quality": "Needs Vote",
-   "country": "Czech Republic",
+   "country": "Czech Republic & Slovakia",
    "formats": [
-    "File"
+    "CD"
    ],
-   "source": "https://www.discogs.com/release/26504279"
+   "source": "https://www.discogs.com/release/3823555"
   },
   {
-   "id": "album_umelecke-delo",
-   "release_id": 5080495,
-   "title": "Umelecké Delo",
-   "slug": "umelecke-delo",
-   "year": 2013,
+   "id": "album_zvieraci-instinkt",
+   "release_id": 4253432,
+   "title": "Zvierací Inštinkt",
+   "slug": "zvieraci-instinkt",
+   "year": 2009,
    "artist": "artist_zverina",
    "artists": [
     "artist_zverina"
@@ -1850,639 +1381,32 @@
    "artist_name": "Zverina",
    "labels": [],
    "genres": [
-    "genre_hip-hop",
-    "genre_pop"
+    "genre_hip-hop"
    ],
    "styles": [],
    "tracks": [
-    "track_zverina-pochadzam-z-cias",
-    "track_zverina-daj-im-zarobit",
-    "track_zverina-diky-moc",
-    "track_zverina-pre-tuto-chvilu",
-    "track_zverina-je-be",
-    "track_zverina-ukazujem-mier",
-    "track_zverina-dilerska",
-    "track_zverina-profesionali",
-    "track_zverina-aj-tak-ma-stale-laka",
-    "track_zverina-televizne-noviny",
-    "track_zverina-rapman",
-    "track_zverina-bomberman",
-    "track_zverina-prezident",
-    "track_zverina-utok-na-parlament",
-    "track_zverina-v-temnych-ulicach",
-    "track_zverina-untitled"
+    "track_zverina-intro-2",
+    "track_zverina-mam-rad",
+    "track_zverina-slovenska-hadzana",
+    "track_zverina-dve-strany-mince",
+    "track_zverina-tam-pod-tatrami",
+    "track_zverina-to-se-neda",
+    "track_zverina-ked-si-prec",
+    "track_zverina-kde-by-zme-bez-vaz-boli",
+    "track_zverina-bozie-mlyny",
+    "track_zverina-ona-a-on",
+    "track_zverina-povedz-mi",
+    "track_zverina-vychodna",
+    "track_zverina-nasrat",
+    "track_zverina-aj-keby",
+    "track_zverina-kolega-analny"
    ],
    "data_quality": "Correct",
    "country": "Slovakia",
    "formats": [
     "CD"
    ],
-   "source": "https://www.discogs.com/release/5080495"
-  },
-  {
-   "id": "album_film-tape",
-   "release_id": 6510532,
-   "title": "Film Tape",
-   "slug": "film-tape",
-   "year": 2014,
-   "artist": "artist_dj-opia",
-   "artists": [
-    "artist_dj-opia"
-   ],
-   "artist_name": "Dj Opia",
-   "labels": [],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_dj-opia-blade-runner",
-    "track_dj-opia-dobrodruzstvi-kriminalistiky",
-    "track_dj-opia-terminator-judgment-day",
-    "track_dj-opia-12-opic",
-    "track_dj-opia-dexter",
-    "track_dj-opia-purpurove-reky",
-    "track_dj-opia-fight-club",
-    "track_dj-opia-vykoupeni-z-veznice-shawshank",
-    "track_dj-opia-dead-man",
-    "track_dj-opia-desperado",
-    "track_dj-opia-big-lebowski",
-    "track_dj-opia-fantomas",
-    "track_dj-opia-pink-panther",
-    "track_dj-opia-it-crowd",
-    "track_dj-opia-rocknrolla",
-    "track_dj-opia-limonadovy-joe",
-    "track_dj-opia-navstevnici",
-    "track_dj-opia-futurama",
-    "track_dj-opia-stoparuv-pruvodce-po-galaxii",
-    "track_dj-opia-titulky"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "File"
-   ],
-   "source": "https://www.discogs.com/release/6510532"
-  },
-  {
-   "id": "album_produkt-doby",
-   "release_id": 6396170,
-   "title": "Produkt Doby",
-   "slug": "produkt-doby",
-   "year": 2014,
-   "artist": "artist_evil-dope",
-   "artists": [
-    "artist_evil-dope"
-   ],
-   "artist_name": "Evil Dope",
-   "labels": [
-    "label_znk"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_evil-dope-ptali-se-me",
-    "track_evil-dope-evil-d",
-    "track_evil-dope-stop",
-    "track_evil-dope-produkt-doby",
-    "track_evil-dope-bliz-nez-si-myslis",
-    "track_evil-dope-mam-nabitou-gun",
-    "track_evil-dope-rapgenik",
-    "track_evil-dope-doggy-doggy-wuf-wuf",
-    "track_evil-dope-ztracenej",
-    "track_evil-dope-real-shit",
-    "track_evil-dope-cechacstvi",
-    "track_evil-dope-evil-roman",
-    "track_evil-dope-system-je-proti-nam",
-    "track_evil-dope-znk-mystery",
-    "track_evil-dope-vsichni-zkapnou"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CDr"
-   ],
-   "source": "https://www.discogs.com/release/6396170"
-  },
-  {
-   "id": "album_stanica-zoo-mixtape-vol-ii",
-   "release_id": 6162554,
-   "title": "Stanica Zoo Mixtape Vol. II",
-   "slug": "stanica-zoo-mixtape-vol-ii",
-   "year": 2014,
-   "artist": "artist_gleb",
-   "artists": [
-    "artist_gleb"
-   ],
-   "artist_name": "Gleb",
-   "labels": [],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_gleb-zoo2badtrip-intro",
-    "track_gleb-slam-dunk",
-    "track_gleb-outsider",
-    "track_gleb-d-day",
-    "track_gleb-traffic-vol-1",
-    "track_gleb-zoo-show",
-    "track_gleb-garsonka-shit",
-    "track_gleb-gulomet-vol-2",
-    "track_gleb-mozgojeb",
-    "track_gleb-traffic-vol-2",
-    "track_gleb-zoo2-interlude",
-    "track_gleb-zasran-skit",
-    "track_gleb-hotel-3pm-freestyle",
-    "track_gleb-zooboh-rare-freestyle",
-    "track_gleb-rybia-moc",
-    "track_gleb-salamalejkum-freestyle-drum-n-flow",
-    "track_gleb-molotow-flow",
-    "track_gleb-megaspeed",
-    "track_gleb-zoo2outro"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "File"
-   ],
-   "source": "https://www.discogs.com/release/6162554"
-  },
-  {
-   "id": "album_trash-rap",
-   "release_id": 6059603,
-   "title": "Trash Rap",
-   "slug": "trash-rap",
-   "year": 2014,
-   "artist": "artist_hugo-toxxx",
-   "artists": [
-    "artist_hugo-toxxx"
-   ],
-   "artist_name": "Hugo Toxxx",
-   "labels": [
-    "label_hypno-808"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_hugo-toxxx-trash-rap-intro-feat-808-fans",
-    "track_hugo-toxxx-pozujem",
-    "track_hugo-toxxx-youtube-freestyle-skit",
-    "track_hugo-toxxx-bauch-fs",
-    "track_hugo-toxxx-felim-blok",
-    "track_hugo-toxxx-money-gang",
-    "track_hugo-toxxx-jedu-jako-bauch-jointel-rmx",
-    "track_hugo-toxxx-b-m-k-g",
-    "track_hugo-toxxx-bombay-top",
-    "track_hugo-toxxx-amina-euf",
-    "track_hugo-toxxx-10g",
-    "track_hugo-toxxx-instinkt-zvirat",
-    "track_hugo-toxxx-1000-let-napred",
-    "track_hugo-toxxx-rozjed-tu-prdel",
-    "track_hugo-toxxx-volte-me-3",
-    "track_hugo-toxxx-mame-praci",
-    "track_hugo-toxxx-fakin-deal",
-    "track_hugo-toxxx-flausim-all-day",
-    "track_hugo-toxxx-b-m-k-g-drymansound-rmx",
-    "track_hugo-toxxx-fakin-tru",
-    "track_hugo-toxxx-legendy",
-    "track_hugo-toxxx-defko-jsem-real"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/6059603"
-  },
-  {
-   "id": "album_homecoming",
-   "release_id": 5602506,
-   "title": "Homecoming",
-   "slug": "homecoming",
-   "year": 2014,
-   "artist": "artist_ironkap",
-   "artists": [
-    "artist_ironkap"
-   ],
-   "artist_name": "Ironkap",
-   "labels": [
-    "label_blakkwood-records"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_ironkap-homecoming",
-    "track_ironkap-navzdy",
-    "track_ironkap-northwest-story",
-    "track_ironkap-dokud-sviti",
-    "track_ironkap-zavri-oci",
-    "track_ironkap-symbol",
-    "track_ironkap-vsechny-ty-roky",
-    "track_ironkap-dalsi-mile",
-    "track_ironkap-z-popela-2",
-    "track_ironkap-lepsi-dny",
-    "track_ironkap-long-way-home"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5602506"
-  },
-  {
-   "id": "album_knzllr",
-   "release_id": 6437680,
-   "title": "KNZLLR",
-   "slug": "knzllr",
-   "year": 2014,
-   "artist": "artist_jickson",
-   "artists": [
-    "artist_jickson"
-   ],
-   "artist_name": "Jickson",
-   "labels": [
-    "label_blakkwood-records"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_jickson-prolog",
-    "track_jickson-knzllr",
-    "track_jickson-zrozeni-draka",
-    "track_jickson-spitfire",
-    "track_jickson-moje-koleje",
-    "track_jickson-nad-afghanistanem",
-    "track_jickson-kukly",
-    "track_jickson-tourdebar",
-    "track_jickson-zmrdi-jako-ja",
-    "track_jickson-d-s-f-h",
-    "track_jickson-twrkundjgr",
-    "track_jickson-rubin",
-    "track_jickson-nedelam-ten-shit",
-    "track_jickson-polygamista",
-    "track_jickson-ztraty",
-    "track_jickson-outro-rubin-a-pokemoni"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/6437680"
-  },
-  {
-   "id": "album_opici-kral-vraci-uder-2014",
-   "release_id": 6120561,
-   "title": "Opičí Král Vrací Úder",
-   "slug": "opici-kral-vraci-uder-2014",
-   "year": 2014,
-   "artist": "artist_mc-gey",
-   "artists": [
-    "artist_mc-gey",
-    "artist_dj-fatte"
-   ],
-   "artist_name": "MC Gey",
-   "labels": [
-    "label_ty-nikdy"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [
-    "style_conscious"
-   ],
-   "tracks": [
-    "track_mc-gey-opici-kral-2",
-    "track_mc-gey-lina-huba-brehy-mele-2",
-    "track_mc-gey-refren-2",
-    "track_mc-gey-text-is-zazrak-2",
-    "track_mc-gey-clovece-nezlob-se-2",
-    "track_mc-gey-moje-dzungle-2",
-    "track_mc-gey-koraby-lasky-2",
-    "track_mc-gey-legranda-2",
-    "track_mc-gey-batoh-osudu-2",
-    "track_mc-gey-sam-doma-2",
-    "track_mc-gey-indiany-2",
-    "track_mc-gey-zlosyn-2",
-    "track_mc-gey-stroj-casu-2",
-    "track_mc-gey-brusle-smrti-2",
-    "track_mc-gey-nebojsa-2",
-    "track_mc-gey-vazna-znamost-2",
-    "track_mc-gey-mozna-nekdy-2"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/6120561"
-  },
-  {
-   "id": "album_votrelec",
-   "release_id": 5589399,
-   "title": "Votrelec",
-   "slug": "votrelec",
-   "year": 2014,
-   "artist": "artist_plexo",
-   "artists": [
-    "artist_plexo"
-   ],
-   "artist_name": "Plexo",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_plexo-neni-cas",
-    "track_plexo-svet-sa-nezruti",
-    "track_plexo-tu-a-tam",
-    "track_plexo-velmi-daleko",
-    "track_plexo-original",
-    "track_plexo-votrelec",
-    "track_plexo-slnko",
-    "track_plexo-spomal",
-    "track_plexo-hlavu-hore",
-    "track_plexo-vsade-dobre-doma-najlepsie",
-    "track_plexo-kniha-tvari",
-    "track_plexo-triezvem"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5589399"
-  },
-  {
-   "id": "album_z-mista",
-   "release_id": 5667586,
-   "title": "Z Místa",
-   "slug": "z-mista",
-   "year": 2014,
-   "artist": "artist_refew",
-   "artists": [
-    "artist_refew"
-   ],
-   "artist_name": "Refew",
-   "labels": [
-    "label_biggboss"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_refew-ego",
-    "track_refew-se-mnou",
-    "track_refew-cesta",
-    "track_refew-nechci-jinou",
-    "track_refew-krajm",
-    "track_refew-neuc-vorla-litat",
-    "track_refew-byli-jsme-rodina",
-    "track_refew-blazen",
-    "track_refew-my-kundalini",
-    "track_refew-tady-vladnu-ja",
-    "track_refew-dickhead",
-    "track_refew-nepatram",
-    "track_refew-neni-koho-dissit",
-    "track_refew-nechci-vic",
-    "track_refew-na-jazyku-toho-mam-hodne"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5667586"
-  },
-  {
-   "id": "album_ver-mi",
-   "release_id": 6426988,
-   "title": "Ver Mi",
-   "slug": "ver-mi",
-   "year": 2014,
-   "artist": "artist_klaudia-farkasova",
-   "artists": [
-    "artist_klaudia-farkasova"
-   ],
-   "artist_name": "Klaudia Farkašová",
-   "labels": [
-    "label_kali-records"
-   ],
-   "genres": [
-    "genre_electronic",
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_klaudia-farkasova-ver-mi",
-    "track_klaudia-farkasova-niekedy-staci-iba-usmev",
-    "track_klaudia-farkasova-tajny-sen",
-    "track_klaudia-farkasova-nestracam",
-    "track_klaudia-farkasova-skus-ma-viest",
-    "track_klaudia-farkasova-pribeh-ciernej-labute",
-    "track_klaudia-farkasova-sin-ti",
-    "track_klaudia-farkasova-neda-sa-ujst",
-    "track_klaudia-farkasova-tulacky-pribeh",
-    "track_klaudia-farkasova-amor-prohibido",
-    "track_klaudia-farkasova-duha",
-    "track_klaudia-farkasova-milion",
-    "track_klaudia-farkasova-anjel-demon",
-    "track_klaudia-farkasova-opytaj-sa-lasky",
-    "track_klaudia-farkasova-stratena-laska",
-    "track_klaudia-farkasova-modlitba"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/6426988"
-  },
-  {
-   "id": "album_stolen-beats-vol-ii",
-   "release_id": 5953040,
-   "title": "Stolen Beats Vol. II",
-   "slug": "stolen-beats-vol-ii",
-   "year": 2014,
-   "artist": "artist_mc-rida-radar",
-   "artists": [
-    "artist_mc-rida-radar"
-   ],
-   "artist_name": "MC Rida Radar",
-   "labels": [],
-   "genres": [
-    "genre_electronic",
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_mc-rida-radar-intro-rainy-days-riddim",
-    "track_mc-rida-radar-haha-arise-and-shine-riddim",
-    "track_mc-rida-radar-ganja-rap-reggae-jam-riddim",
-    "track_mc-rida-radar-od-do-judah-riddim",
-    "track_mc-rida-radar-24-7-i-love-riddim",
-    "track_mc-rida-radar-3000-doctors-darling-riddim",
-    "track_mc-rida-radar-pohoda-xtrema-ghema-riddim",
-    "track_mc-rida-radar-balim-si-hrozny-bellyfull-riddim",
-    "track_mc-rida-radar-moje-mesto-question-riddim",
-    "track_mc-rida-radar-tu-a-tam-rastar-riddim",
-    "track_mc-rida-radar-ganjaman-stajlin-bonafide-riddim"
-   ],
-   "data_quality": "Correct",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5953040"
-  },
-  {
-   "id": "album_kde-je-rap",
-   "release_id": 5595771,
-   "title": "Kde Je Rap?",
-   "slug": "kde-je-rap",
-   "year": 2014,
-   "artist": "artist_slipo",
-   "artists": [
-    "artist_slipo"
-   ],
-   "artist_name": "Slipo",
-   "labels": [],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_slipo-intro",
-    "track_slipo-dyka-do-chrbta",
-    "track_slipo-staci-malo-2",
-    "track_slipo-kde-sa-ludia-skurvyli-2",
-    "track_slipo-na-druhej-strane-2",
-    "track_slipo-hrdy-2",
-    "track_slipo-skutocne-hodnoty",
-    "track_slipo-kde-je-rap",
-    "track_slipo-jak-myslis-tak-bude-2",
-    "track_slipo-sam",
-    "track_slipo-dnes",
-    "track_slipo-moja-cesta-original-version",
-    "track_slipo-vdaka-tebe",
-    "track_slipo-cas"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Slovakia",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/5595771"
-  },
-  {
-   "id": "album_g2-acoustic-stage",
-   "release_id": 6428281,
-   "title": "G2 Acoustic Stage",
-   "slug": "g2-acoustic-stage",
-   "year": 2014,
-   "artist": "artist_xindl-x",
-   "artists": [
-    "artist_xindl-x"
-   ],
-   "artist_name": "Xindl X",
-   "labels": [],
-   "genres": [
-    "genre_pop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_xindl-x-chemie-3",
-    "track_xindl-x-barbina",
-    "track_xindl-x-v-blbym-veku",
-    "track_xindl-x-cechacek-a-totacek",
-    "track_xindl-x-docasna-svata",
-    "track_xindl-x-nejlepsi-kuchar-3",
-    "track_xindl-x-cudzinka-v-tvojej-zemi",
-    "track_xindl-x-stedry-vecer-nastal",
-    "track_xindl-x-zlato",
-    "track_xindl-x-andel-2",
-    "track_xindl-x-riditel-autobusu",
-    "track_xindl-x-casio",
-    "track_xindl-x-laska-v-housce-3",
-    "track_xindl-x-dysgrafik-2",
-    "track_xindl-x-chemie-4",
-    "track_xindl-x-orel-mezi-supy",
-    "track_xindl-x-prase",
-    "track_xindl-x-barbina-2",
-    "track_xindl-x-v-blbym-veku-2",
-    "track_xindl-x-cechacek-a-totacek-2",
-    "track_xindl-x-docasna-svata-2",
-    "track_xindl-x-nejlepsi-kuchar-4",
-    "track_xindl-x-cudzinka-v-tvojej-zemi-2",
-    "track_xindl-x-stedry-vecer-nastal-2",
-    "track_xindl-x-hele-hele",
-    "track_xindl-x-negdy",
-    "track_xindl-x-zlato-2",
-    "track_xindl-x-andel-3",
-    "track_xindl-x-riditel-autobusu-2",
-    "track_xindl-x-casio-2",
-    "track_xindl-x-laska-v-housce-4",
-    "track_xindl-x-dysgrafik-3"
-   ],
-   "data_quality": "Correct",
-   "country": "Czech Republic & Slovakia",
-   "formats": [
-    "CD",
-    "DVD"
-   ],
-   "source": "https://www.discogs.com/release/6428281"
-  },
-  {
-   "id": "album_nadhled",
-   "release_id": 18206770,
-   "title": "Nadhled",
-   "slug": "nadhled",
-   "year": 2014,
-   "artist": "artist_young-tay",
-   "artists": [
-    "artist_young-tay"
-   ],
-   "artist_name": "Young Tay",
-   "labels": [
-    "label_rfts"
-   ],
-   "genres": [
-    "genre_hip-hop"
-   ],
-   "styles": [],
-   "tracks": [
-    "track_young-tay-intro",
-    "track_young-tay-bandzone",
-    "track_young-tay-svedomi",
-    "track_young-tay-monster",
-    "track_young-tay-skit",
-    "track_young-tay-slick-rick",
-    "track_young-tay-antonov",
-    "track_young-tay-douglas",
-    "track_young-tay-drivethru",
-    "track_young-tay-nadhled",
-    "track_young-tay-outro"
-   ],
-   "data_quality": "Needs Vote",
-   "country": "Czech Republic",
-   "formats": [
-    "CD"
-   ],
-   "source": "https://www.discogs.com/release/18206770"
+   "source": "https://www.discogs.com/release/4253432"
   }
  ]
 }

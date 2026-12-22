@@ -136,7 +136,7 @@ def main() -> int:
         if full_hit:
             matched_artists = [full_hit]
         else:
-            parts = [p for p in re.split(r"\s*(?:&|\s+x\s+|\s+a\s+|×|feat\.?|,|/|\+)\s*", r["artist"], flags=re.I) if p.strip()]
+            parts = [p for p in re.split(r"\s*(?:&|\s+x\s+|\s+a\s+|×|feat\.?|presents|,|/|\+)\s*", r["artist"], flags=re.I) if p.strip()]
             matched_artists = []
             for p in parts:
                 eid_hit = artist_by_name.get(compact(clean_name(p)))
