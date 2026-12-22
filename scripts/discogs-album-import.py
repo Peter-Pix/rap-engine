@@ -83,6 +83,7 @@ def default_relations() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--year-from", type=int, default=2020)
+    ap.add_argument("--year-to", type=int, default=2100)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
@@ -110,7 +111,10 @@ def main() -> int:
     }
     existing_slugs = {e.get("slug") for e in cache.values() if e.get("type") == "album"}
 
-    rows = [r for r in csv.DictReader(CSV.open()) if r.get("year") and int(r["year"]) >= args.year_from]
+    rows = [
+        r for r in csv.DictReader(CSV.open())
+        if r.get("year") and args.year_from <= int(r["year"]) <= args.year_to
+    ]
     rows.sort(key=lambda r: (int(r["year"]), r["artist"]))
     if args.limit:
         rows = rows[: args.limit]
@@ -132,7 +136,7 @@ def main() -> int:
         if full_hit:
             matched_artists = [full_hit]
         else:
-            parts = [p for p in re.split(r"\s*(?:&|\bx\b|\ba\b|×|feat\.?|,|/|\+)\s*", r["artist"], flags=re.I) if p.strip()]
+            parts = [p for p in re.split(r"\s*(?:&|\s+x\s+|\s+a\s+|×|feat\.?|,|/|\+)\s*", r["artist"], flags=re.I) if p.strip()]
             matched_artists = []
             for p in parts:
                 eid_hit = artist_by_name.get(compact(clean_name(p)))
