@@ -36,6 +36,7 @@
 
 import { getArtistImage } from "@/lib/content/images";
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
+import { buildEntityDescription } from "@/lib/seo/entity-title";
 
 // ── Types (subset, co potřebujeme) ────────────────────────────────────────
 
@@ -152,6 +153,34 @@ function sameAsFromProfile(profile: Record<string, unknown> | null | undefined):
     .slice(0, 3);
 }
 
+/**
+ * Skupina, nebo sólový interpret?
+ *
+ * `artist` v katalogu jsou obojí. Hudební skupina má v `occupation` hodnotu
+ * „skupina"/„kolektiv"/„crew" (PSH, Haha Crew…). Rozhoduje datové pole, ne
+ * název ani počet vazeb — jinak bychom si vymýšleli. (23. 12. 2026)
+ */
+export function isGroupArtist(entity: SchemaEntity): boolean {
+  const occ = entity.extraMeta?.occupation;
+  if (!Array.isArray(occ)) return false;
+  return occ.some((o) => /skupina|kolektiv|crew/i.test(String(o)));
+}
+
+/** `sourceUrls` (kde je interpret doložený) → sameAs. Max 4, jen http(s). */
+function sameAsFromExtraMeta(extraMeta: Record<string, unknown> | null | undefined): string[] {
+  const raw = extraMeta?.sourceUrls;
+  const list: unknown[] = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : [];
+  return list
+    .filter((s): s is string => typeof s === "string" && /^https?:\/\//.test(s))
+    .slice(0, 4);
+}
+
+/** ISO datum narození, jinak nic. „NEUVEDENO" ani „1997" do markupu nepatří. */
+function isoBirthDate(extraMeta: Record<string, unknown> | null | undefined): string | undefined {
+  const v = extraMeta?.birthDate;
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined;
+}
+
 /** @id jako self-canonical URL stránky. */
 function selfId(entity: SchemaEntity, baseUrl: string): string {
   const prefix = TYPE_ROUTE_MAP[entity.type as EntityType] ?? `/${entity.type}`;
@@ -172,13 +201,19 @@ function isIndexable(entity: SchemaEntity): boolean {
 function buildArtist(input: BuildJsonLdInput): Record<string, unknown> {
   const { entity, allEntities, baseUrl } = input;
   const profile = entity.profile ?? {};
+  const em = (entity.extraMeta ?? {}) as Record<string, unknown>;
+  const isGroup = isGroupArtist(entity);
   const out: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "MusicGroup",
+    // Sólový rapper je Person, kapela MusicGroup. Dřív měli všichni MusicGroup,
+    // takže Calin byl v markupu kapela. (23. 12. 2026)
+    "@type": isGroup ? "MusicGroup" : "Person",
     "@id": selfId(entity, baseUrl),
     name: entity.title,
     url: selfId(entity, baseUrl),
-    description: entity.description,
+    // Popis bereme z cíleného SEO override, ne z generického entity.description —
+    // jinak markup říká něco jiného než meta description.
+    description: buildEntityDescription(entity) ?? entity.description,
   };
 
   const img = entity.image ?? (getArtistImage(entity.slug) ?? null);
@@ -195,31 +230,40 @@ function buildArtist(input: BuildJsonLdInput): Record<string, unknown> {
     .filter((u): u is string => !!u);
   if (genres.length) out.genre = genres;
 
-  // foundingLocation — ORIGINATES_FROM
+  // ORIGINATES_FROM → u kapely foundingLocation, u osoby homeLocation.
+  // „foundingLocation" u sólového interpreta nedává smysl.
   const origins = (entity.outbound?.ORIGINATES_FROM ?? [])
     .map((id) => entityUrl(id, allEntities, baseUrl))
     .filter((u): u is string => !!u);
-  if (origins.length) out.foundingLocation = origins.map((u) => ({ "@id": u }));
+  if (origins.length) {
+    const key = isGroup ? "foundingLocation" : "homeLocation";
+    out[key] = origins.map((u) => ({ "@id": u }));
+  }
 
-  // member — RELATED_TO (jen artisty, ne label)
-  const memberIds = (entity.outbound?.RELATED_TO ?? []).filter((id) =>
-    id.startsWith("artist_"),
-  );
-  const members = memberIds
-    .map((id) => entityUrl(id, allEntities, baseUrl))
-    .filter((u): u is string => !!u)
-    .map((u) => ({ "@type": "Person", "@id": u }));
-  if (members.length) out.member = members;
+  // `member` se ZÁMĚRNĚ nevykresluje.
+  // Dřív vznikal z vazby RELATED_TO („příbuzný interpret"), takže markup tvrdil,
+  // že Calin je členem Doriana. V katalogu neexistuje vazba „člen", takže každý
+  // seznam členů by byl vymyšlený. Prázdno je lepší než lež. (23. 12. 2026)
 
-  // recordLabel — SIGNED_TO
-  const labelIds = entity.outbound?.SIGNED_TO ?? [];
+  // Person: datum narození a profese — jen když je v datech.
+  if (!isGroup) {
+    const bd = isoBirthDate(em);
+    if (bd) out.birthDate = bd;
+    const occ = Array.isArray(em.occupation)
+      ? em.occupation.map(String).filter(Boolean)
+      : [];
+    if (occ.length) out.jobTitle = occ.join(", ");
+  }
+
+  // recordLabel — SIGNED_TO nemá žádný interpret; reálná vazba je RELEASED_BY.
+  const labelIds = [...(entity.outbound?.SIGNED_TO ?? []), ...(entity.outbound?.RELEASED_BY ?? [])];
   const labels = labelIds
     .map((id) => entityUrl(id, allEntities, baseUrl))
     .filter((u): u is string => !!u);
   if (labels.length) out.recordLabel = labels.map((u) => ({ "@id": u }));
 
-  // sameAs (Wikipedia, Spotify, …)
-  const sameAs = sameAsFromProfile(profile);
+  // sameAs — primárně sourceUrls z extraMeta (artisti je mají tam), fallback profil.
+  const sameAs = [...sameAsFromExtraMeta(em), ...sameAsFromProfile(profile)].slice(0, 4);
   if (sameAs.length) out.sameAs = sameAs;
 
   return out;
