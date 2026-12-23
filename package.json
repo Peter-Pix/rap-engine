@@ -32,7 +32,9 @@
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "seo:gsc": "python3 scripts/import-gsc-export.py",
     "seo:gsc:api": "node scripts/fetch-gsc-api.mjs",
-    "seo:indexnow": "node scripts/indexnow.mjs"
+    "seo:indexnow": "node scripts/indexnow.mjs",
+    "seo:measure": "node scripts/measure-seo.mjs",
+    "seo:jsonld": "node scripts/check-jsonld.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.0",

@@ -1,0 +1,103 @@
+{
+  "_comment": "Kohorty pro měření SEO experimentů. Zdroj: GSC export 16. 6. – 15. 12. 2026. Neměnit bez vědomí — rozbilo by to srovnání.",
+  "baseline": {
+    "source": "reports/seo/gsc-pages.json",
+    "exportRange": "2026-06-16..2026-12-15",
+    "totals": { "urls": 1000, "clicks": 1210, "impressions": 101828, "ctr": 0.01188 }
+  },
+  "cohorts": {
+    "artists_changed": {
+      "label": "Profily s novými metadaty (1. vlna)",
+      "changedAt": "2026-12-23",
+      "commit": "de4d64142",
+      "urls": [
+        "/raperi/calin",
+        "/raperi/nik-tendo",
+        "/raperi/kali",
+        "/raperi/ptk",
+        "/raperi/yzomandias",
+        "/raperi/fobia-kid",
+        "/raperi/saul",
+        "/raperi/james-cole",
+        "/raperi/maniak",
+        "/raperi/refew",
+        "/raperi/psh",
+        "/raperi/ektor",
+        "/raperi/ego",
+        "/raperi/astralkid22",
+        "/raperi/vneumicky"
+      ]
+    },
+    "artists_control": {
+      "label": "Kontrolní skupina — profily, na které jsme nesáhli",
+      "changedAt": null,
+      "urls": [
+        "/raperi/forest-blunt",
+        "/raperi/dokkeytino",
+        "/raperi/hellwana",
+        "/raperi/resetedh",
+        "/raperi/dj-enemy"
+      ]
+    },
+    "pages_changed": {
+      "label": "Labely, žánry, lokality, skladby, rozcestníky (2. vlna)",
+      "changedAt": "2026-12-23",
+      "commit": "88466890e",
+      "urls": [
+        "/raperi",
+        "/skladby/calin-pistacie",
+        "/lokality/brno",
+        "/zanry",
+        "/labely/rychli-kluci",
+        "/lokality/praha",
+        "/labely/milion-plus",
+        "/zanry/trap",
+        "/labely",
+        "/zanry/horrorcore",
+        "/skladby/ektor-upgrade",
+        "/lokality"
+      ]
+    },
+    "pages_control": {
+      "label": "Kontrolní skupina — stránky beze změny metadat",
+      "changedAt": null,
+      "urls": [
+        "/labely/krimi-dawgz",
+        "/alba/karakoram-dlc",
+        "/raperi/hard-rico",
+        "/skladby/calin-sangria",
+        "/rozhovory"
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "id": "metadata-artists-2026-12",
+      "startedAt": "2026-12-23",
+      "treatment": "artists_changed",
+      "control": "artists_control",
+      "hypothesis": "Konkrétní titulek a popis zvednou CTR u profilů, které už rankují do top 10.",
+      "primaryMetric": "ctr",
+      "readsAt": ["2027-01-06", "2027-01-20", "2027-02-03"]
+    },
+    {
+      "id": "metadata-pages-2026-12",
+      "startedAt": "2026-12-23",
+      "treatment": "pages_changed",
+      "control": "pages_control",
+      "hypothesis": "Holé titulky („Brno“, „Žánry“) nahrazené konkrétními zvednou CTR u rozcestníků a taxonomií.",
+      "primaryMetric": "ctr",
+      "readsAt": ["2027-01-06", "2027-01-20", "2027-02-03"]
+    },
+    {
+      "id": "collapsible-sections-2026-12",
+      "startedAt": "2026-12-23",
+      "treatment": null,
+      "control": null,
+      "hypothesis": "Sbalení sekundárních sekcí zvedne engagement a sníží okamžité odchody na bohatých profilech.",
+      "primaryMetric": "engagement",
+      "eventName": "section_toggle",
+      "readsAt": ["2027-01-06", "2027-01-20"]
+    }
+  ]
+}

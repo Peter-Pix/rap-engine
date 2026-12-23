@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { GoogleAnalytics, PageViewTracker, EngagementTracker } from "@/components/analytics";
+import { GoogleAnalytics, PageViewTracker, EngagementTracker, SectionTracking } from "@/components/analytics";
 import { ChunkRecovery } from "@/components/system/chunk-recovery";
 
 export const metadata: Metadata = {
@@ -62,6 +62,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <PageViewTracker />
         <EngagementTracker />
+        <SectionTracking />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
