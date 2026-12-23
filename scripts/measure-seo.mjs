@@ -22,7 +22,13 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const COHORTS = path.join(ROOT, "reports/seo/measurement/cohorts.json");
-const PAGES = path.join(ROOT, "reports/seo/gsc-pages.json");
+// Priorita zdrojů: živé GSC API → plný XLSX export (1 000 URL) → priority A.
+// `gsc-pages.json` obsahuje jen 46 URL, takže na kontrolní skupiny nestačí.
+const SOURCES = [
+  path.join(ROOT, "reports/seo/gsc-api.json"),
+  path.join(ROOT, "reports/seo/gsc-all-pages.json"),
+  path.join(ROOT, "reports/seo/gsc-pages.json"),
+];
 const OUT_DIR = path.join(ROOT, "reports/seo/measurement");
 const HISTORY = path.join(OUT_DIR, "history.csv");
 const BASELINE = path.join(OUT_DIR, "baseline.json");
@@ -31,22 +37,37 @@ const dry = process.argv.includes("--dry");
 const norm = (p) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p || "/");
 
 function loadPages() {
-  if (!fs.existsSync(PAGES)) {
-    throw new Error(`Chybí ${PAGES} — spusť nejdřív "npm run seo:gsc".`);
+  const used = [];
+  let rows = [];
+  for (const file of SOURCES) {
+    if (!fs.existsSync(file)) continue;
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    const list = Array.isArray(raw.pages) ? raw.pages : Array.isArray(raw.rows) ? raw.rows : (raw.priorityA ?? []);
+    if (!Array.isArray(list) || list.length === 0) continue;
+    // GSC API vrací `keys: [url]` místo `path` — sjednotíme.
+    const normalized = list.map((r) => ({
+      path: r.path ?? (Array.isArray(r.keys) ? r.keys[0] : undefined),
+      clicks: r.clicks ?? 0,
+      impressions: r.impressions ?? 0,
+      position: r.position ?? null,
+    })).filter((r) => r.path);
+    if (normalized.length === 0) continue;
+    rows = normalized;
+    used.push(`${path.basename(file)} (${normalized.length} URL)`);
+    break;
   }
-  const raw = JSON.parse(fs.readFileSync(PAGES, "utf8"));
-  const rows = [...(raw.priorityA ?? [])];
-  for (const key of ["rows", "pages"]) if (Array.isArray(raw[key])) rows.push(...raw[key]);
+  if (rows.length === 0) {
+    throw new Error(`Žádný datový zdroj — spusť "npm run seo:gsc" nebo "npm run seo:gsc:api".`);
+  }
   const map = new Map();
   for (const r of rows) {
-    if (!r?.path) continue;
     map.set(norm(r.path), {
       clicks: r.clicks ?? 0,
       impressions: r.impressions ?? 0,
       position: r.position ?? null,
     });
   }
-  return map;
+  return { map, used };
 }
 
 function aggregate(urls, pages) {
@@ -88,7 +109,7 @@ const delta = (now, before) => {
 
 function main() {
   const cfg = JSON.parse(fs.readFileSync(COHORTS, "utf8"));
-  const pages = loadPages();
+  const { map: pages, used } = loadPages();
   const today = new Date().toISOString().slice(0, 10);
 
   const results = {};
@@ -113,7 +134,7 @@ function main() {
   const lines = [
     `# Měření SEO — ${today}`,
     "",
-    `Zdroj dat: \`${path.relative(ROOT, PAGES)}\` (GSC export ${cfg.baseline?.exportRange ?? "?"})`,
+    `Zdroj dat: ${used.join(" → ")} (GSC export ${cfg.baseline?.exportRange ?? "?"})`,
     baseline
       ? `Baseline: snapshot z ${baseline.date}.`
       : `Baseline se právě zakládá — další běh už ukáže posun.`,
@@ -182,19 +203,22 @@ function main() {
 
   fs.writeFileSync(path.join(OUT_DIR, `${today}.json`), `${JSON.stringify({ date: today, results }, null, 1)}\n`);
 
-  if (!fs.existsSync(HISTORY)) {
-    fs.writeFileSync(
-      HISTORY,
-      "date,cohort,urls,measured,clicks,impressions,ctr,position\n",
-    );
-  }
+  const header = "date,cohort,urls,measured,clicks,impressions,ctr,position";
+  // Idempotence: když se skript pustí dvakrát za den, nesmí vzniknout duplicity.
+  // Řádky dnešního data se nahradí, historie zůstane.
+  const previous = fs.existsSync(HISTORY)
+    ? fs
+        .readFileSync(HISTORY, "utf8")
+        .split("\n")
+        .filter((line) => line.trim() !== "" && !line.startsWith(`${today},`) && line !== header)
+    : [];
   const rows = Object.entries(results).map(
     ([key, r]) =>
       `${today},${key},${r.urls},${r.measured},${r.clicks},${r.impressions},${r.ctr.toFixed(6)},${
         r.position == null ? "" : r.position.toFixed(2)
       }`,
   );
-  fs.appendFileSync(HISTORY, `${rows.join("\n")}\n`);
+  fs.writeFileSync(HISTORY, `${[header, ...previous, ...rows].join("\n")}\n`);
   console.log(`Zapsáno: ${path.relative(ROOT, path.join(OUT_DIR, `${today}.json`))} + history.csv`);
 }
 

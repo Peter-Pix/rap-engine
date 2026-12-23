@@ -123,6 +123,26 @@ def main() -> int:
     }
     (OUT_DIR / "gsc-pages.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
 
+    # Všech 1 000 URL pro měření kohort. `gsc-pages.json` drží jen priority A
+    # (46 URL) — na měření kontrolních skupin to nestačí a tiše to měnilo
+    # základy procent. (23. 12. 2026)
+    (OUT_DIR / "gsc-all-pages.json").write_text(
+        json.dumps(
+            {
+                "source": str(src),
+                "generatedFrom": payload["generatedFrom"],
+                "totals": payload["totals"],
+                "pages": [
+                    {k: x[k] for k in ("path", "clicks", "impressions", "ctr", "position", "wave")}
+                    for x in data
+                ],
+            },
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n"
+    )
+
     with (OUT_DIR / "gsc-priority-a.csv").open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["url", "clicks", "impressions", "ctr", "position", "first_check", "status"])
