@@ -171,7 +171,31 @@ Celkem do rozhodnutí: **~1 den práce** a jedno měřicí období.
 
 ---
 
-## 8. Otevřené otázky k rozhodnutí
+## 8. Rozhodnutí (23. 12. 2026)
+
+1. **U profilů, kde není co skrývat, necháme otevřeno.** → `isRichProfile` =
+   ≥100 přímých vazeb nebo >2 500 znaků textu. Jen tam se sekce schovávají.
+2. **Náhledy s čísly ano.** → „Kredity · 208 skladeb", „Odkazují sem · 209 odkazů",
+   „Žánry · 9 stylů".
+3. **Stav si nepamatujeme.** → žádné localStorage, žádný kód navíc.
+
+## 9. Co je hotové (fáze 0–3, commit `f814faa0e`)
+
+- `CollapsibleSection` na nativním `<details>` — obsah je vždy v DOM.
+- Sbaleno: **Kredity, Rozhovory, Podobní, Související, Odkazují sem, Žánry, Témata**.
+- Vždy otevřeno: hero fakta, hák, kontext, profilový text, diskografie, klíčová alba
+  a tracky, info.
+- **Pojistka na odkazy:** zbytek skupiny v „Odkazují sem" se schová do vnořeného
+  `<details>` („+117 dalších"), takže **odkazy zůstávají v DOM**. Změřeno:
+  `/raperi/calin` má lokálně **360** interních odkazů vs **239** v produkci —
+  žádný se neztratil, naopak přibyly.
+- `EntityJumpNav` u kliknutí sekci **rozbalí** a odscrolluje; deep-link
+  `#kredity` rozbalí taky (i po `hashchange`).
+- 197/197 testů, `tsc` čistý.
+
+Zbývá ověřit na produkci po deployi a vizuálně zkontrolovat mobil.
+
+## 10. Otevřené otázky k rozhodnutí
 
 1. Má být vrstva 2 **zavřená** nebo **otevřená** u profilů, které mají málo obsahu?
    (Moje intuice: u chudých profilů nechat otevřeno — není co skrývat.)
