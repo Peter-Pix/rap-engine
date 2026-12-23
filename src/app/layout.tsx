@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GoogleAnalytics, PageViewTracker, EngagementTracker } from "@/components/analytics";
+import { ChunkRecovery } from "@/components/system/chunk-recovery";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://4rap.cz"),
@@ -57,6 +58,7 @@ export default function RootLayout({
   return (
     <html lang="cs">
       <body className="bg-zinc-950 text-zinc-100 antialiased">
+        <ChunkRecovery />
         <GoogleAnalytics />
         <PageViewTracker />
         <EngagementTracker />
