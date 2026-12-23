@@ -93,7 +93,38 @@ Dokazuje to, že oprava musí typ rozlišovat podle dat, ne plošně.
 | 6 | Testy: sólista = Person, skupina = MusicGroup, žádný `member`, validní JSON | 20 min |
 | 7 | Build, deploy, diff proti baseline | 30 min |
 
-## 6. Co se nesmí stát
+## 6. Výsledek (ověřeno na produkci, 23. 12. 2026)
+
+Diff proti baseline z 6 stránek:
+
+| Stránka | Změna |
+|---|---|
+| `/raperi/calin` | `MusicGroup` → **`Person`**; `member`, `foundingLocation` pryč; přidáno `birthDate`, `jobTitle`, `homeLocation`, `sameAs`, `recordLabel`; popis z override |
+| `/raperi/nik-tendo` | stejně: `Person` |
+| `/raperi/psh` | `MusicGroup` **zůstal** (skupina); přidáno `sameAs`; popis z override |
+| `/alba/karakoram-dlc` | beze změny |
+| `/skladby/calin-pistacie` | beze změny |
+| `/labely/milion-plus` | beze změny |
+
+Živý markup Calina:
+
+```json
+{ "@type": "Person", "@id": "https://4rap.cz/raperi/calin",
+  "birthDate": "1997-08-11", "jobTitle": "rapper",
+  "homeLocation": [{"@id": "…/lokality/brno"}, {"@id": "…/lokality/cesko"}],
+  "recordLabel": [{"@id": "…/labely/rychli-kluci"}],
+  "sameAs": ["…/discogs.com/artist/3578666", "…/instagram.com/calinpan/", …] }
+```
+
+`@id` a `url` zůstaly kanonické. Breadcrumb se nezměnil.
+
+### Známý zbytek (neopraveno záměrně)
+
+- **`genre` u osoby.** `Person` vlastnost `genre` nemá; Google neznámé vlastnosti
+  ignoruje, takže to není nepravdivý údaj, jen neplatné pole. Oprava = `knowsAbout`
+  u osoby, `genre` u kapely. Patří do dalšího deploye, aby se buildy nehromadily.
+
+## 7. Co se nesmí stát
 
 - Že by po opravě zmizel některý blok JSON-LD (Breadcrumb musí zůstat).
 - Že by se změnil `@id` nebo `url` — rozbilo by to propojení s Google Knowledge Graph.

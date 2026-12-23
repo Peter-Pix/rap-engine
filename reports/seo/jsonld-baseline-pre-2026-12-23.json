@@ -1,0 +1,850 @@
+{
+ "https://4rap.cz/raperi/calin": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicGroup",
+   "@id": "https://4rap.cz/raperi/calin",
+   "name": "Calin",
+   "url": "https://4rap.cz/raperi/calin",
+   "description": "Rapper z Brna, známý melodickým trapem a emotivními texty o lásce.",
+   "image": "https://4rap.cz/images/artists/calin.webp",
+   "genre": [
+    "https://4rap.cz/styly/catchy",
+    "https://4rap.cz/styly/conscious",
+    "https://4rap.cz/styly/emotional",
+    "https://4rap.cz/styly/luxurious",
+    "https://4rap.cz/styly/melodic"
+   ],
+   "foundingLocation": [
+    {
+     "@id": "https://4rap.cz/lokality/brno"
+    },
+    {
+     "@id": "https://4rap.cz/lokality/cesko"
+    }
+   ],
+   "member": [
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/dorian"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rappeři",
+     "item": "https://4rap.cz/raperi"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Calin",
+     "item": "https://4rap.cz/raperi/calin"
+    }
+   ]
+  }
+ ],
+ "https://4rap.cz/raperi/nik-tendo": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicGroup",
+   "@id": "https://4rap.cz/raperi/nik-tendo",
+   "name": "Nik Tendo",
+   "url": "https://4rap.cz/raperi/nik-tendo",
+   "description": "Člen Milion+ s nezaměnitelným hlasem. Pseudonym je přesmyčka slov 'Ten Nikdo'. Jeden z nejprodávanějších českých rapperů — album Fatamorgana #1 CZ i SK, Jsem v pohodě, sem v prdeli #1 CZ i SK. Duo Double Trouble s Yzomandiasem.",
+   "image": "https://4rap.cz/images/artists/nik-tendo.webp",
+   "genre": [
+    "https://4rap.cz/styly/emotional",
+    "https://4rap.cz/styly/melodic"
+   ],
+   "foundingLocation": [
+    {
+     "@id": "https://4rap.cz/lokality/pardubice"
+    },
+    {
+     "@id": "https://4rap.cz/lokality/cesko"
+    }
+   ],
+   "member": [
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/nobodylisten"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rappeři",
+     "item": "https://4rap.cz/raperi"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Nik Tendo",
+     "item": "https://4rap.cz/raperi/nik-tendo"
+    }
+   ]
+  }
+ ],
+ "https://4rap.cz/raperi/psh": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicGroup",
+   "@id": "https://4rap.cz/raperi/psh",
+   "name": "PSH",
+   "url": "https://4rap.cz/raperi/psh",
+   "description": "Peneři strýčka Homeboye (PSH) — pražská rapová skupina, jeden ze zakladatelských pilířů českého hip hopu. Sestava Orion, Vladimir 518 a DJ Richard (později Mike Trafik). Debut Repertoár (2001) patří k nejuznávanějším deskám domácí scény.",
+   "image": "https://4rap.cz/images/artists/psh.webp"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rappeři",
+     "item": "https://4rap.cz/raperi"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "PSH",
+     "item": "https://4rap.cz/raperi/psh"
+    }
+   ]
+  }
+ ],
+ "https://4rap.cz/alba/karakoram-dlc": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicAlbum",
+   "@id": "https://4rap.cz/alba/karakoram-dlc",
+   "name": "KARAKORAM DLC",
+   "url": "https://4rap.cz/alba/karakoram-dlc",
+   "description": "Album PTK z roku 2026.",
+   "image": "https://cdn-images.dzcdn.net/images/cover/0574b041a576e1e5a8e0c2a396f274f2/1000x1000-000000-80-0-0.jpg",
+   "byArtist": [
+    {
+     "@type": "MusicGroup",
+     "@id": "https://4rap.cz/raperi/ptk"
+    }
+   ],
+   "datePublished": "2026-01-01",
+   "albumProductionType": "StudioAlbum",
+   "track": [
+    {
+     "@type": "MusicRecording",
+     "name": "KARAKORAM",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-1",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT3M1S",
+     "position": 1,
+     "isrcCode": "DGA052582689",
+     "url": "https://www.deezer.com/track/4028822481",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822481"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "TINTED WINDOWS",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-2",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M27S",
+     "position": 2,
+     "isrcCode": "DGA052582690",
+     "url": "https://www.deezer.com/track/4028822491",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822491"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "3 000 000",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-3",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M53S",
+     "position": 3,
+     "isrcCode": "DGA052582691",
+     "url": "https://www.deezer.com/track/4028822501",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822501"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "G WAGON",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-4",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M14S",
+     "position": 4,
+     "isrcCode": "DGA052582692",
+     "url": "https://www.deezer.com/track/4028822511",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822511"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "HLAD",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-5",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M51S",
+     "position": 5,
+     "isrcCode": "DGA052582693",
+     "url": "https://www.deezer.com/track/4028822521",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822521"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "SNAD SE TAM NEBUDE STŘÍLET",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-6",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT3M10S",
+     "position": 6,
+     "isrcCode": "DGA052573757",
+     "url": "https://www.deezer.com/track/4028822531",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822531"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "V8 x 3",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-7",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M47S",
+     "position": 7,
+     "isrcCode": "DGA052582694",
+     "url": "https://www.deezer.com/track/4028822541",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822541"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "Big Stepper",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-8",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M37S",
+     "position": 8,
+     "isrcCode": "DGA052544148",
+     "url": "https://www.deezer.com/track/4028822551",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822551"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "VÍŠ JAK BOLÍ ŘÍKAT RIP",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-9",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M20S",
+     "position": 9,
+     "isrcCode": "DGA052582695",
+     "url": "https://www.deezer.com/track/4028822561",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822561"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "NEŽ NEJSEM DEAD",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-10",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT3M29S",
+     "position": 10,
+     "isrcCode": "DGA052582696",
+     "url": "https://www.deezer.com/track/4028822571",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822571"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "DAY ONES",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-11",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M12S",
+     "position": 11,
+     "isrcCode": "DGA052582697",
+     "url": "https://www.deezer.com/track/4028822581",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822581"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "NĚKDO PŮJDE Z KOLA VEN",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-12",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M53S",
+     "position": 12,
+     "isrcCode": "DGA052582698",
+     "url": "https://www.deezer.com/track/4028822591",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822591"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "LOVE BEZ PRÁCE",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-13",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M29S",
+     "position": 13,
+     "isrcCode": "DGA052582699",
+     "url": "https://www.deezer.com/track/4028822601",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822601"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "JÁ VS JÁ",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-14",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M40S",
+     "position": 14,
+     "isrcCode": "DGA052582700",
+     "url": "https://www.deezer.com/track/4028822611",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822611"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "ZRÁDCE",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-15",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M19S",
+     "position": 15,
+     "isrcCode": "DGA052582701",
+     "url": "https://www.deezer.com/track/4028822621",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822621"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "BBL",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-16",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M35S",
+     "position": 16,
+     "isrcCode": "FRX452547357",
+     "url": "https://www.deezer.com/track/4028822631",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822631"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "?? MÁŠ VÍC ??",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-17",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT1M56S",
+     "position": 17,
+     "isrcCode": "DGA052582702",
+     "url": "https://www.deezer.com/track/4028822641",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822641"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "ONLY WAY OUT IS THROUGH THE SHITS 2",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-18",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M26S",
+     "position": 18,
+     "isrcCode": "DGA052582703",
+     "url": "https://www.deezer.com/track/4028822651",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822651"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "HLEDÁME V SOBĚ TEN KLID",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-19",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M51S",
+     "position": 19,
+     "isrcCode": "DGA052582704",
+     "url": "https://www.deezer.com/track/4028822661",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822661"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "RAYMAN",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-20",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT3M9S",
+     "position": 20,
+     "isrcCode": "FR96X2689247",
+     "url": "https://www.deezer.com/track/4028822671",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822671"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "KENPACHI&YACHIRU",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-21",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M43S",
+     "position": 21,
+     "isrcCode": "FR96X2625237",
+     "url": "https://www.deezer.com/track/4028822681",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822681"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "KAŽDEJ MÁ SVOJE DEMONS",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-22",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M5S",
+     "position": 22,
+     "isrcCode": "FR96X2689013",
+     "url": "https://www.deezer.com/track/4028822691",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822691"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "WHO DAT",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-23",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT2M13S",
+     "position": 23,
+     "isrcCode": "FR96X2689014",
+     "url": "https://www.deezer.com/track/4028822701",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822701"
+     ]
+    },
+    {
+     "@type": "MusicRecording",
+     "name": "LONG RUN",
+     "@id": "https://4rap.cz/alba/karakoram-dlc#track-24",
+     "byArtist": [
+      {
+       "@type": "MusicGroup",
+       "@id": "https://4rap.cz/raperi/ptk"
+      }
+     ],
+     "inAlbum": {
+      "@type": "MusicAlbum",
+      "@id": "https://4rap.cz/alba/karakoram-dlc"
+     },
+     "duration": "PT3M9S",
+     "position": 24,
+     "isrcCode": "FR96X2689015",
+     "url": "https://www.deezer.com/track/4028822711",
+     "sameAs": [
+      "https://www.deezer.com/track/4028822711"
+     ]
+    }
+   ],
+   "albumReleaseType": "Album",
+   "numTracks": 24
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Alba",
+     "item": "https://4rap.cz/alba"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "KARAKORAM DLC",
+     "item": "https://4rap.cz/alba/karakoram-dlc"
+    }
+   ]
+  }
+ ],
+ "https://4rap.cz/skladby/calin-pistacie": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicRecording",
+   "@id": "https://4rap.cz/skladby/calin-pistacie",
+   "name": "Pistácie (feat. Sofian Medjmedj)",
+   "url": "https://4rap.cz/skladby/calin-pistacie",
+   "description": "„Pistácie (feat. Sofian Medjmedj)“ je skladba od Calin z alba Bieber Fever Tour Life (2024). Na skladbě hostuje Sofian Medjmedj. Délka skladby je 2:54. Součást diskografie alba Bieber Fever Tour Life. Skladba je označena jako explicitní.",
+   "image": "https://cdn-images.dzcdn.net/images/cover/1589556f3c2eae0b7f41daa5c24ee2a4/1000x1000-000000-80-0-0.jpg",
+   "byArtist": [
+    {
+     "@type": "MusicGroup",
+     "@id": "https://4rap.cz/raperi/calin"
+    }
+   ],
+   "inAlbum": [
+    {
+     "@type": "MusicAlbum",
+     "@id": "https://4rap.cz/alba/bieber-fever-tour-life"
+    }
+   ],
+   "performer": [
+    {
+     "@type": "MusicGroup",
+     "@id": "https://4rap.cz/raperi/sofian-medjmedj"
+    }
+   ],
+   "datePublished": "2024-12-09",
+   "genre": [
+    "https://4rap.cz/styly/melodic"
+   ],
+   "duration": "PT2M54S",
+   "sameAs": [
+    "https://www.deezer.com/track/3118211151"
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Skladby",
+     "item": "https://4rap.cz/skladby"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Pistácie (feat. Sofian Medjmedj)",
+     "item": "https://4rap.cz/skladby/calin-pistacie"
+    }
+   ]
+  }
+ ],
+ "https://4rap.cz/labely/milion-plus": [
+  {
+   "@context": "https://schema.org",
+   "@type": "MusicRecordLabel",
+   "@id": "https://4rap.cz/labely/milion-plus",
+   "name": "Milion+",
+   "url": "https://4rap.cz/labely/milion-plus",
+   "description": "Milion+ Entertainment je české hip-hopové vydavatelství založené v roce 2015 v Pardubicích. Vzniklo transformací z YZO Empire a patří k nejvlivnějším a komerčně nejúspěšnějším labelům v ČR. Zaměřuje se na rap, trap a hip-hop. Distribuuje přes Virgin Music (Universal Music) a provozuje YouTube kanál s 657 tisíci odběrateli.",
+   "member": [
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/hasan"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/karlo"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/koky"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/konex"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/nik-tendo"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/sara-rikas"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/yzomandias"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://4rap.cz/raperi/zayo"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Domů",
+     "item": "https://4rap.cz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Labely",
+     "item": "https://4rap.cz/labely"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Milion+",
+     "item": "https://4rap.cz/labely/milion-plus"
+    }
+   ]
+  }
+ ]
+}
