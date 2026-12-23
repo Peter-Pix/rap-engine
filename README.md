@@ -2,30 +2,30 @@
 
 > **Operační systém pro českou (a slovenskou) rapovou scénu.** Propojená znalostní databáze interpretů, alb, skladeb, labelů, lokalit, producentů, žánrů a témat — strukturovaná do prohledávatelného a vizualizovatelného grafu.
 
-**Live:** [https://4rap.cz](https://4rap.cz) · **Branch:** `13-7-26-backup` · **Stack:** Next.js 16 + React 19 + Tailwind 4 + MDX
+**Live:** [https://4rap.cz](https://4rap.cz) · **Branch:** `main` · **Stack:** Next.js 16 + React 19 + Tailwind 4 + MDX
 
 ---
 
 ## Co to dělá
 
-Webová znalostní báze o české a slovenské rapové scéně. **1701 aktivních entit** v 13 typech, propojených **~5600 hranami** (vazbami mezi entitami — členství v labelu, track na albu, feat v tracku, lokace původu, …). Veřejně přístupné na 4rap.cz.
+Webová znalostní báze o české a slovenské rapové scéně. **15 336 aktivních entit** v 13 typech, propojených **66 344 hranami** (vazbami mezi entitami — členství v labelu, track na albu, feat v tracku, lokace původu, …). Veřejně přístupné na 4rap.cz.
 
-| Typ entity | Počet | Příklad slugů |
-|---|--:|---|
-| `album` | 604 | `album_planeta-opice`, `album_opus-magnum` |
-| `track` | 427 | `track_porsche-boy-blinky-blinky` |
-| `artist` | 282 | `artist_porsche-boy`, `artist_paulie-garand`, `artist_yzomandias` |
-| `genre` | 125 | `genre_czech-rap`, `genre_drill`, `genre_boom-bap` |
-| `label` | 94 | `label_milion-plus`, `label_pmg-records` |
-| `location` | 42 | `location_praha`, `location_bratislava`, `location_ostrava` |
-| `theme` | 35 | `theme_regional`, `theme_humor` |
-| `style` | 24 | `style_street`, `style_conscious` |
-| `mood` | 22 | `mood_dark`, `mood_chill` |
-| `article` | 17 | `article_dve-vlny-jedno-more-cesky-drill-a-boom-bap-revival` |
-| `producer` | 16 | `producer_dj-wich`, `producer_haarp` |
-| `collective` | 8 | `collective_milion-plus`, `collective_vibes-gang` |
-| `scene` | 5 | `scene_mainstream`, `scene_independent` |
-| **Celkem** | **1701** | |
+| Typ entity | Počet |
+|---|--:|
+| `track` | 12 284 |
+| `producer` | 373 |
+| `artist` | 587 |
+| `claim` | 638 |
+| `album` | 1007 |
+| `label` | 145 |
+| `genre` | 116 |
+| `location` | 47 |
+| `interview` | 83 |
+| `article` | 18 |
+| `style` | 24 |
+| `collective` | 9 |
+| `scene` | 5 |
+| **Celkem** | **15 336** |
 
 *(Deprecated entity v `content/entities/deprecated-*/` nejsou zahrnuté. Build cache se jich zbavuje.)*
 
@@ -126,9 +126,9 @@ src/
         ├── migration-mappers.ts  v1 ↔ v2 konverze
         └── age-utils.ts          Datum / věk entity utils
 
-scripts/                      ~90 build/import/migration scriptů
+scripts/                      295 build/import/migration/test/maintenance scriptů
 content/
-└── entities/                 1701 MDX entit (graph-folder formát)
+└── entities/                 15 336 MDX entit (graph-folder formát)
     ├── artist_porsche-boy/
     │   ├── entity.mdx        Content (frontmatter + body)
     │   ├── meta.json         Strukturovaná metadata (audio, sources, …)
@@ -139,8 +139,8 @@ content/
     └── …
 
 .content-cache/               ⚡ Build-time generated (gitignored)
-├── entities.json             Všech 1701 entit normalizovaných
-├── graph.json                ~5600 hran (edges)
+├── entities.json             Všech 15 336 entit normalizovaných
+├── graph.json                66 344 hran (edges)
 ├── graph-layout.json         d3-force pozice uzlů (precomputed)
 ├── inbound.json              Backlinky (kdo→koho)
 ├── indexation-state.json     SEO skóre + indexation flags
@@ -317,7 +317,7 @@ Vlastní AI apka ≠ autorita. Detail: `PLAN-AI-SLOP-TRACKS.md`.
 
 ## Repo konvence
 
-- **Branch:** `13-7-26-backup` (snapshot z 13. 7. 2026 — viz commit `d538fab4`)
+- **Branch:** `main`
 - **Commity:** `feat: <artist> — <summary>` pro nové entity, `fix: <scope> — <summary>` pro opravy, `chore: <scope>` pro build/script tooling
 - **Working tree:** nikdy nenechávat dlouho dirty — build cache se stane nekonzistentní s diskem
 - **`.gitignore`:** `node_modules/`, `.next/`, `.content-cache/`, `*.log`, `.env.local`, `.backups/`
@@ -325,12 +325,14 @@ Vlastní AI apka ≠ autorita. Detail: `PLAN-AI-SLOP-TRACKS.md`.
 - **Slug konvence:** ASCII lowercase + pomlčky, prefix `type_` v adresáři (např. `artist_porsche-boy/`)
 - **Scope rule:** pouze CZ/SK rap. Zahraniční feat-only (např. DJ Premier host) = DELETE.
 
-## Stav projektu (srpen 2026)
+## Stav projektu (prosinec 2026)
 
-- ✅ 1701 aktivních entit, ~5600 hran v grafu
-- ✅ 17 static routes + 15 `[slug]` dynamic routes
+- ✅ 15 336 aktivních entit ve 13 typech, 66 344 hran v grafu
+- ✅ 44 souborů `page.tsx` v App Routeru
 - ✅ Sitemap (indexation-state filtrovaný, `seoScore ≥ 70`), robots, OG image
 - ✅ REST API s bearer auth + proxy na 44rap a rap-monitor
 - ✅ Live na https://4rap.cz (Vercel)
-- ✅ Build cache aktuální (13. 8. 2026) — novější než poslední MDX edit (19. 7. 2026). Před deploy vždy ověřit `ls -la .content-cache/` vs poslední MDX změna.
-- 🔧 V plánu: redesign /mapa (interaktivnější), rozšíření API o `scenes` a `themes` filtry, sync s rap-monitor hourly cron (viz `scripts/hourly-sync.ts`)
+- ✅ Build cache lze znovu vytvořit z `npm run cache:build`; aktuální build čte 15 336 entit
+- ✅ `npm run cache:validate` — všechny kontroly prošly
+- ✅ `npm test` — 149 testů prošlo
+- ⚠️ `npm run lint` — 349 warnings a 1 error (`prefer-const` v `src/lib/ai/ask.ts`)
