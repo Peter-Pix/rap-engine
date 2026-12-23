@@ -3,7 +3,13 @@
   "baseline": {
     "source": "reports/seo/gsc-pages.json",
     "exportRange": "2026-06-16..2026-12-15",
-    "totals": { "urls": 1000, "clicks": 1210, "impressions": 101828, "ctr": 0.01188 }
+    "totals": {
+      "urls": 1000,
+      "clicks": 1210,
+      "impressions": 101828,
+      "ctr": 0.01188
+    },
+    "windowDays": 183
   },
   "cohorts": {
     "artists_changed": {
@@ -79,7 +85,11 @@
       "control": "artists_control",
       "hypothesis": "Konkrétní titulek a popis zvednou CTR u profilů, které už rankují do top 10.",
       "primaryMetric": "ctr",
-      "readsAt": ["2027-01-06", "2027-01-20", "2027-02-03"]
+      "readsAt": [
+        "2027-01-06",
+        "2027-01-20",
+        "2027-02-03"
+      ]
     },
     {
       "id": "metadata-pages-2026-12",
@@ -88,7 +98,11 @@
       "control": "pages_control",
       "hypothesis": "Holé titulky („Brno“, „Žánry“) nahrazené konkrétními zvednou CTR u rozcestníků a taxonomií.",
       "primaryMetric": "ctr",
-      "readsAt": ["2027-01-06", "2027-01-20", "2027-02-03"]
+      "readsAt": [
+        "2027-01-06",
+        "2027-01-20",
+        "2027-02-03"
+      ]
     },
     {
       "id": "collapsible-sections-2026-12",
@@ -98,7 +112,24 @@
       "hypothesis": "Sbalení sekundárních sekcí zvedne engagement a sníží okamžité odchody na bohatých profilech.",
       "primaryMetric": "engagement",
       "eventName": "section_toggle",
-      "readsAt": ["2027-01-06", "2027-01-20"]
+      "readsAt": [
+        "2027-01-06",
+        "2027-01-20"
+      ]
     }
-  ]
+  ],
+  "controlPool": {
+    "_comment": "Kontrola = pool všech netknutých stránek s tímto minimem impresí. Zamrazí se při založení baseline.",
+    "minImpressions": 50
+  },
+  "metrics": {
+    "_comment": "Primární metrika jsou kliky za den (nezávisí na pozici). CTR sekundárně, vždy s Wilsonovým intervalem.",
+    "primary": "clicks_per_day",
+    "secondary": [
+      "impressions_per_day",
+      "ctr",
+      "position"
+    ],
+    "confidence": 0.95
+  }
 }

@@ -1,45 +1,66 @@
 {
  "date": "2026-12-23",
+ "windowDays": 183,
  "results": {
   "artists_changed": {
    "label": "Profily s novými metadaty (1. vlna)",
+   "urls": 15,
+   "measured": 15,
    "clicks": 156,
    "impressions": 47105,
    "ctr": 0.0033117503449739943,
-   "position": 8.82221399002229,
-   "urls": 15,
-   "measured": 15,
-   "missing": []
+   "ctrLow": 0.0028318593462978484,
+   "ctrHigh": 0.0038726485395424175,
+   "mde": 0.2238078943478233,
+   "position": 8.82221399002229
   },
   "artists_control": {
    "label": "Kontrolní skupina — profily, na které jsme nesáhli",
+   "urls": 5,
+   "measured": 5,
    "clicks": 59,
    "impressions": 1049,
    "ctr": 0.05624404194470925,
-   "position": 4.709237368922784,
-   "urls": 5,
-   "measured": 5,
-   "missing": []
+   "ctrLow": 0.04385243458978199,
+   "ctrHigh": 0.07187399567285202,
+   "mde": 0.3541293144819879,
+   "position": 4.709237368922784
   },
   "pages_changed": {
    "label": "Labely, žánry, lokality, skladby, rozcestníky (2. vlna)",
+   "urls": 12,
+   "measured": 12,
    "clicks": 155,
    "impressions": 16809,
    "ctr": 0.009221250520554464,
-   "position": 7.918426438217621,
-   "urls": 12,
-   "measured": 12,
-   "missing": []
+   "ctrLow": 0.00788420762576976,
+   "ctrHigh": 0.010782571462900178,
+   "mde": 0.22386207441361478,
+   "position": 7.918426438217621
   },
   "pages_control": {
    "label": "Kontrolní skupina — stránky beze změny metadat",
+   "urls": 5,
+   "measured": 5,
    "clicks": 417,
    "impressions": 6199,
    "ctr": 0.06726891434102275,
-   "position": 5.655162122923052,
-   "urls": 5,
-   "measured": 5,
-   "missing": []
+   "ctrLow": 0.06129745509212529,
+   "ctrHigh": 0.07377637945493136,
+   "mde": 0.13242446570202251,
+   "position": 5.655162122923052
+  },
+  "control_pool": {
+   "label": "Kontrolní pool — netknuté stránky (imp ≥ 50)",
+   "urls": 147,
+   "measured": 147,
+   "clicks": 745,
+   "impressions": 24361,
+   "ctr": 0.030581667419235663,
+   "ctrLow": 0.028492390238908434,
+   "ctrHigh": 0.03281897080027024,
+   "mde": 0.10100328739040484,
+   "position": 7.238196297360541
   }
  }
 }
