@@ -16,6 +16,7 @@ import { readFile } from "fs/promises";
 import { join } from "path";
 import { existsSync, readFileSync } from "fs";
 import { Tracklist } from "@/components/content/tracklist";
+import { buildEntityTitle } from "@/lib/seo/entity-title";
 import { UpcomingEventsForArtist } from "@/components/content/upcoming-events";
 import ArtistApplication from "@/components/content/ArtistApplication";
 import { KeyTrackPlayer } from "@/components/content/key-track-player";
@@ -141,16 +142,17 @@ export function generatePageMetadata(
   // cover/foto entity + typ + název na tmavém pozadí se zlatým akcentem.
   // Pro entity bez obrázku route vykreslí čistý textový layout.
   const ogImageUrl = `${BASE_URL}/og/${entity.type}/${entity.slug}`;
+  const seoTitle = buildEntityTitle({ type: entity.type, title: entity.title });
 
   return {
-    title: entity.title,
+    title: seoTitle,
     description: entity.description || undefined,
     robots: isDraft ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `${BASE_URL}${TYPE_ROUTE_MAP[entity.type as EntityType] ?? `/${entity.type}`}/${entity.slug}`,
     },
     openGraph: {
-      title: entity.title,
+      title: seoTitle,
       description: entity.description || undefined,
       type: entity.type === "artist" || entity.type === "album" ? "music.song" : "article",
       ...(ogImageUrl ? { images: [{ url: ogImageUrl, alt: entity.title }] } : {}),

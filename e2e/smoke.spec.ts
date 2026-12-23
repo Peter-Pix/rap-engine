@@ -82,6 +82,21 @@ test.describe("smoke — navigace", () => {
 });
 
 test.describe("smoke — SEO", () => {
+  test("top entity stránky mají popisný titulní titulek", async ({ page }) => {
+    const expected: Array<[string, string]> = [
+      ["/labely/krimi-dawgz", "Krimi Dawgz – label, rappeři a alba | 4rap.cz"],
+      ["/raperi/ptk", "PTK – rapper, alba, tracky a spolupráce | 4rap.cz"],
+      ["/lokality/plzen", "Plzeň – rapová scéna, rappeři a alba | 4rap.cz"],
+      ["/raperi/calin", "Calin – rapper, alba, tracky a spolupráce | 4rap.cz"],
+      ["/zanry/horrorcore", "Horrorcore – žánr, rappeři a skladby | 4rap.cz"],
+    ];
+    for (const [path, title] of expected) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBeLessThan(400);
+      await expect(page).toHaveTitle(title);
+    }
+  });
+
   test("robots.txt a sitemap.xml odpovídají 200", async ({ request }) => {
     for (const path of ["/robots.txt", "/sitemap.xml"]) {
       const res = await request.get(path);

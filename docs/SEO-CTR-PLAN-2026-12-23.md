@@ -1,0 +1,62 @@
+# SEO CTR plán — top stránky (23. 12. 2026)
+
+## Rozsah a princip
+
+Cíl: zvýšit prokliky na stránkách, které už rankují, bez změny katalogu, indexace a faktů.
+
+- **Neměníme** content entity, vazby, canonical, robots ani sitemap.
+- **Měníme pouze rendering titulků** (title + OG title) přes `buildEntityTitle`.
+- Každá další změna (FAQ, interní odkazy, schema) = samostatný experiment.
+
+## Data, která máme
+
+GA4, posledních 30 dní (zdroj: `docs/analyzy-2026-11/02-ga4-poslednich-30-dni.md`):
+
+| Stránka | Zobrazení | Poznámka |
+|---|---:|---|
+| Krimi Dawgz | 276 | label |
+| PTK | 177 | interpret |
+| Plzeň | 90 | lokalita |
+| Calin | 47 | interpret |
+| Horrorcore | 19 | žánr |
+
+GSC vzorek: `/raperi` = 9 336 zobrazení, 69 kliků, CTR 0,74 % (28 dní).
+
+**Blokace:** Search Console API v projektu `1039235822238` není aktivované (403), takže page-level impressions/position nejdou načíst automaticky. Pro vyhodnocení je potřeba API povolit nebo exportovat GSC data ručně.
+
+## Hypotéza
+
+Dosavadní titulky jsou holá jména (`PTK | 4rap.cz`, `Krimi Dawgz | 4rap.cz`). Uživatel v SERP nevidí, že jde o rappera/label/žánr. Doplnění query intentu zvýší CTR bez změny pozice.
+
+## Změna
+
+Typové titulky bez brand suffixu (layout doplní `| 4rap.cz`):
+
+- artist: `PTK – rapper, alba, tracky a spolupráce`
+- label: `Krimi Dawgz – label, rappeři a alba`
+- location: `Plzeň – rapová scéna, rappeři a alba`
+- genre: `Horrorcore – žánr, rappeři a skladby`
+
+Stejná šablona se aplikuje na celý typ, ale **vyhodnocení proběhne po stránkách** (top 5 + kontrolní skupina nezměněných titulků).
+
+## Měření
+
+- Baseline: 28 dokončených dní před nasazením, GSC page + query, device/country.
+- Po nasazení: 28 dní po potvrzeném recrawlu (ne dřív).
+- Metriky: impressions, clicks, CTR, průměrná pozice.
+- Úspěch: CTR +0,2 pp nebo +20 % relativně při stabilní pozici a bez poklesu kliků.
+- Revert: pokles relevantních kliků >10 % proti kontrolní skupině nebo zhoršení pozice >1 místo.
+- Při vzorku <20 kliků prodloužit okno na 56 dní.
+
+## Bezpečný rollout
+
+1. Feature branch, testy, Vercel preview.
+2. Nasadit pouze titulky; nemergovat catalog-freeze/SEO větev v tomtéž kroku.
+3. Po 28 dnech vyhodnotit; při regresi vrátit `entity-title.ts` (jediný soubor).
+4. Teprve pak další experiment: audit interního prolinkování (66 344 vazeb vs. HTML odkazy).
+
+## Co je potřeba dořešit před měřením
+
+- Povolit Search Console API v Google Cloud projektu service accountu, nebo dodat CSV export.
+- Sloučit `catalog-freeze` a `seo-safe-pilot` v samostatných krocích (main je proti freeze větvi jen o 2 README commity).
+- Branch protection nad manifestem, aby ho nešlo přepsat běžným commitem.
