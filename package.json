@@ -29,7 +29,8 @@
     "fix:album-image-paths": "python3 scripts/fix-alba-image-paths.py",
     "reconcile:album-headers": "python3 scripts/reconcile-album-headers.py",
     "fix:album-backlinks": "python3 scripts/fix-album-backlinks.py",
-    "typecheck:scripts": "tsc -p tsconfig.scripts.json"
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
+    "seo:gsc": "python3 scripts/import-gsc-export.py"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.0",

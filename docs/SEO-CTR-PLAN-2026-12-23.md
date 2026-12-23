@@ -22,7 +22,11 @@ GA4, posledních 30 dní (zdroj: `docs/analyzy-2026-11/02-ga4-poslednich-30-dni.
 
 GSC vzorek: `/raperi` = 9 336 zobrazení, 69 kliků, CTR 0,74 % (28 dní).
 
-**Blokace:** Search Console API v projektu `1039235822238` není aktivované (403), takže page-level impressions/position nejdou načíst automaticky. Pro vyhodnocení je potřeba API povolit nebo exportovat GSC data ručně.
+**Data:** Search Console API je sice povolené, ale service account je jen `siteUnverifiedUser` (403). Proto je pipeline postavená na ručním exportu z GSC:
+
+`npm run seo:gsc` → načte `~/Downloads/4rap-fronta-SEO.xlsx` a vytvoří `reports/seo/gsc-pages.json`, `gsc-priority-a.csv` a `gsc-summary.md`.
+
+Aktuálně: 1 000 URL, 1 210 kliků, 101 828 zobrazení, CTR 1,19 %; priority A 46 URL, 23 příležitostí, 16 chráněných.
 
 ## Hypotéza
 
