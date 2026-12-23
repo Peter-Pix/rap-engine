@@ -1,0 +1,39 @@
+# 4rap.cz
+
+> Mapa české a slovenské rapové scény. Strukturovaná databáze interpretů, alb,
+> skladeb, labelů, lokalit a žánrů, vzájemně propojená vazbami (kdo s kým
+> spolupracoval, kdo komu dělal hudbu, kdo pod kým vydává).
+
+Web je česky. Jednotlivé profily jsou veřejné, indexovatelné a čitelné bez JS —
+obsah je vždy v HTML, i když je část v rozbalovacích sekcích.
+
+## Jak číst data
+
+- **Interpret** — `/raperi/<slug>`: věk, datum narození, původ, aktivita, label,
+  diskografie, kredity (produkce, hostování), rozhovory, vazby na další interprety.
+- **Album** — `/alba/<slug>`: tracklist, kredity, rok.
+- **Skladba** — `/skladby/<slug>`: interpret, album, feat, délka.
+- **Label** — `/labely/<slug>`: roster (kdo pod ním vydává), katalog, alba.
+- **Lokalita** — `/lokality/<slug>`: scéna města, rappeři, labely.
+- **Žánr / styl** — `/zanry/<slug>`, `/styly/<slug>`: definice a kdo ho dělá.
+- **Rozhovor** — `/rozhovory/<slug>`: zdroj, host, témata.
+
+## Rozcestníky
+
+- `/raperi` — všichni interpreti
+- `/alba`, `/skladby` — diskografie
+- `/labely`, `/lokality`, `/zanry`
+- `/mapa`, `/sceny`, `/casova-osa` — vizuální průchody grafem
+
+## Pravidla, která platí
+
+- Nic není vymyšlené: každý fakt má zdroj (`sourceUrls`), profily nesou
+  `verification` (verified / unverified).
+- Strukturovaná data (JSON-LD): `Person` u sólových interpretů, `MusicGroup`
+  u skupin, `MusicAlbum`, `MusicRecording`, `MusicRecordLabel`, `BreadcrumbList`.
+- Data se nepřidávají automaticky; katalog je zmrazený a mění se jen
+  schválenými dávkami.
+
+## Kontakt
+
+Provozovatel: petrpiskacek.online

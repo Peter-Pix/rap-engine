@@ -228,7 +228,12 @@ function buildArtist(input: BuildJsonLdInput): Record<string, unknown> {
   const genres = styleIds
     .map((id) => entityUrl(id, allEntities, baseUrl))
     .filter((u): u is string => !!u);
-  if (genres.length) out.genre = genres;
+  // `genre` je vlastnost kapely, ne osoby. U sólového interpreta patří stejná
+  // data do `knowsAbout` (co ten člověk dělá) — jinak je pole pro Person neplatné.
+  if (genres.length) {
+    if (isGroup) out.genre = genres;
+    else out.knowsAbout = genres;
+  }
 
   // ORIGINATES_FROM → u kapely foundingLocation, u osoby homeLocation.
   // „foundingLocation" u sólového interpreta nedává smysl.

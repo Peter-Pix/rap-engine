@@ -31,7 +31,8 @@
     "fix:album-backlinks": "python3 scripts/fix-album-backlinks.py",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "seo:gsc": "python3 scripts/import-gsc-export.py",
-    "seo:gsc:api": "node scripts/fetch-gsc-api.mjs"
+    "seo:gsc:api": "node scripts/fetch-gsc-api.mjs",
+    "seo:indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.0",

@@ -1,6 +1,40 @@
 import { Metadata } from "next";
 import { readEntities, readInbound } from "@/lib/content/cache-reader";
+import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import EntityListingClient from "./EntityListingClient";
+
+const BASE_URL = "https://4rap.cz";
+
+/**
+ * ItemList JSON-LD pro rozcestníky.
+ *
+ * Proč: rozcestník bez strukturovaných dat je pro Google jen hromada odkazů.
+ * `ItemList` mu řekne „tohle je seznam entit, v tomhle pořadí" — z toho pak
+ * staví karusely a vztahuje seznam k dotazům typu „seznam českých rapperů".
+ *
+ * Bereme prvních 50 (stejně jako SERP nikdy neukáže víc) a escapujeme `<`,
+ * aby titulek s `</script>` nerozbil stránku. (23. 12. 2026)
+ */
+function buildItemListJsonLd(
+  type: string,
+  title: string,
+  items: Array<{ slug: string; title: string }>,
+): string {
+  const prefix = TYPE_ROUTE_MAP[type as EntityType] ?? `/${type}`;
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: title,
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 50).map((e, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: e.title,
+      url: `${BASE_URL}${prefix}/${e.slug}`,
+    })),
+  };
+  return JSON.stringify(payload).replace(/</g, "\\u003c");
+}
 
 interface PageProps {
   type: string;
@@ -172,14 +206,22 @@ export function createListingPage({ type, title, description }: PageProps) {
       : items.map(slimItem);
 
     return (
-      <EntityListingClient
-        title={title}
-        description={desc}
-        entities={itemsWithCount}
-        filters={filters}
-        serverSide={serverSide}
-        totalCount={items.length}
-      />
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: buildItemListJsonLd(type, title, itemsWithCount),
+          }}
+        />
+        <EntityListingClient
+          title={title}
+          description={desc}
+          entities={itemsWithCount}
+          filters={filters}
+          serverSide={serverSide}
+          totalCount={items.length}
+        />
+      </>
     );
   };
 }
