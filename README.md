@@ -4,6 +4,8 @@
 
 **Live:** [https://4rap.cz](https://4rap.cz) · **Branch:** `main` · **Stack:** Next.js 16 + React 19 + Tailwind 4 + MDX
 
+![4rap.cz — homepage](public/screenshots/01-home.jpg)
+
 ---
 
 ## Co to dělá
@@ -30,6 +32,16 @@ Webová znalostní báze o české a slovenské rapové scéně. **15 336 aktivn
 *Stav ověřen 23. 12. 2026 proti `.content-cache/entities.json` a `graph.json`. Typy `theme` a `mood` už v datech nejsou — byly zrušeny; témata a nálady se dnes řeší přes `style` a `genre`. Nové typy od srpna: `claim` (faktické tvrzení s vlastním slugem) a `interview`.*
 
 *(Deprecated entity v `content/entities/deprecated-*/` nejsou zahrnuté. Build cache se jich zbavuje.)*
+
+## Jak to vypadá
+
+| Mapa scény | Detail interpreta |
+|---|---|
+| ![Mapa](public/screenshots/02-mapa.jpg) | ![Detail interpreta](public/screenshots/03-raper.jpg) |
+
+Časová osa diskografie — 1 007 alb od roku 1998:
+
+![Časová osa alb](public/screenshots/04-casova-osa.jpg)
 
 ## Klíčové vlastnosti
 
