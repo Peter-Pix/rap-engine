@@ -15,7 +15,7 @@ Webová znalostní báze o české a slovenské rapové scéně. **15 336 aktivn
 | Typ entity | Počet | Příklad slugů |
 |---|--:|---|
 | `track` | 12 284 | `track_3rano-3rano`, `track_3rano-aj-tak-som-sam` |
-| `album` | 1 005 | `album_0002`, `album_1000` |
+| `album` | 1 007 | `album_0002`, `album_1000` |
 | `claim` | 638 | `claim_adiss-careerfact-sorty-0` |
 | `artist` | 587 | `artist_1210-symphony`, `artist_2-de` |
 | `producer` | 373 | `producer_abe`, `producer_6-zmysel` |
