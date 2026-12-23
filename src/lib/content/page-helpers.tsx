@@ -25,6 +25,8 @@ import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import FeedbackForm from "@/components/content/FeedbackForm";
 import { EntityJumpNav } from "@/components/entity/EntityJumpNav";
+import { ArtistFactStrip } from "@/components/entity/artist-fact-strip";
+import { buildArtistFacts, stripHookFromNote } from "@/lib/content/artist-facts";
 import YoutubeEmbed from "@/components/media/YoutubeEmbed";
 import { buildJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/schema-org";
 
@@ -496,6 +498,31 @@ export async function EntityPage({
         ? entity.image
         : null;
 
+  // Hero fakta interpreta: věk, datum narození, odkud, od kdy, label + hák.
+  // Čte se POUZE z existujících polí entity (extraMeta) a navázaných rozhovorů —
+  // žádné nové faktické tvrzení. (23. 12. 2026)
+  const artistFacts =
+    entity.type === "artist"
+      ? buildArtistFacts(
+          {
+            extraMeta: entity.extraMeta as Record<string, unknown> | undefined,
+            title: entity.title,
+            content: entity.content,
+          },
+          {
+            interviews: (entity.outbound?.HAS_INTERVIEW ?? [])
+              .map((iid: string) => entityIndex[iid])
+              .filter(Boolean)
+              .map((i: any) => ({ title: String(i.title ?? ""), slug: String(i.slug ?? "") }))
+              .filter((i: { title: string; slug: string }) => i.title && i.slug),
+          },
+        )
+      : null;
+
+  // Věta, kterou ukazujeme jako hák, se v kontextu níže neopakuje.
+  const artistNote =
+    entity.type === "artist" ? stripHookFromNote(em.note, artistFacts?.hook ?? null) : em.note;
+
   // Interview: YouTube thumbnail jako pozadí (regular <img>, img.youtube.com není v remotePatterns)
   const isInterview = entity.type === "interview";
   const interviewImage = isInterview ? (entity.image ?? null) : null;
@@ -580,14 +607,20 @@ export async function EntityPage({
       {/* ═══════════════════════════════════════════════════════════════
          META BAR — just text, no icons
          ═══════════════════════════════════════════════════════════════ */}
-      {(em.realName || em.origin || em.label || em.activeSince) && (
-        <div className="px-8 sm:px-12 pt-6 pb-2">
-          <p className="text-sm text-white/50 font-mono tracking-wide">
-            {[em.realName, em.origin || em.city, em.label, em.activeSince ? `Od ${em.activeSince as string}` : null]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        </div>
+      {/* Interpret: strukturovaná fakta + hák místo šedé řádky.
+          Když data nejsou, nic se nevykreslí (žádné „—"). */}
+      {entity.type === "artist" && artistFacts && (artistFacts.facts.length > 0 || artistFacts.hook) ? (
+        <ArtistFactStrip facts={artistFacts.facts} hook={artistFacts.hook} />
+      ) : (
+        (em.realName || em.origin || em.label || em.activeSince) && (
+          <div className="px-8 sm:px-12 pt-6 pb-2">
+            <p className="text-sm text-white/50 font-mono tracking-wide">
+              {[em.realName, em.origin || em.city, em.label, em.activeSince ? `Od ${em.activeSince as string}` : null]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        )
       )}
 
       {/* Label: katalogová čísla a počet releasů z Discogs (doložená metadata) */}
@@ -630,7 +663,10 @@ export async function EntityPage({
          PULL QUOTE + DESCRIPTION (redakční souhrn — vizuálně oddělený
          od strukturovaných faktů v Info kartě; není to ověřený fakt)
          ═══════════════════════════════════════════════════════════════ */}
-      {entity.description && (
+      {/* U interpreta s hákem je „Souhrn" jen generická věta, kterou nikdo
+          nečte („dělá melodický rap a je oblíbený"). Hák ho nahradí;
+          bez háku zůstává popis, aby stránka nezchudla. */}
+      {entity.description && !(entity.type === "artist" && artistFacts?.hook) && (
         <div className="px-8 sm:px-12 pt-8 pb-8">
           {entity.description && (
             <div>
@@ -648,14 +684,14 @@ export async function EntityPage({
       {/* ═══════════════════════════════════════════════════════════════
          POZNÁMKA / KONTEXT — doplňující redakční text (není ověřený fakt)
          ═══════════════════════════════════════════════════════════════ */}
-      {em.note && (
+      {artistNote && (
         <div className="px-8 sm:px-12 pb-8">
           <div className="border-l-2 border-[#c8962e]/40 pl-4 py-1">
             <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#c8962e]/70 mb-2">
               Kontext
             </p>
             <p className="text-sm text-white/55 leading-relaxed max-w-3xl">
-              {em.note as string}
+              {artistNote}
             </p>
           </div>
         </div>
