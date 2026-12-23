@@ -5,6 +5,7 @@ import { readEntityById, readInboundFor, readEntities } from "@/lib/content/cach
 import { TYPE_ROUTE_MAP, type EntityType } from "@/lib/content/constants";
 import { TrackDetail } from "@/components/content/track-detail";
 import { getSimilarTracks } from "@/lib/content/graph-query";
+import { buildEntityDescription, buildEntityTitle } from "@/lib/seo/entity-title";
 
 const TYPE = "track";
 
@@ -26,16 +27,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Dynamický OG obrázek — album cover + název skladby (brandovaný, 1200×630).
   const ogImage = `https://4rap.cz/og/track/${entity.slug}`;
 
+  // Tracky měly vlastní metadata mimo buildEntityTitle, takže se na ně
+  // cílené override nikdy neuplatnily (a v SERPu zůstával holý název skladby
+  // bez interpreta). Teď jdou stejnou cestou jako ostatní entity. (23. 12. 2026)
+  const seoTitle = buildEntityTitle({ id: entity.id, type: entity.type, title: entity.title });
+  const seoDescription =
+    buildEntityDescription({ id: entity.id, type: entity.type, title: entity.title }) ??
+    entity.description ??
+    `Skladba ${entity.title} na 4rap.cz`;
+
   return {
-    title: `${entity.title}`,
-    description: entity.description || `Skladba ${entity.title} na 4rap.cz`,
+    title: seoTitle,
+    description: seoDescription,
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `https://4rap.cz${TYPE_ROUTE_MAP.track}/${entity.slug}`,
     },
     openGraph: {
-      title: entity.title,
-      description: entity.description || undefined,
+      title: seoTitle,
+      description: seoDescription,
       type: "music.song",
       images: [{ url: ogImage, width: 1200, height: 630, alt: entity.title }],
     },

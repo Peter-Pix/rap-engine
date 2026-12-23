@@ -94,3 +94,10 @@ test("každé id override skutečně existuje v katalogu", () => {
     assert.ok(existsSync(join(dir, "meta.json")), `chybí entita ${id}`);
   }
 });
+
+test("track override vrací interpreta v titulku, ne jen název skladby", () => {
+  const t = buildEntityTitle(ENTITY("track_calin-pistacie", "Pistácie (feat. Sofian Medjmedj)"));
+  assert.match(t, /^Calin – Pistácie/);
+  const d = buildEntityDescription(ENTITY("track_calin-pistacie", "Pistácie (feat. Sofian Medjmedj)")) ?? "";
+  assert.match(d, /Bieber Fever Tour Life/);
+});
