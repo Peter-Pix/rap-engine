@@ -28,20 +28,18 @@ GSC vzorek: `/raperi` = 9 336 zobrazení, 69 kliků, CTR 0,74 % (28 dní).
 
 Dosavadní titulky jsou holá jména (`PTK | 4rap.cz`, `Krimi Dawgz | 4rap.cz`). Uživatel v SERP nevidí, že jde o rappera/label/žánr. Doplnění query intentu zvýší CTR bez změny pozice.
 
-## Změna
+## Změna (scoped)
 
-Typové titulky bez brand suffixu (layout doplní `| 4rap.cz`):
+Měníme **pouze Calin** (`artist_calin`), protože má tisíce zobrazení a CTR 0,17 %. Ostatní funkční stránky (PTK, Krimi Dawgz, Plzeň, Horrorcore) zůstávají beze změny.
 
-- artist: `PTK – rapper, alba, tracky a spolupráce`
-- label: `Krimi Dawgz – label, rappeři a alba`
-- location: `Plzeň – rapová scéna, rappeři a alba`
-- genre: `Horrorcore – žánr, rappeři a skladby`
+- title: `Calin – rapper z Brna, alba, písničky a texty`
+- description: `Calin je brněnský rapper známý melodickým trapem a texty o lásce. Přehled alb, písniček, spoluprací a koncertů na 4rap.cz.`
 
-Stejná šablona se aplikuje na celý typ, ale **vyhodnocení proběhne po stránkách** (top 5 + kontrolní skupina nezměněných titulků).
+Override je v `src/lib/seo/entity-title.ts` a týká se jen `artist_calin`.
 
 ## Měření
 
-- Baseline: 28 dokončených dní před nasazením, GSC page + query, device/country.
+- Baseline: 28 dokončených dní před nasazením, GSC page + query, device/country. Pro Calin: tisíce zobrazení, CTR 0,17 %.
 - Po nasazení: 28 dní po potvrzeném recrawlu (ne dřív).
 - Metriky: impressions, clicks, CTR, průměrná pozice.
 - Úspěch: CTR +0,2 pp nebo +20 % relativně při stabilní pozici a bez poklesu kliků.
@@ -52,7 +50,7 @@ Stejná šablona se aplikuje na celý typ, ale **vyhodnocení proběhne po strá
 
 1. Feature branch, testy, Vercel preview.
 2. Nasadit pouze titulky; nemergovat catalog-freeze/SEO větev v tomtéž kroku.
-3. Po 28 dnech vyhodnotit; při regresi vrátit `entity-title.ts` (jediný soubor).
+3. Po 28 dnech vyhodnotit; při regresi vrátit `entity-title.ts` (jediný soubor). Ostatní stránky jsou kontrolní skupina a nemají se měnit.
 4. Teprve pak další experiment: audit interního prolinkování (66 344 vazeb vs. HTML odkazy).
 
 ## Co je potřeba dořešit před měřením

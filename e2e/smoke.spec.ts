@@ -82,13 +82,13 @@ test.describe("smoke — navigace", () => {
 });
 
 test.describe("smoke — SEO", () => {
-  test("top entity stránky mají popisný titulní titulek", async ({ page }) => {
+  test("Calin má cílený title, funkční stránky zůstávají beze změny", async ({ page }) => {
     const expected: Array<[string, string]> = [
-      ["/labely/krimi-dawgz", "Krimi Dawgz – label, rappeři a alba | 4rap.cz"],
-      ["/raperi/ptk", "PTK – rapper, alba, tracky a spolupráce | 4rap.cz"],
-      ["/lokality/plzen", "Plzeň – rapová scéna, rappeři a alba | 4rap.cz"],
-      ["/raperi/calin", "Calin – rapper, alba, tracky a spolupráce | 4rap.cz"],
-      ["/zanry/horrorcore", "Horrorcore – žánr, rappeři a skladby | 4rap.cz"],
+      ["/raperi/calin", "Calin – rapper z Brna, alba, písničky a texty | 4rap.cz"],
+      ["/raperi/ptk", "PTK | 4rap.cz"],
+      ["/labely/krimi-dawgz", "Krimi Dawgz | 4rap.cz"],
+      ["/lokality/plzen", "Plzeň | 4rap.cz"],
+      ["/zanry/horrorcore", "Horrorcore | 4rap.cz"],
     ];
     for (const [path, title] of expected) {
       const res = await page.goto(path);

@@ -1,26 +1,36 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildEntityTitle } from "./entity-title";
+import { buildEntityDescription, buildEntityTitle } from "./entity-title";
 
-test("label title includes label intent (Krimi Dawgz)", () => {
-  assert.equal(buildEntityTitle({ type: "label", title: "Krimi Dawgz" }), "Krimi Dawgz – label, rappeři a alba");
+test("Calin má cílený title na rappera, alba, písničky a texty", () => {
+  assert.equal(
+    buildEntityTitle({ id: "artist_calin", type: "artist", title: "Calin" }),
+    "Calin – rapper z Brna, alba, písničky a texty",
+  );
 });
 
-test("artist title includes rapper intent (PTK, Calin)", () => {
-  assert.equal(buildEntityTitle({ type: "artist", title: "PTK" }), "PTK – rapper, alba, tracky a spolupráce");
-  assert.equal(buildEntityTitle({ type: "artist", title: "Calin" }), "Calin – rapper, alba, tracky a spolupráce");
+test("Calin má popis s brněnským původem a obsahem", () => {
+  const d = buildEntityDescription({ id: "artist_calin", type: "artist", title: "Calin" });
+  assert.match(d ?? "", /brněnský rapper/);
+  assert.match(d ?? "", /Přehled alb, písniček/);
 });
 
-test("location and genre titles match query intent", () => {
-  assert.equal(buildEntityTitle({ type: "location", title: "Plzeň" }), "Plzeň – rapová scéna, rappeři a alba");
-  assert.equal(buildEntityTitle({ type: "genre", title: "Horrorcore" }), "Horrorcore – žánr, rappeři a skladby");
+test("ostatní funkční stránky zůstávají beze změny", () => {
+  for (const [id, title] of [
+    ["artist_ptk", "PTK"],
+    ["label_krimi-dawgz", "Krimi Dawgz"],
+    ["location_plzen", "Plzeň"],
+    ["genre_horrorcore", "Horrorcore"],
+  ]) {
+    assert.equal(buildEntityTitle({ id, type: "artist", title }), title);
+    assert.equal(buildEntityDescription({ id, type: "artist", title }), undefined);
+  }
 });
 
 test("title neobsahuje brand suffix (doplní ho layout)", () => {
-  assert.ok(!buildEntityTitle({ type: "album", title: "Tetris" }).includes("4rap.cz"));
+  assert.ok(!buildEntityTitle({ id: "artist_calin", type: "artist", title: "Calin" }).includes("4rap.cz"));
 });
 
-test("neznámý typ a prázdný title zůstanou bezpečné", () => {
-  assert.equal(buildEntityTitle({ type: "article", title: "Text" }), "Text");
+test("prázdný title zůstane bezpečný", () => {
   assert.equal(buildEntityTitle({ type: "artist", title: "  " }), "");
 });
