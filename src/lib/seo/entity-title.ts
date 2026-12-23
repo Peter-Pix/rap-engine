@@ -8,14 +8,14 @@ export interface TitleEntity {
 }
 
 const TITLE_OVERRIDES: Record<string, string> = {
-  // Calin: tisíce zobrazení, CTR 0,17 % — dotazy míří na rappera,
-  // alba, písničky a texty, ne na holé jméno.
-  artist_calin: "Calin – rapper z Brna, alba, písničky a texty",
+  // Calin: 23 834 zobrazení, CTR 0,193 %, pozice 8,44 — dotazy míří
+  // na rappera, alba a písničky, ne na holé jméno.
+  artist_calin: "Calin – rapper z Brna, alba, písničky a spolupráce",
 };
 
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
   artist_calin:
-    "Calin je brněnský rapper známý melodickým trapem a texty o lásce. Přehled alb, písniček, spoluprací a koncertů na 4rap.cz.",
+    "Calin je brněnský rapper známý melodickým trapem a texty o lásce. Přehled alb, písniček a spoluprací na 4rap.cz.",
 };
 
 export function buildEntityTitle(entity: TitleEntity): string {

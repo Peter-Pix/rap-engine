@@ -32,14 +32,14 @@ Dosavadní titulky jsou holá jména (`PTK | 4rap.cz`, `Krimi Dawgz | 4rap.cz`).
 
 Měníme **pouze Calin** (`artist_calin`), protože má tisíce zobrazení a CTR 0,17 %. Ostatní funkční stránky (PTK, Krimi Dawgz, Plzeň, Horrorcore) zůstávají beze změny.
 
-- title: `Calin – rapper z Brna, alba, písničky a texty`
-- description: `Calin je brněnský rapper známý melodickým trapem a texty o lásce. Přehled alb, písniček, spoluprací a koncertů na 4rap.cz.`
+- title: `Calin – rapper z Brna, alba, písničky a spolupráce`
+- description: `Calin je brněnský rapper známý melodickým trapem a texty o lásce. Přehled alb, písniček a spoluprací na 4rap.cz.`
 
 Override je v `src/lib/seo/entity-title.ts` a týká se jen `artist_calin`.
 
 ## Měření
 
-- Baseline: 28 dokončených dní před nasazením, GSC page + query, device/country. Pro Calin: tisíce zobrazení, CTR 0,17 %.
+- Baseline: 28 dokončených dní před nasazením, GSC page + query, device/country. Pro Calin: 23 834 zobrazení, CTR 0,193 %, pozice 8,44.
 - Po nasazení: 28 dní po potvrzeném recrawlu (ne dřív).
 - Metriky: impressions, clicks, CTR, průměrná pozice.
 - Úspěch: CTR +0,2 pp nebo +20 % relativně při stabilní pozici a bez poklesu kliků.

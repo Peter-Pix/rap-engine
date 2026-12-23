@@ -5,14 +5,14 @@ import { buildEntityDescription, buildEntityTitle } from "./entity-title";
 test("Calin má cílený title na rappera, alba, písničky a texty", () => {
   assert.equal(
     buildEntityTitle({ id: "artist_calin", type: "artist", title: "Calin" }),
-    "Calin – rapper z Brna, alba, písničky a texty",
+    "Calin – rapper z Brna, alba, písničky a spolupráce",
   );
 });
 
 test("Calin má popis s brněnským původem a obsahem", () => {
   const d = buildEntityDescription({ id: "artist_calin", type: "artist", title: "Calin" });
   assert.match(d ?? "", /brněnský rapper/);
-  assert.match(d ?? "", /Přehled alb, písniček/);
+  assert.match(d ?? "", /Přehled alb, písniček a spoluprací/);
 });
 
 test("ostatní funkční stránky zůstávají beze změny", () => {

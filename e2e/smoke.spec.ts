@@ -84,7 +84,7 @@ test.describe("smoke — navigace", () => {
 test.describe("smoke — SEO", () => {
   test("Calin má cílený title, funkční stránky zůstávají beze změny", async ({ page }) => {
     const expected: Array<[string, string]> = [
-      ["/raperi/calin", "Calin – rapper z Brna, alba, písničky a texty | 4rap.cz"],
+      ["/raperi/calin", "Calin – rapper z Brna, alba, písničky a spolupráce | 4rap.cz"],
       ["/raperi/ptk", "PTK | 4rap.cz"],
       ["/labely/krimi-dawgz", "Krimi Dawgz | 4rap.cz"],
       ["/lokality/plzen", "Plzeň | 4rap.cz"],
