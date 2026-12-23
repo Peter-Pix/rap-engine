@@ -3,8 +3,11 @@ import { readEntities } from "@/lib/content/cache-reader";
 import { ArtistsListing, type ArtistCard } from "@/components/artists/ArtistsListing";
 
 export const metadata: Metadata = {
-  title: "Rappeři",
-  description: "Kompletní seznam českých a slovenských rapperů, producentů a kolektivů.",
+  // 9 336 zobrazení, CTR 0,739 %, pozice 8,03 — titulek „Rappeři" nese nulu
+  // informace, v SERPu nemá čím zaujmout.
+  title: "Čeští a slovenští rappeři – seznam interpretů",
+  description:
+    "Seznam českých a slovenských rapperů, producentů a kolektivů na 4rap.cz — profily s alby, písničkami a vazbami. Od Ektora po PTK.",
 };
 
 export const revalidate = 3600;

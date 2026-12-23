@@ -121,6 +121,57 @@ const ARTIST_SEO: Record<string, ArtistSeo> = {
     description:
       "vneumicky je plzeňské rapové duo ze Skvrňan a Bor. Underground rap s nadhledem, humorem a syrovými texty, aktivní od roku 2016.",
   },
+
+  // ── Druhá vlna: labely, žánry, lokality, skladby ──────────────────────
+
+  "label_milion-plus": {
+    // 614 zobrazení, CTR 0,326 %, pozice 7,92
+    title: "Milion+ – label, rappeři a katalog",
+    description:
+      "Milion+ Entertainment je české hip-hopové vydavatelství založené v roce 2015 v Pardubicích, vzniklé z YZO Empire. Roster, alba a katalog labelu.",
+  },
+  "label_rychli-kluci": {
+    // 720 zobrazení, CTR 1,111 %, pozice 7,60
+    title: "Rychlí kluci – label, rappeři a alba",
+    description:
+      "Rychlí kluci je český rap a R&B label z pražské scény, propojený s Mike Roft Records. Rappeři, alba a katalog labelu na 4rap.cz.",
+  },
+  genre_trap: {
+    // 594 zobrazení, CTR 1,010 %, pozice 7,99
+    title: "Trap – co to je, jak zní a kdo ho v Česku dělá",
+    description:
+      "Trap je subžánr hip-hopu z Atlanty — 808 basy, rychlé hi-haty a temná atmosféra. Kdo ho v Česku a na Slovensku dělá, alba a skladby.",
+  },
+  genre_horrorcore: {
+    // 503 zobrazení, CTR 1,590 %, pozice 6,85
+    title: "Horrorcore – temný rap, původ a čeští zástupci",
+    description:
+      "Horrorcore je subžánr hip-hopu s tematikou hororu, násilí a okultismu, vznikl v 80. letech v USA. Čeští zástupci a alba na 4rap.cz.",
+  },
+  location_brno: {
+    // 1 009 zobrazení, CTR 1,586 %, pozice 6,67
+    title: "Brno – rapová scéna, rappeři a labely",
+    description:
+      "Moravská rapová scéna postavená na skills, ne na lokaci. Vrstvy: OG freestyle (Tafrob, DJ Opia), street crew (1312 Records, Michajlov), trap (Maniak, Stein27).",
+  },
+  location_praha: {
+    // 634 zobrazení, CTR 1,420 %, pozice 8,06
+    title: "Praha – rapová scéna, rappeři a labely",
+    description:
+      "Hlavní město a centrum českého rapu. Vrstvy: writer DNA (PSH, LA4), estetický experiment (Supercrooo, Hugo Toxxx), street (Ektor, Marpo), grime (Smack).",
+  },
+  "track_calin-pistacie": {
+    // 1 215 zobrazení, CTR 0,412 %, pozice 9,09
+    title: "Calin – Pistácie (feat. Sofian Medjmedj), album 2024",
+    description:
+      "Pistácie od Calina s hostem Sofian Medjmedj. Skladba z alba Bieber Fever Tour Life (2024), délka 2:54. Album, tracklist a kredity na 4rap.cz.",
+  },
+  "track_ektor-upgrade": {
+    // 468 zobrazení, CTR 1,282 %, pozice 7,87
+    title: "Ektor – Upgrade z alba Detektor III (2023)",
+    description:
+      "Upgrade je skladba Ektora z alba Detektor III (2023), žánrově trap a new school. Tracklist, kredity a celé album na 4rap.cz.",
+  },
 };
 
 export function buildEntityTitle(entity: TitleEntity): string {

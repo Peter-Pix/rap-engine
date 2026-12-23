@@ -28,7 +28,7 @@ test("ostatní funkční stránky zůstávají beze změny", () => {
   for (const [id, title] of [
     ["label_krimi-dawgz", "Krimi Dawgz"],
     ["location_plzen", "Plzeň"],
-    ["genre_horrorcore", "Horrorcore"],
+    ["genre_drill", "Drill"],
     ["artist_forest_blunt", "Forest Blunt"],
     ["artist_dokkeytino", "Dokkeytino"],
   ]) {
@@ -83,7 +83,8 @@ test("popisy neslibují neověřené věci (koncerty, ceny, prodeje)", () => {
 });
 
 test("top 20 pokrývá 15 profilů s cílenými metadaty", () => {
-  assert.equal(listSeoOverrides().length, 15);
+  // 15 profilů interpretů (1. vlna) + 8 stránek labelů/žánrů/lokalit/skladeb (2. vlna)
+  assert.equal(listSeoOverrides().length, 23);
 });
 
 test("každé id override skutečně existuje v katalogu", () => {
