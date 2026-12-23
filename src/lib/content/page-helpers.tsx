@@ -7,6 +7,12 @@ import { readIndexationCache } from "@/lib/content/cache-indexation";
 import { renderMdx } from "@/lib/content/mdx";
 import { getRegistryEntry } from "@/lib/content/relation-registry";
 import {
+  EDGE_VALUE,
+  groupInbound,
+  selectEgoNeighbors,
+  type EgoCandidate,
+} from "@/lib/content/edge-value";
+import {
   getSimilarArtists,
   getRelatedEntities,
   DEFAULT_WEIGHTS,
@@ -471,6 +477,13 @@ export async function EntityPage({
     }
   }
 
+  // Skupiny vazeb: producenti, hosté a spolupracovníci první, skladby a žánry
+  // na konci. Pořadí v `outbound` je jen pořadí klíčů, ne hodnota. (23. 12. 2026)
+  relations.sort((a, b) => {
+    const diff = (EDGE_VALUE[b.key] ?? 0) - (EDGE_VALUE[a.key] ?? 0);
+    return diff !== 0 ? diff : a.key.localeCompare(b.key);
+  });
+
   // ── Graph queries ────────────────────────────────────────────────────
   const similar =
     entity.type === "artist"
@@ -479,17 +492,27 @@ export async function EntityPage({
   const related = getRelatedEntities(id, 8).filter((r) => r.id !== id);
 
   // ── Ego-síť: jen PŘÍMÉ vazby uzlu (podobnost patří do doporučení) ──
-  const egoNeighborIds: string[] = [];
-  const pushEgo = (nid: string | undefined) => {
-    if (nid && nid !== id && !egoNeighborIds.includes(nid)) egoNeighborIds.push(nid);
-  };
-  inboundIds.forEach((b) => pushEgo(b));
-  for (const rel of relations) for (const t of rel.targets) pushEgo(t.id);
-  const totalEgoNeighbors = egoNeighborIds.length;
-  const egoNeighbors = egoNeighborIds
-    .map((nid) => entityIndex[nid])
-    .filter((t): t is ResolvedTarget => Boolean(t))
-    .slice(0, 8);
+  //
+  // Ne všechny vazby mají stejnou cenu. Track je komodita — že rapper dělá
+  // tracky, se ví. Producent, host a jiný rapper jsou to, co fanoušek neuhodne.
+  // Dřív se bralo prvních 8 vazeb v pořadí klíčů, takže Calin (190 vazeb,
+  // 129 z nich tracky) ukazoval v mapě skladby. Teď rozhoduje hodnota vazby
+  // a na typ je strop, aby síť nebyla jednobarevná. (23. 12. 2026)
+  const egoCandidates: EgoCandidate[] = [];
+  for (const rel of relations) {
+    for (const t of rel.targets) {
+      // Klíče v cache jsou už normalizované edge types (HAS_ALBUM, RELEASED_BY…).
+      egoCandidates.push({ id: t.id, type: t.type, edgeType: rel.key });
+    }
+  }
+  for (const b of inboundIds) {
+    const t = entityIndex[b];
+    if (t) egoCandidates.push({ id: t.id, type: t.type });
+  }
+  const totalEgoNeighbors = new Set(egoCandidates.map((c) => c.id)).size;
+  const egoNeighbors = selectEgoNeighbors(egoCandidates, 8)
+    .map((c) => entityIndex[c.id])
+    .filter((t): t is ResolvedTarget => Boolean(t));
 
   const imageUrl =
     entity.type === "artist"
@@ -1124,17 +1147,36 @@ export async function EntityPage({
               <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
                 Odkazují sem ({inboundIds.length})
               </h2>
-              <div className="flex flex-wrap gap-x-5 gap-y-1">
-                {inboundIds.map((bid) => {
-                  const target = entityIndex[bid];
-                  if (!target) return null;
-                  return (
-                    <a key={bid} href={target.route} className="text-sm text-white/60 hover:text-white transition-colors">
-                      {target.title}
-                      <span className="text-white/20 ml-1.5 text-xs">{getEntityLabel(target.type)}</span>
-                    </a>
-                  );
-                })}
+              {/* Seskupeno podle hodnoty vazby: rappeři, producenti a labely
+                  nahoře, skladby shrnuté. Plochý seznam 190 odkazů (z toho
+                  129 tracků) nikomu nepomohl. (23. 12. 2026) */}
+              <div className="space-y-4">
+                {groupInbound(inboundIds, (bid) => {
+                  const t = entityIndex[bid];
+                  return t ? { id: t.id, type: t.type, title: t.title, route: t.route } : undefined;
+                }).map((group) => (
+                  <div key={group.type}>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/25 mb-1.5">
+                      {group.label}
+                    </p>
+                    <div className="flex flex-wrap gap-x-5 gap-y-1">
+                      {group.items.map((item) => (
+                        <a
+                          key={item.id}
+                          href={item.route}
+                          className="text-sm text-white/60 hover:text-white transition-colors"
+                        >
+                          {item.title}
+                        </a>
+                      ))}
+                      {group.hidden > 0 && (
+                        <span className="text-sm text-white/30">
+                          +{group.hidden} dalších
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
           )}
