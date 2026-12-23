@@ -182,8 +182,11 @@ const INBOUND_GROUP_CAP: Record<string, number> = {
 export interface InboundGroup<T> {
   type: string;
   label: string;
+  /** Všechny položky — do DOM jdou vždycky, i když se vizuálně schovají. */
   items: T[];
-  /** Kolik položek se do skupiny nevešlo. */
+  /** Kolik položek se vejde do viditelné části. */
+  visibleCount: number;
+  /** Kolik položek je schovaných za „+N dalších" (pořád v DOM). */
   hidden: number;
 }
 
@@ -214,14 +217,15 @@ export function groupInbound<T extends { id: string; type: string }>(
   return [...buckets.entries()]
     .sort((a, b) => (ENTITY_VALUE[b[0]] ?? 0) - (ENTITY_VALUE[a[0]] ?? 0))
     .map(([type, list]) => {
-      const cap = INBOUND_GROUP_CAP[type];
       const sorted = [...list].sort((x, y) => x.id.localeCompare(y.id));
-      const items = cap === undefined ? sorted : sorted.slice(0, cap);
+      const cap = INBOUND_GROUP_CAP[type] ?? sorted.length;
+      const visibleCount = Math.min(cap, sorted.length);
       return {
         type,
         label: INBOUND_GROUP_LABEL[type] ?? type,
-        items,
-        hidden: sorted.length - items.length,
+        items: sorted,
+        visibleCount,
+        hidden: sorted.length - visibleCount,
       };
     });
 }

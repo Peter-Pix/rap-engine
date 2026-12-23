@@ -31,6 +31,7 @@ import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import FeedbackForm from "@/components/content/FeedbackForm";
 import { EntityJumpNav } from "@/components/entity/EntityJumpNav";
+import { CollapsibleSection } from "@/components/content/collapsible-section";
 import { ArtistFactStrip } from "@/components/entity/artist-fact-strip";
 import { buildArtistFacts, stripHookFromNote } from "@/lib/content/artist-facts";
 import YoutubeEmbed from "@/components/media/YoutubeEmbed";
@@ -517,6 +518,10 @@ export async function EntityPage({
   // Roster labelu: rappeři, producenti a kolektivy, kteří pod ním vydávají.
   // Bere se ze zpětných odkazů (RELEASED_BY ze strany interpreta), protože
   // label sám má v `outbound` hlavně alba.
+  // „Kde není co skrývat, necháme otevřeno." Bohem bohatý profil = hodně vazeb
+  // nebo dlouhý text; jen tam má smysl sekce schovávat. (23. 12. 2026)
+  const isRichProfile = totalEgoNeighbors >= 100 || (entity.content?.length ?? 0) > 2500;
+
   const labelRoster =
     entity.type === "label"
       ? (() => {
@@ -966,10 +971,7 @@ export async function EntityPage({
 
           {/* Kredity — Produkoval / Nahrál / Hostoval (PR6) */}
           {artistStats && (artistStats.produced > 0 || artistStats.recorded > 0 || artistStats.featured > 0) && (
-            <section data-jump-section data-jump-label="Kredity">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Kredity
-              </h2>
+            <CollapsibleSection label="Kredity" preview={`${artistStats.produced + artistStats.recorded + artistStats.featured} skladeb`} defaultOpen={!isRichProfile}>
               <p className="text-sm text-white/50">
                 {artistStats.produced > 0 && <>Produkoval: <strong className="text-white/80">{artistStats.produced}</strong> skladeb</>}
                 {artistStats.produced > 0 && artistStats.recorded > 0 && " · "}
@@ -988,7 +990,7 @@ export async function EntityPage({
                   ))}
                 </ul>
               )}
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* Diskografie — chronologie alb interpreta (rok sestupně) */}
@@ -1020,10 +1022,7 @@ export async function EntityPage({
 
           {/* Rozhovory s interpretem (typ: interview) */}
           {entity.type === "artist" && interviews.length > 0 && (
-            <section data-jump-section data-jump-label="Rozhovory">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Rozhovory
-              </h2>
+            <CollapsibleSection label="Rozhovory" preview={`${interviews.length} rozhovorů`} defaultOpen={!isRichProfile}>
               <div className="space-y-3">
                 {interviews.map((iv) => (
                   <a
@@ -1045,7 +1044,7 @@ export async function EntityPage({
                   </a>
                 ))}
               </div>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* Upcoming events for artists (lokální events.json) */}
@@ -1063,10 +1062,7 @@ export async function EntityPage({
               generationContext...). Fakta patří do MDX, ne do profile.json. */}
           {/* ── Similar Artists ───────────────────────────────────────── */}
           {similar.length > 0 && (
-            <section data-jump-section data-jump-label="Podobní">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Podobní umělci
-              </h2>
+            <CollapsibleSection label="Podobní" preview={`${similar.length} interpretů`} defaultOpen={!isRichProfile}>
               <div className="flex flex-wrap gap-x-6 gap-y-1">
                 {similar.map((s) => {
                   const target = entityIndex[s.id];
@@ -1078,7 +1074,7 @@ export async function EntityPage({
                   );
                 })}
               </div>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* ── Cesta v grafu (CTA) ─────────────────────────────────── */}
@@ -1109,10 +1105,7 @@ export async function EntityPage({
 
           {/* ── Related Entities ──────────────────────────────────────── */}
           {related.length > 0 && (
-            <section data-jump-section data-jump-label="Související">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Související
-              </h2>
+            <CollapsibleSection label="Související" preview={`${related.length} entit`} defaultOpen={!isRichProfile}>
               <div className="flex flex-wrap gap-x-5 gap-y-1">
                 {related.map((r) => {
                   const target = entityIndex[r.id];
@@ -1125,7 +1118,7 @@ export async function EntityPage({
                   );
                 })}
               </div>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* ── Tvrzení (V3 — claims o/z této entity) ─────────────────── */}
@@ -1194,10 +1187,7 @@ export async function EntityPage({
 
           {/* ── Backlinks ─────────────────────────────────────────────── */}
           {inboundIds.length > 0 && (
-            <section data-jump-section data-jump-label="Odkazují sem">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Odkazují sem ({inboundIds.length})
-              </h2>
+            <CollapsibleSection label="Odkazují sem" preview={`${inboundIds.length} odkazů`} defaultOpen={!isRichProfile}>
               {/* Seskupeno podle hodnoty vazby: rappeři, producenti a labely
                   nahoře, skladby shrnuté. Plochý seznam 190 odkazů (z toho
                   129 tracků) nikomu nepomohl. (23. 12. 2026) */}
@@ -1211,7 +1201,7 @@ export async function EntityPage({
                       {group.label}
                     </p>
                     <div className="flex flex-wrap gap-x-5 gap-y-1">
-                      {group.items.map((item) => (
+                      {group.items.slice(0, group.visibleCount).map((item) => (
                         <a
                           key={item.id}
                           href={item.route}
@@ -1221,15 +1211,29 @@ export async function EntityPage({
                         </a>
                       ))}
                       {group.hidden > 0 && (
-                        <span className="text-sm text-white/30">
-                          +{group.hidden} dalších
-                        </span>
+                        // Zbytek je pořád v DOM (Google ho vidí), jen složený.
+                        <details className="inline-block">
+                          <summary className="cursor-pointer list-none text-sm text-white/30 hover:text-white/50 [&::-webkit-details-marker]:hidden">
+                            +{group.hidden} dalších
+                          </summary>
+                          <div className="flex flex-wrap gap-x-5 gap-y-1 mt-1 basis-full">
+                            {group.items.slice(group.visibleCount).map((item) => (
+                              <a
+                                key={item.id}
+                                href={item.route}
+                                className="text-sm text-white/50 hover:text-white transition-colors"
+                              >
+                                {item.title}
+                              </a>
+                            ))}
+                          </div>
+                        </details>
                       )}
                     </div>
                   </div>
                 ))}
               </div>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* ── Další krok: do sítě (mapa/graf drží pozornost) ────────── */}
@@ -1363,26 +1367,20 @@ export async function EntityPage({
 
           {/* Style tags */}
           {profile?.styleTags && Array.isArray(profile.styleTags) && (profile.styleTags as string[]).length > 0 && (
-            <section data-jump-section data-jump-label="Žánry">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Žánry
-              </h2>
+            <CollapsibleSection label="Žánry" preview={`${(profile?.styleTags as string[]).length} stylů`} defaultOpen={!isRichProfile}>
               <p className="text-sm text-white/75 leading-relaxed">
                 {(profile.styleTags as string[]).join(" · ")}
               </p>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* Themes */}
           {profile?.themes && Array.isArray(profile.themes) && (profile.themes as string[]).length > 0 && (
-            <section data-jump-section data-jump-label="Témata">
-              <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/40 mb-4">
-                Témata
-              </h2>
+            <CollapsibleSection label="Témata" preview={`${(profile?.themes as string[]).length} témat`} defaultOpen={!isRichProfile}>
               <p className="text-sm text-white/75 leading-relaxed">
                 {(profile.themes as string[]).join(" · ")}
               </p>
-            </section>
+            </CollapsibleSection>
           )}
 
           {/* Key Albums - cover grid with year */}

@@ -66,12 +66,30 @@ export function EntityJumpNav() {
   }, []);
 
   // ── Scroll na sekci ────────────────────────────────────────────────────
+  // Sbalitelné sekce jsou <details>. Když na ně klikneme z lišty, musí se
+  // nejdřív rozbalit — jinak by skok vedl na zavřený řádek. (23. 12. 2026)
   const jumpTo = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
+    if (el instanceof HTMLDetailsElement && !el.open) el.open = true;
     const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  }, []);
+
+  // ── Deep-link na zavřenou sekci (#diskografie) ─────────────────────────
+  // Kotva v URL musí fungovat i pro sbalitelnou sekci, jinak by se odkaz
+  // z Googlu/odjinud otevřel do prázdna.
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!hash) return;
+      const el = document.getElementById(hash);
+      if (el instanceof HTMLDetailsElement && !el.open) el.open = true;
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
 
   // ── Aktivní chip posuň do view (jen HORIZONTÁLNÍ scroller) ──────────────

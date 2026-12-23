@@ -84,10 +84,12 @@ test("zpětné odkazy se seskupí podle hodnoty a claimy zmizí", () => {
   assert.ok(!groups.some((g) => g.type === "claim"));
 });
 
-test("velká skupina skladeb se ořízne a zbytek se spočítá", () => {
+test("velká skupina skladeb zůstane celá v DOM, jen se vizuálně zkrátí", () => {
   const byId: Record<string, { id: string; type: string }> = {};
   for (let i = 0; i < 20; i += 1) byId[`track_${i}`] = { id: `track_${i}`, type: "track" };
   const [tracks] = groupInbound(Object.keys(byId), (id) => byId[id]);
-  assert.equal(tracks.items.length, 12);
+  // Žádný odkaz se nesmí ztratit — jinak přijdeme o interní prolinkování.
+  assert.equal(tracks.items.length, 20);
+  assert.equal(tracks.visibleCount, 12);
   assert.equal(tracks.hidden, 8);
 });
