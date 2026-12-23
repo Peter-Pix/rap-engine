@@ -514,6 +514,26 @@ export async function EntityPage({
     .map((c) => entityIndex[c.id])
     .filter((t): t is ResolvedTarget => Boolean(t));
 
+  // Roster labelu: rappeři, producenti a kolektivy, kteří pod ním vydávají.
+  // Bere se ze zpětných odkazů (RELEASED_BY ze strany interpreta), protože
+  // label sám má v `outbound` hlavně alba.
+  const labelRoster =
+    entity.type === "label"
+      ? (() => {
+          const seen = new Set<string>();
+          return inboundIds
+            .map((bid) => entityIndex[bid])
+            .filter((t): t is ResolvedTarget => Boolean(t))
+            .filter((t) => {
+              if (!["artist", "producer", "collective"].includes(t.type)) return false;
+              if (seen.has(t.id)) return false;
+              seen.add(t.id);
+              return true;
+            })
+            .sort((a, b) => a.title.localeCompare(b.title, "cs"));
+        })()
+      : [];
+
   const imageUrl =
     entity.type === "artist"
       ? getArtistImage(entity.slug)
@@ -723,6 +743,37 @@ export async function EntityPage({
       {/* ═══════════════════════════════════════════════════════════════
          ROZHOVOR — YouTube embed + host/interviewee (typ: interview)
          ═══════════════════════════════════════════════════════════════ */}
+
+      {/* ═══════════════════════════════════════════════════════════════
+         ROSTER LABELU — kdo pod labelem tvoří.
+         Label měl 73 alb, ale žádného rappera nahoře: jména byla zahrabaná
+         ve zpětných odkazech. „Kdo je v Milion+" je přitom hledaná věc.
+         (23. 12. 2026)
+         ═══════════════════════════════════════════════════════════════ */}
+      {entity.type === "label" && labelRoster.length > 0 && (
+        <div className="px-8 sm:px-12 pt-2 pb-8">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#c8962e]/70 mb-3">
+            Kdo je pod labelem ({labelRoster.length})
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {labelRoster.map((member) => (
+              <a
+                key={member.id}
+                href={member.route}
+                className="group inline-flex items-baseline gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 hover:border-[#c8962e]/40 hover:bg-[#c8962e]/[0.08] transition-colors"
+              >
+                <span className="text-sm text-white/80 group-hover:text-white transition-colors">
+                  {member.title}
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-white/25">
+                  {getEntityLabel(member.type)}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {entity.type === "interview" && (
         <div className="px-8 sm:px-12 pt-2 pb-8">
           {em.youtubeId ? (
