@@ -33,7 +33,7 @@ LLM = "--llm" in sys.argv
 DRY = "--dry-run" in sys.argv or not WRITE
 
 OLLAMA_URL = "http://localhost:11434/v1/chat/completions"
-OLLAMA_MODEL = "deepseek-v4-pro:cloud"
+OLLAMA_MODEL = "deepseek-v4.1-flash:1214-cloud"
 
 SUFFIXES = ["", "a", "e", "em", "ovi", "u", "y", "i", "ou", "eho", "ů"]
 # Jména, která jsou běžná slova → NEdotýkat se (falešné pozitivy)

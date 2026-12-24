@@ -29,7 +29,7 @@ for line in (ROOT / ".env.local").read_text().splitlines():
 
 # Textový LLM jede přes Ollamu (OpenRouter jen na audio transkripty).
 CHAT_URL = "http://localhost:11434/v1/chat/completions"
-MODEL = "deepseek-v4-pro:cloud"
+MODEL = "deepseek-v4.1-flash:1214-cloud"
 
 SUFFIXES = ["", "a", "e", "em", "ovi", "u", "y", "i", "ou", "eho", "ovi", "ů"]
 
