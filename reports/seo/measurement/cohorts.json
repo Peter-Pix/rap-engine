@@ -9,7 +9,9 @@
       "impressions": 101828,
       "ctr": 0.01188
     },
-    "windowDays": 183
+    "windowDays": 183,
+    "mode": "rolling",
+    "_note": "Property 4rap.cz zacala sbiram data 22. 12. 2026 a historii nema. Baseline se posouva kazdym behem, dokud nezacne novy experiment; pak se zamrazi."
   },
   "cohorts": {
     "artists_changed": {
@@ -81,41 +83,33 @@
     {
       "id": "metadata-artists-2026-12",
       "startedAt": "2026-12-23",
+      "status": "unmeasurable",
+      "reason": "Property 4rap.cz vznikla 22. 12., baseline z XLSX pochazi z jine property. Chybi pred-obdobi.",
       "treatment": "artists_changed",
-      "control": "artists_control",
-      "hypothesis": "Konkrétní titulek a popis zvednou CTR u profilů, které už rankují do top 10.",
-      "primaryMetric": "ctr",
-      "readsAt": [
-        "2027-01-06",
-        "2027-01-20",
-        "2027-02-03"
-      ]
+      "control": "control_pool",
+      "hypothesis": "Konkretni titulek a popis zvednou CTR u profilu, ktere uz rankuji do top 10.",
+      "primaryMetric": "clicks_per_day"
     },
     {
       "id": "metadata-pages-2026-12",
       "startedAt": "2026-12-23",
+      "status": "unmeasurable",
+      "reason": "Stejne jako vyse — chybi pred-obdobi.",
       "treatment": "pages_changed",
-      "control": "pages_control",
-      "hypothesis": "Holé titulky („Brno“, „Žánry“) nahrazené konkrétními zvednou CTR u rozcestníků a taxonomií.",
-      "primaryMetric": "ctr",
-      "readsAt": [
-        "2027-01-06",
-        "2027-01-20",
-        "2027-02-03"
-      ]
+      "control": "control_pool",
+      "hypothesis": "Hole titulky nahrazene konkretnimi zvednou CTR u rozcestniku a taxonomii.",
+      "primaryMetric": "clicks_per_day"
     },
     {
       "id": "collapsible-sections-2026-12",
       "startedAt": "2026-12-23",
+      "status": "observational",
+      "reason": "Behavioralni metrika (section_toggle). Neni treba pred-obdobi.",
       "treatment": null,
       "control": null,
-      "hypothesis": "Sbalení sekundárních sekcí zvedne engagement a sníží okamžité odchody na bohatých profilech.",
+      "hypothesis": "Sbaleni sekundarnich sekci zvedne engagement.",
       "primaryMetric": "engagement",
-      "eventName": "section_toggle",
-      "readsAt": [
-        "2027-01-06",
-        "2027-01-20"
-      ]
+      "eventName": "section_toggle"
     }
   ],
   "controlPool": {

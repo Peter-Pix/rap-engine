@@ -218,6 +218,17 @@ function main() {
 
   // DiD + upozornění na sílu testu
   for (const exp of cfg.experiments ?? []) {
+    if (exp.status === "unmeasurable") {
+      lines.push("", `**${exp.id}** — neměřitelné: ${exp.reason ?? "chybí před-období"}`);
+      continue;
+    }
+    if (exp.status === "observational") {
+      lines.push(
+        "",
+        `**${exp.id}** — observační (${exp.eventName ?? "event"}). Sleduje se v GA4, baseline není potřeba.`,
+      );
+      continue;
+    }
     if (!exp.treatment) continue;
     const t = results[exp.treatment];
     const c = results.control_pool;
@@ -269,6 +280,20 @@ function main() {
       `${JSON.stringify({ date: today, windowDays: nowDays, controlPool, results }, null, 1)}\n`,
     );
     console.log(`Baseline založen: ${path.relative(ROOT, BASELINE)} (${today}, pool ${controlPool.length} URL)`);
+  } else if ((cfg.baseline?.mode ?? "fixed") === "rolling") {
+    // Rolling baseline: dokud neběží měřitelný experiment, baseline se posouvá
+    // k dnešnímu dni. „Před" je tak vždycky čerstvý stav těsně před příští
+    // změnou a žádná stará změna ho nezkresluje. (27. 12. 2026)
+    const active = (cfg.experiments ?? []).some(
+      (e) => !e.status && e.startedAt && Date.parse(e.startedAt) >= Date.parse(baseline.date),
+    );
+    if (!active) {
+      fs.writeFileSync(
+        BASELINE,
+        `${JSON.stringify({ ...baseline, date: today, windowDays: nowDays, controlPool, results }, null, 1)}\n`,
+      );
+      console.log(`Baseline posunut na ${today} (${nowDays} dní, pool ${controlPool.length} URL).`);
+    }
   }
 
   fs.writeFileSync(
