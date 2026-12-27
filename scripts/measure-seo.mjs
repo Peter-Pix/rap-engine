@@ -40,7 +40,18 @@ const SOURCES = [
   path.join(ROOT, "reports/seo/gsc-pages.json"),
 ];
 
-const norm = (p) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p || "/");
+/**
+ * Normalizace URL na cestu. GSC API vrací absolutní URL
+ * (`https://4rap.cz/raperi/calin`), kohorty mají cesty (`/raperi/calin`).
+ * Bez tohohle se cohorty nespárovaly a všechno vyšlo jako nula. (27. 12. 2026)
+ */
+const norm = (raw) => {
+  let p = String(raw ?? "").trim();
+  p = p.replace(/^https?:\/\/[^/]+/i, "");
+  if (p === "") return "/";
+  if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+  return p;
+};
 const pct = (v) => `${(v * 100).toFixed(3)} %`;
 
 // ── Data ────────────────────────────────────────────────────────────────
@@ -60,16 +71,21 @@ function loadPages() {
       .filter((r) => r.path);
     if (rows.length === 0) continue;
 
-    // Délka okna: z API známe rozsah, u XLSX exportu je pevně daný.
+    // Délka a hranice okna: z API známe rozsah, u XLSX exportu je pevně daný.
     let days = raw.windowDays ?? null;
-    if (!days && raw.range?.start && raw.range?.end) {
-      days = Math.round((Date.parse(raw.range.end) - Date.parse(raw.range.start)) / 86_400_000) + 1;
+    // Skutečný rozsah dat má přednost před požadovaným oknem.
+    let start = raw.dataStart ?? raw.range?.start ?? null;
+    let end = raw.dataEnd ?? raw.range?.end ?? null;
+    if (!days && start && end) {
+      days = Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000) + 1;
     }
     return {
       map: new Map(rows.map((r) => [norm(r.path), r])),
       rows,
       used: `${path.basename(file)} (${rows.length} URL)`,
       days,
+      start,
+      end,
     };
   }
   throw new Error('Žádný datový zdroj — spusť "npm run seo:gsc" nebo "npm run seo:gsc:api".');
@@ -138,7 +154,7 @@ function buildControlPool(rows, treated, minImpressions) {
 
 function main() {
   const cfg = JSON.parse(fs.readFileSync(COHORTS, "utf8"));
-  const { map, rows, used, days: sourceDays } = loadPages();
+  const { map, rows, used, days: sourceDays, start: srcStart, end: srcEnd } = loadPages();
   const today = new Date().toISOString().slice(0, 10);
 
   const treated = new Set();
@@ -164,11 +180,24 @@ function main() {
   const baseDays = baseline?.windowDays ?? cfg.baseline?.windowDays ?? 183;
   const nowDays = sourceDays ?? cfg.baseline?.windowDays ?? 183;
 
+  // ── Pojistka: property bez historie ───────────────────────────────────
+  //
+  // Ověřená property `https://4rap.cz/` začala sbírat data 22. 12. 2026 a
+  // historii NEMÁ. Baseline je přitom z XLSX exportu z PetrovY property
+  // (16. 6. – 15. 12.). Srovnávat tato dvě čísla by dalo nesmysl (poměr 0,04).
+  // Když aktuální okno nezačíná před koncem baseline, DiD se nespočítá.
+  const baselineEnd = baseline?.windowEnd ?? cfg.baseline?.windowEnd ?? null;
+  const noOverlap =
+    Boolean(srcStart && baselineEnd) && Date.parse(srcStart) > Date.parse(baselineEnd);
+
   const lines = [
     `# Měření SEO — ${today}`,
     "",
     `Zdroj: ${used}${sourceDays ? `, okno ${sourceDays} dní` : `, okno ${baseDays} dní`}`,
     baseline ? `Baseline: ${baseline.date} (${baseDays} dní)` : "Baseline se zakládá.",
+    noOverlap
+      ? `\n> ⚠️ **Property nemá historii.** Data začínají ${srcStart}, baseline končí ${baselineEnd}. DiD se nepočítá — srovnávat by znamenalo měřit rozdíl mezi dvěma různými property, ne efekt změny.`
+      : "",
     "",
     `**Primární metrika jsou kliky za den** — nezávisí na pozici. CTR je uvedeno i s 95% intervalem.`,
     "",
@@ -198,6 +227,13 @@ function main() {
     const bc = baseline?.results?.control_pool;
     if (!bt || !bc) {
       lines.push("", `**${exp.id}** — baseline se zakládá, první běh nic neříká.`);
+      continue;
+    }
+    if (noOverlap) {
+      lines.push(
+        "",
+        `**${exp.id}** — nevyhodnoceno. Property nemá data před zásahem, není proti čemu srovnávat.`,
+      );
       continue;
     }
 

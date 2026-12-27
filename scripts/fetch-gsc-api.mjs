@@ -95,10 +95,35 @@ async function main() {
   }
 
   const rows = data.rows ?? [];
+
+  // Skutečný začátek dat (property může být nová a vracet prázdno i pro
+  // požadované okno). Bez toho by měření považovalo požadovaný rozsah za data.
+  let dataStart = null;
+  let dataEnd = null;
+  const dateRes = await fetch(
+    `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE)}/searchAnalytics/query`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        startDate: iso(start),
+        endDate: iso(end),
+        dimensions: ["date"],
+        rowLimit: 500,
+        dataState: "all",
+      }),
+    },
+  );
+  const dateData = await dateRes.json();
+  const days = (dateData.rows ?? []).map((r) => r.keys[0]).sort();
+  if (days.length > 0) {
+    dataStart = days[0];
+    dataEnd = days[days.length - 1];
+  }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    `${JSON.stringify({ site: SITE, permission: entry.permissionLevel, range: { start: iso(start), end: iso(end) }, rows, generatedAt: new Date().toISOString() }, null, 1)}\n`,
+    `${JSON.stringify({ site: SITE, permission: entry.permissionLevel, range: { start: iso(start), end: iso(end) }, dataStart, dataEnd, rows, generatedAt: new Date().toISOString() }, null, 1)}\n`,
   );
 
   if (rows.length === 0) {
