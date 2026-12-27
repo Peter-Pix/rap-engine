@@ -34,7 +34,8 @@
     "seo:gsc:api": "node scripts/fetch-gsc-api.mjs",
     "seo:indexnow": "node scripts/indexnow.mjs",
     "seo:measure": "node scripts/measure-seo.mjs",
-    "seo:jsonld": "node scripts/check-jsonld.mjs"
+    "seo:jsonld": "node scripts/check-jsonld.mjs",
+    "seo:measure:ga4": "node scripts/measure-ga4.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.0",

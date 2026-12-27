@@ -125,5 +125,15 @@
       "position"
     ],
     "confidence": 0.95
+  },
+  "ga4": {
+    "_comment": "Zalozni mereni z GA4 4rap_meter (536851282), protoze GSC property nema historii. Metrika = organic sessions na landing page.",
+    "property": "536851282",
+    "metric": "sessions",
+    "channel": "Organic Search",
+    "preWindowDays": 30,
+    "minControlSessions": 5,
+    "status": "waiting-for-clean-window",
+    "note": "Post-okno 23.-26.12. zasahuje Vanoce; DiD je zkreslene. Prvni platne cteni = az okno mimo svatky (od 3.1.2027)."
   }
 }

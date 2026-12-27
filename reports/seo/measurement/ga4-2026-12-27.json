@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-27",
+ "pre": {
+  "start": "2026-11-23",
+  "end": "2026-12-22",
+  "days": 30
+ },
+ "post": {
+  "start": "2026-12-23",
+  "end": "2026-12-26",
+  "days": 4
+ },
+ "rows": [
+  {
+   "label": "Profily (15) — treatment",
+   "urls": 15,
+   "pre": 314,
+   "post": 18,
+   "preRate": 10.466666666666667,
+   "postRate": 4.5,
+   "delta": -0.5700636942675159
+  },
+  {
+   "label": "Stránky (12) — treatment",
+   "urls": 12,
+   "pre": 88,
+   "post": 8,
+   "preRate": 2.933333333333333,
+   "postRate": 2,
+   "delta": -0.3181818181818181
+  },
+  {
+   "label": "Kontrolní pool (GA4)",
+   "urls": 12,
+   "pre": 425,
+   "post": 36,
+   "preRate": 14.166666666666666,
+   "postRate": 9,
+   "delta": -0.3647058823529411
+  }
+ ]
+}
